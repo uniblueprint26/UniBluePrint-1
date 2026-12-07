@@ -496,8 +496,11 @@
 .nw-root .nw-wlband{padding:22px 18px}
 .nw-root .nw-wlband .nw-row2 .nw-btn{width:100%}
 }
-.nw-root .nw-teams5{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
-.nw-root .nw-team5{border-radius:18px;padding:18px;color:#fff;display:flex;flex-direction:column;gap:6px;min-height:170px}
+.nw-root .nw-teams5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:1100px){
+.nw-root .nw-teams5{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+}
+.nw-root .nw-team5{border-radius:18px;padding:16px;color:#fff;display:flex;flex-direction:column;gap:6px;min-height:170px}
 .nw-root .nw-team5 .nw-n{font-size:11px;font-weight:700;letter-spacing:.12em;opacity:.75}
 .nw-root .nw-team5 h3{font:400 24px var(--serif);margin:0}
 .nw-root .nw-team5 p{margin:0;font-size:13.5px;line-height:1.55;opacity:.92}
