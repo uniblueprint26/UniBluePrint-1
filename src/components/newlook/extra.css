@@ -5,6 +5,9 @@
 .nw-root .nw-wlf .nw-ck{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.5}
 .nw-root .nw-wlf .nw-fld label{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;margin:0 0 6px;color:var(--ink)}
 .nw-root .nw-wlf .nw-in{color:var(--ink)}
+/* The card sits inside the navy hero, whose input rule (cream text on a see-through fill) was winning here and hiding what people type. */
+.nw-root .nw-hero .nw-wlf input.nw-in{background:var(--bg);border-color:var(--line);color:var(--ink)}
+.nw-root .nw-hero .nw-wlf input.nw-in::placeholder{color:var(--muted)}
 .nw-root .nw-notify{display:flex;gap:10px;flex-wrap:wrap;align-items:stretch;margin:6px 0 4px}
 .nw-root .nw-notify .nw-btn{flex:0 0 auto}
 .nw-root .nw-form .nw-fld label{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;margin:0 0 6px;color:var(--ink)}
