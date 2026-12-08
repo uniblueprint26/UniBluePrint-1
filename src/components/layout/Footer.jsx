@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { Instagram } from 'lucide-react'
 import UBPLogo from '../ui/UBPLogo'
 import { SUPPORT_EMAIL } from '../../lib/site'
-import { launchCta } from '../../config/launch'
+import { launchCta, launchState } from '../../config/launch'
 
 // ─── TikTok SVG (not in lucide-react) ─────────────────────────────────────────
 function TikTokIcon({ size = 18 }) {
@@ -237,7 +237,7 @@ export default function Footer() {
             fontSize: '13px',
             color: 'rgba(245,240,232,0.6)',
           }}>
-            Download the app (coming soon)
+            {launchState().stage === 'live' ? 'Download the app' : 'Download the app on 26 December'}
           </span>
           <AppButton label="App Store" icon={AppleIcon} />
           <AppButton label="Google Play" icon={PlayIcon} />

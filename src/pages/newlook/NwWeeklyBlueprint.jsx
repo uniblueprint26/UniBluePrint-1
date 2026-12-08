@@ -36,10 +36,11 @@ export default function NwWeeklyBlueprint() {
       <section className="nw-sec nw-alt"><div className="nw-inner"><p className="nw-cap">Be in the magazine</p><h2>Want to be in the next issue?</h2><p className="nw-sub">If you run a business, coach or have a story to tell, we would love to hear from you.</p><Link to="/contact" className="nw-btn nw-p">Talk to us</Link></div></section>
       <section className="nw-sec"><div className="nw-inner"><p className="nw-cap">Write for us</p><h2>Become a Blueprint Contributor.</h2><p className="nw-sub">Have a story, a tip or a piece of research? Tell us your idea and we will help you get it into an issue.</p><div className="nw-band" style={{ background: "var(--navy)" }}><div><b>Blueprint Contributor</b><span>Send us your idea. We reply within 2 business days.</span></div><Link to="/contributors" className="nw-btn" style={{ color: "var(--navy)" }}>Pitch an idea</Link></div></div></section>
       <section className="nw-sec nw-alt"><div className="nw-inner"><WaitlistBand source="magazine" title="Get every issue." text="Join the waitlist and tick the magazine box. We will send The Weekly Blueprint to your inbox." /></div></section>
-      <h2>Read the first issue.</h2>
-      <p>Get the app and open The Weekly Blueprint from the Ad Board.</p>
-      <StoreBadges />
-      <p className="nw-soon">{storeNote()}</p>
+      <section className="nw-final">
+        <h2>Read the first issue.</h2>
+        <p>Get the app and open The Weekly Blueprint from the Ad Board. {storeNote()}.</p>
+        <StoreBadges />
+      </section>
       </div>
     </>
   )
