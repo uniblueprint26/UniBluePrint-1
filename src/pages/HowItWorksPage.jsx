@@ -54,31 +54,30 @@ const PILLARS = [
   },
   {
     icon: Building2, tint: '#FFF7ED', accent: '#C2660B',
-    title: 'Campus Connect', tagline: 'Your own college, in one place',
-    description: 'Everything happening at your own college specifically, organised into boards, plus carpooling, campus events, and finding people on your course to work on projects with. It centralises the college resources that go missing between departments, the things students specifically asked for and that no single college system already provides, all in one place.',
-    chips: ['Campus Boards', 'Carpooling', 'Campus Events', 'Project Collaboration'],
+    title: 'Campus Connect', tagline: 'Your own community, in one place',
+    description: 'Your own community, wherever you are. College students get their campus. Apprentices and workers get theirs, by trade or industry. Boards for events and study groups, busy spots to check before you go, study rooms to share, and lifts and lost property.',
+    chips: ['Boards', 'Busy spots', 'Study rooms', 'Lifts'],
     features: [
-      ['Accommodation', 'Rooms, sublets and housing posted by other students at your college.'],
-      ['Carpooling', 'Post or find a route, with real safety terms you accept before you post.'],
-      ['Events', 'What’s on, on and around campus.'],
+      ['Boards', 'Events, study groups and notices from your own community.'],
+      ['Busy spots', 'See how busy the library or canteen is before you go.'],
+      ['Study rooms', 'Share a booked room with someone who needs one.'],
+      ['Lifts', 'Post or find a lift, with real safety terms you accept before you post.'],
       ['Lost & Found', 'Report or claim something that went missing.'],
-      ['Societies', 'Find and connect with student societies.'],
-      ['Opportunities', 'Part-time roles, internships, one-off gigs.'],
-      ['College Reviews', 'Rate and read reviews of your own college, from students who’ve actually been there.'],
+      ['Local tips', 'What is worth knowing, from people who are already there.'],
     ],
   },
   {
     icon: Globe, tint: '#F0F9FF', accent: '#0369A1',
-    title: 'Course Connect', tagline: 'Cross-Ireland student network',
-    description: 'A networking board that spans every Irish college, university, PLC, and apprenticeship path, not just your own. Connect with people anywhere in the country, on your course or not, read honest college reviews, and tap into the shared academic resources that go with it: notes, study groups, and module-specific help.',
-    chips: ['Graduate Network', 'College Reviews', 'Notes Exchange', 'Study Groups'],
+    title: 'Course Connect', tagline: 'On the same road as you',
+    description: 'People across Ireland on the same road as you. Students, apprentices and workers, in different places and doing different things, all working to get better. Ask a question, share what you know and find your people.',
+    chips: ['Take', 'Post', 'Clip', 'Live'],
     features: [
-      ['Graduate Network', 'Connect with students and graduates across every Irish institution, not just yours.'],
-      ['College Reviews', 'Honest reviews from students who’ve actually been there, any college, any course.'],
-      ['Notes Exchange', 'Shared notes by module code, see views and saves before you commit.'],
-      ['Study Groups', 'Find or start a group for your module.'],
-      ['Module Q&A', 'Ask something specific, get an answer from someone who’s done it.'],
-      ['Exam Resources', 'Past papers, summaries, and revision material.'],
+      ['Take', 'Share a thought and how you feel about it.'],
+      ['Post', 'Write something longer, with photos if you like.'],
+      ['Clip', 'Show it in a short video.'],
+      ['Live', 'Share a moment with people in your community.'],
+      ['Ask and answer', 'Ask something specific, get an answer from someone who has done it.'],
+      ['Your audience', 'Share with all of Ireland, your campus or just friends.'],
     ],
   },
 ]
@@ -564,9 +563,9 @@ export default function HowItWorksPage() {
     <>
       <Helmet>
         <title>How It Works | UniBlueprint</title>
-        <meta name="description" content="From sign-up to delivery in under 48 hours. Four steps, explained." />
+        <meta name="description" content="Five places in one app: Foundation, Elevation, Lifestyle, Campus Connect and Course Connect. See what is inside and how it works." />
         <meta property="og:title" content="How It Works | UniBlueprint" />
-        <meta property="og:description" content="From sign-up to delivery in under 48 hours. Four steps, explained." />
+        <meta property="og:description" content="Five places in one app: Foundation, Elevation, Lifestyle, Campus Connect and Course Connect. See what is inside and how it works." />
         <script type="application/ld+json">{JSON.stringify({
           '@context': 'https://schema.org',
           '@type': 'HowTo',
