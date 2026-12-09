@@ -316,7 +316,7 @@ const s = StyleSheet.create({
   chipRowInline: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   overallRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', marginTop: 8, gap: 12 },
   big: { fontFamily: fonts.serif, fontSize: 52, lineHeight: 60 },
-  bigUnit: { fontSize: 22 },
+  bigUnit: { fontFamily: fonts.serif, fontSize: 22 },
   bandRight: { alignItems: 'flex-end', flexShrink: 1, paddingBottom: 6 },
   bandName: { fontFamily: fonts.serif, fontSize: 30, lineHeight: 34 },
   bandLong: { fontFamily: fonts.sans, fontSize: 13, textAlign: 'right', marginTop: 2 },
