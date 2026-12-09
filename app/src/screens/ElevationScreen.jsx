@@ -781,7 +781,7 @@ function __gs_styles(colors) {
     ...shadows.card,
   },
   indexTabShell: { backgroundColor: colors.surfaceAlt, borderWidth: 1, borderColor: 'rgba(30,58,95,0.1)' },
-  indexTabText: { fontFamily: fonts.sansBold, fontSize: 10.5, color: colors.accentFg, letterSpacing: 0.4 },
+  indexTabText: { fontFamily: fonts.sansBold, fontSize: 11, color: colors.accentFg, letterSpacing: 0.4 },
 
   coachGrid:  { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 14, marginTop: spacing.sm },
   gridSlot:   { width: '48%' },
@@ -815,7 +815,7 @@ function __gs_styles(colors) {
   coachBio:      { fontFamily: fonts.sans, fontSize: 13, color: colors.muted, lineHeight: 20, marginTop: 10 },
 
   mentorPill:     { backgroundColor: '#F0FDF4', borderRadius: radius.badge, paddingHorizontal: 8, paddingVertical: 2, marginTop: 5, alignSelf: 'flex-start' },
-  mentorPillText: { fontFamily: fonts.sansSemiBold, fontSize: 9, color: '#15803D', letterSpacing: 0.3, textTransform: 'uppercase' },
+  mentorPillText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: '#15803D', letterSpacing: 0.3, textTransform: 'uppercase' },
 
   photoStrip:     { borderRadius: radius.card, overflow: 'hidden', backgroundColor: colors.surfaceAlt },
   photoFrame:     { aspectRatio: 1, backgroundColor: colors.surfaceAlt, alignItems: 'center', justifyContent: 'center' },
@@ -855,13 +855,13 @@ function __gs_styles(colors) {
   priceFooter:    { marginTop: 16, paddingTop: 14, borderTopWidth: 1, borderTopColor: 'rgba(30,58,95,0.08)' },
   priceTileRow:   { flexDirection: 'row', gap: 8, marginBottom: 10 },
   priceTile:      { flex: 1, backgroundColor: colors.surfaceAlt, borderRadius: radius.button, padding: 10, borderWidth: 1, borderColor: 'rgba(30,58,95,0.08)' },
-  priceTileLabel: { fontFamily: fonts.sans, fontSize: 10.5, color: colors.muted },
+  priceTileLabel: { fontFamily: fonts.sans, fontSize: 11, color: colors.muted },
   priceTileValue: { fontFamily: fonts.sansSemiBold, fontSize: 14, color: colors.textPrimary, marginTop: 2 },
   profileBtnWide: { backgroundColor: colors.accentBg, borderRadius: radius.button, paddingVertical: 11, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
 
   // Shell card
   shellBadge:     { backgroundColor: 'rgba(30,58,95,0.07)', borderRadius: 6, paddingHorizontal: 8, paddingVertical: 4 },
-  shellBadgeText: { fontFamily: fonts.sansSemiBold, fontSize: 10, color: colors.muted },
+  shellBadgeText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted },
   shellMessage:   { fontFamily: fonts.sans, fontSize: 13, color: colors.muted, marginTop: 12, fontStyle: 'italic' },
 
   primaryBtn:     { marginTop: spacing.lg },

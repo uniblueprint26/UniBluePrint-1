@@ -211,7 +211,7 @@ const s = StyleSheet.create({
 
   dayCard: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16, borderRadius: 16 },
   dayIcon: { width: 48, height: 48, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
-  eyebrow: { fontFamily: fonts.sansSemiBold, fontSize: 10.5, letterSpacing: 0.8 },
+  eyebrow: { fontFamily: fonts.sansSemiBold, fontSize: 11, letterSpacing: 0.8 },
   dayTitle: { fontFamily: fonts.sansSemiBold, fontSize: 16, marginTop: 1 },
   daySub: { fontFamily: fonts.sans, fontSize: 13, marginTop: 2 },
   linkRow: { flexDirection: 'row', alignItems: 'center', gap: 2 },
@@ -226,7 +226,7 @@ const s = StyleSheet.create({
   toolIcon: { width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   toolLabel: { flex: 1, fontFamily: fonts.sansSemiBold, fontSize: 15 },
   soonTag: { paddingHorizontal: 9, paddingVertical: 4, borderRadius: 10 },
-  soonText: { fontFamily: fonts.sansBold, fontSize: 10, letterSpacing: 0.8 },
+  soonText: { fontFamily: fonts.sansBold, fontSize: 11, letterSpacing: 0.8 },
 
   partnerStrip: { flexDirection: 'row', justifyContent: 'space-around', paddingVertical: 22, paddingHorizontal: 8 },
   partner: { alignItems: 'center', gap: 8, flex: 1 },

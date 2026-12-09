@@ -293,6 +293,6 @@ function __gs_styles(colors) {
   readIconWrap: { width: 32, height: 32, borderRadius: 10, alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
   readTitle: { fontFamily: fonts.sansSemiBold, fontSize: 12.5, color: colors.textPrimary, lineHeight: 17 },
   readMetaRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 10 },
-  readMeta: { fontFamily: fonts.sans, fontSize: 10.5, color: colors.muted, flexShrink: 1 },
+  readMeta: { fontFamily: fonts.sans, fontSize: 11, color: colors.muted, flexShrink: 1 },
   })
 }

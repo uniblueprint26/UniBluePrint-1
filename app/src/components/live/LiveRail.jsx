@@ -121,7 +121,7 @@ function styles(colors) {
     },
     initials: { fontFamily: fonts.sansBold, fontSize: 17 },
     label: { fontFamily: fonts.sansMedium, fontSize: 11.5, color: colors.textPrimary, marginTop: 8, textAlign: 'center' },
-    small: { fontFamily: fonts.sans, fontSize: 10.5, color: colors.textSecondary, marginTop: 2, textAlign: 'center' },
+    small: { fontFamily: fonts.sans, fontSize: 11, color: colors.textSecondary, marginTop: 2, textAlign: 'center' },
     empty: { fontFamily: fonts.sans, fontSize: 12.5, lineHeight: 18, color: colors.textSecondary, paddingHorizontal: 16, marginTop: 12 },
   })
 }

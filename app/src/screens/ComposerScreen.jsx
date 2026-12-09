@@ -622,12 +622,12 @@ function composerStyles(colors) {
       width: 22, height: 22, borderRadius: 11,
       backgroundColor: colors.accentBg, alignItems: 'center', justifyContent: 'center',
     },
-    avatarText: { fontFamily: fonts.sansBold, fontSize: 9.5, color: colors.accentFg },
+    avatarText: { fontFamily: fonts.sansBold, fontSize: 11, color: colors.accentFg },
     postingAsText: { flex: 1, fontFamily: fonts.sans, fontSize: 12, color: colors.textSecondary },
 
     body: { paddingHorizontal: spacing.md, paddingTop: 20 },
     sectionLabel: {
-      fontFamily: fonts.sansSemiBold, fontSize: 10, color: colors.textSecondary,
+      fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.textSecondary,
       textTransform: 'uppercase', letterSpacing: 0.8, marginBottom: 10,
     },
 
@@ -654,7 +654,7 @@ function composerStyles(colors) {
       padding: 12, fontFamily: fonts.sans, fontSize: 14, color: colors.textPrimary,
       backgroundColor: colors.surface, minHeight: 90, textAlignVertical: 'top',
     },
-    charCount: { fontFamily: fonts.sans, fontSize: 10, color: colors.textTertiary, textAlign: 'right', marginTop: 4 },
+    charCount: { fontFamily: fonts.sans, fontSize: 11, color: colors.textTertiary, textAlign: 'right', marginTop: 4 },
 
     dropzone: {
       borderWidth: 2, borderColor: colors.border, borderStyle: 'dashed',

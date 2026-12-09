@@ -1271,7 +1271,7 @@ function __gs_styles(colors) {
   // Cover / closing
   coverPage: { alignItems: 'flex-start', paddingLeft: 52, paddingRight: 28 },
   coverBadge: { backgroundColor: 'rgba(245,240,232,0.12)', borderWidth: 1, borderColor: 'rgba(245,240,232,0.25)', borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 5 },
-  coverBadgeText: { fontFamily: fonts.sansSemiBold, fontSize: 10, color: 'rgba(245,240,232,0.75)', letterSpacing: 1 },
+  coverBadgeText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: 'rgba(245,240,232,0.75)', letterSpacing: 1 },
   coverRule: { width: 40, height: 2, borderRadius: 1, backgroundColor: 'rgba(245,240,232,0.35)', marginTop: 18 },
   coverTitle: { fontFamily: fonts.serif, fontSize: 42, color: colors.chromeFg, marginTop: 16, lineHeight: 48 },
   coverSub: { fontFamily: fonts.sans, fontSize: 14, color: 'rgba(245,240,232,0.6)', marginTop: 14, lineHeight: 21, maxWidth: '86%' },
@@ -1335,7 +1335,7 @@ function __gs_styles(colors) {
     backgroundColor: '#B45309', borderRadius: radius.card,
     paddingHorizontal: 16, paddingVertical: 14, marginTop: 16,
   },
-  eventHighlightKicker: { fontFamily: fonts.sansSemiBold, fontSize: 10.5, color: 'rgba(245,240,232,0.75)', letterSpacing: 1, textTransform: 'uppercase' },
+  eventHighlightKicker: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: 'rgba(245,240,232,0.75)', letterSpacing: 1, textTransform: 'uppercase' },
   // eventHighlightCard's own bg is a fixed brand-orange hex (unrelated to
   // the navy/cream dark-mode swap, like its kicker/sub siblings right above
   // and below which already use fixed rgba(245,240,232,…) literals) — the
@@ -1362,7 +1362,7 @@ function __gs_styles(colors) {
 
   // Quotes (coach board)
   quoteCard: { paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: 'rgba(30,58,95,0.06)' },
-  quoteRole: { fontFamily: fonts.sansSemiBold, fontSize: 10.5, color: colors.muted, letterSpacing: 0.6 },
+  quoteRole: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted, letterSpacing: 0.6 },
   quoteText: { fontFamily: fonts.serif, fontSize: 16, color: colors.textPrimary, marginTop: 4, lineHeight: 22 },
   quoteName: { fontFamily: fonts.sans, fontSize: 12, color: colors.light, marginTop: 4 },
 
@@ -1373,7 +1373,7 @@ function __gs_styles(colors) {
   // Blog
   blogCard: { paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: 'rgba(30,58,95,0.06)' },
   categoryPill: { alignSelf: 'flex-start', backgroundColor: colors.accentBg, borderRadius: radius.badge, paddingHorizontal: 8, paddingVertical: 4 },
-  categoryPillText: { fontFamily: fonts.sansSemiBold, fontSize: 10, color: colors.accentFg, letterSpacing: 0.3 },
+  categoryPillText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.accentFg, letterSpacing: 0.3 },
   blogTitle: { fontFamily: fonts.serif, fontSize: 16, color: colors.textPrimary, marginTop: 8, lineHeight: 21 },
   blogMetaRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 8 },
   blogMetaText: { fontFamily: fonts.sans, fontSize: 11.5, color: colors.light },

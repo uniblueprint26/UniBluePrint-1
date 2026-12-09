@@ -225,7 +225,7 @@ function __gs_s(colors) {
   customHint: { fontFamily: fonts.sans, fontSize: 11.5, color: colors.muted, fontStyle: 'italic', marginTop: 6 },
 
   categoryLabel: {
-    fontFamily: fonts.sansSemiBold, fontSize: 10.5, color: colors.textPrimary,
+    fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.textPrimary,
     opacity: 0.55, letterSpacing: 0.8, marginBottom: 8, textTransform: 'uppercase',
   },
   chipGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },

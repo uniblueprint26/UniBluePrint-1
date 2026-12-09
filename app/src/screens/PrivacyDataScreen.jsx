@@ -283,7 +283,7 @@ function getStyles(colors) {
   reqSub: { fontFamily: fonts.sans, fontSize: 11, color: colors.muted, marginTop: 2 },
   statusChip: { backgroundColor: 'rgba(30,58,95,0.06)', borderRadius: radius.badge, paddingHorizontal: 9, paddingVertical: 4 },
   statusChipDone: { backgroundColor: '#F0FDF4' },
-  statusChipText: { fontFamily: fonts.sansSemiBold, fontSize: 10, color: colors.muted, textTransform: 'capitalize' },
+  statusChipText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted, textTransform: 'capitalize' },
   statusChipTextDone: { color: '#15803D' },
   })
 }

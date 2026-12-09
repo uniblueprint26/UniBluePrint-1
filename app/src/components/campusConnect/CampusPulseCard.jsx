@@ -224,7 +224,7 @@ function getStyles(colors) {
       alignItems: 'center', justifyContent: 'center',
     },
     eyebrow: {
-      fontFamily: fonts.sansSemiBold, fontSize: 10.5, color: colors.muted,
+      fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted,
       textTransform: 'uppercase', letterSpacing: 0.8,
     },
     promptText: { fontFamily: fonts.serif, fontSize: 19, color: colors.textPrimary, lineHeight: 26, marginBottom: 14 },
@@ -261,6 +261,6 @@ function getStyles(colors) {
       flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4,
       marginTop: 16, paddingTop: 14, borderTopWidth: 1, borderTopColor: colors.divider,
     },
-    pastWeeksLinkText: { fontFamily: fonts.sansSemiBold, fontSize: 12.5, color: colors.navy },
+    pastWeeksLinkText: { fontFamily: fonts.sansSemiBold, fontSize: 12.5, color: colors.textPrimary },
   })
 }

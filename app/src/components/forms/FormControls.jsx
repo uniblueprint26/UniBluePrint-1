@@ -216,7 +216,7 @@ function __gs_s(colors) {
     paddingHorizontal: 7, paddingVertical: 2,
   },
   choicePillBadgeText: {
-    fontFamily: fonts.sansSemiBold, fontSize: 9, color: colors.navy, letterSpacing: 0.4,
+    fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.navy, letterSpacing: 0.4,
   },
 
   tagRow: { flexDirection: 'row', gap: 8 },

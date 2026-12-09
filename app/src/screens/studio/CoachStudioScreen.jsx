@@ -640,7 +640,7 @@ const bookingChartStyles = StyleSheet.create({
   col: { alignItems: 'center', flex: 1, minWidth: 0 },
   barWrap: { alignItems: 'center', justifyContent: 'flex-end' },
   bar: { width: 8, borderRadius: 2 },
-  dayLabel: { fontFamily: fonts.sans, fontSize: 8, marginTop: 6, transform: [{ rotate: '-45deg' }] },
+  dayLabel: { fontFamily: fonts.sans, fontSize: 11, marginTop: 6, transform: [{ rotate: '-45deg' }] },
 })
 
 // ── Payout Account (Stripe Connect) ──────────────────────────────────────

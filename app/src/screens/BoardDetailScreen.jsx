@@ -401,10 +401,12 @@ function BoardDetailInner({ navigation, route }) {
   async function toggleSuggestionVote(item) {
     requireCampus(async () => {
       const already = mySuggestionVotes.has(item.id)
-      if (already) {
-        await supabase.from('suggestion_votes').delete().eq('suggestion_id', item.id).eq('user_id', user.id)
-      } else {
-        await supabase.from('suggestion_votes').insert({ suggestion_id: item.id, user_id: user.id })
+      const res = already
+        ? await supabase.from('suggestion_votes').delete().eq('suggestion_id', item.id).eq('user_id', user.id)
+        : await supabase.from('suggestion_votes').insert({ suggestion_id: item.id, user_id: user.id })
+      if (res.error) {
+        Alert.alert('Could not save your vote', 'Check your connection and try again.')
+        return
       }
       setMySuggestionVotes(prev => {
         const next = new Set(prev)
@@ -451,8 +453,13 @@ function BoardDetailInner({ navigation, route }) {
   async function toggleSolutionVote(sol) {
     requireCampus(async () => {
       const already = mySolutionVotes.has(sol.id)
-      if (already) await supabase.from('solution_votes').delete().eq('solution_id', sol.id).eq('user_id', user.id)
-      else await supabase.from('solution_votes').insert({ solution_id: sol.id, user_id: user.id })
+      const res = already
+        ? await supabase.from('solution_votes').delete().eq('solution_id', sol.id).eq('user_id', user.id)
+        : await supabase.from('solution_votes').insert({ solution_id: sol.id, user_id: user.id })
+      if (res.error) {
+        Alert.alert('Could not save your vote', 'Check your connection and try again.')
+        return
+      }
       setMySolutionVotes(prev => { const next = new Set(prev); already ? next.delete(sol.id) : next.add(sol.id); return next })
       setSolutionVoteCounts(prev => ({ ...prev, [sol.id]: (prev[sol.id] || 0) + (already ? -1 : 1) }))
     })

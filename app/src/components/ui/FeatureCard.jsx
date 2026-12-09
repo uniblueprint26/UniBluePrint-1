@@ -109,14 +109,14 @@ const s = StyleSheet.create({
   topRow:  { flexDirection: 'row', alignItems: 'flex-start' },
   iconBox: { width: 46, height: 46, borderRadius: 10, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
   emojiIcon: { fontSize: 22 },
-  label:   { fontFamily: fonts.sansSemiBold, fontSize: 10, letterSpacing: 0.8, marginBottom: 4 },
+  label:   { fontFamily: fonts.sansSemiBold, fontSize: 11, letterSpacing: 0.8, marginBottom: 4 },
   meta:    { flexDirection: 'row', alignItems: 'center', gap: 8 },
   count:   { fontFamily: fonts.sansSemiBold, fontSize: 12, opacity: 0.65 },
 
   comingSoonPill: { borderRadius: 20, paddingHorizontal: 8, paddingVertical: 3 },
-  comingSoonText: { fontFamily: fonts.sansMedium, fontSize: 10 },
+  comingSoonText: { fontFamily: fonts.sansMedium, fontSize: 11 },
   newBadge:       { borderRadius: 4, paddingHorizontal: 6, paddingVertical: 2 },
-  newBadgeText:   { fontFamily: fonts.sansSemiBold, fontSize: 9, color: '#FFFFFF', letterSpacing: 0.5 },
+  newBadgeText:   { fontFamily: fonts.sansSemiBold, fontSize: 11, color: '#FFFFFF', letterSpacing: 0.5 },
 
   headline: { fontFamily: fonts.serif, fontSize: 20, marginTop: 12, lineHeight: 27 },
   sub:      { fontFamily: fonts.sans, fontSize: 13, marginTop: 5, lineHeight: 19 },

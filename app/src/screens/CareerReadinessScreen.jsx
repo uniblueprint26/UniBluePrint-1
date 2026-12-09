@@ -377,7 +377,7 @@ function __gs_styles(colors) {
   overallCard: { padding: 18 },
   overallTop: { flexDirection: 'row', alignItems: 'center', gap: 18 },
   overallPct: { fontFamily: fonts.serif, fontSize: 24, color: colors.textPrimary, textAlign: 'center' },
-  overallPctLabel: { fontFamily: fonts.sansMedium, fontSize: 10.5, color: colors.muted, textAlign: 'center', marginTop: 1, textTransform: 'uppercase', letterSpacing: 0.4 },
+  overallPctLabel: { fontFamily: fonts.sansMedium, fontSize: 11, color: colors.muted, textAlign: 'center', marginTop: 1, textTransform: 'uppercase', letterSpacing: 0.4 },
   overallStats: { flex: 1, gap: 8 },
   overallStatRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   overallDot: { width: 9, height: 9, borderRadius: 4.5 },
@@ -408,7 +408,7 @@ function __gs_styles(colors) {
     paddingVertical: 16, paddingHorizontal: 8, ...shadows.card,
   },
   builderLabel: { fontFamily: fonts.sansSemiBold, fontSize: 12.5, color: colors.textPrimary, textAlign: 'center', marginTop: 10, lineHeight: 16 },
-  builderStatus: { fontFamily: fonts.sansMedium, fontSize: 10.5, textAlign: 'center', marginTop: 3 },
+  builderStatus: { fontFamily: fonts.sansMedium, fontSize: 11, textAlign: 'center', marginTop: 3 },
 
   emptyNudge: {
     flexDirection: 'row', alignItems: 'center', gap: 10,

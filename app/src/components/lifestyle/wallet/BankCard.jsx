@@ -212,7 +212,7 @@ function BankCardBase({
         </Pressable>
         {regular && (
           <View style={[styles.regular, { borderColor: withAlpha(fg, 0.5) }]}>
-            <Text style={{ fontFamily: fonts.sansBold, fontSize: 9.5, color: fg, letterSpacing: 0.3 }}>Regular</Text>
+            <Text style={{ fontFamily: fonts.sansBold, fontSize: 11, color: fg, letterSpacing: 0.3 }}>Regular</Text>
           </View>
         )}
       </View>
@@ -238,7 +238,7 @@ function BankCardBase({
           </View>
           {!!tag && (
             <View style={[styles.pill, { borderColor: withAlpha(fg, 0.35), backgroundColor: withAlpha(fg, 0.1) }]}>
-              <Text style={{ fontFamily: fonts.sansSemiBold, fontSize: 10.5, color: fg }} numberOfLines={1}>{tag}</Text>
+              <Text style={{ fontFamily: fonts.sansSemiBold, fontSize: 11, color: fg }} numberOfLines={1}>{tag}</Text>
             </View>
           )}
         </View>

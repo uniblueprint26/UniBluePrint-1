@@ -199,7 +199,7 @@ function getStyles(colors) {
     backgroundColor: 'rgba(30,58,95,0.06)',
     alignItems: 'center', justifyContent: 'center',
   },
-  rowLabel: { fontFamily: fonts.sansSemiBold, fontSize: 10.5, color: colors.muted, textTransform: 'uppercase', letterSpacing: 0.4 },
+  rowLabel: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted, textTransform: 'uppercase', letterSpacing: 0.4 },
   rowValue: { fontFamily: fonts.sans, fontSize: 12.5, color: colors.textPrimary, marginTop: 1 },
   })
 }

@@ -201,7 +201,7 @@ export function getCollectionStyles(colors) {
   },
   heroCaption: { padding: 16 },
   heroFeaturedTag: {
-    fontFamily: fonts.sansBold, fontSize: 10, color: colors.gold,
+    fontFamily: fonts.sansBold, fontSize: 11, color: colors.gold,
     letterSpacing: 1, marginBottom: 6,
   },
   heroBrand:   { fontFamily: fonts.serif, fontSize: 22, color: colors.textPrimary },
@@ -218,7 +218,7 @@ export function getCollectionStyles(colors) {
   tileBrand:    { fontFamily: fonts.serif, fontSize: 13.5, color: colors.textPrimary },
   tileProduct:  { fontFamily: fonts.sans, fontSize: 11, color: colors.muted, marginTop: 2, lineHeight: 14 },
   tileDeal:     { fontFamily: fonts.sansSemiBold, fontSize: 11, color: '#145A3E', marginTop: 4 },
-  tileCategory: { fontFamily: fonts.sans, fontSize: 10.5, color: colors.light, marginTop: 4 },
+  tileCategory: { fontFamily: fonts.sans, fontSize: 11, color: colors.light, marginTop: 4 },
 
   // Branded placeholder — hero and grid share the same recipe at two sizes.
   placeholderBase: {
@@ -242,6 +242,6 @@ export function getCollectionStyles(colors) {
     backgroundColor: 'rgba(255,255,255,0.85)', borderRadius: radius.badge,
     paddingHorizontal: 6, paddingVertical: 3,
   },
-  placeholderTagText: { fontFamily: fonts.sansMedium, fontSize: 8.5, color: colors.muted },
+  placeholderTagText: { fontFamily: fonts.sansMedium, fontSize: 11, color: colors.muted },
   })
 }

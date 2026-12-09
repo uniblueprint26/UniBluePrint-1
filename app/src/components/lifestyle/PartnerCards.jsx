@@ -797,7 +797,7 @@ export function getPartnerStyles(colors) {
     backgroundColor: 'rgba(20,90,62,0.1)', borderRadius: radius.badge,
     paddingHorizontal: 8, paddingVertical: 3,
   },
-  gridDealPillText: { fontFamily: fonts.sansSemiBold, fontSize: 10.5, color: '#145A3E', lineHeight: 14 },
+  gridDealPillText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: '#145A3E', lineHeight: 14 },
   // Reserves the same vertical rhythm a deal pill would take up, so a
   // no-deal card doesn't read as visually "cut short" against its neighbours.
   gridCardSpacer: { height: 4, marginTop: 8 },
@@ -880,8 +880,8 @@ export function getPartnerStyles(colors) {
     alignItems: 'center', justifyContent: 'center',
   },
   soonBrand:    { fontFamily: fonts.sansSemiBold, fontSize: 13, color: '#000000', marginTop: 10, lineHeight: 17, letterSpacing: 1 },
-  soonLocation: { fontFamily: fonts.sans, fontSize: 10.5, color: '#000000', marginTop: 4 },
-  soonCategory: { fontFamily: fonts.sans, fontSize: 10.5, color: '#4B5563', marginTop: 2 },
+  soonLocation: { fontFamily: fonts.sans, fontSize: 11, color: '#000000', marginTop: 4 },
+  soonCategory: { fontFamily: fonts.sans, fontSize: 11, color: '#4B5563', marginTop: 2 },
 
   // Partner List Row — Explore's collapsible category → list → card pattern
   listRow: {
@@ -897,7 +897,7 @@ export function getPartnerStyles(colors) {
     backgroundColor: 'rgba(20,90,62,0.1)', borderRadius: radius.badge,
     paddingHorizontal: 8, paddingVertical: 3, marginRight: 8, maxWidth: 100,
   },
-  listRowDealText: { fontFamily: fonts.sansSemiBold, fontSize: 10, color: '#145A3E' },
+  listRowDealText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: '#145A3E' },
 
   // Category Accordion — collapsible section wrapping a category's list rows
   accordionSection: { marginBottom: 10 },
@@ -991,7 +991,7 @@ export function getPartnerStyles(colors) {
 
   // Expanded detail content (inside the Partner Detail Sheet)
   expandDivider: { height: 1, backgroundColor: colors.border, marginBottom: 14, marginTop: 2 },
-  expandLabel:   { fontFamily: fonts.sansSemiBold, fontSize: 10, color: colors.muted, letterSpacing: 0.8, marginBottom: 6 },
+  expandLabel:   { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted, letterSpacing: 0.8, marginBottom: 6 },
   expandBody:    { fontFamily: fonts.sans, fontSize: 13, color: colors.textPrimary, lineHeight: 20 },
 
   credentialsText: {
@@ -1032,7 +1032,7 @@ export function getPartnerStyles(colors) {
     backgroundColor: 'rgba(220,38,38,0.1)', borderRadius: radius.badge,
     paddingHorizontal: 8, paddingVertical: 3,
   },
-  soldOutPillText: { fontFamily: fonts.sansSemiBold, fontSize: 10.5, color: colors.destructive },
+  soldOutPillText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.destructive },
 
   pricingNote: {
     fontFamily: fonts.sans, fontSize: 11, color: colors.muted,

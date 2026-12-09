@@ -534,7 +534,7 @@ function __gs_mock(colors) {
   listTitle: { fontFamily: fonts.sansSemiBold, fontSize: 14, color: colors.textPrimary, marginBottom: 2 },
   listSub: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, lineHeight: 17 },
   listMeta: { borderRadius: radius.pill, paddingHorizontal: 9, paddingVertical: 4 },
-  listMetaText: { fontFamily: fonts.sansSemiBold, fontSize: 10 },
+  listMetaText: { fontFamily: fonts.sansSemiBold, fontSize: 11 },
 
   profileCard: { backgroundColor: colors.surface, borderRadius: radius.card, padding: 16, ...shadows.elevated },
   profileTopRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 10 },

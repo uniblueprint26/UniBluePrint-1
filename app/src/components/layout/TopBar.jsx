@@ -90,7 +90,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 3,
     borderWidth: 1.5,
   },
-  badgeText: { fontFamily: fonts.sansBold, fontSize: 9, color: '#FFFFFF' },
+  badgeText: { fontFamily: fonts.sansBold, fontSize: 11, color: '#FFFFFF' },
   avatarBtn: {
     borderRadius: 22,
     borderWidth: 1.5, borderColor: 'rgba(245,240,232,0.25)',

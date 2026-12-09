@@ -299,7 +299,7 @@ function __gs_styles(colors) {
   shortcutSub:   { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, marginTop: 2 },
 
   tipCard: { marginTop: spacing.md, backgroundColor: colors.accentBg, padding: 18 },
-  tipEyebrow: { fontFamily: fonts.sansSemiBold, fontSize: 10, color: 'rgba(245,240,232,0.55)', letterSpacing: 1 },
+  tipEyebrow: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: 'rgba(245,240,232,0.55)', letterSpacing: 1 },
   tipText: { fontFamily: fonts.sans, fontSize: 14, color: colors.accentFg, lineHeight: 21, marginTop: 8 },
   })
 }

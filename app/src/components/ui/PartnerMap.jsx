@@ -320,9 +320,9 @@ const styles = StyleSheet.create({
 
   cardTopRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 10 },
   cardName: { fontFamily: fonts.serif, fontSize: 16, color: colors.navy, flexShrink: 1 },
-  liveBadge: { fontFamily: fonts.sansBold, fontSize: 10, color: GOLD_DEEP, letterSpacing: 0.6 },
-  incomingBadge: { fontFamily: fonts.sansBold, fontSize: 9, color: '#8B9BB5', letterSpacing: 0.4 },
-  coachBadge: { fontFamily: fonts.sansBold, fontSize: 9, color: GOLD_DEEP, letterSpacing: 0.4 },
+  liveBadge: { fontFamily: fonts.sansBold, fontSize: 11, color: GOLD_DEEP, letterSpacing: 0.6 },
+  incomingBadge: { fontFamily: fonts.sansBold, fontSize: 11, color: '#8B9BB5', letterSpacing: 0.4 },
+  coachBadge: { fontFamily: fonts.sansBold, fontSize: 11, color: GOLD_DEEP, letterSpacing: 0.4 },
 
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   chip: {

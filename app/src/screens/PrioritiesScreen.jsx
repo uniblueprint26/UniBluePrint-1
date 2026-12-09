@@ -298,9 +298,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 4,
     borderRadius: 10, backgroundColor: 'rgba(0,0,0,0.28)',
   },
-  genrePillText: { fontFamily: pf.sansBold, fontSize: 10, letterSpacing: 1, color: '#fff' },
+  genrePillText: { fontFamily: pf.sansBold, fontSize: 11, letterSpacing: 1, color: '#fff' },
   soldPill: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 10, backgroundColor: 'rgba(11,11,16,0.85)' },
-  soldPillText: { fontFamily: pf.sansBold, fontSize: 9.5, letterSpacing: 0.6, color: pc.danger },
+  soldPillText: { fontFamily: pf.sansBold, fontSize: 11, letterSpacing: 0.6, color: pc.danger },
   cardArtTitle: { fontFamily: pf.serif, fontSize: 26, color: '#fff', lineHeight: 28 },
 
   cardBody: { padding: 16, gap: 8 },

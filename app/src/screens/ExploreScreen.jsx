@@ -218,7 +218,7 @@ const s = StyleSheet.create({
   pillarRow: { flexDirection: 'row', justifyContent: 'space-between' },
   pillarItem: { width: 56, alignItems: 'center', gap: 6 },
   pillarCircle: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center' },
-  pillarLabel: { fontFamily: fonts.sansMedium, fontSize: 10.5, lineHeight: 13, textAlign: 'center' },
+  pillarLabel: { fontFamily: fonts.sansMedium, fontSize: 11, lineHeight: 13, textAlign: 'center' },
 
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 10, paddingHorizontal: 14, minHeight: 56 },
   rowIcon: { width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },

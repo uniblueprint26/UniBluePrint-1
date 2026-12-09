@@ -579,7 +579,7 @@ function __gs_s(colors) {
     paddingHorizontal: 7, paddingVertical: 2,
   },
   freePillText: {
-    fontFamily: fonts.sansSemiBold, fontSize: 9.5, color: '#145A3E', letterSpacing: 0.4,
+    fontFamily: fonts.sansSemiBold, fontSize: 11, color: '#145A3E', letterSpacing: 0.4,
   },
   freeSub: {
     fontFamily: fonts.sans, fontSize: 12, color: colors.muted,
@@ -607,7 +607,7 @@ function __gs_s(colors) {
     alignItems: 'center', justifyContent: 'center', flexShrink: 0,
   },
   toolLabel: {
-    fontFamily: fonts.sansSemiBold, fontSize: 10,
+    fontFamily: fonts.sansSemiBold, fontSize: 11,
     color: colors.muted, letterSpacing: 0.8,
   },
   toolHeadline: {

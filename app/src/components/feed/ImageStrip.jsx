@@ -94,7 +94,7 @@ function styles(colors) {
       position: 'absolute', top: 8, left: 8, borderRadius: 8,
       backgroundColor: 'rgba(0,0,0,0.55)', paddingHorizontal: 8, paddingVertical: 3,
     },
-    coverText: { fontFamily: fonts.sansSemiBold, fontSize: 10.5, color: '#fff' },
+    coverText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: '#fff' },
     remove: {
       position: 'absolute', top: 6, right: 6, width: 24, height: 24, borderRadius: 12,
       backgroundColor: 'rgba(0,0,0,0.55)', alignItems: 'center', justifyContent: 'center',

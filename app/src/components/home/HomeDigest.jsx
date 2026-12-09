@@ -134,7 +134,7 @@ function getStyles(colors, isDark) {
     mast: { flexDirection: 'row', alignItems: 'flex-start', paddingTop: 18, paddingBottom: 18, paddingHorizontal: 16, gap: 12 },
     eyebrowRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
     dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.success },
-    eyebrow: { fontFamily: fonts.sansSemiBold, fontSize: 10.5, letterSpacing: 0.9, color: colors.textSecondary, textTransform: 'uppercase' },
+    eyebrow: { fontFamily: fonts.sansSemiBold, fontSize: 11, letterSpacing: 0.9, color: colors.textSecondary, textTransform: 'uppercase' },
     slimTitle: { fontFamily: fonts.serif, fontSize: 17, color: colors.textPrimary, marginTop: 4 },
     rule: { height: 2, backgroundColor: colors.textPrimary, marginTop: 10, marginBottom: 12, opacity: 0.85 },
     headline: { fontFamily: fonts.serif, fontSize: 22, lineHeight: 28, color: colors.textPrimary },
@@ -149,7 +149,7 @@ function getStyles(colors, isDark) {
     cell: { flex: 1, paddingVertical: 16, paddingHorizontal: 14, minHeight: 78 },
     cellBorderRight: { borderRightWidth: 1, borderRightColor: colors.divider },
     cellHead: { flexDirection: 'row', alignItems: 'center', gap: 5, marginBottom: 4 },
-    cellLabel: { fontFamily: fonts.sansSemiBold, fontSize: 9.5, color: colors.textSecondary, textTransform: 'uppercase', letterSpacing: 0.4, flexShrink: 1 },
+    cellLabel: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.textSecondary, textTransform: 'uppercase', letterSpacing: 0.4, flexShrink: 1 },
     cellValue: { fontFamily: fonts.serif, fontSize: 21, color: colors.textPrimary },
     cellCaption: { fontFamily: fonts.sans, fontSize: 11, color: colors.textSecondary, marginTop: 3 },
     goalsHead: {

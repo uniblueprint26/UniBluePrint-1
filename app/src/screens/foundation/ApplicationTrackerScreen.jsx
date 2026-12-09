@@ -464,7 +464,7 @@ function getStyles(colors) {
   appMetaRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 6, flexWrap: 'wrap' },
   appMeta: { fontFamily: fonts.sansMedium, fontSize: 11, color: colors.muted },
   linkedChip: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: colors.background, borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 3 },
-  linkedChipText: { fontFamily: fonts.sansMedium, fontSize: 10, color: colors.textPrimary },
+  linkedChipText: { fontFamily: fonts.sansMedium, fontSize: 11, color: colors.textPrimary },
 
   stagePill: { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 5, flexShrink: 0, backgroundColor: colors.tabFill },
   stageDot: { width: 7, height: 7, borderRadius: 4 },

@@ -349,7 +349,7 @@ function getStyles(colors) {
   // both palettes, so it keeps the contrast that already worked in light
   // mode instead of silently breaking it in dark mode.
   label: { fontFamily: fonts.sansSemiBold, fontSize: 12, color: colors.navy, lineHeight: 16, marginBottom: 4 },
-  sub:   { fontFamily: fonts.sans, fontSize: 10, color: colors.muted, lineHeight: 14 },
+  sub:   { fontFamily: fonts.sans, fontSize: 11, color: colors.muted, lineHeight: 14 },
   removeBadge: {
     position: 'absolute', top: -7, right: -7,
     width: 22, height: 22, borderRadius: 11,

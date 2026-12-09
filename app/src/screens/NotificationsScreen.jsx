@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
-import { ScrollView, View, Text, TouchableOpacity, StyleSheet, RefreshControl, ActivityIndicator } from 'react-native'
+import { ScrollView, View, Text, TouchableOpacity, StyleSheet, RefreshControl, ActivityIndicator, Alert } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useFocusEffect } from '@react-navigation/native'
 import { Bell, Users, BookOpen, Wallet, MessageCircle, Tag, Flame, SlidersHorizontal, UserPlus } from 'lucide-react-native'
@@ -243,8 +243,13 @@ export default function NotificationsScreen({ navigation }) {
 
   async function markAllRead() {
     if (!user?.id || !hasUnread) return
+    const before = notifications
     setNotifications(prev => prev.map(n => ({ ...n, read: true })))
-    await supabase.from('notifications').update({ read: true }).eq('user_id', user.id).eq('read', false)
+    const { error } = await supabase.from('notifications').update({ read: true }).eq('user_id', user.id).eq('read', false)
+    if (error) {
+      setNotifications(before)
+      Alert.alert('Could not mark as read', 'Check your connection and try again.')
+    }
   }
 
   function onRefresh() {
@@ -366,7 +371,7 @@ function __gs_styles(colors) {
   notifTitle: { fontFamily: fonts.sans, fontSize: 15, color: colors.textPrimary, lineHeight: 21, marginTop: 5 },
   notifTitleUnread: { fontFamily: fonts.sansSemiBold },
   notifBody: { fontFamily: fonts.sans, fontSize: 13, color: colors.textSecondary, marginTop: 4, lineHeight: 19 },
-  notifCategory: { fontFamily: fonts.sansBold, fontSize: 10.5, letterSpacing: 0.9 },
+  notifCategory: { fontFamily: fonts.sansBold, fontSize: 11, letterSpacing: 0.9 },
   notifTime: { fontFamily: fonts.sans, fontSize: 12, color: colors.textSecondary },
   unreadDot: { position: 'absolute', right: 14, bottom: 14, width: 9, height: 9, borderRadius: 4.5, backgroundColor: '#E5484D' },
 

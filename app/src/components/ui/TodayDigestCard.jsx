@@ -148,7 +148,7 @@ function getStyles(colors, isDark) {
     },
     eyebrow: {
       fontFamily: fonts.sansSemiBold,
-      fontSize: 10,
+      fontSize: 11,
       color: colors.textSecondary,
       textTransform: 'uppercase',
       letterSpacing: 0.9,
@@ -189,7 +189,7 @@ function getStyles(colors, isDark) {
     },
     cellLabel: {
       fontFamily: fonts.sansSemiBold,
-      fontSize: 9,
+      fontSize: 11,
       color: colors.textSecondary,
       textTransform: 'uppercase',
       letterSpacing: 0.4,
@@ -202,7 +202,7 @@ function getStyles(colors, isDark) {
     },
     cellCaption: {
       fontFamily: fonts.sans,
-      fontSize: 10.5,
+      fontSize: 11,
       color: colors.textSecondary,
       marginTop: 2,
     },

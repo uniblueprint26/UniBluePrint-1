@@ -291,7 +291,7 @@ function __gs_styles(colors) {
     backgroundColor: 'rgba(228,199,126,0.16)',
   },
   kicker: {
-    fontFamily: fonts.sansSemiBold, fontSize: 10.5, letterSpacing: 1.2,
+    fontFamily: fonts.sansSemiBold, fontSize: 11, letterSpacing: 1.2,
     color: colors.gold,
   },
   slideTitle: {
@@ -307,7 +307,7 @@ function __gs_styles(colors) {
     marginTop: 7,
   },
   brandBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, minHeight: 48 },
-  brandKicker: { fontFamily: fonts.sansSemiBold, fontSize: 10.5, letterSpacing: 1.2, color: 'rgba(245,240,232,0.75)' },
+  brandKicker: { fontFamily: fonts.sansSemiBold, fontSize: 11, letterSpacing: 1.2, color: 'rgba(245,240,232,0.75)' },
   brandCta: { fontFamily: fonts.sansSemiBold, fontSize: 13.5, color: colors.cream },
   ctaRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 13 },
   ctaText: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.gold },

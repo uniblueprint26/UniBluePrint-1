@@ -1013,7 +1013,7 @@ const base = StyleSheet.create({
 
   collage: { flexDirection: 'row', flexWrap: 'wrap', marginTop: spacing.md },
   tile: { borderRadius: 12, padding: 10, justifyContent: 'flex-end' },
-  tileLabel: { fontFamily: fonts.sansSemiBold, fontSize: 9.5, letterSpacing: 0.6, textTransform: 'uppercase', opacity: 0.85, marginBottom: 4 },
+  tileLabel: { fontFamily: fonts.sansSemiBold, fontSize: 11, letterSpacing: 0.6, textTransform: 'uppercase', opacity: 0.85, marginBottom: 4 },
   tileText: { fontFamily: fonts.serif, fontSize: 14, lineHeight: 18 },
 
   tributeRule: { width: 48, height: 1.5 },
@@ -1076,7 +1076,7 @@ const base = StyleSheet.create({
   finaleGrid: { flexDirection: 'row', flexWrap: 'wrap', marginTop: spacing.md },
   finaleTile: { borderRadius: 14, paddingHorizontal: 12, paddingVertical: 12 },
   finaleHead: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', gap: 6, marginBottom: 5 },
-  finaleSection: { fontFamily: fonts.sansSemiBold, fontSize: 10, letterSpacing: 0.8, textTransform: 'uppercase', opacity: 0.85, flex: 1, flexShrink: 1 },
+  finaleSection: { fontFamily: fonts.sansSemiBold, fontSize: 11, letterSpacing: 0.8, textTransform: 'uppercase', opacity: 0.85, flex: 1, flexShrink: 1 },
   finaleTitle: { fontFamily: fonts.serif, fontSize: 16, lineHeight: 21 },
   finaleText: { fontFamily: fonts.sans, fontSize: 12.5, lineHeight: 17, marginTop: 4, opacity: 0.95 },
 
@@ -1096,12 +1096,12 @@ const base = StyleSheet.create({
   coverScroll: { flexGrow: 1, paddingHorizontal: 28, paddingTop: 30, paddingBottom: 24 },
   coverTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   coverBadge: { borderWidth: 1, borderColor: 'rgba(245,240,232,0.3)', borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 5 },
-  coverBadgeText: { fontFamily: fonts.sansSemiBold, fontSize: 10.5, color: 'rgba(245,240,232,0.85)', letterSpacing: 1.1 },
+  coverBadgeText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: 'rgba(245,240,232,0.85)', letterSpacing: 1.1 },
   coverTitle: { fontFamily: fonts.serif, fontSize: 50, lineHeight: 56, color: '#F5F0E8', marginTop: 28 },
   coverBy: { fontFamily: fonts.sansMedium, fontSize: 16, color: 'rgba(245,240,232,0.75)', marginTop: 6, letterSpacing: 0.3 },
   coverGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 26 },
   coverTile: { width: '48%', flexGrow: 1, minHeight: 92, borderRadius: 14, padding: 12, justifyContent: 'flex-end' },
-  coverTileLabel: { fontFamily: fonts.sansSemiBold, fontSize: 9.5, letterSpacing: 0.8, textTransform: 'uppercase', opacity: 0.85, marginBottom: 3 },
+  coverTileLabel: { fontFamily: fonts.sansSemiBold, fontSize: 11, letterSpacing: 0.8, textTransform: 'uppercase', opacity: 0.85, marginBottom: 3 },
   coverTileBig: { fontFamily: fonts.serif, fontSize: 30, lineHeight: 34 },
   coverTileText: { fontFamily: fonts.serif, fontSize: 14, lineHeight: 18 },
   coverOpenBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#F5F0E8', borderRadius: 24, height: 46, paddingLeft: 20, paddingRight: 14, alignSelf: 'flex-start', marginTop: 22 },

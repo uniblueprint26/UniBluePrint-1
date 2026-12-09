@@ -246,7 +246,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 4,
     borderRadius: 10, backgroundColor: 'rgba(0,0,0,0.28)', alignSelf: 'flex-start',
   },
-  genrePillText: { fontFamily: pf.sansBold, fontSize: 10, letterSpacing: 1, color: '#fff' },
+  genrePillText: { fontFamily: pf.sansBold, fontSize: 11, letterSpacing: 1, color: '#fff' },
   heroTitle: { fontFamily: pf.serif, fontSize: 32, color: '#fff', marginTop: 8 },
 
   body: { padding: 20 },

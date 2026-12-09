@@ -164,7 +164,7 @@ const styles = StyleSheet.create({
     borderWidth: 1, borderColor: pc.borderStrong,
   },
   statusPill: { alignSelf: 'flex-start', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 10 },
-  statusText: { fontFamily: pf.sansBold, fontSize: 10.5, letterSpacing: 1 },
+  statusText: { fontFamily: pf.sansBold, fontSize: 11, letterSpacing: 1 },
   cardTitle: { fontFamily: pf.serif, fontSize: 24, lineHeight: 30, color: pc.textPrimary, marginTop: 12 },
   cardMeta: { fontFamily: pf.sans, fontSize: 13.5, lineHeight: 22, color: pc.textMuted, marginTop: 8 },
   codeLabel: { fontFamily: pf.sansBold, fontSize: 11, letterSpacing: 1.2, color: pc.gold, marginTop: 20 },

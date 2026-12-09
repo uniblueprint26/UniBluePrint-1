@@ -1562,7 +1562,7 @@ function __gs_styles(colors) {
     padding: 14, marginVertical: 10,
   },
   investIllustrationLabel: {
-    fontFamily: fonts.sansSemiBold, fontSize: 10, color: colors.goldDeep,
+    fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.goldDeep,
     letterSpacing: 0.6, marginBottom: 6,
   },
   investIllustrationBody: { fontFamily: fonts.sans, fontSize: 13, color: colors.textPrimary, lineHeight: 20 },
@@ -1589,7 +1589,7 @@ function __gs_styles(colors) {
     paddingHorizontal: 8, paddingVertical: 2,
   },
   investBadgeText: {
-    fontFamily: fonts.sansSemiBold, fontSize: 10, color: colors.success,
+    fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.success,
     textTransform: 'uppercase', letterSpacing: 0.4,
   },
   investDetail: {
@@ -1630,7 +1630,7 @@ function __gs_styles(colors) {
   dashItem:   { flex: 1, alignItems: 'center' },
   dashLabel:  { fontFamily: fonts.sans, fontSize: 11, color: colors.muted, marginBottom: 4 },
   dashValue:  { fontFamily: fonts.serif, fontSize: 22, lineHeight: 28 },
-  dashPeriod: { fontFamily: fonts.sans, fontSize: 10, color: colors.light, marginTop: 3 },
+  dashPeriod: { fontFamily: fonts.sans, fontSize: 11, color: colors.light, marginTop: 3 },
   dashDivider:{ width: 1, height: 42, backgroundColor: colors.border },
 
   // Empty state
@@ -1689,7 +1689,7 @@ function __gs_styles(colors) {
   goalHeader:     { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 },
   goalLabel:      { fontFamily: fonts.sansSemiBold, fontSize: 14, color: colors.textPrimary, flex: 1 },
   goalDoneBadge:  { backgroundColor: colors.success, borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 3 },
-  goalDoneText:   { fontFamily: fonts.sansSemiBold, fontSize: 10, color: colors.white },
+  goalDoneText:   { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.white },
   progressTrack:  { height: 6, backgroundColor: colors.surfaceAlt, borderRadius: 3, overflow: 'hidden' },
   progressFill:   { height: 6, borderRadius: 3 },
   goalAmountsRow: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 6 },
@@ -1704,7 +1704,7 @@ function __gs_styles(colors) {
 
   // Tip card
   tipCard:    { marginTop: spacing.lg, backgroundColor: colors.accentBg, padding: 18 },
-  tipEyebrow: { fontFamily: fonts.sansSemiBold, fontSize: 10, color: 'rgba(245,240,232,0.55)', letterSpacing: 1, marginBottom: 6 },
+  tipEyebrow: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: 'rgba(245,240,232,0.55)', letterSpacing: 1, marginBottom: 6 },
   tipText:    { fontFamily: fonts.sans, fontSize: 14, color: colors.accentFg, lineHeight: 21 },
 
   // CourseCompass funding link

@@ -54,7 +54,7 @@ export default function CodeArea({ code, scratched, onScratched, onHoldReveal, c
 
   return (
     <View>
-      <Text style={{ fontFamily: fonts.sansMedium, fontSize: 10, opacity: 0.85, color, marginBottom: 3 }}>Member code</Text>
+      <Text style={{ fontFamily: fonts.sansMedium, fontSize: 11, opacity: 0.85, color, marginBottom: 3 }}>Member code</Text>
       {!scratched ? (
         <View style={{ width: panelW, height: panelH, justifyContent: 'center' }}>
           <Text style={[textStyle, styles.under]} numberOfLines={1}>{code.full}</Text>

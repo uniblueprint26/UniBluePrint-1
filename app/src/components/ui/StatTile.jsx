@@ -52,5 +52,5 @@ const styles = StyleSheet.create({
   item: { flex: 1, alignItems: 'center', paddingVertical: 16, paddingHorizontal: 4 },
   iconWrap: { width: 30, height: 30, borderRadius: 8, alignItems: 'center', justifyContent: 'center', marginBottom: 8 },
   value: { fontFamily: fonts.serif, fontSize: 22, lineHeight: 26 },
-  label: { fontFamily: fonts.sans, fontSize: 10, marginTop: 3, textAlign: 'center', lineHeight: 13 },
+  label: { fontFamily: fonts.sans, fontSize: 11, marginTop: 3, textAlign: 'center', lineHeight: 13 },
 })

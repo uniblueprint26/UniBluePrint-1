@@ -871,7 +871,7 @@ function __gs_styles(colors) {
   },
   navLabel: {
     fontFamily: fonts.sans,
-    fontSize: 9,
+    fontSize: 11,
     color: 'rgba(245,240,232,0.5)',
     marginTop: 5,
     textAlign: 'center',

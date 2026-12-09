@@ -25,7 +25,7 @@ export default function CardBack({ partner, cfg, width, code, revealed, todaySpe
         <View style={{ position: 'absolute', left: 0, right: 0, top: Math.round(16 * s), height: Math.round(34 * s), backgroundColor: band }} />
       </View>
       <View style={{ position: 'absolute', left: pad, right: pad, top: Math.round(58 * s) }}>
-        <Text style={{ fontFamily: fonts.sansMedium, fontSize: 10.5, color: fg, opacity: 0.85 }}>How to claim</Text>
+        <Text style={{ fontFamily: fonts.sansMedium, fontSize: 11, color: fg, opacity: 0.85 }}>How to claim</Text>
         <Text style={{ fontFamily: fonts.sansBold, fontSize: Math.round(14 * s), lineHeight: Math.round(19 * s), color: fg, marginTop: 2 }} numberOfLines={2}>
           {cleanCopy(cfg.claimText)}
         </Text>
@@ -39,7 +39,7 @@ export default function CardBack({ partner, cfg, width, code, revealed, todaySpe
           )}
         </View>
         <View style={{ flex: 1, minWidth: 0 }}>
-          <Text style={{ fontFamily: fonts.sansMedium, fontSize: 10.5, color: fg, opacity: 0.85 }}>Your member code</Text>
+          <Text style={{ fontFamily: fonts.sansMedium, fontSize: 11, color: fg, opacity: 0.85 }}>Your member code</Text>
           <Text style={{ fontFamily: fonts.sansBold, fontSize: Math.round(14 * s), letterSpacing: 1.6, color: fg, marginTop: 2 }} numberOfLines={1}>
             {revealed ? code.full : code.masked}
           </Text>
@@ -58,6 +58,6 @@ export default function CardBack({ partner, cfg, width, code, revealed, todaySpe
 
 const styles = StyleSheet.create({
   card: { shadowColor: '#000', shadowOpacity: 0.28, shadowRadius: 9, shadowOffset: { width: 0, height: 3 }, elevation: 4 },
-  qrWait: { fontFamily: fonts.sansMedium, fontSize: 9, color: '#555555', textAlign: 'center', paddingHorizontal: 4 },
+  qrWait: { fontFamily: fonts.sansMedium, fontSize: 11, color: '#555555', textAlign: 'center', paddingHorizontal: 4 },
   special: { marginTop: 6, borderWidth: 1, borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4 },
 })

@@ -49,7 +49,7 @@ export function ReviewedMark() {
 
 const s = StyleSheet.create({
   pill: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 7 },
-  pillText: { fontFamily: fonts.sansBold, fontSize: 10, letterSpacing: 0.5 },
+  pillText: { fontFamily: fonts.sansBold, fontSize: 11, letterSpacing: 0.5 },
   chip: { paddingHorizontal: 9, paddingVertical: 3, borderRadius: 9, maxWidth: '100%' },
   chipText: { fontFamily: fonts.sansSemiBold, fontSize: 12 },
   exampleBorder: { borderWidth: 1, borderStyle: 'dashed' },

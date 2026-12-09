@@ -479,7 +479,7 @@ function getStyles(colors, isDark) {
     section: { paddingHorizontal: 16 },
     heading: { fontFamily: fonts.serif, fontSize: 24, color: colors.textPrimary },
     sub: {
-      fontFamily: fonts.sansSemiBold, fontSize: 10.5, color: colors.textSecondary,
+      fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.textSecondary,
       textTransform: 'uppercase', letterSpacing: 0.9, marginTop: 4, marginBottom: 16,
     },
     grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP },

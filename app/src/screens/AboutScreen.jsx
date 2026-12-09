@@ -255,7 +255,7 @@ const styles = StyleSheet.create({
   avatar: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
   avatarText: { fontFamily: fonts.sansSemiBold, fontSize: 15, color: '#FFFFFF' },
   teamName: { fontFamily: fonts.serif, fontSize: 16 },
-  teamRole: { fontFamily: fonts.sansSemiBold, fontSize: 10.5, letterSpacing: 0.5, marginTop: 2 },
+  teamRole: { fontFamily: fonts.sansSemiBold, fontSize: 11, letterSpacing: 0.5, marginTop: 2 },
   teamNickname: { fontFamily: fonts.sans, fontSize: 11.5, fontStyle: 'italic', marginTop: 2, marginBottom: 6 },
   teamDesc: { fontFamily: fonts.sans, fontSize: 12.5, lineHeight: 18 },
 

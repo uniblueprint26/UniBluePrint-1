@@ -224,7 +224,7 @@ function __gs_styles(colors) {
   description: { fontFamily: fonts.sans, fontSize: 13, color: colors.textPrimary, lineHeight: 19 },
 
   contactSection: { marginTop: 18 },
-  sectionLabel: { fontFamily: fonts.sansSemiBold, fontSize: 10, color: colors.muted, letterSpacing: 0.8 },
+  sectionLabel: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted, letterSpacing: 0.8 },
   methodList: { marginTop: 10, gap: 8 },
   methodRow: {
     flexDirection: 'row', alignItems: 'center', gap: 10,
@@ -236,7 +236,7 @@ function __gs_styles(colors) {
     backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center',
     borderWidth: 1, borderColor: 'rgba(30,58,95,0.08)',
   },
-  methodLabel: { fontFamily: fonts.sansSemiBold, fontSize: 10.5, color: colors.muted, textTransform: 'uppercase', letterSpacing: 0.4 },
+  methodLabel: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted, textTransform: 'uppercase', letterSpacing: 0.4 },
   methodValue: { fontFamily: fonts.sansMedium, fontSize: 13.5, color: colors.textPrimary, marginTop: 1 },
 
   emptyState: { marginTop: 18, alignItems: 'center', paddingVertical: 6 },

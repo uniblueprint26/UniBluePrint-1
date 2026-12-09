@@ -397,7 +397,7 @@ function __gs_s(colors) {
   bubbleTextOwn:   { color: colors.accentFg },
   bubbleTextOther: { color: colors.textPrimary },
 
-  bubbleTime:    { fontFamily: fonts.sans, fontSize: 10, color: colors.light, marginTop: 3, marginBottom: 10, marginLeft: 4 },
+  bubbleTime:    { fontFamily: fonts.sans, fontSize: 11, color: colors.light, marginTop: 3, marginBottom: 10, marginLeft: 4 },
   bubbleTimeOwn: { marginLeft: 0, marginRight: 4, textAlign: 'right' },
 
   // Input bar

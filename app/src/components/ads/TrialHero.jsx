@@ -40,7 +40,7 @@ const s = StyleSheet.create({
   card: { borderRadius: 24, padding: 22, overflow: 'hidden' },
   glow: { position: 'absolute', right: -50, bottom: -60, width: 180, height: 180, borderRadius: 90, backgroundColor: 'rgba(255,255,255,0.10)' },
   tag: { alignSelf: 'flex-start', backgroundColor: 'rgba(255,255,255,0.22)', paddingHorizontal: 9, paddingVertical: 3, borderRadius: 8, marginBottom: 14 },
-  tagText: { fontFamily: fonts.sansBold, fontSize: 10, letterSpacing: 0.6, color: '#FFFFFF' },
+  tagText: { fontFamily: fonts.sansBold, fontSize: 11, letterSpacing: 0.6, color: '#FFFFFF' },
   title: { fontFamily: fonts.serif, fontSize: 28, lineHeight: 33, color: '#FFFFFF' },
   sub: { fontFamily: fonts.sansMedium, fontSize: 15, lineHeight: 21, color: 'rgba(255,255,255,0.95)', marginTop: 8 },
   prices: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 18 },

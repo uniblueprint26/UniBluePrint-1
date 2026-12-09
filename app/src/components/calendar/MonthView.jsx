@@ -112,5 +112,5 @@ const s = StyleSheet.create({
   numText: { fontSize: 14.5 },
   dots: { flexDirection: 'row', alignItems: 'center', gap: 3, height: 7, marginTop: 1 },
   dot: { width: 6, height: 6, borderRadius: 3 },
-  more: { fontFamily: fonts.sansBold, fontSize: 10, lineHeight: 10 },
+  more: { fontFamily: fonts.sansBold, fontSize: 11, lineHeight: 10 },
 })

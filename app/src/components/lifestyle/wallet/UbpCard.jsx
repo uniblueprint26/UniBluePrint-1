@@ -30,7 +30,7 @@ function UbpCardBase({ partner, cfg, width, onPress, endLabel }) {
   const logoSize = Math.round(46 * s)
   const dividerY = Math.round(h * (152 / 214))
   const label = `UniBlueprint Pro. The Standard card. Member number ${UBP_MEMBER_NO}. ${endLabel}. ${UBP_TAGLINE} Opens your plan.`
-  const small = { fontFamily: fonts.sansBold, fontSize: 9, letterSpacing: 1.4, color: FG, opacity: 0.7 }
+  const small = { fontFamily: fonts.sansBold, fontSize: 11, letterSpacing: 1.4, color: FG, opacity: 0.7 }
 
   return (
     <Pressable

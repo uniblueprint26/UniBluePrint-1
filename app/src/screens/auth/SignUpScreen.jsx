@@ -1426,7 +1426,7 @@ function __gs_styles(colors) {
   tradeConsortium:    { backgroundColor: '#F0FDF4' },
   // tradeCraft/tradeConsortium are both fixed pale backgrounds — this text
   // needs a fixed dark color too, not textPrimary.
-  tradeCategoryText:  { fontFamily: fonts.sansSemiBold, fontSize: 10, color: colors.navy },
+  tradeCategoryText:  { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.navy },
 
   // Step 3 shared sections
   sectionDivider:  { height: 1, backgroundColor: 'rgba(30,58,95,0.08)', marginVertical: spacing.xl },

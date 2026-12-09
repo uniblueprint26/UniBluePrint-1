@@ -233,7 +233,7 @@ function __gs_styles(colors) {
     backgroundColor: 'rgba(30,58,95,0.06)',
   },
   tierBadgePro: { backgroundColor: '#FEF9C3' },
-  tierBadgeText: { fontFamily: fonts.sansSemiBold, fontSize: 10, color: colors.muted, letterSpacing: 0.3 },
+  tierBadgeText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted, letterSpacing: 0.3 },
   tierBadgeTextPro: { color: '#92610A' },
 
   emptyState: {

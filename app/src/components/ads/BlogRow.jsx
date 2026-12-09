@@ -59,7 +59,7 @@ const s = StyleSheet.create({
   row: { paddingHorizontal: 16, gap: 12, paddingBottom: 6 },
   card: { width: 232, borderRadius: 20, padding: 16, justifyContent: 'space-between', minHeight: 156 },
   pill: { alignSelf: 'flex-start', borderRadius: 8, paddingHorizontal: 9, paddingVertical: 3, maxWidth: '100%' },
-  pillText: { fontFamily: fonts.sansBold, fontSize: 10, letterSpacing: 0.4 },
+  pillText: { fontFamily: fonts.sansBold, fontSize: 11, letterSpacing: 0.4 },
   title: { fontFamily: fonts.serif, fontSize: 18, lineHeight: 23, marginTop: 12, marginBottom: 14 },
   meta: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   metaText: { fontFamily: fonts.sans, fontSize: 12 },

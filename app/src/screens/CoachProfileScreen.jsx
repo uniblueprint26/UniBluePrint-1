@@ -791,7 +791,7 @@ function __gs_styles(colors) {
     paddingHorizontal: 18, paddingVertical: 9,
     marginBottom: 10,
   },
-  priceChipLabel: { fontFamily: fonts.sans, fontSize: 10, color: 'rgba(245,240,232,0.6)', textTransform: 'uppercase', letterSpacing: 0.6, marginBottom: 1 },
+  priceChipLabel: { fontFamily: fonts.sans, fontSize: 11, color: 'rgba(245,240,232,0.6)', textTransform: 'uppercase', letterSpacing: 0.6, marginBottom: 1 },
   priceChipText:  { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.accentFg, textAlign: 'center' },
 
   // Identity
@@ -811,7 +811,7 @@ function __gs_styles(colors) {
 
   // Mentor badge
   mentorBadge:     { backgroundColor: '#F0FDF4', borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 5, marginTop: 10 },
-  mentorBadgeText: { fontFamily: fonts.sansSemiBold, fontSize: 10, color: '#15803D', letterSpacing: 0.4, textTransform: 'uppercase' },
+  mentorBadgeText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: '#15803D', letterSpacing: 0.4, textTransform: 'uppercase' },
 
   // Tagline — gold left accent (rather than a plain tinted box) for a
   // warmer, more premium editorial feel.

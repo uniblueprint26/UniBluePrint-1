@@ -630,7 +630,7 @@ function getStyles(colors, isDark) {
   return StyleSheet.create({
   buzzRow: { marginTop: 8 },
   buzzEyebrow: {
-    fontFamily: fonts.sansSemiBold, fontSize: 10, color: colors.muted,
+    fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted,
     textTransform: 'uppercase', letterSpacing: 0.9, marginBottom: 12,
   },
   // Looks audit: tighter chips, spread edge to edge, so all four fit on one line at 360 wide.
@@ -655,14 +655,14 @@ function getStyles(colors, isDark) {
   pulseLegend: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 12 },
   pulseLegendItem: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   pulseLegendDot: { width: 7, height: 7, borderRadius: 3.5 },
-  pulseLegendText: { fontFamily: fonts.sans, fontSize: 10.5, color: colors.muted },
+  pulseLegendText: { fontFamily: fonts.sans, fontSize: 11, color: colors.muted },
   pulsePlaceholder: {
     height: 9, borderRadius: 4.5, borderWidth: 1.5, borderColor: colors.border,
     borderStyle: 'dashed', backgroundColor: colors.surfaceAlt,
     alignItems: 'center', justifyContent: 'center', paddingHorizontal: 8,
   },
   pulsePlaceholderText: {
-    fontFamily: fonts.sans, fontSize: 9, color: colors.light,
+    fontFamily: fonts.sans, fontSize: 11, color: colors.light,
     position: 'absolute', top: 13,
   },
 
@@ -678,7 +678,7 @@ function getStyles(colors, isDark) {
     paddingVertical: 12, alignItems: 'center', gap: 4,
   },
   sheetEmoji: { fontSize: 22, lineHeight: 24 },
-  sheetLabel: { fontFamily: fonts.sansSemiBold, fontSize: 10.5, textAlign: 'center' },
+  sheetLabel: { fontFamily: fonts.sansSemiBold, fontSize: 11, textAlign: 'center' },
 
   card: {
     marginHorizontal: spacing.md, marginBottom: 16,
@@ -759,7 +759,7 @@ function getStyles(colors, isDark) {
   adCard: { backgroundColor: colors.surfaceAlt },
   adLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: spacing.md, paddingBottom: 6 },
   adLabel: { backgroundColor: colors.surface, borderRadius: 5, paddingHorizontal: 7, paddingVertical: 2 },
-  adLabelText: { fontFamily: fonts.sansBold, fontSize: 9.5, color: colors.muted, letterSpacing: 0.5 },
+  adLabelText: { fontFamily: fonts.sansBold, fontSize: 11, color: colors.muted, letterSpacing: 0.5 },
   adSponsor: { fontFamily: fonts.sansMedium, fontSize: 11.5, color: colors.muted, flex: 1 },
   adTitle: { fontFamily: fonts.sansSemiBold, fontSize: 14.5, color: colors.textPrimary, paddingHorizontal: spacing.md },
   adBody: { fontFamily: fonts.sans, fontSize: 13, color: colors.muted, lineHeight: 18, paddingHorizontal: spacing.md, marginTop: 4 },
@@ -775,7 +775,7 @@ function getStyles(colors, isDark) {
   suggestedCard: { paddingVertical: spacing.md },
   suggestedEyebrowRow: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: spacing.md, marginBottom: 12 },
   suggestedEyebrow: {
-    fontFamily: fonts.sansSemiBold, fontSize: 10, color: colors.muted,
+    fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted,
     textTransform: 'uppercase', letterSpacing: 0.8,
   },
   suggestedRow: { paddingHorizontal: spacing.md, gap: 12 },
@@ -787,7 +787,7 @@ function getStyles(colors, isDark) {
   suggestedAvatar: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   suggestedAvatarText: { fontFamily: fonts.sansBold, fontSize: 14, color: colors.cream },
   suggestedName: { fontFamily: fonts.sansSemiBold, fontSize: 12, color: colors.textPrimary, textAlign: 'center' },
-  suggestedMeta: { fontFamily: fonts.sans, fontSize: 10.5, color: colors.muted, textAlign: 'center' },
+  suggestedMeta: { fontFamily: fonts.sans, fontSize: 11, color: colors.muted, textAlign: 'center' },
   suggestedConnectBtn: {
     borderRadius: radius.pill, backgroundColor: colors.surface,
     paddingHorizontal: 14, paddingVertical: 6, marginTop: 2,

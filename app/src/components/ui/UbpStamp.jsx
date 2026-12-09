@@ -31,5 +31,5 @@ const s = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', gap: 5, borderWidth: 1,
     borderRadius: 4, paddingHorizontal: 7, paddingVertical: 2,
   },
-  text: { fontFamily: fonts.sansBold, fontSize: 9.5, letterSpacing: 1.1 },
+  text: { fontFamily: fonts.sansBold, fontSize: 11, letterSpacing: 1.1 },
 })

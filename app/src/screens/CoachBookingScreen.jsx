@@ -521,9 +521,9 @@ function __gs_styles(colors) {
     borderWidth: 1.5, borderColor: 'transparent', ...shadows.card,
   },
   dayChipActive: { backgroundColor: colors.accentBg, borderColor: colors.accentBg },
-  dayChipWeekday: { fontFamily: fonts.sansMedium, fontSize: 10, color: colors.muted, textTransform: 'uppercase' },
+  dayChipWeekday: { fontFamily: fonts.sansMedium, fontSize: 11, color: colors.muted, textTransform: 'uppercase' },
   dayChipDate:    { fontFamily: fonts.serif, fontSize: 20, color: colors.textPrimary, marginVertical: 1 },
-  dayChipMonth:   { fontFamily: fonts.sans, fontSize: 10, color: colors.muted },
+  dayChipMonth:   { fontFamily: fonts.sans, fontSize: 11, color: colors.muted },
   dayChipTextActive: { color: colors.accentFg },
 
   hintText: { fontFamily: fonts.sans, fontSize: 13, color: colors.muted, fontStyle: 'italic' },

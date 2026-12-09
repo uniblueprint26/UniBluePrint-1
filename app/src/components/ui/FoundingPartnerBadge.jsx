@@ -47,7 +47,7 @@ function __gs_styles(colors) {
     letterSpacing: 0.2,
   },
   textCompact: {
-    fontSize: 10,
+    fontSize: 11,
   },
   })
 }

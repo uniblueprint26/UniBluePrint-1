@@ -92,7 +92,7 @@ function previewStyles(colors) {
     nameMoodRow: { flexDirection: 'row', alignItems: 'center', gap: 7, flexWrap: 'wrap' },
     name: { fontFamily: fonts.sansSemiBold, fontSize: 13.5, color: colors.textPrimary },
     moodBadge: { borderRadius: 10, paddingHorizontal: 9, paddingVertical: 3 },
-    moodBadgeText: { fontFamily: fonts.sansSemiBold, fontSize: 10.5 },
+    moodBadgeText: { fontFamily: fonts.sansSemiBold, fontSize: 11 },
     timestamp: { fontFamily: fonts.sans, fontSize: 11, color: colors.light, marginTop: 1 },
     bodyText: { fontFamily: fonts.sans, fontSize: 15, color: colors.textPrimary, lineHeight: 22, marginTop: 12 },
     photo: { width: '100%', height: 220, borderRadius: radius.card, marginTop: 12, backgroundColor: colors.border },
@@ -152,7 +152,7 @@ function rowStyles(colors) {
     name: { fontFamily: fonts.sansSemiBold, fontSize: 12.5, color: colors.textPrimary, marginBottom: 2 },
     body: { fontFamily: fonts.sans, fontSize: 13.5, color: colors.textPrimary, lineHeight: 19 },
     metaRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 4, marginLeft: 4 },
-    timestamp: { fontFamily: fonts.sans, fontSize: 10.5, color: colors.light },
+    timestamp: { fontFamily: fonts.sans, fontSize: 11, color: colors.light },
   })
 }
 

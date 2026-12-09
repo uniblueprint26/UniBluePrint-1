@@ -143,7 +143,7 @@ const s = StyleSheet.create({
   pWatermark: { position: 'absolute', right: -26, bottom: -30 },
   pLeft: { flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 },
   pTag: { borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, height: 22, justifyContent: 'center', flexShrink: 1 },
-  pTagText: { fontSize: 10.5 },
+  pTagText: { fontSize: 11 },
   pTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   pCta: { flexDirection: 'row', alignItems: 'center', gap: 2, paddingHorizontal: 13, height: 30, borderRadius: 15 },
   pCtaText: { fontSize: 12.5 },

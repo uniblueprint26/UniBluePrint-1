@@ -679,7 +679,7 @@ function __gs_styles(colors) {
   rowBadges: { flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap', marginTop: 6 },
   rowUnset: { fontFamily: fonts.sans, fontSize: 11, color: colors.light, fontStyle: 'italic' },
   rowPaymentPill: {
-    fontFamily: fonts.sansSemiBold, fontSize: 10.5, color: colors.textPrimary,
+    fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.textPrimary,
     backgroundColor: 'rgba(30,58,95,0.06)', borderRadius: radius.pill,
     paddingHorizontal: 8, paddingVertical: 3,
   },
@@ -732,7 +732,7 @@ function __gs_styles(colors) {
   historyLinkText: { fontFamily: fonts.sansSemiBold, fontSize: 12.5, color: colors.textPrimary },
   historyRow: { paddingVertical: 12 },
   historyDate: { fontFamily: fonts.sans, fontSize: 11, color: colors.muted, marginLeft: 'auto' },
-  historyMeta: { fontFamily: fonts.sans, fontSize: 10.5, color: colors.light, marginTop: 4, textTransform: 'capitalize' },
+  historyMeta: { fontFamily: fonts.sans, fontSize: 11, color: colors.light, marginTop: 4, textTransform: 'capitalize' },
 
   financeOnlyBox: {
     flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 18,

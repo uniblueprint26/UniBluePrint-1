@@ -291,7 +291,7 @@ function __gs_postsStyles(colors) {
       borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 3,
       marginBottom: 6,
     },
-    clipTagText: { fontFamily: fonts.sansSemiBold, fontSize: 9.5, color: colors.accentFg, textTransform: 'uppercase', letterSpacing: 0.4 },
+    clipTagText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.accentFg, textTransform: 'uppercase', letterSpacing: 0.4 },
   })
 }
 
@@ -786,7 +786,7 @@ function __gs_styles(colors) {
     minWidth: 18, height: 18, alignItems: 'center', justifyContent: 'center',
     paddingHorizontal: 4,
   },
-  endorseCountText: { fontFamily: fonts.sansSemiBold, fontSize: 10, color: colors.accentFg },
+  endorseCountText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.accentFg },
 
   customEndorseWrap: { marginTop: 14 },
   customEndorseLabel: {

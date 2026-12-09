@@ -369,7 +369,7 @@ const chartStyles = StyleSheet.create({
   col: { alignItems: 'center', flex: 1, minWidth: 0 },
   barPair: { flexDirection: 'row', alignItems: 'flex-end', gap: 2 },
   bar: { width: 5, borderRadius: 2 },
-  dayLabel: { fontFamily: fonts.sans, fontSize: 8, marginTop: 6, transform: [{ rotate: '-45deg' }] },
+  dayLabel: { fontFamily: fonts.sans, fontSize: 11, marginTop: 6, transform: [{ rotate: '-45deg' }] },
 })
 
 function __gs_styles(colors) {
@@ -430,7 +430,7 @@ function __gs_styles(colors) {
     paddingHorizontal: 7, paddingVertical: 2, borderRadius: radius.pill,
     backgroundColor: 'rgba(21,128,61,0.12)',
   },
-  redemptionActivePillText: { fontFamily: fonts.sansSemiBold, fontSize: 9, color: '#15803D', letterSpacing: 0.4, textTransform: 'uppercase' },
+  redemptionActivePillText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: '#15803D', letterSpacing: 0.4, textTransform: 'uppercase' },
   redemptionCounts: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, marginTop: 3 },
   redemptionRate: { fontFamily: fonts.serif, fontSize: 18, color: colors.textPrimary },
 
