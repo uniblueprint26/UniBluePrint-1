@@ -28,3 +28,8 @@
 .nw-root .nw-stores.nw-big a em{font-style:normal;display:flex;flex-direction:column;line-height:1.15}
 .nw-root .nw-stores.nw-big a small{font:500 10px var(--sans);opacity:.8}
 @media (max-width:640px){.nw-root .nw-stores.nw-big a{min-width:0;width:100%}}
+
+.nw-root .nw-aboutteams{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.nw-root .nw-abt p{margin:0 0 8px}
+.nw-root .nw-abt p b{color:var(--navy);font-weight:700}
+@media (max-width:640px){.nw-root .nw-aboutteams{grid-template-columns:1fr}}
