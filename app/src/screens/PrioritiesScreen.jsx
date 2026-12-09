@@ -165,7 +165,7 @@ export default function PrioritiesScreen({ navigation }) {
           </View>
         ) : allEvents.length === 0 ? (
           <View style={styles.emptyCard}>
-            <Text style={styles.emptyTitle}>No Priority events on sale right now.</Text>
+            <Text style={styles.emptyTitle}>Priority events are coming soon.</Text>
             <Text style={styles.emptySub}>New nights appear here first.</Text>
           </View>
         ) : (
@@ -209,14 +209,14 @@ export default function PrioritiesScreen({ navigation }) {
           </>
         )}
 
-        <Text style={styles.announcedLabel}>ANNOUNCED</Text>
+        <Text style={styles.announcedLabel}>COMING SOON</Text>
         <Text style={styles.announcedSub}>Dates and venues are still to be confirmed. Tickets are not on sale yet.</Text>
         <View style={{ gap: 12, marginTop: 14 }}>
           {PRIORITY_ANNOUNCED.map(a => (
             <View key={a.id} style={styles.announcedCard}>
               <Text style={styles.announcedTitle}>{a.title}</Text>
               <Text style={styles.announcedMeta}>{a.where}</Text>
-              <Text style={styles.announcedMeta}>Date ??  Venue ??</Text>
+              <Text style={styles.announcedMeta}>Date and venue to be announced</Text>
             </View>
           ))}
         </View>

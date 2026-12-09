@@ -100,7 +100,7 @@ export default function PriorityPage() {
             <p style={{ color: PC.muted }}>Loading events…</p>
           ) : events.length === 0 ? (
             <div style={{ padding: '48px 24px', borderRadius: '18px', border: `1px solid ${PC.border}`, background: PC.surface, textAlign: 'center' }}>
-              <p style={{ fontFamily: FONT_SERIF, fontSize: '22px', margin: 0 }}>No Priority events on sale right now.</p>
+              <p style={{ fontFamily: FONT_SERIF, fontSize: '22px', margin: 0 }}>Priority events are coming soon.</p>
               <p style={{ color: PC.muted, fontSize: '15px', margin: '10px 0 0' }}>New nights appear here first.</p>
             </div>
           ) : (
@@ -111,7 +111,7 @@ export default function PriorityPage() {
         </div>
 
         <div style={{ marginTop: '56px' }}>
-          <p style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.2em', color: PC.silver, margin: 0 }}>ANNOUNCED</p>
+          <p style={{ fontSize: '12px', fontWeight: 700, letterSpacing: '0.2em', color: PC.silver, margin: 0 }}>COMING SOON</p>
           <p style={{ color: PC.muted, fontSize: '15px', lineHeight: 1.6, margin: '8px 0 0', maxWidth: '520px' }}>
             Dates and venues are still to be confirmed. Tickets are not on sale yet.
           </p>
@@ -120,7 +120,7 @@ export default function PriorityPage() {
               <div key={a.id} style={{ padding: '20px', borderRadius: '18px', border: `1px solid ${PC.border}`, background: PC.card }}>
                 <h2 style={{ fontFamily: FONT_SERIF, fontSize: '22px', fontWeight: 700, margin: 0, lineHeight: 1.2 }}>{a.title}</h2>
                 <p style={{ color: PC.muted, fontSize: '14px', margin: '10px 0 0' }}>{a.where}</p>
-                <p style={{ color: PC.muted, fontSize: '14px', margin: '4px 0 0' }}>Date ??  Venue ??</p>
+                <p style={{ color: PC.muted, fontSize: '14px', margin: '4px 0 0' }}>Date and venue to be announced</p>
               </div>
             ))}
           </div>
