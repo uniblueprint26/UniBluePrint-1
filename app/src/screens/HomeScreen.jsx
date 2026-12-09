@@ -1,17 +1,10 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
-import {
-  View, Text, TouchableOpacity, StyleSheet, ScrollView, FlatList, Linking, Alert,
-  Platform, useWindowDimensions, Share, ActivityIndicator,
-} from 'react-native'
+import { View, Text, TouchableOpacity, ScrollView, FlatList, Linking, Platform, useWindowDimensions, Share, ActivityIndicator } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import {
-  CheckCircle2, Bell, Building2, Calculator, Compass, Globe, Heart, BookOpen, FileText, TrendingUp, LayoutGrid,
-  Tag, Newspaper, SlidersHorizontal, Target, CalendarDays, Wallet, WifiOff,
-} from 'lucide-react-native'
+import { CheckCircle2, Bell, Tag, Newspaper, SlidersHorizontal, Target, CalendarDays, Wallet } from 'lucide-react-native'
 import { useFocusEffect } from '@react-navigation/native'
 import PortalSwitcher from '../components/ui/PortalSwitcher'
 import ActiveMemberBadge from '../components/ui/ActiveMemberBadge'
-import EmptyState from '../components/ui/EmptyState'
 import UBPLogo from '../components/ui/UBPLogo'
 import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import HomeDigest from '../components/home/HomeDigest'
@@ -25,16 +18,9 @@ import { formatNumber } from '../utils/formatNumber'
 import GoalsGrid from '../components/home/GoalsGrid'
 import EditHomeSheet from '../components/home/EditHomeSheet'
 import { useHomeLayout, splitLayout, POSTS_BEFORE_INLINE } from '../components/home/homeLayout'
-import {
-  BuzzStrip,
-  FeedPostCard, BuzzingHighlightCard, AdCard, SuggestedProfilesCard,
-} from '../components/feed/FeedKit'
-import {
-  mixRealAndUbp, fetchFeedPage, fetchBuzzingHighlight, fetchActivePlacement,
-  fetchMyReactions, setReaction, clearReaction, buildFeedRenderList,
-  fetchSuggestedProfiles, fetchSavedPostIds, savePost, unsavePost, DEFAULT_BUZZ_WINDOW,
-} from '../lib/feed'
-import { fonts, spacing } from '../constants/theme'
+import { BuzzStrip, FeedPostCard, BuzzingHighlightCard, AdCard, SuggestedProfilesCard } from '../components/feed/FeedKit'
+import { mixRealAndUbp, fetchFeedPage, fetchBuzzingHighlight, fetchActivePlacement, fetchMyReactions, setReaction, clearReaction, buildFeedRenderList, fetchSuggestedProfiles, fetchSavedPostIds, savePost, unsavePost, DEFAULT_BUZZ_WINDOW } from '../lib/feed'
+import { spacing } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../lib/supabase'
@@ -45,81 +31,14 @@ import { useConnect } from '../hooks/useConnect'
 import { useBlockedIds } from '../lib/reporting'
 import ErrorState from '../components/ui/ErrorState'
 import SlowLoad from '../components/ui/SlowLoad'
+import { FEED_PAGE_SIZE, NAV_GROUPS, getFirstName, formatEyebrowDate, isSameLocalDay } from '../components/home/homeData'
+import { homeStyles } from '../components/home/homeStyles'
 
-// How many posts a single feed page fetches — both the first load and every
-// onEndReached page after it. Real pagination via fetchFeedPage's `before`
-// cursor: when a page comes back shorter than this, there's nothing older
-// left and the list stops asking, showing a calm "you're all caught up"
-// footer instead of ever fabricating more content.
-const FEED_PAGE_SIZE = 20
 
-// ── Constants ────────────────────────────────────────────────────────────────
-
-// Sidebar nav items — same 8 destinations as before (plus Dashboard),
-// grouped into sections (a hairline divider + a tiny group label between
-// each) instead of one flat list.
-const NAV_GROUPS = [
-  {
-    label: null, // Dashboard sits alone, above the first divider
-    items: [
-      { key: 'dashboard', label: 'Dashboard', Icon: LayoutGrid, action: 'home' },
-    ],
-  },
-  {
-    label: 'Blueprints',
-    items: [
-      { key: 'foundation', label: 'Foundation\nBlueprint', Icon: FileText,   action: 'foundation' },
-      { key: 'elevation',  label: 'Elevation\nBlueprint',  Icon: TrendingUp, action: 'elevation'  },
-      { key: 'lifestyle',  label: 'Lifestyle\nBlueprint',  Icon: Heart,      action: 'lifestyle'  },
-    ],
-  },
-  {
-    label: 'Connect',
-    items: [
-      { key: 'campus', label: 'Campus\nConnect', Icon: Building2, action: 'campus_connect' },
-      { key: 'course', label: 'Course\nConnect', Icon: Globe,     action: 'course_connect' },
-    ],
-  },
-  {
-    label: 'Tools',
-    items: [
-      { key: 'compass',   label: 'Compass',   Icon: Compass,    action: 'compass'   },
-      { key: 'budgeting', label: 'Budgeting', Icon: Calculator, action: 'budgeting' },
-      { key: 'adboard',   label: 'Ad Board',  Icon: Tag,  action: 'tab', tabName: 'AdBoard' },
-    ],
-  },
-]
-
-// Flattened — handleNav and anything else that looked items up by key still
-// works unchanged against this.
-const NAV_ITEMS = NAV_GROUPS.flatMap(g => g.items)
-
-// ── Helpers ──────────────────────────────────────────────────────────────────
-
-function getFirstName(displayName) {
-  if (!displayName) return 'there'
-  return displayName.split(' ')[0]
-}
-
-// "Mon 16 Nov" — eyebrow date for Today's Digest (Irish day-month order).
-function formatEyebrowDate(d = new Date()) {
-  const day   = d.toLocaleDateString('en-IE', { weekday: 'short' })
-  const month = d.toLocaleDateString('en-IE', { month: 'short' })
-  return `${day} ${d.getDate()} ${month}`
-}
-
-function isSameLocalDay(dateStr, ref = new Date()) {
-  const d = new Date(dateStr)
-  return d.getFullYear() === ref.getFullYear()
-    && d.getMonth() === ref.getMonth()
-    && d.getDate() === ref.getDate()
-}
-
-// ── Home Screen ──────────────────────────────────────────────────────────────
 
 export default function HomeScreen({ navigation }) {
   const { colors } = useTheme()
-  const styles = __gs_styles(colors)
+  const styles = homeStyles(colors)
   const insets = useSafeAreaInsets()
   // The full-navigation sidebar rail below is a desktop-web-only
   // convenience (a wide browser window has the horizontal room for a
@@ -817,103 +736,3 @@ export default function HomeScreen({ navigation }) {
 
 // ── Styles ───────────────────────────────────────────────────────────────────
 
-function __gs_styles(colors) {
-  return StyleSheet.create({
-  screen:  { flex: 1, backgroundColor: colors.background },
-  layout:  { flex: 1, flexDirection: 'row' },
-
-  // Sidebar
-  sidebar: {
-    width: 84,
-    backgroundColor: colors.navy,
-    borderRightWidth: 1,
-    borderRightColor: 'rgba(245,240,232,0.09)',
-  },
-  sidebarLogoWrap: {
-    paddingTop: 16, paddingBottom: 16, paddingHorizontal: 10,
-    alignItems: 'center',
-    borderBottomWidth: 1, borderBottomColor: 'rgba(245,240,232,0.09)',
-  },
-  // Grouped sections — a hairline divider + a tiny uppercase group label
-  // between each, instead of one flat run of icons.
-  navGroupDivider: {
-    marginTop: 10, paddingTop: 10,
-    borderTopWidth: 1, borderTopColor: 'rgba(245,240,232,0.09)',
-  },
-  navGroupLabel: {
-    fontFamily: fonts.sansSemiBold, fontSize: 7.5,
-    color: 'rgba(245,240,232,0.32)', letterSpacing: 0.6,
-    textTransform: 'uppercase', textAlign: 'center',
-    marginBottom: 2,
-  },
-  navItemOuter: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    paddingVertical: 15,
-    paddingHorizontal: 6,
-    position: 'relative',
-  },
-  navHighlight: {
-    position: 'absolute',
-    top: 4, left: 8, right: 5, bottom: 4,
-    backgroundColor: 'rgba(255,255,255,0.13)',
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.1)',
-  },
-  // A gold accent bar on the active item's leading edge — brand-matching,
-  // richer than the translucent box alone.
-  navAccentBar: {
-    position: 'absolute',
-    top: 10, bottom: 10, left: 0,
-    width: 3, borderRadius: 2,
-    backgroundColor: '#C9A24B',
-  },
-  navLabel: {
-    fontFamily: fonts.sans,
-    fontSize: 11,
-    color: 'rgba(245,240,232,0.5)',
-    marginTop: 5,
-    textAlign: 'center',
-    lineHeight: 12,
-  },
-  navLabelActive: { color: 'rgba(245,240,232,0.92)' },
-
-  // Main
-  main: { flex: 1, backgroundColor: colors.background },
-  portalSwitchRow: {
-    paddingHorizontal: 14, paddingVertical: 10,
-    backgroundColor: colors.surface,
-    borderBottomWidth: 1, borderBottomColor: colors.divider,
-    alignItems: 'flex-start',
-    zIndex: 9, elevation: 9,
-  },
-
-  // THE fix for the header floating/overlapping content on native: a
-  // FlatList's own `style` sizes its outer, clipped viewport — separate
-  // from `contentContainerStyle`. Without an explicit flex (or fixed
-  // height) on `style`, native's Yoga layout has no constraint to size the
-  // list's own frame against. Always pair contentContainerStyle with an
-  // explicit `style={{flex:1}}` (or equivalent) on every scrollable view
-  // sitting below a fixed header — see DirectoryScreen.jsx's own
-  // `scrollView` for the same note.
-  mainScroll: { flex: 1 },
-  centerWrap: { flex: 1, alignItems: 'center', justifyContent: 'center' },
-
-  titleRight: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 6 },
-  editHome: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingVertical: 6, paddingHorizontal: 4 },
-  editHomeText: { fontFamily: fonts.sansMedium, fontSize: 13, color: colors.textSecondary },
-
-
-  // Feed status (loading / empty / "caught up")
-  feedStatusText: {
-    fontFamily: fonts.sans, fontSize: 13, color: colors.muted,
-    textAlign: 'center', paddingVertical: 20, paddingHorizontal: spacing.md,
-  },
-  feedFooterWrap: {
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
-    paddingVertical: 22,
-  },
-  feedFooterText: { fontFamily: fonts.sans, fontSize: 12, color: colors.light },
-  })
-}
