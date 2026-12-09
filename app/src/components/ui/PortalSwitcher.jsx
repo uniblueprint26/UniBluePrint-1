@@ -62,6 +62,8 @@ function __gs_styles(colors) {
     paddingVertical: 8,
     borderRadius: radius.pill,
   },
+  // The active pill is cream in both modes, so its label must be the fixed
+  // brand navy. textPrimary turns cream in dark mode and the label vanished.
   segmentActive: {
     backgroundColor: colors.chromeFg,
   },
@@ -73,7 +75,7 @@ function __gs_styles(colors) {
   },
   labelActive: {
     fontFamily: fonts.sansSemiBold,
-    color: colors.textPrimary,
+    color: colors.navy,
   },
   })
 }
