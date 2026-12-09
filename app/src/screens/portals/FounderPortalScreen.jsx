@@ -1,176 +1,25 @@
 import { useEffect, useState } from 'react'
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Modal, TextInput, Alert, ActivityIndicator } from 'react-native'
+import { ActivityIndicator, Alert, Modal, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import {
-  Users, Inbox, ShieldAlert, TrendingUp, Image as ImageIcon, X, Newspaper, ChevronRight,
-  Sparkles, Plus, Trash2, Clock, CheckCircle2, Receipt, ArrowRight,
-} from 'lucide-react-native'
-
+import { ArrowRight, CheckCircle2, ChevronRight, Clock, Image as ImageIcon, Inbox, Newspaper, Plus, Receipt, ShieldAlert, Sparkles, Trash2, Users, X } from 'lucide-react-native'
 import Card from '../../components/ui/Card'
 import ScreenHeader from '../../components/ui/ScreenHeader'
-import ImageUploader from '../../components/ui/ImageUploader'
 import StatTile, { StatTileRow } from '../../components/ui/StatTile'
 import PartnerTieringAdmin from '../../components/portals/PartnerTieringAdmin'
-import { fonts, spacing, radius, shadows } from '../../constants/theme'
+import { spacing } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { formatNumber } from '../../utils/formatNumber'
 import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../lib/supabase'
-import { COACHES, coachSlug } from '../ElevationScreen'
-import { CAREER_SERVICES } from '../FoundationScreen'
-import { PARTNERS } from '../../data/lifestylePartners'
-import { CAMPUS_BOARDS } from '../../constants/campusBoards'
-import { COURSE_BOARDS } from '../../constants/courseConnectBoards'
-
-const LIVE_COACHES  = COACHES.filter(c => !c.shell)
-const LIVE_PARTNERS = PARTNERS.filter(p => p.status === 'live')
-
-// ── Home "Spotlight" carousel — minimal curation UI ─────────────────────────
-// Full CRUD lives in the featured_content table (RLS: Founder/Operations
-// only); this is a lightweight pick-from-real-data-and-post UI rather than
-// a full editor — see Task #13 notes for why a richer admin screen (custom
-// images, scheduling windows) was left for a later pass. Every option here
-// is drawn from the exact same real registries the carousel itself resolves
-// against (lib/featuredContent.js), so nothing added here can be fake.
-const FEATURED_TYPES = [
-  {
-    type: 'foundation_service', label: 'Foundation Service',
-    options: CAREER_SERVICES.map(s => ({ refId: s.title, name: s.title })),
-  },
-  {
-    type: 'coach', label: 'Coach',
-    options: LIVE_COACHES.map(c => ({ refId: String(c.id), name: c.name })),
-  },
-  {
-    type: 'lifestyle_partner', label: 'Lifestyle Partner',
-    options: LIVE_PARTNERS.map(p => ({ refId: p.id, name: p.brand })),
-  },
-  {
-    type: 'campus_board', label: 'Campus Board',
-    options: CAMPUS_BOARDS.map(b => ({ refId: b.key, name: b.title })),
-  },
-  {
-    type: 'course_board', label: 'Course Board',
-    options: COURSE_BOARDS.map(b => ({ refId: b.key, name: b.title })),
-  },
-]
-const FEATURED_TYPE_LABEL = Object.fromEntries(FEATURED_TYPES.map(t => [t.type, t.label]))
-function nameForFeatured(row) {
-  const group = FEATURED_TYPES.find(t => t.type === row.content_type)
-  return group?.options.find(o => o.refId === row.ref_id)?.name || row.ref_id
-}
-
-// ── Photo picker modal ──────────────────────────────────────────────────────
-// One modal, reused for both coaches and partners — upserts by slug so a
-// photo can be set even before that entity has any other live database
-// record. See migration 20260811090000 for why coach_profiles.user_id is
-// nullable: most coaches/partners are not registered platform accounts.
-function PhotoPickerModal({ visible, onClose, entity }) {
-  const { colors } = useTheme()
-  const pm = __gs_pm(colors)
-  const [currentUrl, setCurrentUrl] = useState(null)
-  const [loading, setLoading] = useState(true)
-  const [loadError, setLoadError] = useState(null)
-
-  function loadPhoto() {
-    if (!visible || !entity) return
-    setLoading(true)
-    setLoadError(null)
-    const query = entity.kind === 'coach'
-      ? supabase.from('coach_profiles').select('photo_url').eq('coach_slug', entity.slug).maybeSingle()
-      : supabase.from('partners').select('logo_url').eq('partner_slug', entity.slug).maybeSingle()
-    query.then(({ data, error }) => {
-      if (error) {
-        // Without this, a failed fetch left the modal showing just the
-        // header with a blank body forever — no spinner, no error, no retry.
-        setLoadError('Could not load the current photo.')
-      } else {
-        setCurrentUrl(entity.kind === 'coach' ? data?.photo_url : data?.logo_url)
-      }
-      setLoading(false)
-    })
-  }
-
-  useEffect(loadPhoto, [visible, entity])
-
-  async function handleUpload(url) {
-    setCurrentUrl(url)
-    if (entity.kind === 'coach') {
-      await supabase.from('coach_profiles')
-        .upsert({ coach_slug: entity.slug, photo_url: url }, { onConflict: 'coach_slug' })
-    } else {
-      await supabase.from('partners')
-        .upsert({ partner_slug: entity.slug, name: entity.name, logo_url: url }, { onConflict: 'partner_slug' })
-    }
-  }
-
-  if (!entity) return null
-
-  return (
-    <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <View style={pm.backdrop}>
-        <View style={pm.sheet}>
-          <View style={pm.headerRow}>
-            <Text style={pm.title}>{entity.name}</Text>
-            <TouchableOpacity
-              onPress={onClose}
-              activeOpacity={0.7}
-              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
-              accessibilityRole="button"
-              accessibilityLabel="Close"
-            >
-              <X size={18} color={colors.muted} />
-            </TouchableOpacity>
-          </View>
-          <Text style={pm.sub}>
-            Replacing this photo updates it live for every user. No re-upload elsewhere needed.
-          </Text>
-          {loading ? (
-            <ActivityIndicator size="small" color={colors.textPrimary} style={{ marginTop: 16 }} />
-          ) : loadError ? (
-            <View style={pm.errorBox}>
-              <Text style={pm.errorText}>{loadError}</Text>
-              <TouchableOpacity onPress={loadPhoto} activeOpacity={0.7} style={pm.retryBtn} accessibilityRole="button">
-                <Text style={pm.retryBtnText}>Retry</Text>
-              </TouchableOpacity>
-            </View>
-          ) : (
-            <ImageUploader
-              bucket={entity.kind === 'coach' ? 'coach-photos' : 'partner-logos'}
-              storagePath={`${entity.slug}/photo.jpg`}
-              currentUrl={currentUrl}
-              onUpload={handleUpload}
-              label={entity.kind === 'coach' ? 'Coach Photo' : 'Partner Logo'}
-              size={96}
-            />
-          )}
-        </View>
-      </View>
-    </Modal>
-  )
-}
-
-function __gs_pm(colors) {
-  return StyleSheet.create({
-  backdrop: { flex: 1, backgroundColor: 'rgba(15,23,42,0.5)', alignItems: 'center', justifyContent: 'center', padding: spacing.lg },
-  sheet: { backgroundColor: colors.surface, borderRadius: radius.card, padding: spacing.lg, width: '100%', maxWidth: 360 },
-  headerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 },
-  title: { fontFamily: fonts.serif, fontSize: 18, color: colors.textPrimary, flex: 1, marginRight: 12 },
-  sub: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, lineHeight: 17, marginBottom: 16 },
-  errorBox: {
-    backgroundColor: 'rgba(220,38,38,0.08)', borderRadius: radius.button,
-    padding: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12,
-  },
-  errorText: { flex: 1, fontFamily: fonts.sans, fontSize: 13, color: colors.destructive, lineHeight: 18 },
-  retryBtn: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.pill, backgroundColor: 'rgba(220,38,38,0.1)' },
-  retryBtnText: { fontFamily: fonts.sansSemiBold, fontSize: 12, color: colors.destructive },
-  })
-}
+import { coachSlug } from '../ElevationScreen'
+import { FEATURED_TYPES, FEATURED_TYPE_LABEL, LIVE_COACHES, LIVE_PARTNERS, nameForFeatured } from '../../components/portals/founderPortalData'
+import { PhotoPickerModal } from '../../components/portals/founderPortalParts'
+import { founderPortalPm, founderPortalStyles } from '../../components/portals/founderPortalStyles'
 
 export default function FounderPortalScreen({ navigation }) {
   const { colors } = useTheme()
-  const styles = __gs_styles(colors)
-  const pm = __gs_pm(colors)
+  const styles = founderPortalStyles(colors)
+  const pm = founderPortalPm(colors)
   const insets = useSafeAreaInsets()
   const { setPortalMode } = useAuth()
 
@@ -597,88 +446,3 @@ export default function FounderPortalScreen({ navigation }) {
   )
 }
 
-function __gs_styles(colors) {
-  return StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background },
-  scrollView: { flex: 1 },
-
-  header: { backgroundColor: colors.chromeBg, paddingHorizontal: spacing.md, paddingBottom: spacing.md },
-  headerTitle: { fontFamily: fonts.serif, fontSize: 28, color: colors.chromeFg },
-
-  scroll: { paddingHorizontal: spacing.md, paddingTop: spacing.lg },
-
-  sectionRow: { flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 10 },
-  sectionEyebrow: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted, letterSpacing: 0.8, textTransform: 'uppercase' },
-  sectionCaption: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, marginTop: -4, marginBottom: 10, lineHeight: 17 },
-
-  pillWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 10 },
-  rolePill: { backgroundColor: colors.surface, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 7, borderWidth: 1, borderColor: 'rgba(30,58,95,0.1)' },
-  rolePillText: { fontFamily: fonts.sansMedium, fontSize: 12, color: colors.textPrimary, textTransform: 'capitalize' },
-  emptyText: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, fontStyle: 'italic' },
-
-  queueCard: {},
-  lookupHint: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, lineHeight: 17, marginBottom: 10 },
-  lookupRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  lookupInput: {
-    flex: 1, backgroundColor: 'rgba(30,58,95,0.04)', borderRadius: radius.button,
-    borderWidth: 1, borderColor: 'rgba(30,58,95,0.1)',
-    paddingHorizontal: 14, paddingVertical: 10,
-    fontFamily: fonts.sans, fontSize: 13, color: colors.textPrimary,
-  },
-  lookupBtn: {
-    width: 40, height: 40, borderRadius: radius.button,
-    backgroundColor: colors.accentBg, alignItems: 'center', justifyContent: 'center',
-  },
-  queueRow: { flexDirection: 'row', marginBottom: 14 },
-  urgencyRow: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingTop: 12, borderTopWidth: 1, borderTopColor: 'rgba(30,58,95,0.08)' },
-  urgencyDot: { width: 8, height: 8, borderRadius: 4 },
-  urgencyText: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, marginRight: 8 },
-
-  complianceCard: { alignItems: 'center', paddingVertical: 20 },
-  complianceValue: { fontFamily: fonts.serif, fontSize: 32, color: colors.textPrimary },
-  complianceLabel: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, marginTop: 4 },
-
-  weeklyLinkCard: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  weeklyLinkTitle: { fontFamily: fonts.sansSemiBold, fontSize: 14, color: colors.textPrimary },
-  weeklyLinkSub: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, marginTop: 2, lineHeight: 17 },
-
-  photoGroupLabel: { fontFamily: fonts.sansSemiBold, fontSize: 12, color: colors.textPrimary, marginTop: 14, marginBottom: 2 },
-  photoPill: { backgroundColor: colors.surface, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 7, borderWidth: 1, borderColor: 'rgba(30,58,95,0.1)' },
-  photoPillText: { fontFamily: fonts.sansMedium, fontSize: 12, color: colors.textPrimary },
-
-  featuredRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 8, padding: 14 },
-  featuredType: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted, textTransform: 'uppercase', letterSpacing: 0.5 },
-  featuredName: { fontFamily: fonts.sansSemiBold, fontSize: 13.5, color: colors.textPrimary, marginTop: 2 },
-  featuredCaption: { fontFamily: fonts.sans, fontSize: 11.5, color: colors.muted, marginTop: 2, fontStyle: 'italic' },
-  featuredRemoveBtn: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(220,38,38,0.08)' },
-
-  addFeaturedBtn: {
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
-    marginTop: 10, paddingVertical: 11, borderRadius: radius.pill,
-    borderWidth: 1.5, borderColor: 'rgba(30,58,95,0.18)', borderStyle: 'dashed',
-    backgroundColor: 'rgba(30,58,95,0.03)',
-  },
-  addFeaturedBtnText: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.textPrimary },
-
-  addLabel: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted, textTransform: 'uppercase', letterSpacing: 0.5, marginTop: 14, marginBottom: 6 },
-  typePill: { backgroundColor: colors.surfaceAlt, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 7, borderWidth: 1, borderColor: 'rgba(30,58,95,0.12)', maxWidth: 220 },
-  typePillActive: { backgroundColor: colors.accentBg, borderColor: colors.accentBg },
-  typePillText: { fontFamily: fonts.sansMedium, fontSize: 12, color: colors.textPrimary },
-  typePillTextActive: { color: colors.accentFg },
-  captionInput: {
-    fontFamily: fonts.sans, fontSize: 13, color: colors.textPrimary,
-    borderWidth: 1, borderColor: 'rgba(30,58,95,0.15)', borderRadius: radius.button,
-    paddingHorizontal: 12, paddingVertical: 10,
-  },
-  confirmAddBtn: { backgroundColor: colors.accentBg, borderRadius: radius.pill, paddingVertical: 12, alignItems: 'center', marginTop: 18, marginBottom: 4 },
-  confirmAddBtnText: { fontFamily: fonts.sansSemiBold, fontSize: 13.5, color: colors.accentFg },
-
-  errorBox: {
-    marginBottom: spacing.md, backgroundColor: 'rgba(220,38,38,0.08)', borderRadius: radius.button,
-    padding: 14, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12,
-  },
-  errorText: { flex: 1, fontFamily: fonts.sans, fontSize: 13, color: colors.destructive, lineHeight: 18 },
-  retryBtn: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: radius.pill, backgroundColor: 'rgba(220,38,38,0.1)' },
-  retryBtnText: { fontFamily: fonts.sansSemiBold, fontSize: 12, color: colors.destructive },
-  })
-}
