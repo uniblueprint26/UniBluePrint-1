@@ -1,21 +1,21 @@
-import { useState, useEffect, useCallback } from 'react'
-import { View, Text, TouchableOpacity, ScrollView, StyleSheet, ActivityIndicator, KeyboardAvoidingView, Platform, Alert } from 'react-native'
+import { useCallback, useEffect, useState } from 'react'
+import { ActivityIndicator, Alert, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import {
-  X, ChevronLeft, Trash2, Plus, Pencil,
-  BookOpen, FileText, MessageSquare,
-  Briefcase, GraduationCap, Users, Layers, TrendingUp, Award,
-} from 'lucide-react-native'
+import { BookOpen, ChevronLeft, Pencil, Plus, Trash2, X } from 'lucide-react-native'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../context/AuthContext'
-import { fonts, radius, spacing, shadows } from '../../constants/theme'
+import { spacing } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { useSafeGoBack } from '../../hooks/useSafeGoBack'
-import { FieldLabel, FormTextInput, FormTextArea } from '../../components/forms/FormControls'
+import { FieldLabel, FormTextArea, FormTextInput } from '../../components/forms/FormControls'
 import AppHeader, { PageTitle } from '../../components/ui/AppHeader'
 import { envelopePaper } from '../../components/foundation/envelopePaper'
 import EmptyState from '../../components/ui/EmptyState'
 import Button from '../../components/ui/Button'
+import { ADD_STEPS, CATEGORIES, EMPTY_ADD_VALUES, categoryMeta, deriveTitle, isBlank } from '../../components/foundation/evidenceBankData'
+import { RadioOptions } from '../../components/foundation/evidenceBankParts'
+import { getStyles } from '../../components/foundation/evidenceBankStyles'
+export { CATEGORIES } from './../../components/foundation/evidenceBankData'
 
 // Evidence Bank — real STAR stories (Situation/Task/Action/Result) a student
 // builds up once and reuses across services. Application Form Assistance
@@ -36,116 +36,6 @@ import Button from '../../components/ui/Button'
 // Action/Result — STAR — without ever naming it that to the student. Once
 // saved, a story renders as a populated card (category tag + preview) that
 // opens into a full editable detail view on tap.
-
-export const CATEGORIES = [
-  { value: 'work', label: 'Work', promptLabel: 'WORK', icon: Briefcase },
-  { value: 'college', label: 'College', promptLabel: 'COLLEGE', icon: GraduationCap },
-  { value: 'leadership', label: 'Leadership', promptLabel: 'LEADERSHIP', icon: Users },
-  { value: 'project', label: 'Project', promptLabel: 'PROJECTS', icon: Layers },
-  { value: 'challenge', label: 'Challenge', promptLabel: 'CHALLENGES', icon: TrendingUp },
-  { value: 'achievement', label: 'Achievement', promptLabel: 'ACHIEVEMENTS', icon: Award },
-]
-
-function categoryMeta(value) {
-  return CATEGORIES.find(c => c.value === value) || CATEGORIES[0]
-}
-
-const EMPTY_ADD_VALUES = { situation: '', category: null, task: '', action: '', result: '' }
-
-function isBlank(v) {
-  return typeof v !== 'string' || v.trim().length === 0
-}
-
-// The add flow never asks for a title directly — it isn't one of the brief's
-// five questions — so one is derived from the first line of "what happened".
-function deriveTitle(situation) {
-  const clean = (situation || '').trim().replace(/\s+/g, ' ')
-  if (clean.length <= 64) return clean || 'Untitled story'
-  return `${clean.slice(0, 61).trimEnd()}…`
-}
-
-/** Vertical list of radio rows — a real radio control (circle + fill), not a
- *  pill grid, for the "Where?" step: Work / College / Leadership / Project /
- *  Challenge / Achievement, single-select. */
-function RadioOptions({ options, value, onChange }) {
-  const { colors } = useTheme()
-  const { isDark } = useTheme()
-  const paper = envelopePaper(isDark)
-  const styles = getStyles(colors)
-  return (
-    <View style={{ gap: 10 }}>
-      {options.map(opt => {
-        const active = value === opt.value
-        const Icon = opt.icon
-        return (
-          <TouchableOpacity
-            key={opt.value}
-            activeOpacity={0.8}
-            onPress={() => onChange(opt.value)}
-            style={[styles.radioRow, { backgroundColor: paper.letter, borderColor: paper.edge }, active && { borderColor: colors.accentBg, borderWidth: 2 }]}
-            accessibilityRole="radio"
-            accessibilityState={{ checked: active }}
-          >
-            {!!Icon && (
-              <View style={[styles.radioSeal, { backgroundColor: active ? paper.sealBg : paper.body, borderColor: paper.edge }]}>
-                <Icon size={14} color={active ? paper.sealFg : colors.textPrimary} strokeWidth={2} />
-              </View>
-            )}
-            <Text style={[styles.radioLabel, active && styles.radioLabelActive]}>{opt.label}</Text>
-          </TouchableOpacity>
-        )
-      })}
-    </View>
-  )
-}
-
-const ADD_STEPS = [
-  {
-    key: 'situation',
-    title: 'What happened?',
-    subtitle: 'Set the scene, a job, a class project, a society you ran, a moment things went sideways and you fixed it.',
-    validate: v => isBlank(v) ? 'Tell us what happened.' : null,
-    render: (value, onChange) => (
-      <FormTextArea value={value} onChangeText={onChange} placeholder="e.g. Our society's open day stand had no volunteers two days before the event…" minHeight={140} />
-    ),
-  },
-  {
-    key: 'category',
-    title: 'Where?',
-    subtitle: 'Pick the category that fits this experience best.',
-    validate: v => isBlank(v) ? 'Pick one to continue.' : null,
-    render: (value, onChange) => (
-      <RadioOptions options={CATEGORIES.map(c => ({ value: c.value, label: c.label, icon: c.icon }))} value={value} onChange={onChange} />
-    ),
-  },
-  {
-    key: 'task',
-    title: 'What were you responsible for?',
-    subtitle: 'What was expected of you, or what you set out to do.',
-    validate: v => isBlank(v) ? 'Add what you were responsible for.' : null,
-    render: (value, onChange) => (
-      <FormTextArea value={value} onChangeText={onChange} placeholder="e.g. I needed to get the stand fully staffed and ready in time." minHeight={120} />
-    ),
-  },
-  {
-    key: 'action',
-    title: 'What did you do?',
-    subtitle: 'The specific actions you took, the part only you can take credit for.',
-    validate: v => isBlank(v) ? 'Add what you actually did.' : null,
-    render: (value, onChange) => (
-      <FormTextArea value={value} onChangeText={onChange} placeholder="e.g. I messaged every member individually, built a sign-up rota, and covered the two gaps myself." minHeight={120} />
-    ),
-  },
-  {
-    key: 'result',
-    title: 'What happened as a result?',
-    subtitle: 'The outcome, numbers if you have them, what changed, what you learned.',
-    validate: v => isBlank(v) ? 'Add what happened as a result.' : null,
-    render: (value, onChange) => (
-      <FormTextArea value={value} onChangeText={onChange} placeholder="e.g. The stand ran fully staffed all day and we signed up 40 new members, our best on record." minHeight={120} />
-    ),
-  },
-]
 
 export default function EvidenceBankScreen({ navigation }) {
   const { colors, isDark } = useTheme()
@@ -540,96 +430,3 @@ export default function EvidenceBankScreen({ navigation }) {
   )
 }
 
-function getStyles(colors) {
-  return StyleSheet.create({
-  screen: { flex: 1, backgroundColor: colors.background },
-  scrollView: { flex: 1 },
-
-  header: {
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
-    paddingHorizontal: spacing.md, paddingBottom: spacing.sm,
-    backgroundColor: colors.background,
-  },
-  headerBtn: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
-  headerTitle: { fontFamily: fonts.serif, fontSize: 17, color: colors.textPrimary },
-
-  scroll: { paddingHorizontal: spacing.md, paddingTop: spacing.sm },
-
-  pageSubtitle: { fontFamily: fonts.sans, fontSize: 14, color: colors.muted, marginTop: 4 },
-
-  counts: { flexDirection: 'row', borderRadius: 22, borderWidth: 1, paddingVertical: 18, marginTop: 4 },
-  countCell: { flex: 1, alignItems: 'center' },
-  countNum: { fontFamily: fonts.serif, fontSize: 36, lineHeight: 42, color: colors.textPrimary },
-  countLabel: { fontFamily: fonts.sansMedium, fontSize: 13.5, color: colors.textSecondary, marginTop: 2 },
-  bannerLine: { fontFamily: fonts.sans, fontSize: 14, lineHeight: 21, color: colors.textSecondary, marginTop: 14 },
-
-  sectionLabel: { fontFamily: fonts.sansSemiBold, fontSize: 12, color: colors.textSecondary, marginTop: spacing.xl, marginBottom: 12, textTransform: 'uppercase', letterSpacing: 1.1 },
-
-  categoryGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-  categoryTile: {
-    width: '30.5%', flexGrow: 1, minHeight: 92, borderRadius: 16, borderWidth: 1,
-    alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 6, paddingVertical: 12,
-  },
-  categorySeal: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
-  categoryTileText: { fontFamily: fonts.sansSemiBold, fontSize: 12.5, color: colors.textPrimary, textAlign: 'center' },
-
-  storyCard: { backgroundColor: colors.surface, borderRadius: 18, padding: 16, borderWidth: 1, borderColor: colors.border, ...shadows.card },
-  storyCardTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  storyTitle: { fontFamily: fonts.serif, fontSize: 20, color: colors.textPrimary, marginTop: 10, marginBottom: 4 },
-  storyPreview: { fontFamily: fonts.sans, fontSize: 14, color: colors.textSecondary, marginTop: 5, lineHeight: 20 },
-  storyPreviewLabel: { fontFamily: fonts.sansSemiBold, color: colors.textPrimary },
-  tagChip: { backgroundColor: colors.tabFill, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 5, alignSelf: 'flex-start' },
-  tagChipText: { fontFamily: fonts.sansSemiBold, fontSize: 12, color: colors.textPrimary },
-
-  pinFooter: { paddingHorizontal: spacing.md, paddingTop: 12, borderTopWidth: StyleSheet.hairlineWidth },
-  pinBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, height: 54, borderRadius: radius.button, backgroundColor: colors.accentBg },
-  pinBtnText: { fontFamily: fonts.sansBold, fontSize: 16, color: colors.accentFg },
-
-  formActions: { flexDirection: 'row', gap: 12, marginTop: 4 },
-  cancelBtn: { flex: 1, height: 48, borderRadius: radius.button, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: colors.border },
-  cancelBtnText: { fontFamily: fonts.sansSemiBold, fontSize: 14, color: colors.muted },
-  saveBtn: { flex: 2 },
-
-  errorBox: { marginTop: spacing.md, backgroundColor: 'rgba(220,38,38,0.08)', borderRadius: radius.button, padding: 12 },
-  errorText: { fontFamily: fonts.sans, fontSize: 13, color: colors.destructive, lineHeight: 18 },
-
-  // Radio options (the "Where?" step, and category in the detail/edit view)
-  radioRow: {
-    flexDirection: 'row', alignItems: 'center', gap: 10,
-    borderWidth: 1.5, borderColor: colors.border, borderRadius: radius.button,
-    paddingVertical: 12, paddingHorizontal: 14, backgroundColor: colors.surface,
-  },
-  radioRowActive: { borderColor: colors.accentBg, backgroundColor: 'rgba(30,58,95,0.04)' },
-  radioCircle: {
-    width: 18, height: 18, borderRadius: 9, borderWidth: 1.5, borderColor: colors.light,
-    alignItems: 'center', justifyContent: 'center',
-  },
-  radioCircleActive: { borderColor: colors.accentBg },
-  radioDot: { width: 9, height: 9, borderRadius: 4.5, backgroundColor: colors.accentBg },
-  radioLabel: { fontFamily: fonts.sansMedium, fontSize: 14, color: colors.muted, flex: 1 },
-  radioSeal: { width: 28, height: 28, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
-  paperCard: { borderRadius: 22, borderWidth: 1, padding: 20 },
-  paperSeal: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', marginBottom: 14 },
-  paperSealText: { fontFamily: fonts.sansBold, fontSize: 14 },
-  radioLabelActive: { color: colors.accentBg, fontFamily: fonts.sansSemiBold },
-
-  // Guided add-flow chrome (mirrors QuestionFlow's own styling)
-  flowHeader: {
-    flexDirection: 'row', alignItems: 'center', gap: 12,
-    paddingHorizontal: spacing.md, paddingBottom: spacing.sm,
-    backgroundColor: colors.background,
-  },
-  progressTrack: { flex: 1, height: 4, borderRadius: 2, backgroundColor: colors.border, overflow: 'hidden' },
-  progressFill: { height: '100%', backgroundColor: colors.accentBg, borderRadius: 2 },
-  stepCount: { fontFamily: fonts.sansMedium, fontSize: 11, color: colors.muted, width: 34, textAlign: 'right' },
-  flowTitle: { fontFamily: fonts.serif, fontSize: 24, color: colors.textPrimary, lineHeight: 30 },
-  flowSubtitle: { fontFamily: fonts.sans, fontSize: 14, color: colors.muted, marginTop: 8, lineHeight: 20 },
-  flowFooter: {
-    flexDirection: 'row', alignItems: 'center', gap: 12,
-    paddingHorizontal: spacing.md, paddingTop: spacing.sm,
-    backgroundColor: colors.background, borderTopWidth: 1, borderTopColor: colors.border,
-  },
-  nextBtn: { flex: 1, height: 52, borderRadius: radius.button, backgroundColor: colors.accentBg, alignItems: 'center', justifyContent: 'center', ...shadows.card },
-  nextBtnText: { fontFamily: fonts.sansSemiBold, fontSize: 15, color: colors.accentFg },
-  })
-}
