@@ -31,7 +31,7 @@ export default function NotFoundPage() {
             Page not found
           </h1>
           <p style={{
-            fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#6B7280',
+            fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#5B6270',
             marginTop: '12px', lineHeight: 1.6,
           }}>
             The page you are looking for does not exist or has been moved.

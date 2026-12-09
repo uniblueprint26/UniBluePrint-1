@@ -462,7 +462,7 @@ export default function Navbar({ onSearchOpen }) {
               >
                 {/* Foundation column */}
                 <div>
-                  <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: '600', color: '#6B7280', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>
+                  <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: '600', color: '#5B6270', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>
                     Foundation Blueprint
                   </p>
                   {FOUNDATION_SERVICES.map(({ label, icon: Icon, href }) => (
@@ -475,7 +475,7 @@ export default function Navbar({ onSearchOpen }) {
 
                 {/* Elevation column */}
                 <div>
-                  <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: '600', color: '#6B7280', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>
+                  <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: '600', color: '#5B6270', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '8px' }}>
                     Elevation Blueprint
                   </p>
                   {ELEVATION_SERVICES.map(({ label, icon: Icon, href }) => (
@@ -524,12 +524,12 @@ export default function Navbar({ onSearchOpen }) {
             background: 'none',
             border: 'none',
             cursor: 'pointer',
-            color: '#9CA3AF',
+            color: '#5B6270',
             transition: 'color 150ms',
             flexShrink: 0,
           }}
           onMouseEnter={e => (e.currentTarget.style.color = '#1E3A5F')}
-          onMouseLeave={e => (e.currentTarget.style.color = '#9CA3AF')}
+          onMouseLeave={e => (e.currentTarget.style.color = '#5B6270')}
         >
           <Search size={20} aria-hidden="true" />
         </button>
@@ -538,11 +538,11 @@ export default function Navbar({ onSearchOpen }) {
           to="/for-universities"
           style={{
             fontFamily: "'DM Sans', sans-serif", fontSize: '13px',
-            color: '#6B7280', textDecoration: 'none',
+            color: '#5B6270', textDecoration: 'none',
             transition: 'color 150ms', whiteSpace: 'nowrap',
           }}
           onMouseEnter={e => (e.currentTarget.style.color = '#1E3A5F')}
-          onMouseLeave={e => (e.currentTarget.style.color = '#6B7280')}
+          onMouseLeave={e => (e.currentTarget.style.color = '#5B6270')}
         >
           For Universities
         </Link>

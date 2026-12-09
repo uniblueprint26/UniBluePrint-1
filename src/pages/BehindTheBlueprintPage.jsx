@@ -137,7 +137,7 @@ export default function BehindTheBlueprintPage() {
           </h2>
           <p style={{
             fontFamily: "'DM Sans', sans-serif",
-            fontSize: '15px', color: '#6B7280',
+            fontSize: '15px', color: '#5B6270',
             marginTop: '14px', lineHeight: 1.7,
           }}>
             The full, ongoing archive, pilot to launch day, lives on VSCO. Nobody's

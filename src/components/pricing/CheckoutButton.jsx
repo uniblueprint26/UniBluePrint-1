@@ -131,7 +131,7 @@ export default function CheckoutButton({ tier = 'pro_monthly', label = 'Get Pro'
                 background: 'none',
                 border: 'none',
                 cursor: 'pointer',
-                color: '#9CA3AF',
+                color: '#5B6270',
               }}
             >
               <X size={20} aria-hidden="true" />
@@ -161,7 +161,7 @@ export default function CheckoutButton({ tier = 'pro_monthly', label = 'Get Pro'
             <p style={{
               fontFamily: "'DM Sans', sans-serif",
               fontSize: '15px',
-              color: '#6B7280',
+              color: '#5B6270',
               lineHeight: 1.6,
               marginBottom: '28px',
             }}>
@@ -197,7 +197,7 @@ export default function CheckoutButton({ tier = 'pro_monthly', label = 'Get Pro'
                 border: 'none',
                 fontFamily: "'DM Sans', sans-serif",
                 fontSize: '14px',
-                color: '#9CA3AF',
+                color: '#5B6270',
                 cursor: 'pointer',
                 textDecoration: 'underline',
               }}

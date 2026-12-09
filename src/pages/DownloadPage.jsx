@@ -89,7 +89,7 @@ function SectionLabel({ children, light }) {
     <p style={{
       fontFamily: "'DM Sans', sans-serif",
       fontSize: '11px', fontWeight: '700',
-      color: light ? 'rgba(245,240,232,0.45)' : '#9CA3AF',
+      color: light ? 'rgba(245,240,232,0.45)' : '#5B6270',
       textTransform: 'uppercase', letterSpacing: '0.1em',
       margin: 0,
     }}>
@@ -448,7 +448,7 @@ export default function DownloadPage() {
                 </p>
                 <p style={{
                   fontFamily: "'DM Sans', sans-serif",
-                  fontSize: '13px', color: '#6B7280',
+                  fontSize: '13px', color: '#5B6270',
                   marginTop: '6px', lineHeight: 1.65,
                 }}>
                   {f.desc}
@@ -459,7 +459,7 @@ export default function DownloadPage() {
 
           <p style={{
             fontFamily: "'DM Sans', sans-serif",
-            fontSize: '13px', color: '#9CA3AF',
+            fontSize: '13px', color: '#5B6270',
             textAlign: 'center', marginTop: '24px',
             fontStyle: 'italic',
           }}>
@@ -481,7 +481,7 @@ export default function DownloadPage() {
           </h2>
           <p style={{
             fontFamily: "'DM Sans', sans-serif",
-            fontSize: '15px', color: '#6B7280',
+            fontSize: '15px', color: '#5B6270',
             marginTop: '14px', lineHeight: 1.7,
           }}>
             The full UniBlueprint platform is available at uniblueprint.ie right now. Same features, same quality. Download the app when it drops.

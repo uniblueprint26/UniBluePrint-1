@@ -37,10 +37,10 @@ function Option({ selected, onClick, icon: Icon, title, desc }) {
       }}
     >
       <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-        <Icon size={13} color={selected ? '#1E3A5F' : '#9CA3AF'} aria-hidden="true" />
+        <Icon size={13} color={selected ? '#1E3A5F' : '#5B6270'} aria-hidden="true" />
         <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13.5px', fontWeight: 600, color: '#1E3A5F' }}>{title}</span>
       </div>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#6B7280', marginTop: '3px' }}>{desc}</p>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270', marginTop: '3px' }}>{desc}</p>
     </button>
   )
 }

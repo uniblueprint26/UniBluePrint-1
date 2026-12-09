@@ -189,11 +189,11 @@ export default function PortfolioBuildingPage() {
     <>
       <Helmet><title>Portfolio Building | UniBlueprint</title></Helmet>
       <div style={{ maxWidth: '640px', margin: '0 auto', padding: '48px 24px 96px' }}>
-        <Link to="/foundation-blueprint" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', textDecoration: 'none', marginBottom: '20px' }}>
+        <Link to="/foundation-blueprint" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', textDecoration: 'none', marginBottom: '20px' }}>
           <ArrowLeft size={14} aria-hidden="true" /> Foundation Blueprint
         </Link>
         <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '36px', color: '#1E3A5F' }}>Portfolio Building</h1>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#6B7280', marginTop: '8px', marginBottom: '28px', lineHeight: 1.7 }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', marginTop: '8px', marginBottom: '28px', lineHeight: 1.7 }}>
           The right platform for your field, plus a structure checklist, a portfolio's job is to get out of the way of the work.
         </p>
 
@@ -234,7 +234,7 @@ export default function PortfolioBuildingPage() {
               <h2 style={sectionHeading}>Recommended platform: {plan.generated.recommended_platform}</h2>
               <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#374151', marginTop: '10px', lineHeight: 1.65 }}>{plan.generated.why_this_platform}</p>
               {plan.generated.alternative_platform && (
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', marginTop: '10px' }}>Alternative: {plan.generated.alternative_platform}</p>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginTop: '10px' }}>Alternative: {plan.generated.alternative_platform}</p>
               )}
             </FormCard>
             <FormCard>

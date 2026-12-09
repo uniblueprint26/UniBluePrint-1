@@ -246,11 +246,11 @@ export default function JobSearchSupportPage() {
     <>
       <Helmet><title>Job Search Support | UniBlueprint</title></Helmet>
       <div style={{ maxWidth: '640px', margin: '0 auto', padding: '48px 24px 96px' }}>
-        <Link to="/foundation-blueprint" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', textDecoration: 'none', marginBottom: '20px' }}>
+        <Link to="/foundation-blueprint" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', textDecoration: 'none', marginBottom: '20px' }}>
           <ArrowLeft size={14} aria-hidden="true" /> Foundation Blueprint
         </Link>
         <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '36px', color: '#1E3A5F' }}>Job Search Support</h1>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#6B7280', marginTop: '8px', marginBottom: '28px', lineHeight: 1.7 }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', marginTop: '8px', marginBottom: '28px', lineHeight: 1.7 }}>
           Free opportunity alerts, plus a live advisory session with a Campus Handler and a personalised strategy document. Tell us where you're at.
         </p>
 
@@ -354,7 +354,7 @@ function useJobSearchSteps({ form, profileKnown, tier, setTier }) {
             label="Yes, I have no formal work experience yet"
           />
           {f.has_no_experience && (
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13.5px', color: '#6B7280', lineHeight: 1.6, marginTop: '12px' }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13.5px', color: '#5B6270', lineHeight: 1.6, marginTop: '12px' }}>
               Good to know, searching for a first role works differently. Your strategy will lead on your college careers service, speculative applications, and building visibility, rather than assuming a work history you don't have yet.
             </p>
           )}
@@ -486,7 +486,7 @@ function StrategyResult({ strategy, handlerGuide }) {
             <div key={i} style={{ padding: '14px', background: '#F5F0E8', borderRadius: '8px' }}>
               <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13.5px', fontWeight: 700, color: '#1E3A5F' }}>{c.channel}</p>
               <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13.5px', color: '#374151', marginTop: '4px', lineHeight: 1.6 }}>{c.what_to_do}</p>
-              {c.platforms?.length > 0 && <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12.5px', color: '#6B7280', marginTop: '6px' }}>{c.platforms.join(' · ')}</p>}
+              {c.platforms?.length > 0 && <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12.5px', color: '#5B6270', marginTop: '6px' }}>{c.platforms.join(' · ')}</p>}
             </div>
           ))}
         </div>
@@ -517,7 +517,7 @@ function StrategyResult({ strategy, handlerGuide }) {
           ))}
         </div>
         {strategy.application_tracking_tip && (
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', marginTop: '16px', fontStyle: 'italic' }}>{strategy.application_tracking_tip}</p>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginTop: '16px', fontStyle: 'italic' }}>{strategy.application_tracking_tip}</p>
         )}
       </FormCard>
 

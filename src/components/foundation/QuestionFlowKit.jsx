@@ -21,7 +21,7 @@ export function SummaryRows({ intro, rows, emptyLabel }) {
   return (
     <div>
       {intro && (
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280', marginBottom: '16px', lineHeight: 1.6 }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', marginBottom: '16px', lineHeight: 1.6 }}>
           {intro}
         </p>
       )}
@@ -29,13 +29,13 @@ export function SummaryRows({ intro, rows, emptyLabel }) {
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           {rows.map(([label, value]) => (
             <div key={label} style={{ display: 'flex', justifyContent: 'space-between', padding: '10px 14px', background: '#F5F0E8', borderRadius: '8px' }}>
-              <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280' }}>{label}</span>
+              <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270' }}>{label}</span>
               <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13.5px', fontWeight: 600, color: '#1E3A5F', textAlign: 'right' }}>{value}</span>
             </div>
           ))}
         </div>
       ) : emptyLabel ? (
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13.5px', color: '#9CA3AF' }}>{emptyLabel}</p>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13.5px', color: '#5B6270' }}>{emptyLabel}</p>
       ) : null}
     </div>
   )
@@ -48,7 +48,7 @@ export function ResumeDraftCard({ onResume, onDiscard, title, description }) {
       <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '22px', color: '#1E3A5F' }}>
         {title || 'You have an unfinished request'}
       </h2>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280', marginTop: '8px', lineHeight: 1.6 }}>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', marginTop: '8px', lineHeight: 1.6 }}>
         {description || 'Continue where you left off, or start fresh, either way, nothing is lost until you choose.'}
       </p>
       <div style={{ display: 'flex', gap: '10px', marginTop: '20px' }}>
@@ -66,7 +66,7 @@ export function ResumeDraftCard({ onResume, onDiscard, title, description }) {
 /** Shown while the draft check / profile load is still in flight, before QuestionFlow can render at all. */
 export function LoadingLine({ label }) {
   return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '24px 0', fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '24px 0', fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270' }}>
       <Loader2 size={18} style={{ animation: 'spin 0.8s linear infinite' }} aria-hidden="true" /> {label}
     </div>
   )

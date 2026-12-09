@@ -29,7 +29,7 @@ function CategoryPicker({ onSelect }) {
         <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '36px', color: '#1E3A5F' }}>
           Upload Centre
         </h1>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#6B7280', marginTop: '10px', maxWidth: '560px', margin: '10px auto 0', lineHeight: 1.7 }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#5B6270', marginTop: '10px', maxWidth: '560px', margin: '10px auto 0', lineHeight: 1.7 }}>
           Choose a category to get started. Every submission is reviewed before it joins the UniBlueprint library.
         </p>
       </div>
@@ -68,7 +68,7 @@ function CategoryPicker({ onSelect }) {
                     <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '16px', color: '#1E3A5F', marginTop: '12px' }}>
                       {category.label}
                     </p>
-                    <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', marginTop: '6px', lineHeight: 1.6 }}>
+                    <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginTop: '6px', lineHeight: 1.6 }}>
                       {category.description}
                     </p>
                   </button>

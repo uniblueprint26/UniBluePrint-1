@@ -49,7 +49,7 @@ function CategoryCard({ title, blurb, accent }) {
       <p style={{ fontFamily: "'DM Serif Display',serif", fontSize: '20px', color: '#1E3A5F', margin: 0 }}>
         {title}
       </p>
-      <p style={{ fontFamily: "'DM Sans',sans-serif", fontSize: '14px', color: '#6B7280', lineHeight: 1.65, margin: '10px 0 0', flex: 1 }}>
+      <p style={{ fontFamily: "'DM Sans',sans-serif", fontSize: '14px', color: '#5B6270', lineHeight: 1.65, margin: '10px 0 0', flex: 1 }}>
         {blurb}
       </p>
       <p style={{ fontFamily: "'DM Sans',sans-serif", fontSize: '12px', fontWeight: 600, color: accent, margin: '16px 0 0' }}>
@@ -158,12 +158,12 @@ export default function ElevationBlueprintPage() {
             <h2 style={{ fontFamily: "'DM Serif Display',serif", fontSize: 'clamp(26px,3.5vw,40px)', color: '#1E3A5F', margin: '10px 0 0', lineHeight: 1.12 }}>
               See who they are and what they help with.
             </h2>
-            <p style={{ fontFamily: "'DM Sans',sans-serif", fontSize: '15px', color: '#6B7280', lineHeight: 1.65, margin: '12px 0 0' }}>
+            <p style={{ fontFamily: "'DM Sans',sans-serif", fontSize: '15px', color: '#5B6270', lineHeight: 1.65, margin: '12px 0 0' }}>
               Every coach has a profile with their speciality, where they are based, and whether they are taking clients. Read their story, then send an enquiry.
             </p>
           </div>
           <CoachCards />
-          <p style={{ fontFamily: "'DM Sans',sans-serif", fontSize: '12px', color: '#9CA3AF', textAlign: 'center', margin: '16px 0 0' }}>
+          <p style={{ fontFamily: "'DM Sans',sans-serif", fontSize: '12px', color: '#5B6270', textAlign: 'center', margin: '16px 0 0' }}>
             Example coaches. Real coaches are inside the app.
           </p>
         </div>
@@ -185,7 +185,7 @@ export default function ElevationBlueprintPage() {
                     padding: '8px 18px', borderRadius: '24px', cursor: 'pointer',
                     border: `1.5px solid ${active ? '#1E3A5F' : 'rgba(30,58,95,0.15)'}`,
                     background: active ? '#1E3A5F' : '#FFFFFF',
-                    color: active ? '#F5F0E8' : '#6B7280',
+                    color: active ? '#F5F0E8' : '#5B6270',
                     fontFamily: "'DM Sans',sans-serif",
                     fontSize: '13px', fontWeight: active ? '600' : '400',
                     transition: 'all 160ms ease', whiteSpace: 'nowrap',
@@ -199,7 +199,7 @@ export default function ElevationBlueprintPage() {
 
           {/* Grid */}
           {visible.length === 0 ? (
-            <p style={{ fontFamily: "'DM Sans',sans-serif", fontSize: '15px', color: '#9CA3AF', textAlign: 'center', padding: '48px 0' }}>
+            <p style={{ fontFamily: "'DM Sans',sans-serif", fontSize: '15px', color: '#5B6270', textAlign: 'center', padding: '48px 0' }}>
               Nothing in this category yet.
             </p>
           ) : (
@@ -209,7 +209,7 @@ export default function ElevationBlueprintPage() {
           )}
 
           <p style={{
-            fontFamily: "'DM Sans',sans-serif", fontSize: '12px', color: '#9CA3AF',
+            fontFamily: "'DM Sans',sans-serif", fontSize: '12px', color: '#5B6270',
             textAlign: 'center', marginTop: '40px', lineHeight: 1.6,
           }}>
             Names, profiles, pricing and booking are inside the UniBlueprint app.
@@ -220,7 +220,7 @@ export default function ElevationBlueprintPage() {
               <div key={st.n}>
                 <p style={{ fontFamily: "'DM Serif Display',serif", fontSize: '28px', color: '#1E3A5F', margin: 0 }}>{st.n}</p>
                 <p style={{ fontFamily: "'DM Sans',sans-serif", fontSize: '15px', fontWeight: 600, color: '#1E3A5F', margin: '6px 0 0' }}>{st.title}</p>
-                <p style={{ fontFamily: "'DM Sans',sans-serif", fontSize: '14px', color: '#6B7280', lineHeight: 1.6, margin: '6px 0 0' }}>{st.desc}</p>
+                <p style={{ fontFamily: "'DM Sans',sans-serif", fontSize: '14px', color: '#5B6270', lineHeight: 1.6, margin: '6px 0 0' }}>{st.desc}</p>
               </div>
             ))}
           </div>

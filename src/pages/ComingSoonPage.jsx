@@ -103,7 +103,7 @@ export default function ComingSoonPage() {
             <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '28px', color: '#1E3A5F' }}>
               Not ready to sign up yet?
             </h2>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280', marginTop: '8px', lineHeight: 1.6 }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', marginTop: '8px', lineHeight: 1.6 }}>
               Leave your email and we will notify you when UniBlueprint launches at your university.
             </p>
 
@@ -113,7 +113,7 @@ export default function ComingSoonPage() {
                 <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '20px', color: '#1E3A5F' }}>
                   You are on the list
                 </p>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280', marginTop: '8px' }}>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', marginTop: '8px' }}>
                   We will be in touch before launch.
                 </p>
               </div>
@@ -123,7 +123,7 @@ export default function ComingSoonPage() {
                 <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '20px', color: '#1E3A5F' }}>
                   You are already on the list
                 </p>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280', marginTop: '8px' }}>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', marginTop: '8px' }}>
                   We have got your email, we will be in touch before launch.
                 </p>
               </div>
@@ -182,7 +182,7 @@ export default function ComingSoonPage() {
 
       {/* LINKS */}
       <section style={{ background: '#FFFFFF', padding: '48px 24px', textAlign: 'center' }}>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280' }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270' }}>
           Want to know more?{' '}
           <Link to="/how-it-works" style={{ color: '#1E3A5F', fontWeight: '600' }}>How it works</Link>
           {' · '}

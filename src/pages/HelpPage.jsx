@@ -115,7 +115,7 @@ function CategoryCard({ icon: Icon, title, description, articles }) {
       <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '18px', color: '#1E3A5F' }}>
         {title}
       </p>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#9CA3AF', marginTop: '4px' }}>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginTop: '4px' }}>
         {description}
       </p>
       <ul style={{ marginTop: '16px', padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px' }}>
@@ -133,7 +133,7 @@ function CategoryCard({ icon: Icon, title, description, articles }) {
                 textDecoration: 'none',
               }}
             >
-              <ChevronRight size={13} color="#9CA3AF" style={{ flexShrink: 0 }} />
+              <ChevronRight size={13} color="#5B6270" style={{ flexShrink: 0 }} />
               {a}
             </Link>
           </li>
@@ -159,11 +159,11 @@ function SearchResult({ category, article }) {
         <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#1E3A5F', fontWeight: '500' }}>
           {article}
         </p>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#9CA3AF', marginTop: '2px' }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270', marginTop: '2px' }}>
           {category}
         </p>
       </div>
-      <ChevronRight size={16} color="#9CA3AF" style={{ flexShrink: 0 }} />
+      <ChevronRight size={16} color="#5B6270" style={{ flexShrink: 0 }} />
     </Link>
   )
 }
@@ -203,7 +203,7 @@ export default function HelpPage() {
           Help Centre
         </h1>
         <p style={{
-          fontFamily: "'DM Sans', sans-serif", fontSize: '18px', color: '#6B7280',
+          fontFamily: "'DM Sans', sans-serif", fontSize: '18px', color: '#5B6270',
           margin: '12px auto 0', maxWidth: '480px', lineHeight: 1.6,
         }}>
           How can we help you today?
@@ -212,7 +212,7 @@ export default function HelpPage() {
         {/* Search */}
         <div style={{ maxWidth: '560px', margin: '32px auto 0', position: 'relative' }}>
           <Search
-            size={18} color="#9CA3AF"
+            size={18} color="#5B6270"
             style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
           />
           <input
@@ -251,7 +251,7 @@ export default function HelpPage() {
                 boxShadow: '0px 2px 12px rgba(30,58,95,0.08)',
                 padding: '20px 24px', textAlign: 'center',
               }}>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280' }}>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270' }}>
                   No results found.{' '}
                   <Link to="/contact" style={{ color: '#1E3A5F', fontWeight: '600', textDecoration: 'none' }}>
                     Contact us
@@ -288,7 +288,7 @@ export default function HelpPage() {
           Still need help?
         </h2>
         <p style={{
-          fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#6B7280',
+          fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#5B6270',
           margin: '12px auto 0', maxWidth: '480px', lineHeight: 1.6,
         }}>
           Our team reads every message and responds within 2 business days.

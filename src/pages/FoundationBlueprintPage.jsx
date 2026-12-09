@@ -310,7 +310,7 @@ function CCMiniCard({ name, description, url, icon: Icon }) {
         <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '14px', color: '#1E3A5F' }}>
           {name}
         </p>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#6B7280', marginTop: '2px' }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270', marginTop: '2px' }}>
           {description}
         </p>
       </div>
@@ -407,11 +407,11 @@ function ServiceCard({ name, tagline, description, icon: Icon, bullets, standard
             display: 'inline-flex', alignItems: 'center', gap: '3px',
             marginTop: '6px',
             fontFamily: "'DM Sans', sans-serif",
-            fontSize: '11px', color: '#6B7280',
+            fontSize: '11px', color: '#5B6270',
             textDecoration: 'none',
           }}
           onMouseEnter={e => (e.currentTarget.style.color = '#1E3A5F')}
-          onMouseLeave={e => (e.currentTarget.style.color = '#6B7280')}
+          onMouseLeave={e => (e.currentTarget.style.color = '#5B6270')}
         >
           Powered by CourseCompass
           <ExternalLink size={10} aria-hidden="true" style={{ flexShrink: 0 }} />
@@ -421,7 +421,7 @@ function ServiceCard({ name, tagline, description, icon: Icon, bullets, standard
       {/* Description */}
       <p style={{
         fontFamily: "'DM Sans', sans-serif",
-        fontSize: '13px', color: '#6B7280',
+        fontSize: '13px', color: '#5B6270',
         marginTop: '10px', lineHeight: 1.55,
       }}>
         {description}
@@ -431,7 +431,7 @@ function ServiceCard({ name, tagline, description, icon: Icon, bullets, standard
       {bullets && bullets.length > 0 && (
         <ul style={{ marginTop: '10px', paddingLeft: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '5px' }}>
           {bullets.map(b => (
-            <li key={b} style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#6B7280', lineHeight: 1.45 }}>
+            <li key={b} style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270', lineHeight: 1.45 }}>
               <span style={{ color: '#1E3A5F', flexShrink: 0, marginTop: '1px' }}>✓</span>
               {b}
             </li>
@@ -442,18 +442,18 @@ function ServiceCard({ name, tagline, description, icon: Icon, bullets, standard
       {/* Standard / Premium bullet groups (Interview-type services) */}
       {standardBullets && (
         <>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '10px', fontWeight: '600', color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '0.07em', marginTop: '10px' }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '10px', fontWeight: '600', color: '#5B6270', textTransform: 'uppercase', letterSpacing: '0.07em', marginTop: '10px' }}>
             Standard includes
           </p>
           <ul style={{ marginTop: '4px', paddingLeft: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '4px' }}>
             {standardBullets.map(b => (
-              <li key={b} style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#6B7280', lineHeight: 1.45 }}>
+              <li key={b} style={{ display: 'flex', alignItems: 'flex-start', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270', lineHeight: 1.45 }}>
                 <span style={{ color: '#1E3A5F', flexShrink: 0, marginTop: '1px' }}>✓</span>
                 {b}
               </li>
             ))}
           </ul>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '10px', fontWeight: '600', color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '0.07em', marginTop: '8px' }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '10px', fontWeight: '600', color: '#5B6270', textTransform: 'uppercase', letterSpacing: '0.07em', marginTop: '8px' }}>
             Premium adds
           </p>
           <ul style={{ marginTop: '4px', paddingLeft: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -470,10 +470,10 @@ function ServiceCard({ name, tagline, description, icon: Icon, bullets, standard
       {/* Tier note (CV Optimisation) */}
       {tierNote && (
         <div style={{ marginTop: '10px', display: 'flex', flexDirection: 'column', gap: '3px' }}>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: '#9CA3AF' }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: '#5B6270' }}>
             <span style={{ fontWeight: '600' }}>Standard: </span>{tierNote.standard}
           </p>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: '#9CA3AF' }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: '#5B6270' }}>
             <span style={{ fontWeight: '600' }}>Premium: </span>{tierNote.premium}
           </p>
         </div>
@@ -484,7 +484,7 @@ function ServiceCard({ name, tagline, description, icon: Icon, bullets, standard
         <div style={{ marginTop: '14px' }}>
           <p style={{
             fontFamily: "'DM Sans', sans-serif",
-            fontSize: '12px', fontWeight: '600', color: '#6B7280',
+            fontSize: '12px', fontWeight: '600', color: '#5B6270',
             textTransform: 'uppercase', letterSpacing: '0.06em',
             marginBottom: '8px',
           }}>
@@ -500,7 +500,7 @@ function ServiceCard({ name, tagline, description, icon: Icon, bullets, standard
       <div style={{ display: 'flex', alignItems: 'baseline', gap: '8px', marginTop: '12px' }}>
         <span style={{
           fontFamily: "'DM Sans', sans-serif",
-          fontSize: '13px', color: '#9CA3AF',
+          fontSize: '13px', color: '#5B6270',
           textDecoration: 'line-through',
         }}>
           {originalStandard}
@@ -514,7 +514,7 @@ function ServiceCard({ name, tagline, description, icon: Icon, bullets, standard
       </div>
       <p style={{
         fontFamily: "'DM Sans', sans-serif",
-        fontSize: '11px', color: '#9CA3AF', marginTop: '2px',
+        fontSize: '11px', color: '#5B6270', marginTop: '2px',
       }}>
         Launch trial price
       </p>
@@ -536,7 +536,7 @@ function ServiceCard({ name, tagline, description, icon: Icon, bullets, standard
               to={secondaryCtaHref}
               style={{
                 fontFamily: "'DM Sans', sans-serif",
-                fontSize: '12px', color: '#6B7280',
+                fontSize: '12px', color: '#5B6270',
                 textDecoration: 'underline', textUnderlineOffset: '3px',
               }}
             >
@@ -554,7 +554,7 @@ function SubHeader({ children }) {
     <h3 style={{
       fontFamily: "'DM Sans', sans-serif",
       fontSize: '12px', fontWeight: '600',
-      color: '#6B7280',
+      color: '#5B6270',
       textTransform: 'uppercase',
       letterSpacing: '0.08em',
       marginBottom: '16px',
@@ -568,7 +568,7 @@ function SubHeader({ children }) {
 function BoolCell({ value }) {
   return value
     ? <Check size={18} color="#16A34A" style={{ margin: '0 auto', display: 'block' }} />
-    : <XIcon size={18} color="#9CA3AF" style={{ margin: '0 auto', display: 'block' }} />
+    : <XIcon size={18} color="#5B6270" style={{ margin: '0 auto', display: 'block' }} />
 }
 
 // Reused on the homepage hero, which cycles between this and ElevationScreen
@@ -661,7 +661,7 @@ export default function FoundationBlueprintPage() {
         </h1>
         <p style={{
           fontFamily: "'DM Sans', sans-serif",
-          fontSize: '18px', color: '#6B7280',
+          fontSize: '18px', color: '#5B6270',
           margin: '12px auto 0', maxWidth: '560px', lineHeight: 1.6,
         }}>
           Professional career support, reviewed by real students before delivery
@@ -677,7 +677,7 @@ export default function FoundationBlueprintPage() {
           <p style={{
             fontFamily: "'DM Sans', sans-serif",
             fontSize: '12px', fontWeight: '600',
-            color: '#6B7280', textTransform: 'uppercase', letterSpacing: '0.06em',
+            color: '#5B6270', textTransform: 'uppercase', letterSpacing: '0.06em',
             textAlign: 'center',
           }}>
             Available Services
@@ -743,7 +743,7 @@ export default function FoundationBlueprintPage() {
             </p>
             <p style={{
               fontFamily: "'DM Sans', sans-serif",
-              fontSize: '14px', color: '#6B7280',
+              fontSize: '14px', color: '#5B6270',
               marginBottom: '14px', lineHeight: 1.6,
             }}>
               Use CourseCompass to find the right match before you write your personal statement.
@@ -764,7 +764,7 @@ export default function FoundationBlueprintPage() {
           }}>
             <p style={{
               fontFamily: "'DM Sans', sans-serif",
-              fontSize: '12px', color: '#6B7280',
+              fontSize: '12px', color: '#5B6270',
               fontWeight: '600', textTransform: 'uppercase',
               letterSpacing: '0.06em', marginBottom: '8px',
             }}>
@@ -798,7 +798,7 @@ export default function FoundationBlueprintPage() {
         </h2>
         <p style={{
           fontFamily: "'DM Sans', sans-serif",
-          fontSize: '16px', color: '#6B7280',
+          fontSize: '16px', color: '#5B6270',
           margin: '16px auto 0', maxWidth: '640px', lineHeight: 1.7,
         }}>
           Every Foundation Blueprint output is reviewed by a trained Campus Handler, a student who knows the Irish market, the CAO process, and what employers actually look for. No output leaves without passing their quality check.
@@ -816,7 +816,7 @@ export default function FoundationBlueprintPage() {
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#1E3A5F', fontWeight: '500', marginTop: '12px' }}>
               You submit your details
             </p>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', marginTop: '4px', maxWidth: '140px', lineHeight: 1.5 }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginTop: '4px', maxWidth: '140px', lineHeight: 1.5 }}>
               Brief, CV draft, or application materials
             </p>
           </div>
@@ -834,7 +834,7 @@ export default function FoundationBlueprintPage() {
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#1E3A5F', fontWeight: '500', marginTop: '12px' }}>
               Handler reviews &amp; refines
             </p>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', marginTop: '4px', maxWidth: '140px', lineHeight: 1.5 }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginTop: '4px', maxWidth: '140px', lineHeight: 1.5 }}>
               Checks against a quality standard before delivery
             </p>
           </div>
@@ -852,7 +852,7 @@ export default function FoundationBlueprintPage() {
             <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#1E3A5F', fontWeight: '500', marginTop: '12px' }}>
               Delivered to you
             </p>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', marginTop: '4px', maxWidth: '140px', lineHeight: 1.5 }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginTop: '4px', maxWidth: '140px', lineHeight: 1.5 }}>
               48hr Standard · Same day Premium, once your Blueprint opens
             </p>
           </div>
@@ -870,7 +870,7 @@ export default function FoundationBlueprintPage() {
         </h2>
         <p style={{
           fontFamily: "'DM Sans', sans-serif",
-          fontSize: '14px', color: '#6B7280',
+          fontSize: '14px', color: '#5B6270',
           textAlign: 'center', marginTop: '10px',
         }}>
           Turnaround times are our target once Foundation Blueprint submissions open.
@@ -923,13 +923,13 @@ export default function FoundationBlueprintPage() {
                   <td style={{ padding: '14px 24px', textAlign: 'center' }}>
                     {row.type === 'bool'
                       ? <BoolCell value={row.standard} />
-                      : <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280' }}>{row.standard}</span>
+                      : <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270' }}>{row.standard}</span>
                     }
                   </td>
                   <td style={{ padding: '14px 24px', textAlign: 'center' }}>
                     {row.type === 'bool'
                       ? <BoolCell value={row.premium} />
-                      : <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280' }}>{row.premium}</span>
+                      : <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270' }}>{row.premium}</span>
                     }
                   </td>
                 </tr>
@@ -992,18 +992,18 @@ export default function FoundationBlueprintPage() {
                       <span style={{
                         display: 'inline-block', marginLeft: '8px',
                         fontFamily: "'DM Sans', sans-serif", fontSize: '11px',
-                        color: '#9CA3AF',
+                        color: '#5B6270',
                       }}>
                         {s.category}
                       </span>
                     </td>
-                    <td style={{ padding: '13px 16px', textAlign: 'center', fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#9CA3AF', textDecoration: 'line-through' }}>
+                    <td style={{ padding: '13px 16px', textAlign: 'center', fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', textDecoration: 'line-through' }}>
                       {s.originalStandard}
                     </td>
                     <td style={{ padding: '13px 16px', textAlign: 'center', fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#1E3A5F', fontWeight: '600' }}>
                       {s.trialStandard}
                     </td>
-                    <td style={{ padding: '13px 16px', textAlign: 'center', fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#9CA3AF', textDecoration: 'line-through' }}>
+                    <td style={{ padding: '13px 16px', textAlign: 'center', fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', textDecoration: 'line-through' }}>
                       {s.originalPremium}
                     </td>
                     <td style={{ padding: '13px 16px', textAlign: 'center', fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#1E3A5F', fontWeight: '600' }}>
@@ -1016,7 +1016,7 @@ export default function FoundationBlueprintPage() {
           </div>
           <p style={{
             fontFamily: "'DM Sans', sans-serif",
-            fontSize: '12px', color: '#9CA3AF',
+            fontSize: '12px', color: '#5B6270',
             padding: '14px 24px',
             borderTop: '1px solid rgba(30,58,95,0.06)',
           }}>

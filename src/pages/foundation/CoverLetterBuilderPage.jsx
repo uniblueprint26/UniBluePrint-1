@@ -216,11 +216,11 @@ export default function CoverLetterBuilderPage() {
     <>
       <Helmet><title>Cover Letter Builder | UniBlueprint</title></Helmet>
       <div style={{ maxWidth: '640px', margin: '0 auto', padding: '48px 24px 96px' }}>
-        <Link to="/foundation-blueprint" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', textDecoration: 'none', marginBottom: '20px' }}>
+        <Link to="/foundation-blueprint" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', textDecoration: 'none', marginBottom: '20px' }}>
           <ArrowLeft size={14} aria-hidden="true" /> Foundation Blueprint
         </Link>
         <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '36px', color: '#1E3A5F' }}>Cover Letter Builder</h1>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#6B7280', marginTop: '8px', marginBottom: '28px', lineHeight: 1.7 }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', marginTop: '8px', marginBottom: '28px', lineHeight: 1.7 }}>
           Written for one specific role at one specific company, never a generic template.
         </p>
 
@@ -384,7 +384,7 @@ function useCoverLetterSteps({ form, profileKnown, tier, setTier }) {
             label="I have no formal work experience yet"
           />
           <div>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', marginBottom: '10px' }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginBottom: '10px' }}>
               {f.has_no_experience
                 ? 'College projects, societies, volunteering, and part-time work all count, this is the real evidence your letter will be built on.'
                 : 'The one or two things most relevant to this specific role, we\'ll go deep on these rather than summarising everything.'}

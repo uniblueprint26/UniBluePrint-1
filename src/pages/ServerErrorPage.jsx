@@ -31,7 +31,7 @@ export default function ServerErrorPage() {
             Something went wrong
           </h1>
           <p style={{
-            fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#6B7280',
+            fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#5B6270',
             marginTop: '12px', lineHeight: 1.6,
           }}>
             An unexpected error occurred. Please try again, if the problem persists, contact us.

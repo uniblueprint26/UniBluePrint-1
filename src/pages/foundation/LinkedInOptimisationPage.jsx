@@ -215,11 +215,11 @@ export default function LinkedInOptimisationPage() {
     <>
       <Helmet><title>LinkedIn Optimisation | UniBlueprint</title></Helmet>
       <div style={{ maxWidth: '640px', margin: '0 auto', padding: '48px 24px 96px' }}>
-        <Link to="/foundation-blueprint" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', textDecoration: 'none', marginBottom: '20px' }}>
+        <Link to="/foundation-blueprint" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', textDecoration: 'none', marginBottom: '20px' }}>
           <ArrowLeft size={14} aria-hidden="true" /> Foundation Blueprint
         </Link>
         <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '36px', color: '#1E3A5F' }}>LinkedIn Optimisation</h1>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#6B7280', marginTop: '8px', marginBottom: '28px', lineHeight: 1.7 }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', marginTop: '8px', marginBottom: '28px', lineHeight: 1.7 }}>
           A headline and About section that actually get found, plus experience rewrites, skill suggestions, and Featured section ideas.
         </p>
 
@@ -362,7 +362,7 @@ function useLinkedInSteps({ form, profileKnown, tier, setTier }) {
       validate: (f) => (!f.current_status?.trim() ? 'Current status is required.' : ''),
       render: ({ form: f, set }) => (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280' }}>e.g. Final year Computer Science student at UCD</p>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270' }}>e.g. Final year Computer Science student at UCD</p>
           <FormInput id="current_status" value={f.current_status} onChange={set('current_status')} required maxLength={LIMITS.MEDIUM} />
         </div>
       ),
@@ -395,12 +395,12 @@ function useLinkedInSteps({ form, profileKnown, tier, setTier }) {
             label="I have no formal work experience yet"
           />
           {f.has_no_experience ? (
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13.5px', color: '#6B7280', lineHeight: 1.6 }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13.5px', color: '#5B6270', lineHeight: 1.6 }}>
               No problem, a student profile built on your About section, education, and projects is exactly what recruiters searching for graduate talent expect to find.
             </p>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280' }}>Job title, where, and roughly what you did, one per line.</p>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270' }}>Job title, where, and roughly what you did, one per line.</p>
               <FormTextarea id="experience" value={f.experience} onChange={set('experience')} rows={4} maxLength={LIMITS.LONG} />
             </div>
           )}
@@ -413,7 +413,7 @@ function useLinkedInSteps({ form, profileKnown, tier, setTier }) {
       validate: (f) => (splitCsv(f.key_skills).length < 3 ? 'List at least 3 skills, comma separated.' : ''),
       render: ({ form: f, set }) => (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280' }}>At least 3, comma separated.</p>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270' }}>At least 3, comma separated.</p>
           <FormInput id="key_skills" value={f.key_skills} onChange={set('key_skills')} maxLength={LIMITS.MEDIUM} />
         </div>
       ),

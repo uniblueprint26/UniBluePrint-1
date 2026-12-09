@@ -35,7 +35,7 @@ export const errorBannerStyle = {
 export const belowCardStyle = {
   fontFamily: "'DM Sans', sans-serif",
   fontSize: '14px',
-  color: '#6B7280',
+  color: '#5B6270',
   textAlign: 'center',
   marginTop: '24px',
 }

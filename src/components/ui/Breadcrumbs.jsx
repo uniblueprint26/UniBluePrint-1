@@ -66,7 +66,7 @@ export default function Breadcrumbs() {
                 {i > 0 && (
                   <ChevronRight
                     size={13}
-                    color="#9CA3AF"
+                    color="#5B6270"
                     aria-hidden="true"
                     style={{ flexShrink: 0, margin: '0 2px' }}
                   />
@@ -77,7 +77,7 @@ export default function Breadcrumbs() {
                     style={{
                       fontFamily: "'DM Sans', sans-serif",
                       fontSize: '13px',
-                      color: isLast ? '#1E3A5F' : '#9CA3AF',
+                      color: isLast ? '#1E3A5F' : '#5B6270',
                       fontWeight: isLast ? '500' : '400',
                     }}
                   >
@@ -89,12 +89,12 @@ export default function Breadcrumbs() {
                     style={{
                       fontFamily: "'DM Sans', sans-serif",
                       fontSize: '13px',
-                      color: '#9CA3AF',
+                      color: '#5B6270',
                       textDecoration: 'none',
                       transition: 'color 150ms',
                     }}
                     onMouseEnter={e => (e.currentTarget.style.color = '#1E3A5F')}
-                    onMouseLeave={e => (e.currentTarget.style.color = '#9CA3AF')}
+                    onMouseLeave={e => (e.currentTarget.style.color = '#5B6270')}
                   >
                     {item.label}
                   </Link>

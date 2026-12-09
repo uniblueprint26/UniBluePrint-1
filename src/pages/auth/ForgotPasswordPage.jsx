@@ -51,7 +51,7 @@ export default function ForgotPasswordPage() {
           <p style={{
             fontFamily: "'DM Sans', sans-serif",
             fontSize: '14px',
-            color: '#6B7280',
+            color: '#5B6270',
             marginBottom: '24px',
           }}>
             Reset link sent to <strong style={{ color: '#1E3A5F' }}>{email}</strong>
@@ -118,7 +118,7 @@ export default function ForgotPasswordPage() {
           style={{
             fontFamily: "'DM Sans', sans-serif",
             fontSize: '14px',
-            color: '#6B7280',
+            color: '#5B6270',
           }}
         >
           ← Back to sign in

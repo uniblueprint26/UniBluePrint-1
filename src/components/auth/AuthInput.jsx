@@ -77,7 +77,7 @@ export default function AuthInput({
               background: 'none',
               border: 'none',
               padding: 0,
-              color: '#6B7280',
+              color: '#5B6270',
               cursor: 'pointer',
               display: 'flex',
               alignItems: 'center',
@@ -92,7 +92,7 @@ export default function AuthInput({
         <p style={{
           fontFamily: "'DM Sans', sans-serif",
           fontSize: '12px',
-          color: '#9CA3AF',
+          color: '#5B6270',
           marginTop: '6px',
         }}>
           {hint}

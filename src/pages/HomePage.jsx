@@ -62,7 +62,7 @@ function SectionLabel({ children, light }) {
     <p style={{
       fontFamily: "'DM Sans', sans-serif",
       fontSize: '11px', fontWeight: '700',
-      color: light ? 'rgba(245,240,232,0.45)' : '#9CA3AF',
+      color: light ? 'rgba(245,240,232,0.45)' : '#5B6270',
       textTransform: 'uppercase', letterSpacing: '0.1em',
     }}>
       {children}
@@ -127,7 +127,7 @@ function PillarCard({ name, slogan, description, href, icon: Icon, accent, accen
       </p>
       <p style={{
         fontFamily: "'DM Sans', sans-serif",
-        fontSize: '13px', color: '#6B7280',
+        fontSize: '13px', color: '#5B6270',
         marginTop: '10px', lineHeight: 1.65, flex: 1,
       }}>
         {description}
@@ -454,7 +454,7 @@ function AppDashboard() {
           </h2>
           <p style={{
             fontFamily: "'DM Sans', sans-serif",
-            fontSize: '16px', color: '#6B7280',
+            fontSize: '16px', color: '#5B6270',
             marginTop: '14px', maxWidth: '440px',
             marginLeft: 'auto', marginRight: 'auto', lineHeight: 1.65,
           }}>
@@ -465,7 +465,7 @@ function AppDashboard() {
         {/* Mobile fallback, hidden on desktop */}
         <p className="ubp-dash-mobile-note" style={{
           display: 'none', textAlign: 'center', padding: '0 0 80px',
-          fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280',
+          fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270',
         }}>
           Open on a larger screen to explore the interactive dashboard.
         </p>
@@ -541,7 +541,7 @@ function AppDashboard() {
                   <p style={{
                     fontFamily: "'DM Sans', sans-serif",
                     fontSize: '9px', fontWeight: 700, letterSpacing: '0.07em',
-                    textTransform: 'uppercase', color: '#9CA3AF',
+                    textTransform: 'uppercase', color: '#5B6270',
                   }}>
                     Free Trial, 50% off
                   </p>
@@ -586,7 +586,7 @@ function AppDashboard() {
                       <p style={{
                         fontFamily: "'DM Sans', sans-serif",
                         fontSize: '9px', fontWeight: 700, letterSpacing: '0.06em',
-                        textTransform: 'uppercase', color: '#9CA3AF', marginBottom: '4px',
+                        textTransform: 'uppercase', color: '#5B6270', marginBottom: '4px',
                       }}>{label}</p>
                       <p style={{
                         fontFamily: "'DM Serif Display', Georgia, serif",
@@ -594,7 +594,7 @@ function AppDashboard() {
                       }}>{val}</p>
                       <p style={{
                         fontFamily: "'DM Sans', sans-serif",
-                        fontSize: '10px', color: '#6B7280', marginTop: '2px',
+                        fontSize: '10px', color: '#5B6270', marginTop: '2px',
                       }}>{sub}</p>
                     </div>
                   ))}
@@ -606,7 +606,7 @@ function AppDashboard() {
                     <p style={{
                       fontFamily: "'DM Sans', sans-serif",
                       fontSize: '9px', fontWeight: 700, letterSpacing: '0.07em',
-                      textTransform: 'uppercase', color: '#9CA3AF',
+                      textTransform: 'uppercase', color: '#5B6270',
                     }}>Live activity</p>
                     <div className="ubp-live-dot" />
                   </div>
@@ -630,7 +630,7 @@ function AppDashboard() {
                         }}>{item.text}</p>
                         <span style={{
                           fontFamily: "'DM Sans', sans-serif",
-                          fontSize: '9px', color: '#9CA3AF', flexShrink: 0, marginTop: '2px',
+                          fontSize: '9px', color: '#5B6270', flexShrink: 0, marginTop: '2px',
                         }}>{item.time}</span>
                       </div>
                     ))}
@@ -707,7 +707,7 @@ export default function HomePage() {
           One app for every step of student life in Ireland
         </h1>
         <p style={{
-          fontFamily: "'DM Sans', sans-serif", fontSize: '17px', color: '#6B7280',
+          fontFamily: "'DM Sans', sans-serif", fontSize: '17px', color: '#5B6270',
           margin: '20px auto 0', maxWidth: '620px', lineHeight: 1.7,
         }}>
           UniBlueprint brings CV and career document support, 1:1 coaching, campus community, and verified student deals together in one free app, built for students, apprentices, and young people across Ireland.
@@ -904,7 +904,7 @@ export default function HomePage() {
             </h2>
             <p style={{
               fontFamily: "'DM Sans', sans-serif",
-              fontSize: '16px', color: '#6B7280',
+              fontSize: '16px', color: '#5B6270',
               marginTop: '14px', maxWidth: '480px',
               marginLeft: 'auto', marginRight: 'auto', lineHeight: 1.65,
             }}>
@@ -936,7 +936,7 @@ export default function HomePage() {
           </h2>
           <p style={{
             fontFamily: "'DM Sans', sans-serif",
-            fontSize: '16px', color: '#6B7280',
+            fontSize: '16px', color: '#5B6270',
             margin: '14px auto 0', maxWidth: '480px', lineHeight: 1.65,
           }}>
             Every Foundation Blueprint output is reviewed by a trained Campus Handler before delivery. Every Elevation service is delivered by a verified Uni Coach. No automation, no shortcuts.
@@ -973,7 +973,7 @@ export default function HomePage() {
                 </h3>
                 <p style={{
                   fontFamily: "'DM Sans', sans-serif",
-                  fontSize: '14px', color: '#6B7280', marginTop: '12px', lineHeight: 1.65,
+                  fontSize: '14px', color: '#5B6270', marginTop: '12px', lineHeight: 1.65,
                 }}>
                   {body}
                 </p>

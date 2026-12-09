@@ -10,7 +10,7 @@ export default function ProtectedRoute({ children }) {
       padding: '80px 20px',
       textAlign: 'center',
       fontFamily: "'DM Sans', sans-serif",
-      color: '#6B7280',
+      color: '#5B6270',
     }}>
       Loading...
     </div>

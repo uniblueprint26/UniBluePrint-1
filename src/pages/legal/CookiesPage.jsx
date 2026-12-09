@@ -4,7 +4,7 @@ import { SUPPORT_EMAIL } from '../../lib/site'
 
 const H  = { fontFamily: "'DM Serif Display', serif", fontSize: '22px', color: '#1E3A5F', marginBottom: '12px' }
 const H3 = { fontFamily: "'DM Serif Display', serif", fontSize: '17px', color: '#1E3A5F', marginBottom: '8px', marginTop: '20px' }
-const P  = { fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280', lineHeight: 1.8, marginBottom: '12px' }
+const P  = { fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', lineHeight: 1.8, marginBottom: '12px' }
 const LI = { marginBottom: '6px' }
 const TH = { padding: '10px 12px', textAlign: 'left', background: '#F5F0E8', color: '#1E3A5F', fontWeight: '600', fontSize: '12px', textTransform: 'uppercase', letterSpacing: '0.04em', fontFamily: "'DM Sans', sans-serif" }
 const TD = { padding: '10px 12px', borderBottom: '1px solid rgba(30,58,95,0.08)', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280' }
@@ -57,7 +57,7 @@ export default function CookiesPage() {
         <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '44px', color: '#1E3A5F' }}>
           Cookie Policy
         </h1>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#9CA3AF', marginTop: '8px' }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', marginTop: '8px' }}>
           Last updated: September 2026
         </p>
       </section>

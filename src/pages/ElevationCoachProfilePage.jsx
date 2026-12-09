@@ -29,7 +29,7 @@ export default function ElevationCoachProfilePage() {
           <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '32px', color: '#1E3A5F', marginTop: '20px', lineHeight: 1.2 }}>
             Meet your coach in the app
           </h1>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#6B7280', marginTop: '12px', lineHeight: 1.7 }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', marginTop: '12px', lineHeight: 1.7 }}>
             Coach profiles, pricing and booking live in the UniBlueprint app, so they are always up to date.
           </p>
           <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap', marginTop: '28px' }}>

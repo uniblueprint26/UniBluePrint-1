@@ -309,12 +309,12 @@ export default function CvBuilderPage() {
     <>
       <Helmet><title>CV Optimisation | UniBlueprint</title></Helmet>
       <div style={{ maxWidth: '640px', margin: '0 auto', padding: '48px 24px 96px' }}>
-        <Link to="/foundation-blueprint" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', textDecoration: 'none', marginBottom: '20px' }}>
+        <Link to="/foundation-blueprint" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', textDecoration: 'none', marginBottom: '20px' }}>
           <ArrowLeft size={14} aria-hidden="true" /> Foundation Blueprint
         </Link>
 
         <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '36px', color: '#1E3A5F' }}>CV Optimisation</h1>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#6B7280', marginTop: '8px', marginBottom: '28px', lineHeight: 1.7 }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', marginTop: '8px', marginBottom: '28px', lineHeight: 1.7 }}>
           A few quick questions, then a tailored, ATS-optimised CV, reviewed by a Campus Handler before delivery.
         </p>
 
@@ -516,7 +516,7 @@ function useCvSteps({ form, profileKnown, tier, setTier }) {
       },
       render: ({ form: f, set }) => (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280' }}>At least 3 in total. Separate with commas.</p>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270' }}>At least 3 in total. Separate with commas.</p>
           <FormField id="skills_technical" label="Technical skills"><FormInput id="skills_technical" value={f.skills.technical} onChange={set('skills.technical')} placeholder="e.g. Excel, Python, Salesforce" maxLength={LIMITS.MEDIUM} /></FormField>
           <FormField id="skills_soft" label="Soft skills"><FormInput id="skills_soft" value={f.skills.soft} onChange={set('skills.soft')} placeholder="e.g. Communication, Teamwork" maxLength={LIMITS.MEDIUM} /></FormField>
           <FormField id="skills_languages" label="Languages"><FormInput id="skills_languages" value={f.skills.languages} onChange={set('skills.languages')} placeholder="e.g. Irish (fluent), French (B2)" maxLength={LIMITS.MEDIUM} /></FormField>
@@ -674,7 +674,7 @@ function ReviewStep({ cvDoc, submitted, submissionId, submitting, tier, onTierCh
           <div style={{ textAlign: 'center', padding: '24px 0' }}>
             <CheckCircle size={48} color="#16A34A" aria-hidden="true" style={{ marginBottom: '12px' }} />
             <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '24px', color: '#1E3A5F' }}>Sent for Handler review</h2>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#6B7280', marginTop: '8px' }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', marginTop: '8px' }}>
               A Campus Handler will review your CV before it's delivered. You'll be notified when it's ready.
             </p>
           </div>
@@ -717,7 +717,7 @@ function ReviewStep({ cvDoc, submitted, submissionId, submitting, tier, onTierCh
                     {c.passed
                       ? <CheckCircle size={14} color="#16A34A" style={{ marginTop: '2px', flexShrink: 0 }} aria-hidden="true" />
                       : <AlertTriangle size={14} color="#DC2626" style={{ marginTop: '2px', flexShrink: 0 }} aria-hidden="true" />}
-                    <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: c.passed ? '#6B7280' : '#374151', lineHeight: 1.55 }}>{c.detail}</span>
+                    <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: c.passed ? '#5B6270' : '#374151', lineHeight: 1.55 }}>{c.detail}</span>
                   </li>
                 ))}
               </ul>

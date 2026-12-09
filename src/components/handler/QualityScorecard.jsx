@@ -98,7 +98,7 @@ function DimensionRow({ dimension, score, onScore }) {
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '12px' }}>
         <div style={{ flex: 1 }}>
           <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '15px', color: '#1E3A5F' }}>{dimension.label}</p>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', marginTop: '2px', lineHeight: 1.5 }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginTop: '2px', lineHeight: 1.5 }}>
             {dimension.description}
           </p>
         </div>
@@ -128,7 +128,7 @@ function DimensionRow({ dimension, score, onScore }) {
         onKeyUp={(e) => onScore(Number(e.currentTarget.value))}
       />
 
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: scored ? '#6B7280' : '#9CA3AF', marginTop: '6px', lineHeight: 1.5, minHeight: '18px' }}>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: scored ? '#5B6270' : '#5B6270', marginTop: '6px', lineHeight: 1.5, minHeight: '18px' }}>
         {scored ? (dimension.anchors[score] || '') : 'Not scored yet: drag or click to score'}
       </p>
     </div>
@@ -149,7 +149,7 @@ export default function QualityScorecard({ scores, onChange }) {
       <style>{SLIDER_CSS}</style>
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
-        <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', fontWeight: 600, color: '#6B7280', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+        <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', fontWeight: 600, color: '#5B6270', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
           Your Quality Review
         </span>
         <span style={{ fontFamily: "'DM Serif Display', serif", fontSize: '18px', color: complete ? band.colour : '#D1D5DB' }}>
@@ -170,7 +170,7 @@ export default function QualityScorecard({ scores, onChange }) {
         <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '32px', color: complete ? band.colour : '#D1D5DB' }}>
           {complete ? `${total}/25` : '-'}
         </p>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: complete ? band.colour : '#9CA3AF', marginTop: '2px' }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: complete ? band.colour : '#5B6270', marginTop: '2px' }}>
           {complete ? band.label : 'Score all five dimensions to see your composite'}
         </p>
       </div>

@@ -75,7 +75,7 @@ export default function SubscriptionManagementPage() {
           {loading && (
             <div style={{ textAlign: 'center', padding: '48px 0' }}>
               <Loader2 size={32} color="#1E3A5F" style={{ animation: 'spin 1s linear infinite', margin: '0 auto 12px' }} />
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280' }}>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270' }}>
                 Loading plan details…
               </p>
             </div>
@@ -100,7 +100,7 @@ export default function SubscriptionManagementPage() {
                   <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '20px', color: '#1E3A5F' }}>
                     {isPro ? planLabel : 'Free plan'}
                   </p>
-                  <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#9CA3AF', marginTop: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginTop: '2px', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {user?.email}
                   </p>
                 </div>
@@ -121,21 +121,21 @@ export default function SubscriptionManagementPage() {
                 {isPro ? (
                   <>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                      <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280' }}>Status</span>
-                      <span style={{ display: 'flex', alignItems: 'center', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#16A34A', fontWeight: '500' }}>
+                      <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270' }}>Status</span>
+                      <span style={{ display: 'flex', alignItems: 'center', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#15803D', fontWeight: '500' }}>
                         <CheckCircle size={14} /> Active
                       </span>
                     </div>
                     {renewalDate && (
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                        <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280' }}>Next renewal</span>
+                        <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270' }}>Next renewal</span>
                         <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#1E3A5F', fontWeight: '500' }}>{renewalDate}</span>
                       </div>
                     )}
                   </>
                 ) : (
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280' }}>Access level</span>
+                    <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270' }}>Access level</span>
                     <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#1E3A5F', fontWeight: '500' }}>Free features only</span>
                   </div>
                 )}
@@ -152,7 +152,7 @@ export default function SubscriptionManagementPage() {
                       style={{
                         height: '44px', padding: '0 24px',
                         background: STRIPE_STATUS === 'configured' ? '#1E3A5F' : 'rgba(30,58,95,0.06)',
-                        color: STRIPE_STATUS === 'configured' ? '#F5F0E8' : '#9CA3AF',
+                        color: STRIPE_STATUS === 'configured' ? '#F5F0E8' : '#5B6270',
                         border: 'none', borderRadius: '8px',
                         fontFamily: "'DM Sans', sans-serif", fontSize: '14px', fontWeight: '600',
                         cursor: portalLoading || STRIPE_STATUS !== 'configured' ? 'not-allowed' : 'pointer',
@@ -211,7 +211,7 @@ export default function SubscriptionManagementPage() {
               boxShadow: '0px 2px 12px rgba(30,58,95,0.08)',
               padding: '32px', textAlign: 'center',
             }}>
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#6B7280', lineHeight: 1.6 }}>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', lineHeight: 1.6 }}>
                 Unable to load your plan details. Please try again or{' '}
                 <Link to="/contact" style={{ color: '#1E3A5F', fontWeight: '600' }}>contact support</Link>.
               </p>

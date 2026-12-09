@@ -9,8 +9,8 @@ import { supabase } from '../../lib/supabase'
 import { getCategory } from '../../data/contributorCategories'
 
 const STATUS_META = {
-  approved: { label: 'Approved', color: '#16A34A', bg: 'rgba(22,163,74,0.1)', icon: CheckCircle2 },
-  pending: { label: 'Pending review', color: '#6B7280', bg: 'rgba(107,114,128,0.1)', icon: Clock },
+  approved: { label: 'Approved', color: '#15803D', bg: 'rgba(22,163,74,0.1)', icon: CheckCircle2 },
+  pending: { label: 'Pending review', color: '#5B6270', bg: 'rgba(107,114,128,0.1)', icon: Clock },
   rejected: { label: 'Not approved', color: '#DC2626', bg: 'rgba(220,38,38,0.1)', icon: XCircle },
 }
 
@@ -32,7 +32,7 @@ function StatCard({ label, value, color }) {
       <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '32px', color: color || '#1E3A5F' }}>
         {value}
       </p>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', marginTop: '4px' }}>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginTop: '4px' }}>
         {label}
       </p>
     </div>
@@ -70,7 +70,7 @@ function SubmissionRow({ submission }) {
         <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '16px', color: '#1E3A5F' }}>
           {submission.title}
         </p>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#9CA3AF', marginTop: '4px' }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270', marginTop: '4px' }}>
           {category?.label || submission.category} &middot; {date}
         </p>
       </div>
@@ -92,7 +92,7 @@ function EmptyState() {
       <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '20px', color: '#1E3A5F', marginTop: '16px' }}>
         No submissions yet
       </p>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280', marginTop: '8px', maxWidth: '360px', marginLeft: 'auto', marginRight: 'auto', lineHeight: 1.6 }}>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', marginTop: '8px', maxWidth: '360px', marginLeft: 'auto', marginRight: 'auto', lineHeight: 1.6 }}>
         Head to the Upload Centre to submit your first piece of content and start building your impact.
       </p>
       <Link
@@ -151,7 +151,7 @@ export default function ContributorDashboardPage() {
       <section style={{ background: '#FFFFFF', padding: '64px 24px 40px' }}>
         <div style={{ maxWidth: '900px', margin: '0 auto', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '16px' }}>
           <div>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', fontWeight: '600', color: '#6B7280', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', fontWeight: '600', color: '#5B6270', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               Blueprint Contributors
             </p>
             <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '36px', color: '#1E3A5F', marginTop: '6px' }}>
@@ -180,7 +180,7 @@ export default function ContributorDashboardPage() {
           {loading && (
             <div style={{ textAlign: 'center', padding: '64px 0' }}>
               <Loader2 size={32} color="#1E3A5F" style={{ animation: 'spin 1s linear infinite', margin: '0 auto 12px' }} />
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280' }}>Loading your dashboard…</p>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270' }}>Loading your dashboard…</p>
             </div>
           )}
 
@@ -198,7 +198,7 @@ export default function ContributorDashboardPage() {
               <div className="stats-grid">
                 <StatCard label="Total submissions" value={counts.total} />
                 <StatCard label="Approved" value={counts.approved} color="#16A34A" />
-                <StatCard label="Pending review" value={counts.pending} color="#6B7280" />
+                <StatCard label="Pending review" value={counts.pending} color="#5B6270" />
                 <StatCard label="Not approved" value={counts.rejected} color="#DC2626" />
               </div>
 
@@ -231,7 +231,7 @@ export default function ContributorDashboardPage() {
                   {UPLOAD_TIPS.map(tip => (
                     <li key={tip} style={{ display: 'flex', alignItems: 'flex-start', gap: '10px' }}>
                       <CheckCircle2 size={16} color="#16A34A" aria-hidden="true" style={{ flexShrink: 0, marginTop: '2px' }} />
-                      <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280', lineHeight: 1.6 }}>{tip}</span>
+                      <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', lineHeight: 1.6 }}>{tip}</span>
                     </li>
                   ))}
                 </ul>

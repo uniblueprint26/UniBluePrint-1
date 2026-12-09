@@ -161,7 +161,7 @@ export default function CookieBanner() {
           style={{
             background: 'none', border: 'none',
             fontFamily: "'DM Sans', sans-serif", fontSize: '14px',
-            color: '#6B7280', cursor: 'pointer',
+            color: '#5B6270', cursor: 'pointer',
             padding: '0 8px', textDecoration: 'underline',
             whiteSpace: 'nowrap',
           }}

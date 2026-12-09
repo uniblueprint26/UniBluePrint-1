@@ -47,7 +47,7 @@ export default function SubscriptionSuccessPage() {
           {status === 'checking' && (
             <>
               <Loader2 size={40} color="#1E3A5F" style={{ animation: 'spin 1s linear infinite', margin: '0 auto 16px' }} />
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#6B7280' }}>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#5B6270' }}>
                 Verifying your subscription…
               </p>
             </>
@@ -59,7 +59,7 @@ export default function SubscriptionSuccessPage() {
               <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '36px', color: '#1E3A5F' }}>
                 Welcome to Pro
               </h1>
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#6B7280', marginTop: '12px', lineHeight: 1.6 }}>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#5B6270', marginTop: '12px', lineHeight: 1.6 }}>
                 Your Pro subscription is now active. Elevation Blueprint and your other Pro features are ready right here on the website, start using them right away.
               </p>
               <ul style={{ listStyle: 'none', padding: 0, margin: '24px 0', display: 'flex', flexDirection: 'column', gap: '10px', textAlign: 'left' }}>
@@ -69,7 +69,7 @@ export default function SubscriptionSuccessPage() {
                   'Priority Campus Handler and Uni Coach access',
                   'Free trial pricing applies while the trial is active',
                 ].map(item => (
-                  <li key={item} style={{ display: 'flex', alignItems: 'center', gap: '10px', fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280' }}>
+                  <li key={item} style={{ display: 'flex', alignItems: 'center', gap: '10px', fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270' }}>
                     <CheckCircle size={16} color="#16A34A" style={{ flexShrink: 0 }} />
                     {item}
                   </li>
@@ -88,7 +88,7 @@ export default function SubscriptionSuccessPage() {
               >
                 Go to My Documents
               </Link>
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#9CA3AF', marginTop: '16px' }}>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginTop: '16px' }}>
                 Or set up your <Link to="/foundation/career-profile" style={{ color: '#1E3A5F', fontWeight: '500' }}>Career Profile</Link> first.
               </p>
             </div>
@@ -100,7 +100,7 @@ export default function SubscriptionSuccessPage() {
               <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '32px', color: '#1E3A5F' }}>
                 No active subscription found
               </h1>
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#6B7280', marginTop: '12px', lineHeight: 1.6 }}>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', marginTop: '12px', lineHeight: 1.6 }}>
                 We could not verify an active Pro subscription on your account. If you just completed a payment, please wait a moment and refresh. If the issue persists, contact us.
               </p>
               <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap', marginTop: '28px' }}>

@@ -105,7 +105,7 @@ export function SuccessCard({
       </p>
       <p style={{
         fontFamily: "'DM Sans', sans-serif",
-        fontSize: '15px', color: '#6B7280',
+        fontSize: '15px', color: '#5B6270',
         marginTop: '8px', lineHeight: 1.6,
       }}>
         {subtitle}
@@ -169,7 +169,7 @@ export function FormField({ id, label, hint, error, required, children }) {
         {required && <span aria-hidden="true" style={{ color: '#DC2626', marginLeft: '2px' }}>*</span>}
       </label>
       {hint && (
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#6B7280', marginTop: '-2px' }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270', marginTop: '-2px' }}>
           {hint}
         </p>
       )}
@@ -328,15 +328,15 @@ export function FormConsent() {
     <p style={{
       fontFamily: "'DM Sans', sans-serif",
       fontSize: '12px',
-      color: '#9CA3AF',
+      color: '#5B6270',
       textAlign: 'center',
       margin: '0',
       lineHeight: 1.6,
     }}>
       By submitting you agree to our{' '}
-      <Link to="/terms" style={{ color: '#9CA3AF', textDecoration: 'underline' }}>Terms</Link>
+      <Link to="/terms" style={{ color: '#5B6270', textDecoration: 'underline' }}>Terms</Link>
       {' '}and{' '}
-      <Link to="/privacy" style={{ color: '#9CA3AF', textDecoration: 'underline' }}>Privacy Policy</Link>
+      <Link to="/privacy" style={{ color: '#5B6270', textDecoration: 'underline' }}>Privacy Policy</Link>
       .
     </p>
   )
@@ -362,7 +362,7 @@ export function FormCard({ title, subtitle, children }) {
       {subtitle && (
         <p style={{
           fontFamily: "'DM Sans', sans-serif",
-          fontSize: '15px', color: '#6B7280',
+          fontSize: '15px', color: '#5B6270',
           marginTop: '6px', lineHeight: 1.6,
         }}>
           {subtitle}

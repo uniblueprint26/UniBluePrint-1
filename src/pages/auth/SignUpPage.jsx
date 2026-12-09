@@ -194,13 +194,13 @@ export default function SignUpPage() {
 
         <p style={{
           fontFamily: "'DM Sans', sans-serif",
-          fontSize: '12px', color: '#9CA3AF',
+          fontSize: '12px', color: '#5B6270',
           textAlign: 'center', marginTop: '8px', lineHeight: 1.6,
         }}>
           By creating an account you agree to our{' '}
-          <Link to="/terms" style={{ color: '#9CA3AF', textDecoration: 'underline' }}>Terms</Link>
+          <Link to="/terms" style={{ color: '#5B6270', textDecoration: 'underline' }}>Terms</Link>
           {' '}and{' '}
-          <Link to="/privacy" style={{ color: '#9CA3AF', textDecoration: 'underline' }}>Privacy Policy</Link>
+          <Link to="/privacy" style={{ color: '#5B6270', textDecoration: 'underline' }}>Privacy Policy</Link>
           .
         </p>
 

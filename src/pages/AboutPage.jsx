@@ -305,7 +305,7 @@ function ClothesLine({ items }) {
       <p style={{
         textAlign: 'center',
         fontFamily: "'DM Sans', sans-serif",
-        fontSize: '11px', color: '#9CA3AF',
+        fontSize: '11px', color: '#5B6270',
         marginTop: '-24px',
       }}>
         Drag to explore
@@ -321,7 +321,7 @@ function Eyebrow({ children, light }) {
     <p style={{
       fontFamily: "'DM Sans', sans-serif",
       fontSize: '11px', fontWeight: '700',
-      color: light ? 'rgba(245,240,232,0.45)' : '#9CA3AF',
+      color: light ? 'rgba(245,240,232,0.45)' : '#5B6270',
       textTransform: 'uppercase', letterSpacing: '0.1em', margin: 0,
     }}>
       {children}
@@ -352,7 +352,7 @@ function DiffCard({ icon: Icon, title, description }) {
       </p>
       <p style={{
         fontFamily: "'DM Sans', sans-serif",
-        fontSize: '14px', color: '#6B7280',
+        fontSize: '14px', color: '#5B6270',
         lineHeight: 1.65, margin: 0,
       }}>
         {description}
@@ -384,14 +384,14 @@ function LeaderCard({ name, role, nickname, description }) {
       </p>
       <p style={{
         fontFamily: "'DM Sans', sans-serif",
-        fontSize: '11px', fontStyle: 'italic', color: '#9CA3AF',
+        fontSize: '11px', fontStyle: 'italic', color: '#5B6270',
         margin: '2px 0 10px',
       }}>
         {nickname}
       </p>
       <p style={{
         fontFamily: "'DM Sans', sans-serif",
-        fontSize: '13px', color: '#6B7280',
+        fontSize: '13px', color: '#5B6270',
         lineHeight: 1.6, margin: 0,
       }}>
         {description}
@@ -520,7 +520,7 @@ export default function AboutPage() {
                   display: 'inline-flex', alignItems: 'center', gap: '6px',
                   fontFamily: "'DM Sans', sans-serif",
                   fontSize: '13px', fontWeight: '600',
-                  color: '#6B7280', textDecoration: 'none',
+                  color: '#5B6270', textDecoration: 'none',
                 }}
               >
                 Follow the journey on VSCO <ArrowRight size={13} />
@@ -584,7 +584,7 @@ export default function AboutPage() {
           </h2>
           <p style={{
             fontFamily: "'DM Sans', sans-serif",
-            fontSize: '14px', color: '#6B7280',
+            fontSize: '14px', color: '#5B6270',
             marginTop: '10px', lineHeight: 1.65,
           }}>
             43 posts. 5 months. Every step of building UniBlueprint, in public.

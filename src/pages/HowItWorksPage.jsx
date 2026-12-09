@@ -282,7 +282,7 @@ function SectionLabel({ children, light }) {
     <p style={{
       fontFamily: "'DM Sans', sans-serif",
       fontSize: '11px', fontWeight: '700',
-      color: light ? 'rgba(245,240,232,0.45)' : '#9CA3AF',
+      color: light ? 'rgba(245,240,232,0.45)' : '#5B6270',
       textTransform: 'uppercase', letterSpacing: '0.1em',
     }}>
       {children}
@@ -353,9 +353,9 @@ function StepScreen({ step }) {
             <span style={{ fontFamily: "'DM Serif Display', serif", fontSize: '18px', color: '#F5F0E8' }}>H</span>
           </div>
           <div style={{ background: 'rgba(22,163,74,0.1)', border: '1px solid rgba(22,163,74,0.2)', borderRadius: '6px', padding: '5px 8px', width: '100%', textAlign: 'center' }}>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '9px', color: '#16A34A', fontWeight: '600' }}>Reviewing your CV</p>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '9px', color: '#15803D', fontWeight: '600' }}>Reviewing your CV</p>
           </div>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '8px', color: '#9CA3AF', textAlign: 'center' }}>{step.screenNote}</p>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '8px', color: '#5B6270', textAlign: 'center' }}>{step.screenNote}</p>
         </div>
       ) : isDelivery ? (
         /* Delivery step: checkmark */
@@ -366,12 +366,12 @@ function StepScreen({ step }) {
             border: '2px solid rgba(22,163,74,0.3)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
           }}>
-            <span style={{ fontSize: '20px', color: '#16A34A' }}>✓</span>
+            <span style={{ fontSize: '20px', color: '#15803D' }}>✓</span>
           </div>
           <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '11px', color: '#1E3A5F', textAlign: 'center' }}>
             {step.screenTitle}
           </p>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '9px', color: '#9CA3AF', textAlign: 'center' }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '9px', color: '#5B6270', textAlign: 'center' }}>
             {step.screenNote}
           </p>
           <div style={{ width: '100%', background: '#1E3A5F', borderRadius: '6px', padding: '6px', textAlign: 'center' }}>
@@ -404,7 +404,7 @@ function StepScreen({ step }) {
                 {item}
               </span>
               {step.n === 2 && (
-                <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '8px', color: i === 0 ? 'rgba(245,240,232,0.7)' : '#9CA3AF' }}>
+                <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '8px', color: i === 0 ? 'rgba(245,240,232,0.7)' : '#5B6270' }}>
                   €10
                 </span>
               )}
@@ -417,7 +417,7 @@ function StepScreen({ step }) {
               </span>
             </div>
           )}
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '8px', color: '#9CA3AF', textAlign: 'center', marginTop: '2px' }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '8px', color: '#5B6270', textAlign: 'center', marginTop: '2px' }}>
             {step.screenNote}
           </p>
         </div>
@@ -482,7 +482,7 @@ function PillarCard({ icon: Icon, tint, accent, title, tagline, description, chi
           <div id={panelId} hidden={!open} style={{ marginTop: '16px', paddingTop: '16px', borderTop: '1px solid rgba(30,58,95,0.08)' }}>
             <ul style={{ listStyle: 'none', margin: 0, padding: 0, display: 'flex', flexDirection: 'column', gap: '10px' }}>
               {features.map(([t, d]) => (
-                <li key={t} style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13.5px', color: '#6B7280', lineHeight: 1.6, display: 'flex', gap: '8px' }}>
+                <li key={t} style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13.5px', color: '#5B6270', lineHeight: 1.6, display: 'flex', gap: '8px' }}>
                   <span aria-hidden="true" style={{ width: '4px', height: '4px', borderRadius: '50%', background: accent, marginTop: '7px', flexShrink: 0 }} />
                   <span><b style={{ color: '#1E3A5F', fontWeight: '600' }}>{t}.</b> {d}</span>
                 </li>
@@ -521,13 +521,13 @@ function AccordionItem({ question, answer }) {
           {question}
         </span>
         <ChevronDown
-          size={18} color="#6B7280" aria-hidden="true"
+          size={18} color="#5B6270" aria-hidden="true"
           style={{ flexShrink: 0, transform: open ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 200ms ease' }}
         />
       </button>
       <div id={panelId} role="region" aria-labelledby={triggerId} hidden={!open}>
         <div style={{ padding: '0 24px 20px', borderTop: '1px solid rgba(30,58,95,0.08)' }}>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280', lineHeight: 1.7, paddingTop: '16px' }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', lineHeight: 1.7, paddingTop: '16px' }}>
             {answer}
           </p>
         </div>
@@ -630,7 +630,7 @@ export default function HowItWorksPage() {
           </h2>
           <p style={{
             fontFamily: "'DM Sans', sans-serif",
-            fontSize: '15px', color: '#6B7280',
+            fontSize: '15px', color: '#5B6270',
             marginTop: '10px', maxWidth: '480px', margin: '10px auto 0', lineHeight: 1.65,
           }}>
             Everything UniBlueprint covers, explained properly, not just the ordering flow below.
@@ -653,7 +653,7 @@ export default function HowItWorksPage() {
           </h2>
           <p style={{
             fontFamily: "'DM Sans', sans-serif",
-            fontSize: '15px', color: '#6B7280',
+            fontSize: '15px', color: '#5B6270',
             marginTop: '10px', maxWidth: '480px', margin: '10px auto 0', lineHeight: 1.65,
           }}>
             Not one of the five pillars, but built into the app all the same, and free for every user.
@@ -720,7 +720,7 @@ export default function HowItWorksPage() {
                 </h3>
                 <p style={{
                   fontFamily: "'DM Sans', sans-serif",
-                  fontSize: '13px', color: '#6B7280',
+                  fontSize: '13px', color: '#5B6270',
                   marginTop: '8px', lineHeight: 1.65,
                 }}>
                   {step.description}
@@ -732,7 +732,7 @@ export default function HowItWorksPage() {
 
         <p style={{
           fontFamily: "'DM Sans', sans-serif",
-          fontSize: '13px', color: '#9CA3AF',
+          fontSize: '13px', color: '#5B6270',
           textAlign: 'center', marginTop: '32px',
         }}>
           Tap each step to highlight it.
@@ -776,7 +776,7 @@ export default function HowItWorksPage() {
               </h3>
               <p style={{
                 fontFamily: "'DM Sans', sans-serif",
-                fontSize: '14px', color: '#6B7280',
+                fontSize: '14px', color: '#5B6270',
                 marginTop: '10px', lineHeight: 1.65,
               }}>
                 {card.body}

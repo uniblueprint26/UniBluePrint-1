@@ -60,7 +60,7 @@ export default function CvPreview({ cvDoc }) {
       >
         <header style={theme.header}>
           <h1 style={theme.name}>{p.full_name}</h1>
-          <p style={{ fontSize: '13px', color: '#6B7280', marginTop: '6px' }}>
+          <p style={{ fontSize: '13px', color: '#5B6270', marginTop: '6px' }}>
             {[p.email, p.phone, p.location, p.linkedin_url, p.portfolio_url].filter(Boolean).join('  ·  ')}
           </p>
         </header>
@@ -78,7 +78,7 @@ export default function CvPreview({ cvDoc }) {
                   <div key={i} style={{ marginBottom: '14px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 600, fontSize: '14px' }}>
                       <span>{role.job_title}, {role.company}</span>
-                      <span style={{ color: '#6B7280', fontWeight: 400 }}>{role.dates}</span>
+                      <span style={{ color: '#5B6270', fontWeight: 400 }}>{role.dates}</span>
                     </div>
                     <ul style={bulletList}>{role.bullets?.map((b, j) => <li key={j} style={bodyText}>{b}</li>)}</ul>
                   </div>
@@ -93,7 +93,7 @@ export default function CvPreview({ cvDoc }) {
                   <div key={i} style={{ marginBottom: '10px' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', fontWeight: 600, fontSize: '14px' }}>
                       <span>{e.degree}, {e.institution}</span>
-                      <span style={{ color: '#6B7280', fontWeight: 400 }}>{e.year}</span>
+                      <span style={{ color: '#5B6270', fontWeight: 400 }}>{e.year}</span>
                     </div>
                     {e.details?.length > 0 && <ul style={bulletList}>{e.details.map((d, j) => <li key={j} style={bodyText}>{d}</li>)}</ul>}
                   </div>

@@ -35,7 +35,7 @@ function SectionLabel({ children, light }) {
   return (
     <p style={{
       fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: '700',
-      color: light ? 'rgba(245,240,232,0.45)' : '#9CA3AF',
+      color: light ? 'rgba(245,240,232,0.45)' : '#5B6270',
       textTransform: 'uppercase', letterSpacing: '0.1em', margin: 0,
     }}>
       {children}
@@ -351,7 +351,7 @@ export default function CourseConnectPage() {
                   <Icon size={20} color={ACCENT} strokeWidth={1.8} />
                 </div>
                 <p style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: '17px', color: '#1E3A5F', marginTop: '14px', marginBottom: 0 }}>{title}</p>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', marginTop: '8px', lineHeight: 1.6 }}>{desc}</p>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginTop: '8px', lineHeight: 1.6 }}>{desc}</p>
               </div>
             ))}
           </div>
@@ -375,7 +375,7 @@ export default function CourseConnectPage() {
             borderRadius: '10px', padding: '12px 16px', marginBottom: '20px',
           }}>
             <Search size={16} color="#9CA3AF" strokeWidth={2} />
-            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#9CA3AF' }}>
+            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270' }}>
               Search for your course...
             </span>
           </div>
@@ -392,7 +392,7 @@ export default function CourseConnectPage() {
                   border: '1.5px solid',
                   borderColor: activeCourse === name ? ACCENT : 'rgba(30,58,95,0.12)',
                   background: activeCourse === name ? ACCENT : 'transparent',
-                  color: activeCourse === name ? '#fff' : '#6B7280',
+                  color: activeCourse === name ? '#fff' : '#5B6270',
                   transition: 'all 160ms ease',
                 }}
               >
@@ -415,7 +415,7 @@ export default function CourseConnectPage() {
                 <h3 style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: '22px', color: '#1E3A5F', margin: 0 }}>
                   {activeCourse}
                 </h3>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', margin: '4px 0 0' }}>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', margin: '4px 0 0' }}>
                   Offered at {course.institutions} institutions across Ireland
                 </p>
               </div>
@@ -423,14 +423,14 @@ export default function CourseConnectPage() {
                 <p style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: '24px', color: ACCENT, margin: 0, lineHeight: 1 }}>
                   {course.members.toLocaleString()}
                 </p>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: '#9CA3AF', margin: '3px 0 0', textTransform: 'uppercase', letterSpacing: '0.07em', fontWeight: 600 }}>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: '#5B6270', margin: '3px 0 0', textTransform: 'uppercase', letterSpacing: '0.07em', fontWeight: 600 }}>
                   Members
                 </p>
               </div>
             </div>
 
             {/* Activity feed */}
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: 700, color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '12px' }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: 700, color: '#5B6270', textTransform: 'uppercase', letterSpacing: '0.07em', marginBottom: '12px' }}>
               Recent activity
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '0' }}>
@@ -450,9 +450,9 @@ export default function CourseConnectPage() {
                   <div style={{ flex: 1 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '3px' }}>
                       <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', fontWeight: 700, color: '#1E3A5F' }}>{item.name}</span>
-                      <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: '#9CA3AF' }}>{item.time}</span>
+                      <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: '#5B6270' }}>{item.time}</span>
                     </div>
-                    <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', margin: 0, lineHeight: 1.55 }}>
+                    <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', margin: 0, lineHeight: 1.55 }}>
                       {item.text}
                     </p>
                   </div>
@@ -497,7 +497,7 @@ export default function CourseConnectPage() {
                   <span style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: '22px', color: '#F5F0E8', lineHeight: 1 }}>{s.n}</span>
                 </div>
                 <p style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: '17px', color: '#1E3A5F', marginTop: '16px' }}>{s.title}</p>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', marginTop: '8px', lineHeight: 1.6 }}>{s.desc}</p>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginTop: '8px', lineHeight: 1.6 }}>{s.desc}</p>
               </div>
             ))}
           </div>

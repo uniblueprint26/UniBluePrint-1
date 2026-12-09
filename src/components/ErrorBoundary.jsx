@@ -40,7 +40,7 @@ export default class ErrorBoundary extends Component {
             Something went wrong
           </h1>
           <p style={{
-            fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#6B7280',
+            fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270',
             marginTop: '12px', lineHeight: 1.65,
           }}>
             The page hit an unexpected error. Reloading usually fixes it, if it keeps

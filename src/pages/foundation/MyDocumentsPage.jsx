@@ -80,26 +80,26 @@ export default function MyDocumentsPage() {
     <>
       <Helmet><title>My Documents | UniBlueprint</title></Helmet>
       <div style={{ maxWidth: '760px', margin: '0 auto', padding: '48px 24px 96px' }}>
-        <Link to="/foundation-blueprint" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', textDecoration: 'none', marginBottom: '20px' }}>
+        <Link to="/foundation-blueprint" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', textDecoration: 'none', marginBottom: '20px' }}>
           <ArrowLeft size={14} aria-hidden="true" /> Foundation Blueprint
         </Link>
         <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '36px', color: '#1E3A5F' }}>My Documents</h1>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#6B7280', marginTop: '8px', marginBottom: '32px', lineHeight: 1.7 }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', marginTop: '8px', marginBottom: '32px', lineHeight: 1.7 }}>
           Everything you've started across the Foundation Blueprint tools. Drafts are ones that never finished generating, you can delete them here.
         </p>
 
         {error && <ErrorBanner message={error} onRetry={load} />}
 
         {loading ? (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270' }}>
             <Loader2 size={18} style={{ animation: 'spin 0.8s linear infinite' }} aria-hidden="true" /> Loading your documents…
           </div>
         ) : rows.length === 0 ? (
           <FormCard>
             <div style={{ textAlign: 'center', padding: '24px 0' }}>
-              <FileText size={40} color="#9CA3AF" aria-hidden="true" style={{ marginBottom: '12px' }} />
+              <FileText size={40} color="#5B6270" aria-hidden="true" style={{ marginBottom: '12px' }} />
               <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '20px', color: '#1E3A5F' }}>Nothing here yet</p>
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280', marginTop: '6px' }}>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', marginTop: '6px' }}>
                 Anything you build with the Foundation Blueprint tools will show up here.
               </p>
             </div>
@@ -112,11 +112,11 @@ export default function MyDocumentsPage() {
                 <div key={`${row.table}-${row.id}`} style={{ background: '#FFFFFF', borderRadius: '10px', boxShadow: '0px 2px 12px rgba(30,58,95,0.08)', padding: '16px 18px', display: 'flex', alignItems: 'flex-start', gap: '12px' }}>
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-                      <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{row.label}</span>
+                      <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: 700, color: '#5B6270', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{row.label}</span>
                       <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: 600, color: s.fg, background: s.bg, padding: '2px 8px', borderRadius: '10px' }}>{s.label}</span>
                     </div>
                     <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14.5px', fontWeight: 600, color: '#1E3A5F', marginTop: '5px' }}>{row.title}</p>
-                    <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#9CA3AF', marginTop: '2px' }}>
+                    <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270', marginTop: '2px' }}>
                       {row.createdAt ? new Date(row.createdAt).toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' }) : ''}
                     </p>
                   </div>

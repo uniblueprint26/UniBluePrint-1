@@ -175,7 +175,7 @@ export default function BlogPostPage() {
             <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '36px', color: '#1E3A5F' }}>
               Post not found
             </h1>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#6B7280', marginTop: '12px' }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', marginTop: '12px' }}>
               This article does not exist or has been removed.
             </p>
             <Link

@@ -53,7 +53,7 @@ function CountdownTimer() {
           <p aria-label={`${value} ${label}`} className="countdown-value" style={{ fontFamily: "'DM Serif Display', serif", color: '#1E3A5F', lineHeight: 1 }}>
             <span aria-hidden="true">{String(value).padStart(2, '0')}</span>
           </p>
-          <p aria-hidden="true" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: '#6B7280', marginTop: '4px' }}>
+          <p aria-hidden="true" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: '#5B6270', marginTop: '4px' }}>
             {label}
           </p>
         </div>
@@ -119,7 +119,7 @@ const FAQS = [
 
 function SectionLabel({ children }) {
   return (
-    <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', fontWeight: '600', color: '#6B7280', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+    <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', fontWeight: '600', color: '#5B6270', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
       {children}
     </p>
   )
@@ -146,7 +146,7 @@ function CategoryCard({ category, uploadHref }) {
       <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '17px', color: '#1E3A5F', marginTop: '12px' }}>
         {category.label}
       </p>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', marginTop: '6px', lineHeight: 1.6 }}>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginTop: '6px', lineHeight: 1.6 }}>
         {category.description}
       </p>
     </Link>
@@ -173,11 +173,11 @@ function AccordionItem({ question, answer }) {
         <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', fontWeight: '500', color: '#1E3A5F' }}>
           {question}
         </span>
-        <ChevronDown size={18} color="#6B7280" aria-hidden="true" style={{ flexShrink: 0, transform: open ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 200ms ease' }} />
+        <ChevronDown size={18} color="#5B6270" aria-hidden="true" style={{ flexShrink: 0, transform: open ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 200ms ease' }} />
       </button>
       <div id={panelId} role="region" aria-labelledby={triggerId} hidden={!open}>
         <div style={{ padding: '0 24px 20px', borderTop: '1px solid rgba(30,58,95,0.08)' }}>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280', lineHeight: 1.7, paddingTop: '16px' }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', lineHeight: 1.7, paddingTop: '16px' }}>
             {answer}
           </p>
         </div>
@@ -232,7 +232,7 @@ export default function ContributorsLandingPage() {
         <h1 className="hero-headline" style={{ fontFamily: "'DM Serif Display', serif", color: '#1E3A5F', marginTop: '12px', maxWidth: '760px', marginLeft: 'auto', marginRight: 'auto' }}>
           Help Build Ireland's Student Success Library
         </h1>
-        <p className="hero-subheadline" style={{ fontFamily: "'DM Sans', sans-serif", color: '#6B7280', margin: '16px auto 0', maxWidth: '620px', lineHeight: 1.7 }}>
+        <p className="hero-subheadline" style={{ fontFamily: "'DM Sans', sans-serif", color: '#5B6270', margin: '16px auto 0', maxWidth: '620px', lineHeight: 1.7 }}>
           Become a Blueprint Contributor and help thousands of students access real notes, resources, reviews, opportunities and campus knowledge from day one.
         </p>
         <div className="cta-row" style={{ marginTop: '32px' }}>
@@ -270,10 +270,10 @@ export default function ContributorsLandingPage() {
               <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '36px', color: '#1E3A5F', marginTop: '8px' }}>
                 A mission, not a task list
               </h2>
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#6B7280', marginTop: '16px', lineHeight: 1.8 }}>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#5B6270', marginTop: '16px', lineHeight: 1.8 }}>
                 Blueprint Contributors are students who share real knowledge, Leaving Cert notes, course reviews, campus tips, career opportunities, before UniBlueprint officially launches.
               </p>
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#6B7280', marginTop: '12px', lineHeight: 1.8 }}>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#5B6270', marginTop: '12px', lineHeight: 1.8 }}>
                 Every contribution helps build a content library that supports students from Leaving Certificate through CAO decisions, college, apprenticeships and careers, so the next student who joins UniBlueprint has real, useful, student-made resources from the very first day.
               </p>
             </div>
@@ -335,7 +335,7 @@ export default function ContributorsLandingPage() {
                   <Icon size={20} color="#1E3A5F" aria-hidden="true" />
                 </div>
                 <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '17px', color: '#1E3A5F', marginTop: '12px' }}>{title}</p>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', marginTop: '6px', lineHeight: 1.6 }}>{description}</p>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginTop: '6px', lineHeight: 1.6 }}>{description}</p>
               </div>
             ))}
           </div>
@@ -353,7 +353,7 @@ export default function ContributorsLandingPage() {
               <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '18px', color: '#1E3A5F' }}>
                 Top 10 Blueprint Contributors across Ireland
               </p>
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280', marginTop: '8px', lineHeight: 1.7 }}>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', marginTop: '8px', lineHeight: 1.7 }}>
                 Recognised at launch for their contribution and impact in helping build UniBlueprint before release, judged on the same criteria as the cash prize.
               </p>
             </div>
@@ -369,7 +369,7 @@ export default function ContributorsLandingPage() {
             <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '36px', color: '#1E3A5F', marginTop: '8px' }}>
               Content categories
             </h2>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#6B7280', margin: '12px auto 0', maxWidth: '600px', lineHeight: 1.7 }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#5B6270', margin: '12px auto 0', maxWidth: '600px', lineHeight: 1.7 }}>
               From Leaving Cert revision for adult learners to career opportunities, every category supports a different stage of the student journey.
             </p>
           </div>
@@ -413,7 +413,7 @@ export default function ContributorsLandingPage() {
                 <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '18px', color: '#1E3A5F', marginTop: '12px', textAlign: 'center', lineHeight: 1.3 }}>
                   {step.title}
                 </p>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280', marginTop: '8px', textAlign: 'center', lineHeight: 1.5 }}>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', marginTop: '8px', textAlign: 'center', lineHeight: 1.5 }}>
                   {step.description}
                 </p>
               </div>

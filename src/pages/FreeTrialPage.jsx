@@ -103,7 +103,7 @@ function SectionLabel({ children, light }) {
     <p style={{
       fontFamily: "'DM Sans', sans-serif",
       fontSize: '11px', fontWeight: '700',
-      color: light ? 'rgba(245,240,232,0.45)' : '#9CA3AF',
+      color: light ? 'rgba(245,240,232,0.45)' : '#5B6270',
       textTransform: 'uppercase', letterSpacing: '0.1em',
     }}>
       {children}
@@ -168,12 +168,12 @@ function ServiceCalculator() {
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '20px', marginTop: '24px', flexWrap: 'wrap' }}>
           {/* Standard price */}
           <div style={{ textAlign: 'center' }}>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#9CA3AF', marginBottom: '4px' }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270', marginBottom: '4px' }}>
               Standard
             </p>
             <p style={{
               fontFamily: "'DM Serif Display', serif",
-              fontSize: '36px', color: '#9CA3AF',
+              fontSize: '36px', color: '#5B6270',
               textDecoration: 'line-through', lineHeight: 1,
             }}>
               {svc.std}
@@ -181,13 +181,13 @@ function ServiceCalculator() {
           </div>
 
           {/* Arrow */}
-          <div style={{ fontSize: '24px', color: '#16A34A', fontWeight: '700', flexShrink: 0 }}>
+          <div style={{ fontSize: '24px', color: '#15803D', fontWeight: '700', flexShrink: 0 }}>
             →
           </div>
 
           {/* Trial price */}
           <div style={{ textAlign: 'center' }}>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#16A34A', fontWeight: '700', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#15803D', fontWeight: '700', marginBottom: '4px', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
               Free Trial Price
             </p>
             <p style={{
@@ -202,7 +202,7 @@ function ServiceCalculator() {
 
         <p style={{
           fontFamily: "'DM Sans', sans-serif",
-          fontSize: '15px', color: '#16A34A',
+          fontSize: '15px', color: '#15803D',
           marginTop: '20px', fontWeight: '600',
         }}>
           That's €{saving} saved on this service alone.
@@ -252,13 +252,13 @@ function AccordionItem({ question, answer }) {
           {question}
         </span>
         <ChevronDown
-          size={18} color="#6B7280" aria-hidden="true"
+          size={18} color="#5B6270" aria-hidden="true"
           style={{ flexShrink: 0, transform: open ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 200ms ease' }}
         />
       </button>
       <div id={panelId} role="region" aria-labelledby={triggerId} hidden={!open}>
         <div style={{ padding: '0 24px 20px', borderTop: '1px solid rgba(30,58,95,0.08)' }}>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280', lineHeight: 1.7, paddingTop: '16px' }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', lineHeight: 1.7, paddingTop: '16px' }}>
             {answer}
           </p>
         </div>
@@ -393,7 +393,7 @@ export default function FreeTrialPage() {
           </h2>
           <p style={{
             fontFamily: "'DM Sans', sans-serif",
-            fontSize: '16px', color: '#6B7280',
+            fontSize: '16px', color: '#5B6270',
             marginTop: '12px', maxWidth: '420px',
             margin: '12px auto 0', lineHeight: 1.65,
           }}>
@@ -405,7 +405,7 @@ export default function FreeTrialPage() {
 
         <p style={{
           fontFamily: "'DM Sans', sans-serif",
-          fontSize: '13px', color: '#9CA3AF',
+          fontSize: '13px', color: '#5B6270',
           textAlign: 'center', marginTop: '24px',
         }}>
           Pro subscription also 50% off during the trial: €3.50/month (normally €6.99).
@@ -425,7 +425,7 @@ export default function FreeTrialPage() {
           </h2>
           <p style={{
             fontFamily: "'DM Sans', sans-serif",
-            fontSize: '15px', color: '#6B7280',
+            fontSize: '15px', color: '#5B6270',
             marginTop: '10px', lineHeight: 1.6,
           }}>
             No trial. No expiry. These features are free for every user, always.
@@ -449,7 +449,7 @@ export default function FreeTrialPage() {
               {/* Always Free badge */}
               <span style={{
                 position: 'absolute', top: '20px', right: '20px',
-                background: 'rgba(22,163,74,0.10)', color: '#16A34A',
+                background: 'rgba(22,163,74,0.10)', color: '#15803D',
                 borderRadius: '100px', padding: '3px 10px',
                 fontFamily: "'DM Sans', sans-serif",
                 fontSize: '10px', fontWeight: '700',
@@ -468,7 +468,7 @@ export default function FreeTrialPage() {
               </h3>
               <p style={{
                 fontFamily: "'DM Sans', sans-serif",
-                fontSize: '14px', color: '#6B7280',
+                fontSize: '14px', color: '#5B6270',
                 marginTop: '8px', lineHeight: 1.65,
               }}>
                 {f.body}

@@ -97,7 +97,7 @@ function SignInPrompt({ coachName }) {
         >
           Create an account
         </Link>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#9CA3AF', textAlign: 'center', margin: 0 }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270', textAlign: 'center', margin: 0 }}>
           New account? Come back to this page (or the coach's profile in the app) once you've verified your email.
         </p>
       </div>
@@ -110,7 +110,7 @@ function UpgradePrompt({ coachName }) {
     <FormCard title="Elevation Blueprint is a Pro feature">
       <div style={{ textAlign: 'center', padding: '4px 0 8px' }}>
         <Crown size={40} color="#C9A24B" style={{ margin: '0 auto 16px', display: 'block' }} />
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#6B7280', lineHeight: 1.6, marginBottom: '24px' }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', lineHeight: 1.6, marginBottom: '24px' }}>
           Pro unlocks full access to Elevation coaching, including sending booking requests to {coachName}.
         </p>
         <CheckoutButton tier="pro_monthly" label="Upgrade to Pro" />
@@ -180,7 +180,7 @@ export default function ElevationCoachBookingPage() {
           Book {coachName}
         </h1>
         {coachCategory && (
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#6B7280', marginTop: '6px' }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', marginTop: '6px' }}>
             {coachCategory}
           </p>
         )}
@@ -188,7 +188,7 @@ export default function ElevationCoachBookingPage() {
 
       <section style={{ background: '#F5F0E8', padding: '40px 24px 80px' }}>
         {authLoading || (!!user && !rolesLoaded) ? (
-          <div style={{ textAlign: 'center', padding: '40px', fontFamily: "'DM Sans', sans-serif", color: '#6B7280' }}>
+          <div style={{ textAlign: 'center', padding: '40px', fontFamily: "'DM Sans', sans-serif", color: '#5B6270' }}>
             Loading…
           </div>
         ) : !user ? (
@@ -202,7 +202,7 @@ export default function ElevationCoachBookingPage() {
               <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '24px', color: '#1E3A5F' }}>
                 Booking request sent
               </p>
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#6B7280', marginTop: '10px', lineHeight: 1.6 }}>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', marginTop: '10px', lineHeight: 1.6 }}>
                 You've requested {selectedTime} on {selectedDay?.toLocaleDateString('en-IE', { weekday: 'long', day: 'numeric', month: 'long' })} with {coachName}.
                 They'll confirm directly, and you'll see their reply in the app's Notifications either way.
               </p>
@@ -250,13 +250,13 @@ export default function ElevationCoachBookingPage() {
                           borderRadius: '10px', cursor: 'pointer',
                         }}
                       >
-                        <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '10px', fontWeight: 500, color: active ? '#F5F0E8' : '#6B7280', textTransform: 'uppercase' }}>
+                        <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '10px', fontWeight: 500, color: active ? '#F5F0E8' : '#5B6270', textTransform: 'uppercase' }}>
                           {WEEKDAY_LABELS[d.getDay()]}
                         </div>
                         <div style={{ fontFamily: "'DM Serif Display', serif", fontSize: '19px', color: active ? '#F5F0E8' : '#1E3A5F', margin: '2px 0' }}>
                           {d.getDate()}
                         </div>
-                        <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '10px', color: active ? '#F5F0E8' : '#6B7280' }}>
+                        <div style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '10px', color: active ? '#F5F0E8' : '#5B6270' }}>
                           {MONTH_LABELS[d.getMonth()]}
                         </div>
                       </button>
@@ -274,12 +274,12 @@ export default function ElevationCoachBookingPage() {
                   </span>
                 </div>
                 {!selectedDay ? (
-                  <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#9CA3AF', fontStyle: 'italic', margin: 0 }}>
+                  <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', fontStyle: 'italic', margin: 0 }}>
                     Choose a date above to pick a preferred time.
                   </p>
                 ) : (
                   <>
-                    <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#9CA3AF', fontStyle: 'italic', marginTop: 0 }}>
+                    <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', fontStyle: 'italic', marginTop: 0 }}>
                       Preferred times, {coachName} will confirm what actually works.
                     </p>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
@@ -344,7 +344,7 @@ export default function ElevationCoachBookingPage() {
               >
                 {sending ? 'Sending…' : 'Send Booking Request'}
               </button>
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: '#9CA3AF', textAlign: 'center', margin: 0 }}>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: '#5B6270', textAlign: 'center', margin: 0 }}>
                 This sends a request, it isn't confirmed until {coachName} accepts.
               </p>
             </form>

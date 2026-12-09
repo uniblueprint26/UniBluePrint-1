@@ -146,7 +146,7 @@ function SectionLabel({ children, light }) {
       fontFamily: "'DM Sans', sans-serif",
       fontSize: '11px', fontWeight: '700', letterSpacing: '0.1em',
       textTransform: 'uppercase',
-      color: light ? 'rgba(245,240,232,0.5)' : '#6B7280',
+      color: light ? 'rgba(245,240,232,0.5)' : '#5B6270',
     }}>
       {children}
     </p>
@@ -227,7 +227,7 @@ export default function AdBoardPage() {
                 <p className="wb-card-title" style={{ fontFamily: "'DM Serif Display', serif", fontSize: '17px', color: '#1E3A5F', lineHeight: 1.3 }}>
                   {s.title}
                 </p>
-                <p className="wb-card-desc" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', marginTop: '6px', lineHeight: 1.55 }}>
+                <p className="wb-card-desc" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginTop: '6px', lineHeight: 1.55 }}>
                   {s.desc}
                 </p>
               </div>
@@ -245,7 +245,7 @@ export default function AdBoardPage() {
               What's inside every issue
             </h2>
             <p style={{
-              fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#6B7280',
+              fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#5B6270',
               marginTop: '12px', maxWidth: '480px', margin: '12px auto 0', lineHeight: 1.65,
             }}>
               The magazine section of Ad Board, in the same order every week, so you always know
@@ -266,7 +266,7 @@ export default function AdBoardPage() {
                 <p className="wb-card-title" style={{ fontFamily: "'DM Serif Display', serif", fontSize: '16px', color: '#1E3A5F', lineHeight: 1.3 }}>
                   {s.title}
                 </p>
-                <p className="wb-card-desc" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12.5px', color: '#6B7280', marginTop: '6px', lineHeight: 1.55 }}>
+                <p className="wb-card-desc" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12.5px', color: '#5B6270', marginTop: '6px', lineHeight: 1.55 }}>
                   {s.desc}
                 </p>
               </div>
@@ -291,7 +291,7 @@ export default function AdBoardPage() {
             <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '30px', color: '#1E3A5F', marginTop: '8px' }}>
               The Blog
             </h2>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#6B7280', marginTop: '8px', maxWidth: '440px', lineHeight: 1.6 }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', marginTop: '8px', maxWidth: '440px', lineHeight: 1.6 }}>
               Career and student-life articles, readable in the app or on the website, same content either way.
             </p>
           </div>
@@ -322,7 +322,7 @@ export default function AdBoardPage() {
             <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '30px', color: '#1E3A5F', marginTop: '8px' }}>
               The Marketplace
             </h2>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#6B7280', marginTop: '8px', maxWidth: '440px', lineHeight: 1.6 }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', marginTop: '8px', maxWidth: '440px', lineHeight: 1.6 }}>
               Textbooks, services, gigs, and more, offered by verified UniBlueprint students, posted from inside the app.
             </p>
           </div>
@@ -348,7 +348,7 @@ export default function AdBoardPage() {
               </div>
             ))}
           </div>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#9CA3AF', marginTop: '16px' }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270', marginTop: '16px' }}>
             Illustrative examples. Real listings are posted by verified UniBlueprint users inside the app.
           </p>
 
@@ -370,7 +370,7 @@ export default function AdBoardPage() {
               <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '20px', color: '#1E3A5F' }}>
                 Want to post something?
               </p>
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280', marginTop: '6px', lineHeight: 1.55 }}>
+              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', marginTop: '6px', lineHeight: 1.55 }}>
                 Post to the Marketplace, or the wider Ad Board, from inside the app in under a minute.
               </p>
             </div>
@@ -399,7 +399,7 @@ export default function AdBoardPage() {
             Open, pick a section, dive in
           </h2>
           <p style={{
-            fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#6B7280',
+            fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#5B6270',
             marginTop: '12px', maxWidth: '440px', margin: '12px auto 0', lineHeight: 1.65,
           }}>
             Ad Board is one tab in the app: the magazine, the blog, and the marketplace, all inside it.
@@ -438,7 +438,7 @@ export default function AdBoardPage() {
                 <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '18px', color: '#1E3A5F', marginTop: '12px' }}>
                   {step.title}
                 </p>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280', marginTop: '8px', lineHeight: 1.6 }}>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', marginTop: '8px', lineHeight: 1.6 }}>
                   {step.body}
                 </p>
               </div>

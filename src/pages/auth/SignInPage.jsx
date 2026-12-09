@@ -88,7 +88,7 @@ export default function SignInPage() {
           marginBottom: '16px',
         }}>
           <CheckCircle size={16} color="#16A34A" style={{ flexShrink: 0 }} />
-          <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#16A34A' }}>
+          <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#15803D' }}>
             {successMessage}
           </span>
         </div>

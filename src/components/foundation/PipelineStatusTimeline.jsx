@@ -39,7 +39,7 @@ export default function PipelineStatusTimeline({ submissionId }) {
 
   if (loading) {
     return (
-      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '16px 0', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#9CA3AF' }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '16px 0', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270' }}>
         <Loader2 size={14} style={{ animation: 'spin 0.8s linear infinite' }} aria-hidden="true" /> Loading status…
       </div>
     )
@@ -91,12 +91,12 @@ export default function PipelineStatusTimeline({ submissionId }) {
               )}
               <p style={{
                 fontFamily: "'DM Sans', sans-serif", fontSize: '12px', fontWeight: 600, marginTop: '6px', textAlign: 'center',
-                color: step.complete ? '#16A34A' : step.current ? '#1E3A5F' : '#9CA3AF',
+                color: step.complete ? '#16A34A' : step.current ? '#1E3A5F' : '#5B6270',
               }}>
                 {step.label}
               </p>
               {step.complete && step.timestamp && (
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '10.5px', color: '#9CA3AF', marginTop: '2px', textAlign: 'center' }}>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '10.5px', color: '#5B6270', marginTop: '2px', textAlign: 'center' }}>
                   {new Date(step.timestamp).toLocaleDateString('en-IE', { day: 'numeric', month: 'short' })}
                 </p>
               )}
@@ -110,7 +110,7 @@ export default function PipelineStatusTimeline({ submissionId }) {
 
       {!delivered && (
         <div style={{ marginTop: '18px', paddingTop: '14px', borderTop: '1px solid rgba(30,58,95,0.08)' }}>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280' }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270' }}>
             {status.tier === 'premium' ? 'Expected within 24 hours of submission' : 'Expected within 48 hours of submission'}
           </p>
           {pastDeadline ? (

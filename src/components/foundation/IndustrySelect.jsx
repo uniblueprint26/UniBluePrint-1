@@ -99,7 +99,7 @@ export default function IndustrySelect({ value, onChange, id, required }) {
           width: '100%', height: '52px', padding: '0 16px', boxSizing: 'border-box',
           background: '#FFFFFF', border: '1px solid rgba(30,58,95,0.2)', borderRadius: '8px',
           fontFamily: "'DM Sans', sans-serif", fontSize: '14px',
-          color: display ? '#1E3A5F' : '#9CA3AF',
+          color: display ? '#1E3A5F' : '#5B6270',
           display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px',
           cursor: 'pointer', textAlign: 'left',
         }}
@@ -107,7 +107,7 @@ export default function IndustrySelect({ value, onChange, id, required }) {
         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {display || 'Search your industry…'}
         </span>
-        <ChevronDown size={16} color="#6B7280" aria-hidden="true" style={{ flexShrink: 0 }} />
+        <ChevronDown size={16} color="#5B6270" aria-hidden="true" style={{ flexShrink: 0 }} />
       </button>
 
       {open && (
@@ -142,7 +142,7 @@ export default function IndustrySelect({ value, onChange, id, required }) {
             style={{ listStyle: 'none', margin: 0, padding: 0, maxHeight: `${8 * 42}px`, overflowY: 'auto' }}
           >
             {filtered.length === 0 && (
-              <li style={{ padding: '12px 16px', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#9CA3AF' }}>
+              <li style={{ padding: '12px 16px', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270' }}>
                 No match, choose “Other, not listed” below.
               </li>
             )}
@@ -163,7 +163,7 @@ export default function IndustrySelect({ value, onChange, id, required }) {
                       fontFamily: "'DM Sans', sans-serif", fontSize: '14px',
                       borderTop: isOther ? '1px solid rgba(30,58,95,0.12)' : 'none',
                       background: selected ? '#1E3A5F' : active ? '#F5F0E8' : '#FFFFFF',
-                      color: selected ? '#F5F0E8' : isOther ? '#6B7280' : '#1E3A5F',
+                      color: selected ? '#F5F0E8' : isOther ? '#5B6270' : '#1E3A5F',
                     }}
                   >
                     {isOther ? 'Other, not listed' : option}
@@ -191,7 +191,7 @@ export default function IndustrySelect({ value, onChange, id, required }) {
               fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#1E3A5F',
             }}
           />
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#9CA3AF', marginTop: '5px' }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270', marginTop: '5px' }}>
             We’ll match this to the closest field we have research for. If there’s no close match, your documents still get the full general treatment.
           </p>
         </div>

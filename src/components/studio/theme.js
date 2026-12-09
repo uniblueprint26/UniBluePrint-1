@@ -77,7 +77,7 @@ export function getStudioThemeMode() {
 // yellow red we need some greens" (founder) -- green is real in both modes,
 // not a fallback to grey/amber.
 const STATUS_HEX = {
-  light: { green: '#16A34A', yellow: '#F59E0B', red: '#DC2626', grey: '#9CA3AF' },
+  light: { green: '#16A34A', yellow: '#F59E0B', red: '#DC2626', grey: '#5B6270' },
   dark: { green: '#4ADE80', yellow: '#FBBF24', red: '#FCA5A5', grey: '#8FA0B5' },
 }
 
@@ -107,8 +107,8 @@ export function getStatusColor(key) {
 export function getChartNeutral(key) {
   const dark = _studioThemeMode === 'dark'
   const table = {
-    text: dark ? '#B6C3D3' : '#6B7280',                              // --studio-grey
-    muted: dark ? '#8FA0B5' : '#9CA3AF',                              // --studio-muted
+    text: dark ? '#B6C3D3' : '#5B6270',                              // --studio-grey
+    muted: dark ? '#8FA0B5' : '#5B6270',                              // --studio-muted
     grid: dark ? 'rgba(245,240,232,0.14)' : 'rgba(30,58,95,0.08)',    // --studio-border
     surface: dark ? '#2B4A74' : '#FFFFFF',                            // --studio-white
     heading: dark ? '#F5F0E8' : '#1E3A5F',                            // --studio-navy

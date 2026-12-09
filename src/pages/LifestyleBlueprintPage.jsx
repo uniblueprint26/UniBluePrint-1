@@ -17,7 +17,7 @@ function SectionLabel({ children, light }) {
   return (
     <p style={{
       fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: '700',
-      color: light ? 'rgba(245,240,232,0.45)' : '#9CA3AF',
+      color: light ? 'rgba(245,240,232,0.45)' : '#5B6270',
       textTransform: 'uppercase', letterSpacing: '0.1em', margin: 0,
     }}>
       {children}
@@ -126,7 +126,7 @@ function PartnerSlideshow() {
         <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '17px', color: '#1E3A5F', margin: 0 }}>
           {slide.name}
         </p>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12.5px', color: '#9CA3AF', margin: '2px 0 0' }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12.5px', color: '#5B6270', margin: '2px 0 0' }}>
           {slide.category}
         </p>
       </div>
@@ -297,12 +297,12 @@ export default function LifestyleBlueprintPage() {
                 {free && (
                   <span style={{
                     display: 'inline-block', marginTop: '5px',
-                    background: 'rgba(22,163,74,0.1)', color: '#16A34A',
+                    background: 'rgba(22,163,74,0.1)', color: '#15803D',
                     borderRadius: '4px', padding: '2px 8px',
                     fontFamily: "'DM Sans', sans-serif", fontSize: '10px', fontWeight: 700,
                   }}>Always Free</span>
                 )}
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', marginTop: '8px', lineHeight: 1.6 }}>{desc}</p>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginTop: '8px', lineHeight: 1.6 }}>{desc}</p>
               </div>
             ))}
           </div>
@@ -319,7 +319,7 @@ export default function LifestyleBlueprintPage() {
         </div>
         <PartnerSlideshow />
         <p style={{
-          fontFamily: "'DM Sans', sans-serif", fontSize: '12.5px', color: '#9CA3AF',
+          fontFamily: "'DM Sans', sans-serif", fontSize: '12.5px', color: '#5B6270',
           textAlign: 'center', marginTop: '18px',
         }}>
           The exact discount unlocks in the app.
@@ -351,7 +351,7 @@ export default function LifestyleBlueprintPage() {
                     border: '1.5px solid',
                     borderColor: active ? (isMHcat ? '#16A34A' : ACCENT) : 'rgba(30,58,95,0.12)',
                     background: active ? (isMHcat ? '#16A34A' : ACCENT) : 'transparent',
-                    color: active ? '#fff' : '#6B7280',
+                    color: active ? '#fff' : '#5B6270',
                     transition: 'all 160ms ease',
                   }}
                 >
@@ -378,7 +378,7 @@ export default function LifestyleBlueprintPage() {
                 }} />
                 <div style={{ flex: 1 }}>
                   <p style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: '16px', color: '#1E3A5F', margin: 0 }}>{d.brand}</p>
-                  <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: isMH ? '#16A34A' : '#6B7280', margin: '3px 0 0', fontWeight: isMH ? 600 : 400 }}>{d.deal}</p>
+                  <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: isMH ? '#16A34A' : '#5B6270', margin: '3px 0 0', fontWeight: isMH ? 600 : 400 }}>{d.deal}</p>
                 </div>
                 {d.locked ? (
                   <button style={{
@@ -392,7 +392,7 @@ export default function LifestyleBlueprintPage() {
                   <span style={{
                     fontFamily: "'DM Sans', sans-serif", fontSize: '12px', fontWeight: 700,
                     padding: '6px 12px', borderRadius: '20px',
-                    background: 'rgba(22,163,74,0.1)', color: '#16A34A',
+                    background: 'rgba(22,163,74,0.1)', color: '#15803D',
                     border: '1px solid rgba(22,163,74,0.2)', whiteSpace: 'nowrap',
                   }}>
                     Free access
@@ -403,7 +403,7 @@ export default function LifestyleBlueprintPage() {
           </div>
 
           {isMH && (
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', textAlign: 'center', marginTop: '20px', lineHeight: 1.6 }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', textAlign: 'center', marginTop: '20px', lineHeight: 1.6 }}>
               Mental health resources are free to every UniBlueprint user. No subscription required.
             </p>
           )}
@@ -499,7 +499,7 @@ export default function LifestyleBlueprintPage() {
             <h2 style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: 'clamp(28px, 3.8vw, 42px)', color: '#1E3A5F', marginTop: '10px', lineHeight: 1.1 }}>
               Someone to talk to, any time you need.
             </h2>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#6B7280', lineHeight: 1.65, margin: '14px 0 20px' }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#5B6270', lineHeight: 1.65, margin: '14px 0 20px' }}>
               Irish helplines and support groups in one place, with the number one tap away. No sign up, no cost, no judgement.
             </p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
@@ -519,10 +519,10 @@ export default function LifestyleBlueprintPage() {
               <div aria-hidden="true" style={{ width: 36, height: 36, borderRadius: '50%', background: '#D9596B', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 17 }}>✆</div>
               <div style={{ flex: '1 1 200px', minWidth: 0 }}>
                 <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 16, fontWeight: 700, color: '#1E3A5F', margin: 0 }}>Need to talk? Samaritans 116 123</p>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: '#6B7280', margin: '2px 0 0' }}>Free, 24 hours a day.</p>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 13, color: '#5B6270', margin: '2px 0 0' }}>Free, 24 hours a day.</p>
               </div>
             </div>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: '#9CA3AF', margin: '12px 0 0' }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: 12, color: '#5B6270', margin: '12px 0 0' }}>
               Not medical advice. In an emergency call 999 or 112.
             </p>
           </div>
@@ -550,7 +550,7 @@ export default function LifestyleBlueprintPage() {
                   <span style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: '22px', color: '#F5F0E8', lineHeight: 1 }}>{s.n}</span>
                 </div>
                 <p style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: '17px', color: '#1E3A5F', marginTop: '16px' }}>{s.title}</p>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', marginTop: '8px', lineHeight: 1.6 }}>{s.desc}</p>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginTop: '8px', lineHeight: 1.6 }}>{s.desc}</p>
               </div>
             ))}
           </div>

@@ -595,7 +595,7 @@ function QueueRow({ submission: s, action, onClick, clickable, operationsView })
     >
       <div style={{ flex: 1, minWidth: 0 }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
-          <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+          <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: 700, color: '#5B6270', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
             {s.services?.name || 'Foundation Blueprint'}
           </span>
           {s.tier === 'premium' && (
@@ -616,10 +616,10 @@ function QueueRow({ submission: s, action, onClick, clickable, operationsView })
         </div>
         <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#374151', marginTop: '4px' }}>{s.notes || 'No label given'}</p>
         {operationsView && s.handler_name && (
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11.5px', color: '#9CA3AF', marginTop: '2px' }}>Was with: {s.handler_name}</p>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11.5px', color: '#5B6270', marginTop: '2px' }}>Was with: {s.handler_name}</p>
         )}
         {s.turnaround_deadline && (
-          <p style={{ display: 'flex', alignItems: 'center', gap: '4px', fontFamily: "'DM Sans', sans-serif", fontSize: '11.5px', color: overdue ? '#DC2626' : '#9CA3AF', marginTop: '4px' }}>
+          <p style={{ display: 'flex', alignItems: 'center', gap: '4px', fontFamily: "'DM Sans', sans-serif", fontSize: '11.5px', color: overdue ? '#DC2626' : '#5B6270', marginTop: '4px' }}>
             <Clock size={11} aria-hidden="true" />
             {overdue ? 'Overdue: due ' : 'Due '}{new Date(s.turnaround_deadline).toLocaleString('en-IE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
           </p>
@@ -627,7 +627,7 @@ function QueueRow({ submission: s, action, onClick, clickable, operationsView })
         {/* Time sitting unclaimed — separate from the delivery deadline above.
             This is the number that says whether the queue is being picked up. */}
         {timeInQueue && (
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#9CA3AF', marginTop: '3px' }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270', marginTop: '3px' }}>
             In queue {timeInQueue}
           </p>
         )}
@@ -802,13 +802,13 @@ function SubmissionDetail({ submission, mode, onBack, onResolved }) {
       {error && <div style={{ marginBottom: '18px' }}><ErrorBanner message={error} /></div>}
 
       {loading ? (
-        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '10px', fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270' }}>
           <Loader2 size={18} style={{ animation: 'spin 0.8s linear infinite' }} aria-hidden="true" /> Loading…
         </div>
       ) : detail ? (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '18px' }}>
           <div>
-            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{detail.label}</span>
+            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', fontWeight: 700, color: '#5B6270', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{detail.label}</span>
             <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '28px', color: '#1E3A5F', marginTop: '4px' }}>{detail.title}</h1>
             {mode === 'operations' && submission.escalation_reason && (
               <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#DC2626', marginTop: '6px' }}>
@@ -833,7 +833,7 @@ function SubmissionDetail({ submission, mode, onBack, onResolved }) {
               <JobSearchHandlerGuide guide={jobSearchGuide} />
             ) : (
               <div style={{ border: '2px dashed #9C6B26', borderRadius: '12px', padding: '20px', background: '#FFFFFF', borderLeft: '3px solid #1E3A5F' }}>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13.5px', color: '#6B7280', lineHeight: 1.6 }}>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13.5px', color: '#5B6270', lineHeight: 1.6 }}>
                   No Handler guide found for this session, the strategy has already been delivered to the student; use the diagnostic questions in the intake form above to run the advisory conversation.
                 </p>
               </div>
@@ -851,7 +851,7 @@ function SubmissionDetail({ submission, mode, onBack, onResolved }) {
                   ))}
                 </ul>
               ) : (
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13.5px', color: '#6B7280', lineHeight: 1.6 }}>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13.5px', color: '#5B6270', lineHeight: 1.6 }}>
                   No specific guidance for this submission type. Apply the standard quality checklist.
                 </p>
               )}
@@ -896,7 +896,7 @@ function SubmissionDetail({ submission, mode, onBack, onResolved }) {
                   </p>
                 )}
                 {!scorecardComplete && (
-                  <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12.5px', color: '#9CA3AF', marginTop: '10px' }}>
+                  <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12.5px', color: '#5B6270', marginTop: '10px' }}>
                     Score all five dimensions above to unlock your review note and decision.
                   </p>
                 )}
@@ -951,9 +951,9 @@ function SubmissionDetail({ submission, mode, onBack, onResolved }) {
 function NoteField({ note, setNote, noteValid, label, disabled }) {
   return (
     <>
-      <label htmlFor="handler_note" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', fontWeight: 500, color: disabled ? '#9CA3AF' : '#1E3A5F', display: 'block', marginBottom: '6px' }}>
+      <label htmlFor="handler_note" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', fontWeight: 500, color: disabled ? '#5B6270' : '#1E3A5F', display: 'block', marginBottom: '6px' }}>
         {label || 'Handler note'} <span style={{ color: '#DC2626' }}>*</span>
-        <span style={{ fontWeight: 400, color: '#9CA3AF' }}>: at least two sentences, required for any decision</span>
+        <span style={{ fontWeight: 400, color: '#5B6270' }}>: at least two sentences, required for any decision</span>
       </label>
       <textarea
         id="handler_note" value={note} onChange={(e) => setNote(e.target.value)} rows={4} maxLength={2000}
@@ -961,7 +961,7 @@ function NoteField({ note, setNote, noteValid, label, disabled }) {
         placeholder={disabled ? 'Complete the quality scorecard above before writing your review note' : undefined}
         style={{
           width: '100%', border: '1.5px solid rgba(30,58,95,0.2)', borderRadius: '8px', padding: '12px 14px',
-          fontFamily: "'DM Sans', sans-serif", fontSize: '14.5px', color: disabled ? '#9CA3AF' : '#1E3A5F',
+          fontFamily: "'DM Sans', sans-serif", fontSize: '14.5px', color: disabled ? '#5B6270' : '#1E3A5F',
           background: disabled ? '#F9FAFB' : '#FFFFFF',
           cursor: disabled ? 'not-allowed' : 'text',
           boxSizing: 'border-box', resize: 'vertical',
@@ -988,7 +988,7 @@ function LowScoreModal({ total, busy, onConfirm, onCancel }) {
         <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#374151', marginTop: '10px', lineHeight: 1.6 }}>
           This output has a low composite score of {total}. Confirm you are satisfied it meets the quality standard before approving.
         </p>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12.5px', color: '#9CA3AF', marginTop: '8px' }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12.5px', color: '#5B6270', marginTop: '8px' }}>
           Your confirmation is recorded against this review.
         </p>
         <div style={{ display: 'flex', gap: '10px', marginTop: 'var(--studio-gap)', justifyContent: 'flex-end' }}>
@@ -1020,7 +1020,7 @@ function ActionButton({ label, icon: Icon, tone, busy, onClick, disabled }) {
         height: '44px', padding: '0 18px', borderRadius: '8px',
         border: primary ? 'none' : '1.5px solid rgba(30,58,95,0.15)',
         background: off ? (primary ? 'rgba(30,58,95,0.4)' : '#F9FAFB') : primary ? '#1E3A5F' : '#FFFFFF',
-        color: primary ? '#F5F0E8' : off ? '#9CA3AF' : '#1E3A5F',
+        color: primary ? '#F5F0E8' : off ? '#5B6270' : '#1E3A5F',
         fontFamily: "'DM Sans', sans-serif", fontSize: '13.5px', fontWeight: 600,
         cursor: off ? 'not-allowed' : 'pointer', display: 'flex', alignItems: 'center', gap: '7px',
       }}
@@ -1046,13 +1046,13 @@ const primaryButtonSmall = (busy) => ({
  */
 function DataView({ value, skipKeys = [] }) {
   if (value === null || value === undefined) {
-    return <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#9CA3AF' }}>Nothing here.</p>
+    return <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270' }}>Nothing here.</p>
   }
   if (typeof value === 'string' || typeof value === 'number' || typeof value === 'boolean') {
     return <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#374151', lineHeight: 1.6, whiteSpace: 'pre-wrap' }}>{String(value)}</p>
   }
   if (Array.isArray(value)) {
-    if (value.length === 0) return <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#9CA3AF' }}>None</p>
+    if (value.length === 0) return <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270' }}>None</p>
     return (
       <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
         {value.map((item, i) =>
@@ -1070,12 +1070,12 @@ function DataView({ value, skipKeys = [] }) {
     )
   }
   const entries = Object.entries(value).filter(([k, v]) => !skipKeys.includes(k) && v !== null && v !== '' && !(Array.isArray(v) && v.length === 0))
-  if (entries.length === 0) return <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#9CA3AF' }}>Nothing here.</p>
+  if (entries.length === 0) return <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270' }}>Nothing here.</p>
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
       {entries.map(([key, v]) => (
         <div key={key}>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11.5px', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '4px' }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11.5px', fontWeight: 700, color: '#5B6270', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '4px' }}>
             {key.replace(/_/g, ' ')}
           </p>
           <DataView value={v} skipKeys={skipKeys} />

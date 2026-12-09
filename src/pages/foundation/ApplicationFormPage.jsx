@@ -27,11 +27,11 @@ export default function ApplicationFormPage() {
     <>
       <Helmet><title>Application Form Assistance | UniBlueprint</title></Helmet>
       <div style={{ maxWidth: '760px', margin: '0 auto', padding: '48px 24px 96px' }}>
-        <Link to="/foundation-blueprint" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', textDecoration: 'none', marginBottom: '20px' }}>
+        <Link to="/foundation-blueprint" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', textDecoration: 'none', marginBottom: '20px' }}>
           <ArrowLeft size={14} aria-hidden="true" /> Foundation Blueprint
         </Link>
         <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '36px', color: '#1E3A5F' }}>Application Form Assistance</h1>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#6B7280', marginTop: '8px', marginBottom: '24px', lineHeight: 1.7 }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', marginTop: '8px', marginBottom: '24px', lineHeight: 1.7 }}>
           Build your evidence bank once, real STAR stories from your own experience, then answer any application form by reusing them under the right competency lens.
         </p>
 
@@ -121,7 +121,7 @@ function EvidenceBankTab({ userId }) {
 
       <FormCard>
         <h2 style={sectionHeading}>Add a story</h2>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', marginTop: '6px', lineHeight: 1.6 }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginTop: '6px', lineHeight: 1.6 }}>
           No formal work experience needed, stories from college projects, societies, sport, volunteering, and part-time jobs all count. Graduate employers expect exactly these.
         </p>
         <form onSubmit={handleAdd} style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginTop: '12px' }}>
@@ -163,7 +163,7 @@ function EvidenceBankTab({ userId }) {
         {loading ? (
           <Loader2 size={20} style={{ animation: 'spin 0.8s linear infinite', color: '#1E3A5F' }} />
         ) : stories.length === 0 ? (
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#9CA3AF' }}>No stories yet, add your first one above.</p>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270' }}>No stories yet, add your first one above.</p>
         ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
             {stories.map((s) => (
@@ -391,7 +391,7 @@ function AnswerFormTab({ userId, onSwitchToBank }) {
             ) : (
               <>
                 <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#374151', marginTop: '10px', lineHeight: 1.65, whiteSpace: 'pre-wrap' }}>{a.answer}</p>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11.5px', color: '#9CA3AF', marginTop: '8px' }}>Drawn from: {a.source_story_titles.join(', ')}</p>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11.5px', color: '#5B6270', marginTop: '8px' }}>Drawn from: {a.source_story_titles.join(', ')}</p>
               </>
             )}
           </FormCard>
@@ -418,7 +418,7 @@ function AnswerFormTab({ userId, onSwitchToBank }) {
       ) : storyCount === 0 ? (
         <FormCard>
           <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '22px', color: '#1E3A5F' }}>Add a story first</h2>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280', marginTop: '8px', lineHeight: 1.6 }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', marginTop: '8px', lineHeight: 1.6 }}>
             Application Form Assistance drafts answers from your real evidence bank, it never invents a story. Add at least one on the Evidence Bank tab, then come back here.
           </p>
           <button

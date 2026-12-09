@@ -76,7 +76,7 @@ const colHeaderStyle = {
   fontFamily: "'DM Sans', sans-serif",
   fontSize: '12px',
   fontWeight: '600',
-  color: 'rgba(245, 240, 232, 0.4)',
+  color: 'rgba(245, 240, 232, 0.68)',
   textTransform: 'uppercase',
   letterSpacing: '0.08em',
   marginBottom: '16px',
@@ -208,7 +208,7 @@ export default function Footer() {
           <span style={{
             fontFamily: "'DM Sans', sans-serif",
             fontSize: '12px',
-            color: 'rgba(245,240,232,0.4)',
+            color: 'rgba(245,240,232,0.68)',
             textTransform: 'uppercase',
             letterSpacing: '0.08em',
           }}>
@@ -252,17 +252,17 @@ export default function Footer() {
         }}>
           <div className="footer-bottom">
             {/* Left, copyright */}
-            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: 'rgba(245,240,232,0.4)' }}>
+            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: 'rgba(245,240,232,0.68)' }}>
               &copy; 2026 UniBlueprint Limited. All rights reserved.
             </span>
 
             {/* Centre, registered territory */}
-            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: 'rgba(245,240,232,0.4)' }}>
+            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: 'rgba(245,240,232,0.68)' }}>
               UniBlueprint Limited, company no. 826545, registered in Ireland.
             </span>
 
             <div className="footer-legal-right">
-              <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: 'rgba(245,240,232,0.4)' }}>
+              <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: 'rgba(245,240,232,0.68)' }}>
                 {SUPPORT_EMAIL}
               </span>
             </div>

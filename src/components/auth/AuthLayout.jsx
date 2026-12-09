@@ -33,7 +33,7 @@ export default function AuthLayout({ title, subtitle, children, footer, note }) 
           <p style={{
             fontFamily: "'DM Sans', sans-serif",
             fontSize: '15px',
-            color: '#6B7280',
+            color: '#5B6270',
             textAlign: 'center',
             marginTop: '8px',
           }}>
@@ -61,7 +61,7 @@ export default function AuthLayout({ title, subtitle, children, footer, note }) 
           <p style={{
             fontFamily: "'DM Sans', sans-serif",
             fontSize: '12.5px',
-            color: '#9CA3AF',
+            color: '#5B6270',
             textAlign: 'center',
             marginTop: '16px',
             lineHeight: 1.6,

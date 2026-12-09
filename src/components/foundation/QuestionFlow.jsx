@@ -83,7 +83,7 @@ export default function QuestionFlow({
   return (
     <div>
       {strapline && clamped === 0 && (
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13.5px', color: '#6B7280', marginBottom: '18px', lineHeight: 1.6 }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13.5px', color: '#5B6270', marginBottom: '18px', lineHeight: 1.6 }}>
           {strapline}
         </p>
       )}
@@ -97,7 +97,7 @@ export default function QuestionFlow({
           </h2>
         )}
         {current.optional && current.whyItHelps && (
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', marginBottom: '20px', lineHeight: 1.5 }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginBottom: '20px', lineHeight: 1.5 }}>
             Optional, {current.whyItHelps}
           </p>
         )}
@@ -149,7 +149,7 @@ function ProgressBar({ current, total }) {
       <div style={{ height: '4px', borderRadius: '2px', background: 'rgba(30,58,95,0.1)', overflow: 'hidden' }}>
         <div style={{ height: '100%', width: `${pct}%`, background: '#1E3A5F', transition: 'width 200ms ease' }} />
       </div>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11.5px', color: '#9CA3AF', marginTop: '6px' }}>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11.5px', color: '#5B6270', marginTop: '6px' }}>
         {current + 1} of {total}
       </p>
     </div>
@@ -157,4 +157,4 @@ function ProgressBar({ current, total }) {
 }
 
 /** Shared field-cluster heading, matching the rest of the app's step headings. */
-export const questionSubheading = { fontFamily: "'DM Sans', sans-serif", fontSize: '13.5px', color: '#6B7280', marginBottom: '18px', lineHeight: 1.6 }
+export const questionSubheading = { fontFamily: "'DM Sans', sans-serif", fontSize: '13.5px', color: '#5B6270', marginBottom: '18px', lineHeight: 1.6 }

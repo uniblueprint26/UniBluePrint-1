@@ -237,7 +237,7 @@ function AccordionItem({ question, answer }) {
           {question}
         </span>
         <ChevronDown
-          size={18} color="#6B7280" aria-hidden="true"
+          size={18} color="#5B6270" aria-hidden="true"
           style={{ flexShrink: 0, transform: open ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 200ms ease' }}
         />
       </button>
@@ -245,7 +245,7 @@ function AccordionItem({ question, answer }) {
         <div style={{ padding: '0 24px 20px', borderTop: '1px solid rgba(30,58,95,0.08)' }}>
           <p style={{
             fontFamily: "'DM Sans', sans-serif",
-            fontSize: '14px', color: '#6B7280',
+            fontSize: '14px', color: '#5B6270',
             lineHeight: 1.7, paddingTop: '16px',
           }}>
             {answer}
@@ -322,7 +322,7 @@ export default function FAQsPage() {
           Frequently Asked Questions
         </h1>
         <p style={{
-          fontFamily: "'DM Sans', sans-serif", fontSize: '18px', color: '#6B7280',
+          fontFamily: "'DM Sans', sans-serif", fontSize: '18px', color: '#5B6270',
           margin: '12px auto 0', maxWidth: '520px', lineHeight: 1.6,
         }}>
           Everything you need to know about UniBlueprint.
@@ -334,7 +334,7 @@ export default function FAQsPage() {
           position: 'relative',
         }}>
           <Search
-            size={18} color="#9CA3AF"
+            size={18} color="#5B6270"
             style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
           />
           <input
@@ -374,7 +374,7 @@ export default function FAQsPage() {
               </p>
               <p style={{
                 fontFamily: "'DM Sans', sans-serif",
-                fontSize: '14px', color: '#6B7280',
+                fontSize: '14px', color: '#5B6270',
                 marginTop: '8px',
               }}>
                 Try a different search, or{' '}

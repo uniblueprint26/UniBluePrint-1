@@ -44,11 +44,11 @@ export default function CvReviewPage() {
     <>
       <Helmet><title>CV Review | UniBlueprint</title></Helmet>
       <div style={{ maxWidth: '760px', margin: '0 auto', padding: '48px 24px 96px' }}>
-        <Link to="/foundation-blueprint" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', textDecoration: 'none', marginBottom: '20px' }}>
+        <Link to="/foundation-blueprint" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', textDecoration: 'none', marginBottom: '20px' }}>
           <ArrowLeft size={14} aria-hidden="true" /> Foundation Blueprint
         </Link>
         <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '36px', color: '#1E3A5F' }}>CV Review</h1>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#6B7280', marginTop: '8px', marginBottom: '32px', lineHeight: 1.7 }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', marginTop: '8px', marginBottom: '32px', lineHeight: 1.7 }}>
           Already have a CV? Paste it below for an ATS score and specific, actionable feedback. Add a target role or job description for a much sharper keyword analysis.
         </p>
 
@@ -100,7 +100,7 @@ function ReviewResult({ review, onReset }) {
           <ScoreGauge label="Formatting (25%)" score={r.ats_report.formatting_score} />
         </div>
         {r.ats_report.note && (
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12.5px', color: '#9CA3AF', marginTop: '12px' }}>{r.ats_report.note}</p>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12.5px', color: '#5B6270', marginTop: '12px' }}>{r.ats_report.note}</p>
         )}
         {r.ats_report.missing_keywords?.length > 0 && (
           <div style={{ marginTop: '16px' }}>

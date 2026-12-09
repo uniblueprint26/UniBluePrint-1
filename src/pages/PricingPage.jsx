@@ -112,7 +112,7 @@ function SectionLabel({ children, light }) {
     <p style={{
       fontFamily: "'DM Sans', sans-serif",
       fontSize: '11px', fontWeight: '700',
-      color: light ? 'rgba(245,240,232,0.45)' : '#9CA3AF',
+      color: light ? 'rgba(245,240,232,0.45)' : '#5B6270',
       textTransform: 'uppercase', letterSpacing: '0.1em',
     }}>
       {children}
@@ -146,13 +146,13 @@ function AccordionItem({ question, answer }) {
           {question}
         </span>
         <ChevronDown
-          size={18} color="#6B7280" aria-hidden="true"
+          size={18} color="#5B6270" aria-hidden="true"
           style={{ flexShrink: 0, transform: open ? 'rotate(180deg)' : 'rotate(0deg)', transition: 'transform 200ms ease' }}
         />
       </button>
       <div id={panelId} role="region" aria-labelledby={triggerId} hidden={!open}>
         <div style={{ padding: '0 24px 20px', borderTop: '1px solid rgba(30,58,95,0.08)' }}>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280', lineHeight: 1.7, paddingTop: '16px' }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', lineHeight: 1.7, paddingTop: '16px' }}>
             {answer}
           </p>
         </div>
@@ -279,7 +279,7 @@ export default function PricingPage() {
                   fontFamily: "'DM Sans', sans-serif",
                   fontSize: '13px', fontWeight: '600',
                   background: mode === val ? '#1E3A5F' : 'transparent',
-                  color: mode === val ? '#F5F0E8' : '#6B7280',
+                  color: mode === val ? '#F5F0E8' : '#5B6270',
                   transition: 'all 150ms ease',
                   display: 'flex', alignItems: 'center', gap: '6px',
                 }}
@@ -287,7 +287,7 @@ export default function PricingPage() {
                 {label}
                 {val === 'trial' && mode === 'standard' && (
                   <span style={{
-                    background: 'rgba(22,163,74,0.15)', color: '#16A34A',
+                    background: 'rgba(22,163,74,0.15)', color: '#15803D',
                     borderRadius: '4px', padding: '1px 6px',
                     fontSize: '10px', fontWeight: '700',
                   }}>
@@ -316,11 +316,11 @@ export default function PricingPage() {
               <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '44px', fontWeight: '700', color: '#1E3A5F', lineHeight: 1 }}>
                 €0
               </span>
-              <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280' }}>
+              <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270' }}>
                 forever
               </span>
             </div>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#9CA3AF', marginTop: '4px' }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270', marginTop: '4px' }}>
               No credit card required
             </p>
 
@@ -374,20 +374,20 @@ export default function PricingPage() {
             <div style={{ marginTop: '16px' }}>
               {isTrial ? (
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px', flexWrap: 'wrap' }}>
-                  <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#9CA3AF', textDecoration: 'line-through' }}>€6.99</span>
+                  <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#5B6270', textDecoration: 'line-through' }}>€6.99</span>
                   <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '44px', fontWeight: '700', color: '#1E3A5F', lineHeight: 1 }}>€3.50</span>
-                  <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280' }}>/month</span>
+                  <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270' }}>/month</span>
                 </div>
               ) : (
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px' }}>
                   <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '44px', fontWeight: '700', color: '#1E3A5F', lineHeight: 1 }}>€6.99</span>
-                  <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280' }}>/month</span>
+                  <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270' }}>/month</span>
                 </div>
               )}
               {isTrial && (
                 <span style={{
                   display: 'inline-block', marginTop: '6px',
-                  background: 'rgba(22,163,74,0.10)', color: '#16A34A',
+                  background: 'rgba(22,163,74,0.10)', color: '#15803D',
                   borderRadius: '4px', padding: '2px 8px',
                   fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: '700',
                 }}>
@@ -478,7 +478,7 @@ export default function PricingPage() {
 
         </div>
 
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: '#9CA3AF', textAlign: 'center', marginTop: '20px' }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: '#5B6270', textAlign: 'center', marginTop: '20px' }}>
           UniBlueprint Limited is not currently VAT-registered, so VAT is not charged on the prices shown.
         </p>
       </section>
@@ -494,7 +494,7 @@ export default function PricingPage() {
           }}>
             Every service. Every price.
           </h2>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#6B7280', marginTop: '10px', lineHeight: 1.6 }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', marginTop: '10px', lineHeight: 1.6 }}>
             {isTrial
               ? 'Free trial prices are active. Standard prices resume once the trial ends.'
               : 'Standard pricing. Switch to Free Trial above to see 50% off prices.'}
@@ -523,7 +523,7 @@ export default function PricingPage() {
                   fontFamily: "'DM Sans', sans-serif",
                   fontSize: '13px', fontWeight: '600',
                   background: tab === val ? '#1E3A5F' : 'transparent',
-                  color: tab === val ? '#F5F0E8' : '#6B7280',
+                  color: tab === val ? '#F5F0E8' : '#5B6270',
                   transition: 'all 150ms ease',
                 }}
               >
@@ -552,19 +552,19 @@ export default function PricingPage() {
                 borderBottom: '1px solid rgba(30,58,95,0.08)',
                 background: 'rgba(30,58,95,0.04)',
               }}>
-                <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: '700', color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: '700', color: '#5B6270', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                   Service
                 </span>
                 <span style={{
                   fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: '700',
-                  color: isTrial ? '#9CA3AF' : '#1E3A5F',
+                  color: isTrial ? '#5B6270' : '#1E3A5F',
                   textTransform: 'uppercase', letterSpacing: '0.08em', textAlign: 'center',
                 }}>
                   Standard
                 </span>
                 <span style={{
                   fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: '700',
-                  color: isTrial ? '#16A34A' : '#9CA3AF',
+                  color: isTrial ? '#16A34A' : '#5B6270',
                   textTransform: 'uppercase', letterSpacing: '0.08em', textAlign: 'center',
                 }}>
                   Trial
@@ -588,7 +588,7 @@ export default function PricingPage() {
                   </span>
                   <span style={{
                     fontFamily: "'DM Sans', sans-serif", fontSize: '14px', textAlign: 'center',
-                    color: isTrial ? '#9CA3AF' : '#1E3A5F',
+                    color: isTrial ? '#5B6270' : '#1E3A5F',
                     fontWeight: isTrial ? '400' : '600',
                     textDecoration: isTrial ? 'line-through' : 'none',
                   }}>
@@ -596,7 +596,7 @@ export default function PricingPage() {
                   </span>
                   <span style={{
                     fontFamily: "'DM Sans', sans-serif", fontSize: '14px', textAlign: 'center',
-                    color: isTrial ? '#16A34A' : '#6B7280',
+                    color: isTrial ? '#16A34A' : '#5B6270',
                     fontWeight: isTrial ? '700' : '400',
                   }}>
                     {row.trial}
@@ -619,8 +619,8 @@ export default function PricingPage() {
 
               {/* Premium note */}
               <div style={{ padding: '12px 24px', background: 'rgba(30,58,95,0.03)', borderTop: '1px solid rgba(30,58,95,0.06)' }}>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#9CA3AF', lineHeight: 1.55 }}>
-                  <strong style={{ color: '#6B7280' }}>Priority delivery (same-day)</strong> is available in the app at Standard +50%.
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270', lineHeight: 1.55 }}>
+                  <strong style={{ color: '#5B6270' }}>Priority delivery (same-day)</strong> is available in the app at Standard +50%.
                   {isTrial ? ' Free trial pricing applies to Premium too.' : ''}
                 </p>
               </div>
@@ -629,7 +629,7 @@ export default function PricingPage() {
           </div>
         </div>
 
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: '#9CA3AF', textAlign: 'center', marginTop: '16px' }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: '#5B6270', textAlign: 'center', marginTop: '16px' }}>
           Free trial prices apply for a limited time. Standard pricing resumes once the trial ends.
         </p>
       </section>

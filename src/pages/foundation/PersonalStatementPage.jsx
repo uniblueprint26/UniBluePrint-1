@@ -209,11 +209,11 @@ export default function PersonalStatementPage() {
     <>
       <Helmet><title>Personal Statement Builder | UniBlueprint</title></Helmet>
       <div style={{ maxWidth: '640px', margin: '0 auto', padding: '48px 24px 96px' }}>
-        <Link to="/foundation-blueprint" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', textDecoration: 'none', marginBottom: '20px' }}>
+        <Link to="/foundation-blueprint" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', textDecoration: 'none', marginBottom: '20px' }}>
           <ArrowLeft size={14} aria-hidden="true" /> Foundation Blueprint
         </Link>
         <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '36px', color: '#1E3A5F' }}>Personal Statement Builder</h1>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#6B7280', marginTop: '8px', marginBottom: '28px', lineHeight: 1.7 }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', marginTop: '8px', marginBottom: '28px', lineHeight: 1.7 }}>
           UCAS, CAO mature applicant, or postgraduate, three genuinely different structures, not one template with the label swapped.
         </p>
 
@@ -255,7 +255,7 @@ export default function PersonalStatementPage() {
                 <FormCard key={i}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
                     <h2 style={sectionHeading}>{a.question}</h2>
-                    <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#9CA3AF' }}>{a.character_count} chars</span>
+                    <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270' }}>{a.character_count} chars</span>
                   </div>
                   <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#374151', marginTop: '10px', lineHeight: 1.65, whiteSpace: 'pre-wrap' }}>{a.answer}</p>
                 </FormCard>
@@ -264,7 +264,7 @@ export default function PersonalStatementPage() {
               <FormCard>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
                   <h2 style={sectionHeading}>Your statement</h2>
-                  <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#9CA3AF' }}>{doc.generated.word_count} words</span>
+                  <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270' }}>{doc.generated.word_count} words</span>
                 </div>
                 <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14.5px', color: '#374151', marginTop: '12px', lineHeight: 1.75, whiteSpace: 'pre-wrap' }}>{doc.generated.single_statement}</p>
               </FormCard>
@@ -400,7 +400,7 @@ function PathwayPicker({ value, onChange }) {
           }}
         >
           <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', fontWeight: 600, color: '#1E3A5F' }}>{label}</p>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12.5px', color: '#6B7280', marginTop: '2px' }}>{hint}</p>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12.5px', color: '#5B6270', marginTop: '2px' }}>{hint}</p>
         </button>
       ))}
     </div>

@@ -135,7 +135,7 @@ function CompassCard({ icon: Icon, name, description, href }) {
         {/* Description */}
         <p style={{
           fontFamily: "'DM Sans', sans-serif",
-          fontSize: '13px', color: '#6B7280',
+          fontSize: '13px', color: '#5B6270',
           lineHeight: 1.65, marginBottom: '20px',
         }}>
           {description}
@@ -234,7 +234,7 @@ export default function CourseCompassPage() {
           <div style={{ textAlign: 'center' }}>
             <p style={{
               fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: '700',
-              color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '0.1em', margin: 0,
+              color: '#5B6270', textTransform: 'uppercase', letterSpacing: '0.1em', margin: 0,
             }}>
               Six compasses
             </p>
@@ -247,7 +247,7 @@ export default function CourseCompassPage() {
             </h2>
             <p style={{
               fontFamily: "'DM Sans', sans-serif",
-              fontSize: '15px', color: '#6B7280',
+              fontSize: '15px', color: '#5B6270',
               marginTop: '12px', maxWidth: '440px', marginLeft: 'auto', marginRight: 'auto', lineHeight: 1.65,
             }}>
               Each compass covers a distinct decision area. Click any card to
@@ -266,7 +266,7 @@ export default function CourseCompassPage() {
         <div style={{ maxWidth: '560px', margin: '0 auto' }}>
           <p style={{
             fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: '700',
-            color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '0.1em', margin: '0 0 12px',
+            color: '#5B6270', textTransform: 'uppercase', letterSpacing: '0.1em', margin: '0 0 12px',
           }}>
             About
           </p>
@@ -301,7 +301,7 @@ export default function CourseCompassPage() {
 
           <p style={{
             fontFamily: "'DM Sans', sans-serif",
-            fontSize: '14px', color: '#6B7280',
+            fontSize: '14px', color: '#5B6270',
             marginTop: '16px', lineHeight: 1.7,
           }}>
             Course Compass is a guidance resource created to help young people in

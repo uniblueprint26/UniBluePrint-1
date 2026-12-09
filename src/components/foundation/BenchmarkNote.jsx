@@ -7,7 +7,7 @@ export default function BenchmarkNote({ sources }) {
   return (
     <div style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', padding: '10px 14px', background: 'rgba(30,58,95,0.05)', borderRadius: '8px', marginBottom: '4px' }}>
       <BookMarked size={14} color="#1E3A5F" style={{ flexShrink: 0, marginTop: '2px' }} aria-hidden="true" />
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#6B7280', lineHeight: 1.6 }}>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270', lineHeight: 1.6 }}>
         Benchmarked against {sources.length} real example{sources.length !== 1 ? 's' : ''} from{' '}
         {unique.map((s, i) => (
           <span key={s.source_name}>

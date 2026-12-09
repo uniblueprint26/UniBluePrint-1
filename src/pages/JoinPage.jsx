@@ -44,7 +44,7 @@ function SectionLabel({ children, light }) {
     <p style={{
       fontFamily: "'DM Sans', sans-serif",
       fontSize: '11px', fontWeight: '700',
-      color: light ? 'rgba(245,240,232,0.45)' : '#9CA3AF',
+      color: light ? 'rgba(245,240,232,0.45)' : '#5B6270',
       textTransform: 'uppercase', letterSpacing: '0.1em',
       margin: 0,
     }}>
@@ -65,7 +65,7 @@ function BulletList({ items, dark }) {
           }} />
           <span style={{
             fontFamily: "'DM Sans', sans-serif",
-            fontSize: '15px', color: '#6B7280', lineHeight: 1.55,
+            fontSize: '15px', color: '#5B6270', lineHeight: 1.55,
           }}>
             {item}
           </span>
@@ -404,7 +404,7 @@ function RoleInfo({ icon: Icon, title, tagline, doItems, getItems }) {
 
       <p style={{
         fontFamily: "'DM Sans', sans-serif",
-        fontSize: '15px', color: '#6B7280',
+        fontSize: '15px', color: '#5B6270',
         marginTop: '10px', lineHeight: 1.65,
         maxWidth: '400px',
       }}>

@@ -126,7 +126,7 @@ function SectionLabel({ children, light }) {
     <p style={{
       fontFamily: "'DM Sans', sans-serif",
       fontSize: '11px', fontWeight: '700',
-      color: light ? 'rgba(245,240,232,0.45)' : '#9CA3AF',
+      color: light ? 'rgba(245,240,232,0.45)' : '#5B6270',
       textTransform: 'uppercase', letterSpacing: '0.1em',
       margin: 0,
     }}>
@@ -290,7 +290,7 @@ export default function ForBusinessesPage() {
                 </p>
                 <p style={{
                   fontFamily: "'DM Sans', sans-serif",
-                  fontSize: '14px', color: '#6B7280',
+                  fontSize: '14px', color: '#5B6270',
                   marginTop: '8px', lineHeight: 1.65,
                 }}>
                   {v.description}
@@ -338,7 +338,7 @@ export default function ForBusinessesPage() {
                 </p>
                 <p style={{
                   fontFamily: "'DM Sans', sans-serif",
-                  fontSize: '14px', color: '#6B7280',
+                  fontSize: '14px', color: '#5B6270',
                   lineHeight: 1.6, margin: 0,
                 }}>
                   {step.description}

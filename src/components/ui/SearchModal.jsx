@@ -103,7 +103,7 @@ export default function SearchModal({ isOpen, onClose }) {
       <div style={{ width: '100%', maxWidth: '640px', position: 'relative' }}>
         <Search
           size={20}
-          color="#9CA3AF"
+          color="#5B6270"
           aria-hidden="true"
           style={{
             position: 'absolute',
@@ -143,7 +143,7 @@ export default function SearchModal({ isOpen, onClose }) {
           <p style={{
             fontFamily: "'DM Sans', sans-serif",
             fontSize: '14px',
-            color: '#6B7280',
+            color: '#5B6270',
             textAlign: 'center',
             marginTop: '8px',
           }}>
@@ -161,7 +161,7 @@ export default function SearchModal({ isOpen, onClose }) {
                 fontFamily: "'DM Sans', sans-serif",
                 fontSize: '11px',
                 fontWeight: '600',
-                color: '#9CA3AF',
+                color: '#5B6270',
                 textTransform: 'uppercase',
                 letterSpacing: '0.08em',
                 marginBottom: '8px',
@@ -199,7 +199,7 @@ export default function SearchModal({ isOpen, onClose }) {
                   <p style={{
                     fontFamily: "'DM Sans', sans-serif",
                     fontSize: '13px',
-                    color: '#6B7280',
+                    color: '#5B6270',
                     marginTop: '2px',
                   }}>
                     {item.description}
@@ -214,7 +214,7 @@ export default function SearchModal({ isOpen, onClose }) {
           <p style={{
             fontFamily: "'DM Sans', sans-serif",
             fontSize: '14px',
-            color: '#9CA3AF',
+            color: '#5B6270',
             textAlign: 'center',
           }}>
             Start typing to search pages, services, FAQs, and the blog.

@@ -351,7 +351,7 @@ export default function CareerProfilePage() {
 
   if (loading) {
     return (
-      <div style={{ maxWidth: '760px', margin: '0 auto', padding: '80px 24px', display: 'flex', alignItems: 'center', gap: '10px', fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280' }}>
+      <div style={{ maxWidth: '760px', margin: '0 auto', padding: '80px 24px', display: 'flex', alignItems: 'center', gap: '10px', fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270' }}>
         <Loader2 size={18} style={{ animation: 'spin 0.8s linear infinite' }} aria-hidden="true" /> Loading your profile…
       </div>
     )
@@ -367,7 +367,7 @@ export default function CareerProfilePage() {
           <ArrowLeft size={14} aria-hidden="true" /> Foundation Blueprint
         </Link>
         <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '36px', color: '#1E3A5F' }}>Career Profile</h1>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#6B7280', marginTop: '8px', marginBottom: '32px', lineHeight: 1.7 }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', marginTop: '8px', marginBottom: '32px', lineHeight: 1.7 }}>
           Fill this in once and every Foundation Blueprint tool starts from it, your CV, LinkedIn, cover letters,
           application forms and interview prep all read from here instead of asking you the same questions again.
           You can still change anything inside an individual tool; whatever you type there wins.
@@ -494,7 +494,7 @@ export default function CareerProfilePage() {
 
           <div>
             <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '24px', color: '#1E3A5F' }}>What you're applying for</h2>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280', marginTop: '6px', marginBottom: '18px', lineHeight: 1.7 }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', marginTop: '6px', marginBottom: '18px', lineHeight: 1.7 }}>
               Add an application once, the role, the company, the job description, and every tool tailors to it
               automatically. Switch the active one when you move on to the next application.
             </p>
@@ -512,7 +512,7 @@ export default function CareerProfilePage() {
                           </span>
                         )}
                       </div>
-                      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12.5px', color: '#6B7280', marginTop: '3px' }}>
+                      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12.5px', color: '#5B6270', marginTop: '3px' }}>
                         {[t.target_role, t.target_company, t.target_course, t.target_institution, t.target_industry].filter(Boolean).join(' · ') || 'No details yet'}
                       </p>
                     </div>
@@ -610,7 +610,7 @@ function QuickGenerateSection({
         <Sparkles size={18} color="#9C6B26" aria-hidden="true" />
         <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '22px', color: '#1E3A5F' }}>Quick Generate</h2>
       </div>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13.5px', color: '#6B7280', marginTop: '6px', marginBottom: '18px', lineHeight: 1.6 }}>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13.5px', color: '#5B6270', marginTop: '6px', marginBottom: '18px', lineHeight: 1.6 }}>
         Generate straight from what's in this form, no need to save first, and no separate builder to fill in again.
         {activeTarget ? (
           <> Targeting <strong style={{ color: '#1E3A5F' }}>{activeTarget.label}</strong>.</>
@@ -670,7 +670,7 @@ function QuickGenerateSection({
       </div>
 
       <div style={{ marginTop: '18px', paddingTop: '16px', borderTop: '1px solid rgba(30,58,95,0.08)' }}>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12.5px', fontWeight: 600, color: '#6B7280', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '10px' }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12.5px', fontWeight: 600, color: '#5B6270', textTransform: 'uppercase', letterSpacing: '0.04em', marginBottom: '10px' }}>
           These need a bit more from you, open the pre-filled builder
         </p>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
@@ -696,7 +696,7 @@ function QuickGenerateCard({ label, description, busy, disabled, expanded, onCli
   return (
     <div style={{ border: expanded ? '1.5px solid #1E3A5F' : '1.5px solid rgba(30,58,95,0.12)', borderRadius: '10px', padding: '14px 16px', background: expanded ? 'rgba(30,58,95,0.03)' : '#FFFFFF' }}>
       <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14.5px', fontWeight: 700, color: '#1E3A5F' }}>{label}</p>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12.5px', color: '#6B7280', marginTop: '3px', lineHeight: 1.5, minHeight: '32px' }}>{description}</p>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12.5px', color: '#5B6270', marginTop: '3px', lineHeight: 1.5, minHeight: '32px' }}>{description}</p>
       {children}
       <button
         type="button" onClick={onClick} disabled={disabled}
@@ -768,7 +768,7 @@ function AddButton({ label, onClick }) {
 
 const grid = { display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: '14px' }
 
-const backLink = { display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', textDecoration: 'none', marginBottom: '20px' }
+const backLink = { display: 'inline-flex', alignItems: 'center', gap: '6px', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', textDecoration: 'none', marginBottom: '20px' }
 
 const primaryButton = (busy) => ({
   height: '48px', background: busy ? 'rgba(30,58,95,0.7)' : '#1E3A5F', color: '#F5F0E8',

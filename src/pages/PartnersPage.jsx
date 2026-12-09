@@ -86,7 +86,7 @@ function SectionLabel({ children, light }) {
     <p style={{
       fontFamily: "'DM Sans', sans-serif",
       fontSize: '12px', fontWeight: '600',
-      color: light ? 'rgba(245,240,232,0.5)' : '#6B7280',
+      color: light ? 'rgba(245,240,232,0.5)' : '#5B6270',
       textTransform: 'uppercase', letterSpacing: '0.06em',
       textAlign: 'center',
     }}>
@@ -112,7 +112,7 @@ function ToolCard({ name, description, url }) {
       onMouseLeave={e => (e.currentTarget.style.opacity = '1')}
     >
       <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '14px', color: '#1E3A5F' }}>{name}</p>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#6B7280', marginTop: '4px', lineHeight: 1.5 }}>{description}</p>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270', marginTop: '4px', lineHeight: 1.5 }}>{description}</p>
       <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', fontWeight: '600', color: '#1E3A5F', marginTop: '8px', textAlign: 'right' }}>Open →</p>
     </a>
   )
@@ -129,11 +129,11 @@ function PlatformCard({ name, category, description, href, to, cta }) {
       background: '#FFFFFF', borderRadius: '14px', boxShadow: '0px 2px 12px rgba(30,58,95,0.08)',
       padding: '28px', textAlign: 'left', display: 'flex', flexDirection: 'column',
     }}>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: 700, color: '#6B7280', textTransform: 'uppercase', letterSpacing: '0.06em', margin: 0 }}>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: 700, color: '#5B6270', textTransform: 'uppercase', letterSpacing: '0.06em', margin: 0 }}>
         {category}
       </p>
       <h3 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '22px', color: '#1E3A5F', margin: '8px 0 0' }}>{name}</h3>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280', lineHeight: 1.65, margin: '10px 0 0', flex: 1 }}>{description}</p>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', lineHeight: 1.65, margin: '10px 0 0', flex: 1 }}>{description}</p>
       {to ? (
         <Link to={to} style={linkStyle}>{cta} →</Link>
       ) : (
@@ -163,7 +163,7 @@ export default function PartnersPage() {
           <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '48px', color: '#1E3A5F', lineHeight: 1.15 }}>
             Our Partners
           </h1>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '18px', color: '#6B7280', margin: '16px auto 0', maxWidth: '600px', lineHeight: 1.7 }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '18px', color: '#5B6270', margin: '16px auto 0', maxWidth: '600px', lineHeight: 1.7 }}>
             The businesses, brands, and platforms that make UniBlueprint stronger for every young person across Ireland, whatever pathway they are on.
           </p>
         </section>
@@ -191,7 +191,7 @@ export default function PartnersPage() {
               CourseCompass
             </h2>
 
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280', marginTop: '8px', maxWidth: '560px', margin: '8px auto 0', lineHeight: 1.6 }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', marginTop: '8px', maxWidth: '560px', margin: '8px auto 0', lineHeight: 1.6 }}>
               Ireland's AI-powered CAO course matching platform, helping young people find the right course, pathway, and career direction.
             </p>
 
@@ -244,7 +244,7 @@ export default function PartnersPage() {
           <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '32px', color: '#1E3A5F', marginTop: '8px' }}>
             Deals from local businesses
           </h2>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#6B7280', margin: '12px auto 0', maxWidth: '560px', lineHeight: 1.7 }}>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', margin: '12px auto 0', maxWidth: '560px', lineHeight: 1.7 }}>
             Businesses across Ireland offer deals to UniBlueprint members. Meet them in the app, where every partner has their own profile.
           </p>
           <div className="partner-cat-grid">
@@ -263,7 +263,7 @@ export default function PartnersPage() {
               <div key={st.n} style={{ textAlign: 'left' }}>
                 <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '28px', color: '#1E3A5F', margin: 0 }}>{st.n}</p>
                 <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', fontWeight: 600, color: '#1E3A5F', margin: '6px 0 0' }}>{st.title}</p>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280', lineHeight: 1.6, margin: '6px 0 0' }}>{st.desc}</p>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', lineHeight: 1.6, margin: '6px 0 0' }}>{st.desc}</p>
               </div>
             ))}
           </div>

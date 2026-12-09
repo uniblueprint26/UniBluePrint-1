@@ -3,7 +3,7 @@ import { Helmet } from 'react-helmet-async'
 import { SUPPORT_EMAIL } from '../../lib/site'
 
 const H = { fontFamily: "'DM Serif Display', serif", fontSize: '22px', color: '#1E3A5F', marginBottom: '12px' }
-const P = { fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280', lineHeight: 1.8, marginBottom: '12px' }
+const P = { fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', lineHeight: 1.8, marginBottom: '12px' }
 
 function Section({ title, children }) {
   return (
@@ -28,7 +28,7 @@ export default function AccessibilityPage() {
         <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '44px', color: '#1E3A5F' }}>
           Accessibility Statement
         </h1>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#9CA3AF', marginTop: '8px' }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', marginTop: '8px' }}>
           Last updated: September 2026
         </p>
       </section>

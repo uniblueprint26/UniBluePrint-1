@@ -55,7 +55,7 @@ export default function VerifyEmailPage() {
         <p style={{
           fontFamily: "'DM Sans', sans-serif",
           fontSize: '15px',
-          color: '#6B7280',
+          color: '#5B6270',
           lineHeight: 1.6,
           marginBottom: '24px',
         }}>
@@ -77,7 +77,7 @@ export default function VerifyEmailPage() {
           <p style={{
             fontFamily: "'DM Sans', sans-serif",
             fontSize: '14px',
-            color: '#16A34A',
+            color: '#15803D',
             marginBottom: '16px',
           }}>
             Email resent!
@@ -115,7 +115,7 @@ export default function VerifyEmailPage() {
         <p style={{
           fontFamily: "'DM Sans', sans-serif",
           fontSize: '14px',
-          color: '#6B7280',
+          color: '#5B6270',
           marginTop: '8px',
         }}>
           Already verified?{' '}

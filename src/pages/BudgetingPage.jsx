@@ -84,7 +84,7 @@ function SectionLabel({ children, light }) {
       fontFamily: "'DM Sans', sans-serif",
       fontSize: '11px', fontWeight: '700', letterSpacing: '0.1em',
       textTransform: 'uppercase',
-      color: light ? 'rgba(245,240,232,0.5)' : '#6B7280',
+      color: light ? 'rgba(245,240,232,0.5)' : '#5B6270',
     }}>
       {children}
     </p>
@@ -105,7 +105,7 @@ function InputRow({ label, name, value, onChange, prefix = '€', placeholder = 
       <div style={{ position: 'relative' }}>
         <span style={{
           position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)',
-          fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#9CA3AF',
+          fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270',
           pointerEvents: 'none',
         }}>
           {prefix}
@@ -130,7 +130,7 @@ function SpendBar({ label, value, total, colour }) {
   return (
     <div style={{ marginBottom: '10px' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '5px' }}>
-        <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#6B7280' }}>
+        <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270' }}>
           {label}
         </span>
         <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#1E3A5F', fontWeight: '600' }}>
@@ -167,7 +167,7 @@ function BudgetCalculator() {
 
   const EXPENSE_COLOURS = {
     rent: '#1E3A5F', food: '#145A3E', transport: '#2D4B8E',
-    phone: '#7C3500', socialising: '#4C1D95', other_expense: '#9CA3AF',
+    phone: '#7C3500', socialising: '#4C1D95', other_expense: '#5B6270',
   }
   const EXPENSE_LABELS = {
     rent: 'Rent', food: 'Food', transport: 'Transport',
@@ -204,7 +204,7 @@ function BudgetCalculator() {
             borderTop: '1px solid rgba(30,58,95,0.08)', marginTop: '16px', paddingTop: '16px',
             display: 'flex', justifyContent: 'space-between', alignItems: 'center',
           }}>
-            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280' }}>Total income</span>
+            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270' }}>Total income</span>
             <span style={{ fontFamily: "'DM Serif Display', serif", fontSize: '20px', color: '#145A3E' }}>
               €{totalIncome.toLocaleString()}
             </span>
@@ -239,7 +239,7 @@ function BudgetCalculator() {
             borderTop: '1px solid rgba(30,58,95,0.08)', marginTop: '16px', paddingTop: '16px',
             display: 'flex', justifyContent: 'space-between', alignItems: 'center',
           }}>
-            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280' }}>Total expenses</span>
+            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270' }}>Total expenses</span>
             <span style={{ fontFamily: "'DM Serif Display', serif", fontSize: '20px', color: '#7C3500' }}>
               €{totalExpenses.toLocaleString()}
             </span>
@@ -292,7 +292,7 @@ function BudgetCalculator() {
             <div style={{ marginTop: '24px' }}>
               <p style={{
                 fontFamily: "'DM Sans', sans-serif",
-                fontSize: '12px', color: '#6B7280', fontWeight: '600',
+                fontSize: '12px', color: '#5B6270', fontWeight: '600',
                 textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '14px',
               }}>
                 Where your money goes
@@ -351,7 +351,7 @@ function SusiChecker() {
     if (inc <= SUSI_FEE_THRESHOLD + (deps - 1) * SUSI_FEE_PER_DEP) {
       return {
         band: 'Fee Only',
-        colour: '#6B7280',
+        colour: '#5B6270',
         maintenance: 0,
         feeOnly: true,
         over: false,
@@ -360,7 +360,7 @@ function SusiChecker() {
     }
     return {
       band: 'over',
-      colour: '#9CA3AF',
+      colour: '#5B6270',
       maintenance: 0,
       feeOnly: false,
       over: true,
@@ -380,7 +380,7 @@ function SusiChecker() {
         <Info size={16} color="#1E3A5F" style={{ flexShrink: 0, marginTop: '2px' }} />
         <p style={{
           fontFamily: "'DM Sans', sans-serif",
-          fontSize: '13px', color: '#6B7280', lineHeight: 1.5,
+          fontSize: '13px', color: '#5B6270', lineHeight: 1.5,
         }}>
           Estimator only, not an official assessment. Rates are the published 2026/27 figures from{' '}
           <a
@@ -442,7 +442,7 @@ function SusiChecker() {
             }}>{opt.label}</p>
             <p style={{
               fontFamily: "'DM Sans', sans-serif",
-              fontSize: '12px', color: '#9CA3AF', marginTop: '4px',
+              fontSize: '12px', color: '#5B6270', marginTop: '4px',
             }}>{opt.sub}</p>
           </button>
         ))}
@@ -460,7 +460,7 @@ function SusiChecker() {
         <div style={{ position: 'relative', maxWidth: '340px' }}>
           <span style={{
             position: 'absolute', left: '14px', top: '50%', transform: 'translateY(-50%)',
-            fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#9CA3AF',
+            fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270',
             pointerEvents: 'none',
           }}>€</span>
           <input
@@ -501,7 +501,7 @@ function SusiChecker() {
           </p>
           <p style={{
             fontFamily: "'DM Sans', sans-serif",
-            fontSize: '13px', color: '#9CA3AF',
+            fontSize: '13px', color: '#5B6270',
             marginTop: '8px', lineHeight: 1.5,
           }}>
             {result.note}
@@ -527,7 +527,7 @@ function SusiChecker() {
       <div style={{ marginTop: '32px' }}>
         <p style={{
           fontFamily: "'DM Sans', sans-serif",
-          fontSize: '12px', color: '#9CA3AF', fontWeight: '600',
+          fontSize: '12px', color: '#5B6270', fontWeight: '600',
           textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: '12px',
         }}>
           2026/27 maintenance grant rates
@@ -541,7 +541,7 @@ function SusiChecker() {
             }}>
               <p style={{
                 fontFamily: "'DM Sans', sans-serif",
-                fontSize: '11px', color: '#9CA3AF', fontWeight: '600',
+                fontSize: '11px', color: '#5B6270', fontWeight: '600',
                 textTransform: 'uppercase', letterSpacing: '0.05em',
               }}>
                 {b.band}
@@ -550,13 +550,13 @@ function SusiChecker() {
                 fontFamily: "'DM Serif Display', serif",
                 fontSize: '15px', color: '#1E3A5F', marginTop: '6px',
               }}>
-                €{b.nonadj.toLocaleString()} <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: '#9CA3AF' }}>non-adj</span>
+                €{b.nonadj.toLocaleString()} <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: '#5B6270' }}>non-adj</span>
               </p>
               <p style={{
                 fontFamily: "'DM Serif Display', serif",
                 fontSize: '15px', color: '#1E3A5F', marginTop: '2px',
               }}>
-                €{b.adj.toLocaleString()} <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: '#9CA3AF' }}>adj</span>
+                €{b.adj.toLocaleString()} <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: '#5B6270' }}>adj</span>
               </p>
             </div>
           ))}
@@ -646,7 +646,7 @@ export default function BudgetingPage() {
               style={{
                 fontFamily: "'DM Sans', sans-serif",
                 fontSize: '14px', fontWeight: '600',
-                color: activeTab === tab.key ? '#1E3A5F' : '#9CA3AF',
+                color: activeTab === tab.key ? '#1E3A5F' : '#5B6270',
                 background: 'none', border: 'none', cursor: 'pointer',
                 padding: '16px 20px',
                 borderBottom: activeTab === tab.key ? '2px solid #1E3A5F' : '2px solid transparent',
@@ -674,7 +674,7 @@ export default function BudgetingPage() {
                 </h2>
                 <p style={{
                   fontFamily: "'DM Sans', sans-serif",
-                  fontSize: '15px', color: '#6B7280',
+                  fontSize: '15px', color: '#5B6270',
                   marginTop: '8px', lineHeight: 1.6,
                 }}>
                   Enter your monthly income and expenses to see where you stand.
@@ -693,7 +693,7 @@ export default function BudgetingPage() {
                 </h2>
                 <p style={{
                   fontFamily: "'DM Sans', sans-serif",
-                  fontSize: '15px', color: '#6B7280',
+                  fontSize: '15px', color: '#5B6270',
                   marginTop: '8px', lineHeight: 1.6,
                 }}>
                   Check if you might be eligible for a SUSI maintenance grant.

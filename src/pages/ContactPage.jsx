@@ -129,7 +129,7 @@ function TeamIntro() {
               {role.name}
             </h3>
             <p style={{
-              fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#6B7280',
+              fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270',
               lineHeight: 1.65, margin: 0,
             }}>
               {role.body}
@@ -365,7 +365,7 @@ export default function ContactPage() {
           Contact
         </h1>
         <p style={{
-          fontFamily: "'DM Sans', sans-serif", fontSize: '18px', color: '#6B7280',
+          fontFamily: "'DM Sans', sans-serif", fontSize: '18px', color: '#5B6270',
           margin: '12px auto 0', maxWidth: '480px', lineHeight: 1.6,
         }}>
           We respond to every message within 2 business days.
@@ -389,7 +389,7 @@ export default function ContactPage() {
                   display: 'flex', alignItems: 'center', gap: '8px',
                   padding: '10px 20px',
                   background: activeTab === tab.id ? '#1E3A5F' : '#FFFFFF',
-                  color: activeTab === tab.id ? '#F5F0E8' : '#6B7280',
+                  color: activeTab === tab.id ? '#F5F0E8' : '#5B6270',
                   border: activeTab === tab.id ? 'none' : '1.5px solid rgba(30,58,95,0.15)',
                   borderRadius: '8px',
                   fontFamily: "'DM Sans', sans-serif",
@@ -431,7 +431,7 @@ export default function ContactPage() {
 
           <p style={{
             fontFamily: "'DM Sans', sans-serif",
-            fontSize: '13px', color: '#9CA3AF',
+            fontSize: '13px', color: '#5B6270',
             textAlign: 'center', marginTop: '20px',
           }}>
             You can also reach us at{' '}
@@ -444,7 +444,7 @@ export default function ContactPage() {
 
       {/* ── FAQ PROMPT ────────────────────────────────────────────────────── */}
       <section style={{ background: '#FFFFFF', padding: '64px 24px', textAlign: 'center' }}>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#6B7280' }}>
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270' }}>
           Looking for a quick answer?{' '}
           <Link to="/faqs" style={{ color: '#1E3A5F', fontWeight: '600', textDecoration: 'none' }}>
             Browse the FAQs →

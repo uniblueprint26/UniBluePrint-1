@@ -35,7 +35,7 @@ function SectionLabel({ children, light }) {
   return (
     <p style={{
       fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: '700',
-      color: light ? 'rgba(245,240,232,0.45)' : '#9CA3AF',
+      color: light ? 'rgba(245,240,232,0.45)' : '#5B6270',
       textTransform: 'uppercase', letterSpacing: '0.1em', margin: 0,
     }}>
       {children}
@@ -315,7 +315,7 @@ export default function CampusConnectPage() {
                   <Icon size={20} color={ACCENT} strokeWidth={1.8} />
                 </div>
                 <p style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: '17px', color: '#1E3A5F', marginTop: '14px', marginBottom: 0 }}>{title}</p>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', marginTop: '8px', lineHeight: 1.6 }}>{desc}</p>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginTop: '8px', lineHeight: 1.6 }}>{desc}</p>
               </div>
             ))}
           </div>
@@ -330,7 +330,7 @@ export default function CampusConnectPage() {
             <h2 style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: 'clamp(26px, 3.5vw, 40px)', color: '#1E3A5F', marginTop: '10px', lineHeight: 1.12 }}>
               See what your campus looks like
             </h2>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#9CA3AF', marginTop: '10px', lineHeight: 1.6 }}>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', marginTop: '10px', lineHeight: 1.6 }}>
               Sample posts illustrating how each board works. Real content is created by young people at your institution.
             </p>
           </div>
@@ -347,7 +347,7 @@ export default function CampusConnectPage() {
                   border: '1.5px solid',
                   borderColor: activeBoard === board ? ACCENT : 'rgba(30,58,95,0.12)',
                   background: activeBoard === board ? ACCENT : 'transparent',
-                  color: activeBoard === board ? '#fff' : '#6B7280',
+                  color: activeBoard === board ? '#fff' : '#5B6270',
                   transition: 'all 160ms ease',
                 }}
               >
@@ -379,7 +379,7 @@ export default function CampusConnectPage() {
                 <div style={{ flex: 1 }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
                     <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', fontWeight: 700, color: '#1E3A5F' }}>{p.author}</span>
-                    <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: '#9CA3AF' }}>{p.time}</span>
+                    <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: '#5B6270' }}>{p.time}</span>
                   </div>
                   <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#374151', margin: 0, lineHeight: 1.55 }}>
                     {p.title}
@@ -423,7 +423,7 @@ export default function CampusConnectPage() {
                   <span style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: '22px', color: '#F5F0E8', lineHeight: 1 }}>{s.n}</span>
                 </div>
                 <p style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontSize: '17px', color: '#1E3A5F', marginTop: '16px' }}>{s.title}</p>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#6B7280', marginTop: '8px', lineHeight: 1.6 }}>{s.desc}</p>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginTop: '8px', lineHeight: 1.6 }}>{s.desc}</p>
               </div>
             ))}
           </div>

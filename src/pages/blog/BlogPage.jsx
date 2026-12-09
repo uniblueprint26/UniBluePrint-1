@@ -129,7 +129,7 @@ function PostCard({ slug, title, excerpt, category, date, sections }) {
           </h3>
           <p style={{
             fontFamily: "'DM Sans', sans-serif",
-            fontSize: '13px', color: '#6B7280',
+            fontSize: '13px', color: '#5B6270',
             lineHeight: 1.6, flex: 1,
           }}>
             {excerpt}
@@ -138,11 +138,11 @@ function PostCard({ slug, title, excerpt, category, date, sections }) {
             display: 'flex', alignItems: 'center', gap: '6px',
             marginTop: '16px',
           }}>
-            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#6B7280' }}>
+            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270' }}>
               {formatDate(date)}
             </span>
             <span aria-hidden="true" style={{ color: '#D1D5DB', fontSize: '10px' }}>·</span>
-            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#6B7280' }}>
+            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270' }}>
               {readTime}
             </span>
           </div>
@@ -187,7 +187,7 @@ export default function BlogPage() {
       <section style={{ background: '#FFFFFF', padding: '80px 24px', textAlign: 'center' }}>
         <p style={{
           fontFamily: "'DM Sans', sans-serif", fontSize: '12px', fontWeight: '600',
-          color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '0.08em',
+          color: '#5B6270', textTransform: 'uppercase', letterSpacing: '0.08em',
         }}>
           UniBlueprint Insights
         </p>
@@ -195,7 +195,7 @@ export default function BlogPage() {
           Blog
         </h1>
         <p style={{
-          fontFamily: "'DM Sans', sans-serif", fontSize: '18px', color: '#6B7280',
+          fontFamily: "'DM Sans', sans-serif", fontSize: '18px', color: '#5B6270',
           margin: '12px auto 0', maxWidth: '480px', lineHeight: 1.6,
         }}>
           Career tips, platform updates, and guides for young people across all pathways in Ireland.
@@ -215,7 +215,7 @@ export default function BlogPage() {
                 style={{
                   padding: '8px 18px',
                   background: activeCategory === cat ? '#1E3A5F' : '#FFFFFF',
-                  color: activeCategory === cat ? '#F5F0E8' : '#6B7280',
+                  color: activeCategory === cat ? '#F5F0E8' : '#5B6270',
                   border: activeCategory === cat ? 'none' : '1.5px solid rgba(30,58,95,0.15)',
                   borderRadius: '20px',
                   fontFamily: "'DM Sans', sans-serif", fontSize: '13px', fontWeight: '500',
@@ -236,7 +236,7 @@ export default function BlogPage() {
               ))}
             </div>
           ) : (
-            <p style={{ textAlign: 'center', fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#9CA3AF', padding: '48px 0' }}>
+            <p style={{ textAlign: 'center', fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', padding: '48px 0' }}>
               No posts in this category yet.
             </p>
           )}
@@ -263,7 +263,7 @@ export default function BlogPage() {
                 <span style={{
                   display: 'inline-flex', alignItems: 'center', gap: '4px',
                   height: '40px', padding: '0 16px',
-                  background: 'rgba(30,58,95,0.04)', color: '#9CA3AF',
+                  background: 'rgba(30,58,95,0.04)', color: '#5B6270',
                   borderRadius: '8px',
                   fontFamily: "'DM Sans', sans-serif", fontSize: '13px',
                   cursor: 'default',
@@ -280,7 +280,7 @@ export default function BlogPage() {
                     display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                     width: '40px', height: '40px',
                     background: n === safePage ? '#1E3A5F' : '#FFFFFF',
-                    color: n === safePage ? '#F5F0E8' : '#6B7280',
+                    color: n === safePage ? '#F5F0E8' : '#5B6270',
                     border: n === safePage ? 'none' : '1.5px solid rgba(30,58,95,0.15)',
                     borderRadius: '8px',
                     fontFamily: "'DM Sans', sans-serif", fontSize: '13px', fontWeight: '600',
@@ -310,7 +310,7 @@ export default function BlogPage() {
                 <span style={{
                   display: 'inline-flex', alignItems: 'center', gap: '4px',
                   height: '40px', padding: '0 16px',
-                  background: 'rgba(30,58,95,0.04)', color: '#9CA3AF',
+                  background: 'rgba(30,58,95,0.04)', color: '#5B6270',
                   borderRadius: '8px',
                   fontFamily: "'DM Sans', sans-serif", fontSize: '13px',
                   cursor: 'default',
