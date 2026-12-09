@@ -31,6 +31,11 @@ export const PRIVACY_VERSION = '2026-11'
 export const LEGAL_ENTITY_LINE =
   'UniBlueprint Limited is registered in Ireland, company number 826545. Registered office: Ballyhaunis Road, Claremorris, Co. Mayo, F12 V0F9, Ireland.'
 
+// Short form for the Settings footer: company name and number only, no address.
+// About and Privacy & Data keep the full line above.
+export const LEGAL_ENTITY_SHORT =
+  'UniBlueprint Limited is registered in Ireland, company number 826545.'
+
 // ── Age gating ───────────────────────────────────────────────────────────────
 // MIN_SIGNUP_AGE (18): UniBlueprint is for people aged 18 and over. This
 // matches the website Terms ("at least 18 years of age") and the store age

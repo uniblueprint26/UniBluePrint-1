@@ -14,7 +14,7 @@ import {
 import InterestsModal from '../components/profile/InterestsModal'
 import NotificationPrefsSheet from '../components/notifications/NotificationPrefsSheet'
 import { fonts } from '../constants/theme'
-import { LEGAL_ENTITY_LINE } from '../constants/legal'
+import { LEGAL_ENTITY_SHORT } from '../constants/legal'
 import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
 import { useUserType } from '../hooks/useUserType'
@@ -109,7 +109,7 @@ export default function SettingsScreen({ navigation }) {
         </TouchableOpacity>
 
         <Text style={[styles.version, { color: colors.textTertiary }]}>UniBlueprint, version {appVersion}</Text>
-        <Text style={[styles.legal, { color: colors.textTertiary }]}>{LEGAL_ENTITY_LINE}</Text>
+        <Text style={[styles.legal, { color: colors.textTertiary }]}>{LEGAL_ENTITY_SHORT}</Text>
       </ScrollView>
 
       <AccountTypeModal visible={accountType} onClose={() => setAccountType(false)} />
