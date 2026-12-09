@@ -188,7 +188,7 @@ export const HUB_ACCENTS = {
   // hub's accent here) AND must stay real hex so tint() -- used for the
   // sidebar/jump-nav hover tint and focus rings -- can actually compute an
   // alpha-blended color from it instead of silently no-op'ing on a var().
-  founder: '#1E3A5F',
+  founder: '#CA8A04',   // yellow (yellow-600): the founder's own pick. Deeper than a pure yellow so it still reads on cream and white. Not the money gold (#8A6A1F), which stays for money only.
   operations: '#2563EB',
   legal: '#0F766E',     // deep teal -- distinct from Finance's purple/Operations' blue, reads as "compliance" without borrowing red/amber (reserved for status, not identity, on this page)
   tech: '#EA580C',      // burnt orange -- distinct from finance/legal/operations' purple/teal/blue, reads as "build/ship" energy without touching red/amber (status-only on this page) or green (reserved for "healthy"/good status elsewhere)
