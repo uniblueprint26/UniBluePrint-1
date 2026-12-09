@@ -35,10 +35,12 @@ function EnquiryForm({ id, fields, submit, label, successTitle, successText, ext
   return (
     <form className="nw-form" id={id} onSubmit={onSubmit}>
       {fields.map((f) => {
+        if (f.showIf && !f.showIf(vals)) return null
         const fid = `${id}-${f.key}`
         return (
           <div className="nw-fld" key={f.key}>
             <label htmlFor={fid}>{f.label}{f.required ? '' : ' (optional)'}</label>
+            {f.hint ? <p className="nw-fine" style={{ margin: '0 0 2px' }}>{f.hint}</p> : null}
             {f.type === 'select' ? (
               <select id={fid} className="nw-in" value={vals[f.key]} onChange={set(f.key)} required={f.required}>
                 <option value="">Select</option>
@@ -156,6 +158,49 @@ export function PlacementForm() {
       submit={async (v) => {
         const message = [`Programme: ${v.programme}`, `Year: ${v.year}`, `Team: ${v.team}`, v.dates && `Dates: ${v.dates}`, v.cv && `CV or LinkedIn: ${v.cv}`, '', v.why].filter((x) => x !== undefined && x !== false).join('\n')
         const res = await supabase.from('team_applications').insert([{ name: v.name, email: v.email, role: `Placement: ${v.team}`, university: v.college, message, ...utm(), status: 'pending' }])
+        if (!res.error) { sendFormConfirmation('team', v.email, v.name); notifyTeam('team_application', v.email, v.name) }
+        return res
+      }}
+    />
+  )
+}
+
+// One question per team, so each team hears something that fits its own work.
+const TEAM_Q = {
+  Outreach: { label: 'Have you reached out to people or organisations before?', hint: 'For a society, a job or a project. Tell us what you did.' },
+  Marketing: { label: 'Share something you have made or run', hint: 'A post, a design, a video or a page. A link is great.' },
+  Finance: { label: 'What have you done with numbers?', hint: 'Study, a job, a society treasurer role or your own budgeting. No experience needed.' },
+  Tech: { label: 'What do you build with?', hint: 'Languages, tools or a project link. No experience needed to start.' },
+  Legal: { label: 'What draws you to law and data protection?', hint: 'Work on this team is checked by a qualified person. It is not legal advice.' },
+}
+const ROUTES = ['Academic placement', 'Part time', 'Volunteer', 'Not sure yet']
+const HOURS = ['2-3 hrs/week', '3-5 hrs/week', '5-10 hrs/week', '10+ hrs/week']
+const TEAM_ROLE = { Tech: 'Tech & Development' }
+
+// Anyone can apply to a team, with or without a college placement. Same table as the
+// placement form (team_applications). The role column says which team.
+export function TeamForm() {
+  const fromUrl = typeof window !== 'undefined' ? new URLSearchParams(window.location.search).get('team') : ''
+  const fields = [
+    { key: 'name', label: 'Full name', required: true, autoComplete: 'name' },
+    { key: 'email', label: 'Email', type: 'email', required: true, autoComplete: 'email' },
+    { key: 'team', label: 'Team you want to join', type: 'select', required: true, options: TEAMS, initial: TEAMS.includes(fromUrl) ? fromUrl : '' },
+    { key: 'route', label: 'How would you like to join?', type: 'select', required: true, options: ROUTES },
+    { key: 'college', label: 'College, university or workplace', placeholder: 'If you have one' },
+    { key: 'hours', label: 'How many hours a week can you give?', type: 'select', required: true, options: HOURS },
+    ...TEAMS.map((tm) => ({ key: `q_${tm}`, label: TEAM_Q[tm].label, hint: TEAM_Q[tm].hint, type: 'textarea', showIf: (v) => v.team === tm })),
+    { key: 'cv', label: 'Link to your CV, LinkedIn or work', placeholder: 'https://', showIf: (v) => v.team !== '' && v.team !== 'Legal' },
+    { key: 'why', label: 'Why do you want to join UniBlueprint?', type: 'textarea', required: true },
+  ]
+  return (
+    <EnquiryForm
+      id="team-form" fields={fields} label="Send application"
+      successTitle="Thanks, we have it." successText="We reply within 2 business days."
+      submit={async (v) => {
+        const extra = v[`q_${v.team}`]
+        const message = [`Team: ${v.team}`, `How: ${v.route}`, v.cv && `CV or LinkedIn: ${v.cv}`, '', v.why].filter((x) => x !== undefined && x !== false).join('\n')
+        const role = v.route === 'Academic placement' ? `Placement: ${v.team}` : (TEAM_ROLE[v.team] || v.team)
+        const res = await supabase.from('team_applications').insert([{ name: v.name, email: v.email, role, university: v.college || null, message, commitment_hours: v.hours, experience_notes: extra || null, ...utm(), status: 'pending' }])
         if (!res.error) { sendFormConfirmation('team', v.email, v.name); notifyTeam('team_application', v.email, v.name) }
         return res
       }}

@@ -1,7 +1,7 @@
 export { default as StoreBadges } from './Stores'
 export { default as LaunchLink } from './LaunchLink'
 export { WaitlistCard, WaitlistBand, NotifyBox } from './Waitlist'
-export { PartnerForm, UniversityForm, ContactForm, PlacementForm, CollegeCallForm } from './Enquiry'
+export { PartnerForm, UniversityForm, ContactForm, PlacementForm, TeamForm, CollegeCallForm } from './Enquiry'
 export { default as MagazineViewer } from './Magazine'
 import './newlook.css'
 import './extra.css'

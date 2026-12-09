@@ -50,6 +50,7 @@ const MORE_PILLARS = [
 ]
 
 const JOIN_LINKS = [
+  { label: 'Join a team', href: '/join-team' },
   { label: 'Academic placements', href: '/placements' },
   { label: 'Campus Handler', href: '/join#handler-form' },
   { label: 'Uni Coach', href: '/join#coach-form' },

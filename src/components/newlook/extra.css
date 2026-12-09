@@ -33,3 +33,6 @@
 .nw-root .nw-abt p{margin:0 0 8px}
 .nw-root .nw-abt p b{color:var(--navy);font-weight:700}
 @media (max-width:640px){.nw-root .nw-aboutteams{grid-template-columns:1fr}}
+
+.nw-root .nw-team5 .nw-apply{margin-top:auto;padding-top:10px;color:#fff;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+.nw-root .nw-team5 .nw-apply:focus-visible{outline:2px solid #fff;outline-offset:3px;border-radius:4px}

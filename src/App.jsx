@@ -71,6 +71,7 @@ const NwDownload = lazy(() => import('./pages/newlook/NwDownload'))
 const NwPartners = lazy(() => import('./pages/newlook/NwPartners'))
 const NwUniversities = lazy(() => import('./pages/newlook/NwUniversities'))
 const NwContact = lazy(() => import('./pages/newlook/NwContact'))
+const NwJoinTeam = lazy(() => import('./pages/newlook/NwJoinTeam'))
 const NwFaqs = lazy(() => import('./pages/newlook/NwFaqs'))
 const NwSafety = lazy(() => import('./pages/newlook/NwSafety'))
 const NwWeeklyBlueprint = lazy(() => import('./pages/newlook/NwWeeklyBlueprint'))
@@ -279,6 +280,7 @@ function AppRoutes() {
         <Route path="/ambassadors" element={<Navigate to="/join#ambassador-form" replace />} />
         <Route path="/waitlist" element={<NwWaitlist />} />
         <Route path="/placements" element={<NwPlacements />} />
+        <Route path="/join-team" element={<NwJoinTeam />} />
         <Route path="/safety" element={<NwSafety />} />
         <Route path="/weekly-blueprint" element={<NwWeeklyBlueprint />} />
         <Route path="/parents" element={<NwParents />} />
