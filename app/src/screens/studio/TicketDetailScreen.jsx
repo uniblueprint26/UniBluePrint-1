@@ -1,19 +1,21 @@
-import { useState, useCallback } from 'react'
-import { View, Text, ScrollView, StyleSheet, ActivityIndicator, Alert, Modal, TextInput, TouchableOpacity, KeyboardAvoidingView, Platform } from 'react-native'
+import { useCallback, useState } from 'react'
+import { ActivityIndicator, Alert, KeyboardAvoidingView, Modal, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { useFocusEffect } from '@react-navigation/native'
-import { AlertCircle, Clock, Sparkles, FileText, Flag, CheckCircle2, ShieldAlert, X } from 'lucide-react-native'
-
+import { AlertCircle, CheckCircle2, Clock, FileText, Flag, ShieldAlert, Sparkles, X } from 'lucide-react-native'
 import Card from '../../components/ui/Card'
 import Button from '../../components/ui/Button'
 import ScreenHeader from '../../components/ui/ScreenHeader'
-import { FieldLabel, FormTextArea, ChoiceGrid } from '../../components/forms/FormControls'
-import { fonts, spacing, radius } from '../../constants/theme'
+import { ChoiceGrid, FieldLabel, FormTextArea } from '../../components/forms/FormControls'
+import { spacing } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../lib/supabase'
 import { formatDocumentContent } from '../../lib/formatGeneratedDocument'
-import { ticketUrgency, getTicketDisplayName } from '../../hooks/useHandlerTickets'
+import { getTicketDisplayName, ticketUrgency } from '../../hooks/useHandlerTickets'
 import { useSafeGoBack } from '../../hooks/useSafeGoBack'
+import { ContentBlock, DOC_CONFIG, META_FIELD_LABELS, SCORE_DIMENSIONS, SCORE_OPTIONS, URGENCY_COLOR, formatCents, formatDate, formatDeadline, hasTwoSentencesClient } from '../../components/studio/ticketDetailData'
+import { Pill } from '../../components/studio/ticketDetailParts'
+import { ticketDetailStyles } from '../../components/studio/ticketDetailStyles'
 
 // TicketDetailScreen — what a Campus Handler actually needs to review and act
 // on one ticket, opened from StudioQueueScreen's TicketCard (replacing the
@@ -57,91 +59,9 @@ import { useSafeGoBack } from '../../hooks/useSafeGoBack'
 // aren't a Handler with this ticket already in their own queue — see those
 // screens' own comments.
 
-const DOC_CONFIG = {
-  cv_documents:         { outputColumn: 'generated',        intakeColumn: 'input' },
-  cover_letters:        { outputColumn: 'generated',        intakeColumn: 'input' },
-  application_forms:    { outputColumn: 'generated',        intakeColumn: 'questions' },
-  interview_prep_packs: { outputColumn: 'generated',        intakeColumn: 'input' },
-  linkedin_documents:   { outputColumn: 'generated',        intakeColumn: 'input' },
-  personal_statements:  { outputColumn: 'generated',        intakeColumn: 'input' },
-  portfolio_plans:      { outputColumn: 'generated',        intakeColumn: 'input' },
-  job_search_sessions:  { outputColumn: 'student_strategy', intakeColumn: 'input', handlerGuideTable: 'job_search_handler_guides' },
-}
-
-const META_FIELD_LABELS = {
-  title: 'Title',
-  style: 'Style',
-  target_role: 'Target Role',
-  target_industry: 'Target Industry',
-  target_company: 'Target Company',
-  job_description: 'Job Description',
-  pathway: 'Pathway',
-  target_course: 'Target Course',
-  target_institution: 'Target Institution',
-  field: 'Field',
-  interview_type: 'Interview Type',
-}
-
-const SCORE_DIMENSIONS = [
-  { key: 'accuracy', label: 'Accuracy', hint: 'Does it match what the student actually told us?' },
-  { key: 'quality', label: 'Quality', hint: 'Is the writing itself strong?' },
-  { key: 'completeness', label: 'Completeness', hint: 'Does it cover everything the service promises?' },
-  { key: 'tone', label: 'Tone', hint: 'Right register for this student and service?' },
-  { key: 'deliverability', label: 'Deliverability', hint: 'Ready to hand to the student as-is?' },
-]
-const SCORE_OPTIONS = [1, 2, 3, 4, 5].map(n => ({ value: n, label: String(n) }))
-
-// Mirrors public.has_two_sentences() closely enough to give the Handler an
-// inline hint before they hit the server-side check — the RPC is the real
-// authority, this is just so the "why is Deliver disabled" question doesn't
-// go unanswered until after a failed round trip.
-function hasTwoSentencesClient(text) {
-  const trimmed = (text || '').trim()
-  if (trimmed.length < 20) return false
-  return trimmed.split(/[.!?]+\s*/).filter(Boolean).length >= 2
-}
-
-function formatDeadline(iso) {
-  if (!iso) return 'No deadline set'
-  const d = new Date(iso)
-  return d.toLocaleString('en-IE', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })
-}
-
-function formatDate(iso) {
-  if (!iso) return ''
-  return new Date(iso).toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' })
-}
-
-const URGENCY_COLOR = { green: '#16A34A', amber: '#F59E0B', red: '#DC2626' }
-
-// Mirrors FoundationCheckoutModal.jsx's own cents formatter — amount_cents
-// is euro-only today (foundation_payments.currency defaults to 'eur' and
-// nothing sets another value), same assumption that file already makes.
-function formatCents(cents) {
-  if (cents == null) return 'n/a'
-  return `€${(cents / 100).toFixed(2)}`
-}
-
-function Pill({ label, bg, fg }) {
-  return (
-    <View style={{ backgroundColor: bg, borderRadius: radius.badge, paddingHorizontal: 10, paddingVertical: 4 }}>
-      <Text style={{ fontFamily: fonts.sansSemiBold, fontSize: 11, color: fg }}>{label}</Text>
-    </View>
-  )
-}
-
-function ContentBlock({ text, emptyLabel }) {
-  const { colors, isDark } = useTheme()
-  const styles = __gs_styles(colors, isDark)
-  if (!text) {
-    return <Text style={styles.emptyBlockText}>{emptyLabel}</Text>
-  }
-  return <Text selectable style={styles.bodyText}>{text}</Text>
-}
-
 export default function TicketDetailScreen({ navigation, route }) {
   const { colors, isDark } = useTheme()
-  const styles = __gs_styles(colors, isDark)
+  const styles = ticketDetailStyles(colors, isDark)
   const { isOperations, isFounder } = useAuth()
   const canRefund = isOperations || isFounder
   const { ticketId } = route.params || {}
@@ -694,74 +614,3 @@ export default function TicketDetailScreen({ navigation, route }) {
   )
 }
 
-function __gs_styles(colors, isDark) {
-  return StyleSheet.create({
-    screen: { flex: 1, backgroundColor: colors.background },
-    scrollView: { flex: 1 },
-    scroll: { paddingHorizontal: spacing.md, paddingTop: spacing.lg, paddingBottom: spacing.xl },
-
-    heroBlock: { backgroundColor: colors.chromeBg, paddingHorizontal: spacing.md, paddingBottom: spacing.lg },
-    heroTitle: { fontFamily: fonts.serif, fontSize: 24, color: colors.chromeFg, marginTop: 6 },
-
-    statusRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 },
-    urgencyRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-    urgencyDot: { width: 9, height: 9, borderRadius: 4.5 },
-    deadlineText: { fontFamily: fonts.sansMedium, fontSize: 12, color: colors.muted },
-
-    noticeCard: {
-      flexDirection: 'row', alignItems: 'flex-start', gap: 10,
-      padding: 14, marginBottom: 14, borderWidth: 1.5,
-    },
-    noticeTitle: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.textPrimary, marginBottom: 2 },
-    noticeBody: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, lineHeight: 18, flex: 1 },
-
-    sectionLabel: {
-      fontFamily: fonts.sansSemiBold, fontSize: 11, letterSpacing: 1,
-      color: colors.muted, marginBottom: 8, marginTop: 6,
-    },
-    sectionCard: { padding: 16, marginBottom: 18 },
-
-    inlineNotice: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginBottom: 12 },
-    inlineNoticeText: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, lineHeight: 18, flex: 1 },
-
-    metaGrid: { marginBottom: 14, gap: 6 },
-    metaRow: { flexDirection: 'row', justifyContent: 'space-between', gap: 10 },
-    metaLabel: { fontFamily: fonts.sansMedium, fontSize: 12, color: colors.muted },
-    metaValue: { fontFamily: fonts.sans, fontSize: 12, color: colors.textPrimary, flex: 1, textAlign: 'right' },
-
-    bodyText: { fontFamily: fonts.sans, fontSize: 13, color: colors.textPrimary, lineHeight: 20 },
-    emptyBlockText: { fontFamily: fonts.sans, fontSize: 13, color: colors.light, fontStyle: 'italic' },
-
-    revisionRow: { paddingVertical: 10 },
-    revisionRowDivider: { borderTopWidth: 1, borderTopColor: colors.border },
-    revisionDate: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted, marginBottom: 2 },
-    revisionText: { fontFamily: fonts.sans, fontSize: 13, color: colors.textPrimary, lineHeight: 19 },
-
-    formErrorBox: {
-      flexDirection: 'row', alignItems: 'flex-start', gap: 8,
-      backgroundColor: isDark ? 'rgba(248,113,113,0.12)' : 'rgba(220,38,38,0.08)',
-      borderRadius: radius.button, padding: 12, marginTop: 14,
-    },
-    formErrorText: { fontFamily: fonts.sans, fontSize: 12, color: colors.destructive, lineHeight: 18, flex: 1 },
-
-    messageCard: { alignItems: 'center', paddingVertical: 36, gap: 8 },
-    messageTitle: { fontFamily: fonts.serif, fontSize: 17, color: colors.textPrimary, marginTop: 6, textAlign: 'center' },
-    messageSub: { fontFamily: fonts.sans, fontSize: 13, color: colors.muted, textAlign: 'center', lineHeight: 19, paddingHorizontal: 12 },
-
-    modalBackdrop: { flex: 1, backgroundColor: 'rgba(15,23,42,0.5)', justifyContent: 'flex-end' },
-    modalSheet: {
-      backgroundColor: colors.surface, borderTopLeftRadius: 22, borderTopRightRadius: 22,
-      padding: spacing.lg, paddingBottom: 34,
-    },
-    modalHeaderRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 10 },
-    modalTitle: { fontFamily: fonts.serif, fontSize: 20, color: colors.textPrimary, flex: 1, marginRight: 12 },
-    modalSub: { fontFamily: fonts.sans, fontSize: 13, color: colors.muted, lineHeight: 19, marginBottom: 14 },
-    modalInput: {
-      backgroundColor: colors.surfaceAlt, borderRadius: radius.card,
-      borderWidth: 1, borderColor: 'rgba(30,58,95,0.1)',
-      padding: 14, minHeight: 84,
-      fontFamily: fonts.sans, fontSize: 14, color: colors.textPrimary,
-      marginBottom: 14,
-    },
-  })
-}
