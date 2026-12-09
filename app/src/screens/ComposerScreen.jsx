@@ -1,24 +1,23 @@
-import { useState, useEffect } from 'react'
-import {
-  View, Text, TouchableOpacity, StyleSheet, ScrollView, TextInput,
-  Image, Alert, ActivityIndicator, Platform, KeyboardAvoidingView, Modal, Pressable,
-} from 'react-native'
+import { useEffect, useState } from 'react'
+import { ActivityIndicator, Alert, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import * as ImagePicker from 'expo-image-picker'
-import { manipulateAsync, SaveFormat } from 'expo-image-manipulator'
+import { SaveFormat, manipulateAsync } from 'expo-image-manipulator'
 import AsyncStorage from '@react-native-async-storage/async-storage'
-import { X, Camera, RefreshCw, Video, Play, ChevronLeft, ChevronDown, ChevronUp, Radio, Archive } from 'lucide-react-native'
-import { fonts, radius, spacing } from '../constants/theme'
+import { Archive, Camera, ChevronDown, ChevronLeft, ChevronUp, Play, RefreshCw, Video, X } from 'lucide-react-native'
+import { spacing } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
-import { MOOD_FIRST_GROUPS, MOOD_MORE_GROUPS, COMPOSER_MOODS, moodDef, isFirstMood } from '../constants/moods'
+import { COMPOSER_MOODS, MOOD_FIRST_GROUPS, MOOD_MORE_GROUPS, isFirstMood, moodDef } from '../constants/moods'
 import { DEFAULT_AUDIENCE } from '../constants/pillars'
-import { checkText, GUIDELINES_MESSAGE } from '../lib/moderation'
+import { GUIDELINES_MESSAGE, checkText } from '../lib/moderation'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../lib/supabase'
-import { createThread, createPost, createClip, AUDIENCE_KEYS, MAX_POST_IMAGES } from '../lib/feed'
+import { AUDIENCE_KEYS, MAX_POST_IMAGES, createClip, createPost, createThread } from '../lib/feed'
 import AudiencePicker, { AudienceChip } from '../components/feed/AudiencePicker'
 import PostTypeTiles from '../components/feed/PostTypeTiles'
 import ImageStrip from '../components/feed/ImageStrip'
+import { AUDIENCE_KEY_PREFIX, CLIP_TYPES, MAX_BYTES, MAX_CLIP_SECONDS, MAX_DIM, MAX_VIDEO_BYTES, initialsOf } from '../components/composer/composerScreenData'
+import { composerStyles } from '../components/composer/composerScreenStyles'
 
 // Composer: two steps, all writing to public.feed_posts.
 //
@@ -54,19 +53,6 @@ import ImageStrip from '../components/feed/ImageStrip'
 //                  is skipped and step 2 opens directly.
 //   initialText  - pre-filled body text
 //   initialMood  - pre-selected mood id (Take only)
-
-const MAX_BYTES = 10 * 1024 * 1024 // 10MB, per the Snapshot/Post dropzone copy
-const MAX_VIDEO_BYTES = 50 * 1024 * 1024 // 50MB, a short clip, not a full video upload
-const CLIP_TYPES = { 'video/mp4': 'mp4', 'video/quicktime': 'mov', 'video/webm': 'webm' }
-const MAX_DIM = 1600
-const MAX_CLIP_SECONDS = 60
-const AUDIENCE_KEY_PREFIX = 'ubp_post_audience_'
-
-function initialsOf(name) {
-  if (!name) return '?'
-  const parts = name.trim().split(/\s+/)
-  return (parts[0]?.[0] || '').toUpperCase() + (parts[1]?.[0] || '').toUpperCase()
-}
 
 export default function ComposerScreen({ navigation, route }) {
   const insets = useSafeAreaInsets()
@@ -572,145 +558,3 @@ export default function ComposerScreen({ navigation, route }) {
   )
 }
 
-function composerStyles(colors) {
-  return StyleSheet.create({
-    header: {
-      backgroundColor: colors.surface,
-      paddingHorizontal: spacing.md, paddingVertical: 14,
-      flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
-      borderBottomWidth: 1, borderBottomColor: colors.border,
-    },
-    headerTitle: { fontFamily: fonts.serif, fontSize: 18, color: colors.textPrimary },
-    closeBtn: {
-      width: 30, height: 30, borderRadius: 15,
-      backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center',
-    },
-
-    sheetHandle: {
-      alignSelf: 'center', width: 40, height: 4, borderRadius: 2,
-      backgroundColor: colors.border, marginTop: 10,
-    },
-    sheetHeader: {
-      flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
-      paddingHorizontal: 22, paddingTop: 14, paddingBottom: 22,
-    },
-    sheetTitle: { fontFamily: fonts.serif, fontSize: 32, color: colors.textPrimary },
-    pickLabel: {
-      fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.textSecondary,
-      textTransform: 'uppercase', letterSpacing: 1, marginTop: 34, marginBottom: 14,
-    },
-    continueBar: {
-      paddingHorizontal: 22, paddingTop: 14,
-      borderTopWidth: 1, borderTopColor: colors.divider, backgroundColor: colors.surface,
-    },
-    backdrop: { flex: 1, backgroundColor: colors.overlay, justifyContent: 'flex-end' },
-    audienceSheet: {
-      backgroundColor: colors.surface, borderTopLeftRadius: 24, borderTopRightRadius: 24,
-      paddingHorizontal: 22, paddingTop: 12,
-    },
-    sheetHandleInline: {
-      alignSelf: 'center', width: 40, height: 4, borderRadius: 2,
-      backgroundColor: colors.border, marginBottom: 16,
-    },
-    audienceSheetTitle: { fontFamily: fonts.serif, fontSize: 22, color: colors.textPrimary, marginBottom: 16 },
-
-    postingAs: {
-      flexDirection: 'row', alignItems: 'center', gap: spacing.sm,
-      paddingHorizontal: spacing.md, paddingTop: 16, paddingBottom: 4,
-    },
-    avatar: {
-      width: 22, height: 22, borderRadius: 11,
-      backgroundColor: colors.accentBg, alignItems: 'center', justifyContent: 'center',
-    },
-    avatarText: { fontFamily: fonts.sansBold, fontSize: 11, color: colors.accentFg },
-    postingAsText: { flex: 1, fontFamily: fonts.sans, fontSize: 12, color: colors.textSecondary },
-
-    body: { paddingHorizontal: spacing.md, paddingTop: 20 },
-    sectionLabel: {
-      fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.textSecondary,
-      textTransform: 'uppercase', letterSpacing: 0.8, marginBottom: 10,
-    },
-
-    moodGroup: { marginBottom: 20 },
-    moodGroupTitle: {
-      fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.textPrimary, marginBottom: 10,
-    },
-    moodGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
-    moreBtn: {
-      flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
-      alignSelf: 'center', paddingVertical: 8, paddingHorizontal: 14, marginBottom: 14,
-    },
-    moreBtnText: { fontFamily: fonts.sansMedium, fontSize: 12.5, color: colors.textSecondary },
-    moodChip: {
-      width: '31.2%', borderRadius: 12, borderWidth: 1.5,
-      paddingVertical: 11, paddingHorizontal: 4,
-      alignItems: 'center', gap: 4,
-    },
-    moodEmoji: { fontSize: 20, lineHeight: 22 },
-    moodLabel: { fontFamily: fonts.sansSemiBold, fontSize: 11, textAlign: 'center' },
-
-    textArea: {
-      borderWidth: 1, borderColor: colors.border, borderRadius: 12,
-      padding: 12, fontFamily: fonts.sans, fontSize: 14, color: colors.textPrimary,
-      backgroundColor: colors.surface, minHeight: 90, textAlignVertical: 'top',
-    },
-    charCount: { fontFamily: fonts.sans, fontSize: 11, color: colors.textTertiary, textAlign: 'right', marginTop: 4 },
-
-    dropzone: {
-      borderWidth: 2, borderColor: colors.border, borderStyle: 'dashed',
-      borderRadius: 12, paddingVertical: 30, paddingHorizontal: 16,
-      alignItems: 'center', gap: 8, marginBottom: 16,
-    },
-    dropzoneTitle: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.textPrimary },
-    dropzoneSub: { fontFamily: fonts.sans, fontSize: 11, color: colors.textTertiary },
-
-    photoPreviewWrap: { marginBottom: 16, alignItems: 'center', gap: 10 },
-    photoPreview: { width: '100%', height: 240, borderRadius: 12, backgroundColor: colors.border },
-    // Clip has no inline video playback (no video-player dependency pulled
-    // in for this build) — a dark placeholder with a centered play glyph
-    // stands in for the preview, same visual language as the feed's own
-    // Clip badge (see components/feed/FeedKit.jsx's planned Clip card).
-    clipPreview: {
-      width: '100%', height: 240, borderRadius: 12,
-      backgroundColor: colors.surfaceSunk,
-      alignItems: 'center', justifyContent: 'center', gap: 10,
-    },
-    clipPlayBadge: {
-      width: 44, height: 44, borderRadius: 22,
-      backgroundColor: 'rgba(0,0,0,0.45)',
-      alignItems: 'center', justifyContent: 'center',
-    },
-    clipPreviewText: { fontFamily: fonts.sansMedium, fontSize: 12, color: colors.textSecondary },
-    changePhotoBtn: {
-      flexDirection: 'row', alignItems: 'center', gap: 6,
-      borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border,
-      paddingHorizontal: 14, paddingVertical: 8,
-    },
-    changePhotoBtnText: { fontFamily: fonts.sansMedium, fontSize: 12, color: colors.textPrimary },
-
-    errorText: {
-      fontFamily: fonts.sans, fontSize: 12, color: colors.destructive,
-      textAlign: 'center', marginTop: 10, marginHorizontal: spacing.md,
-    },
-
-    postBtn: {
-      backgroundColor: colors.accentBg, borderRadius: radius.pill,
-      paddingVertical: 14, alignItems: 'center',
-    },
-    postBtnDisabled: { opacity: 0.45 },
-    postBtnRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10 },
-    postingRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-
-    sectionHint: { fontFamily: fonts.sans, fontSize: 13, color: colors.textSecondary, marginTop: -2, marginBottom: 16 },
-    liveNote: {
-      marginTop: 28, padding: 16, borderRadius: 16,
-      backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border, gap: 14,
-    },
-    liveNoteRow: { flexDirection: 'row', gap: 12 },
-    liveNoteText: { flex: 1, fontFamily: fonts.sans, fontSize: 13.5, lineHeight: 20, color: colors.textSecondary },
-    liveNoteBold: { fontFamily: fonts.sansSemiBold, color: colors.textPrimary },
-    archiveLink: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', paddingVertical: 4 },
-    archiveLinkText: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.textSecondary },
-    postBtnText: { fontFamily: fonts.sansBold, fontSize: 15, color: colors.accentFg },
-  })
-}
