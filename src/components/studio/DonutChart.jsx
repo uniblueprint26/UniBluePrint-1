@@ -20,7 +20,7 @@ export default function DonutChart({
   size = 150,
   thickness = 20,
   accentColor = '#1E3A5F',
-  valueFormatter = n => (n == null ? '—' : n.toLocaleString('en-IE')),
+  valueFormatter = n => (n == null ? '-' : n.toLocaleString('en-IE')),
   centerLabel,
   emptyLabel = 'Nothing to show yet.',
   loading = false,

@@ -64,22 +64,22 @@ const PAGE_STYLES = `
   @media (max-width: 1100px) { .cd-two-col { grid-template-columns: minmax(0, 1fr); } }
 `
 
-function fmt(n) { return n === null || n === undefined ? '—' : n.toLocaleString('en-IE') }
+function fmt(n) { return n === null || n === undefined ? '-' : n.toLocaleString('en-IE') }
 function fmtEuro(cents) {
-  if (cents === null || cents === undefined) return '—'
+  if (cents === null || cents === undefined) return '-'
   return `€${(cents / 100).toLocaleString('en-IE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 }
-function pctWhole(x) { return x == null ? '—' : `${Number(x).toFixed(1)}%` }
+function pctWhole(x) { return x == null ? '-' : `${Number(x).toFixed(1)}%` }
 function fmtDateTime(d) {
-  return d ? new Date(d).toLocaleString('en-IE', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'
+  return d ? new Date(d).toLocaleString('en-IE', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '-'
 }
 
 const DECISION_CATEGORY_META = {
-  legal_contract_needs_fix: { label: 'Legal — contract needs a fix', hub: 'legal' },
-  money_request_pending: { label: 'Finance — money request', hub: 'finance' },
-  tech_idea_escalated: { label: 'Tech — idea escalated', hub: 'tech' },
+  legal_contract_needs_fix: { label: 'Legal: contract needs a fix', hub: 'legal' },
+  money_request_pending: { label: 'Finance: money request', hub: 'finance' },
+  tech_idea_escalated: { label: 'Tech: idea escalated', hub: 'tech' },
   team_task_overdue: { label: 'Overdue task', hub: 'co_director' },
-  outreach_contact_stalled: { label: 'Outreach — contact stalled', hub: 'outreach' },
+  outreach_contact_stalled: { label: 'Outreach: contact stalled', hub: 'outreach' },
 }
 
 function HubBadge({ hub, label }) {
@@ -341,7 +341,7 @@ export default function CoDirectorDashboardPage() {
         {/* ══ TECH ═════════════════════════════════════════════════════ */}
         <Card id="cd-tech" style={{ marginBottom: 'var(--studio-gap)' }}>
           <SectionTitle eyebrow="From Tech Hub" title="Platform health, by severity"
-            caption={`Real Supabase security + performance advisor findings, by severity (captured ${capturedAt ? fmtDateTime(capturedAt) : '—'} -- a snapshot, same get_tech_advisor_snapshot() call TechDashboardPage uses; see that page's own caption for why this is a snapshot, not a live poll). ${fmt(totalFindings)} total findings across both categories.`} />
+            caption={`Real Supabase security + performance advisor findings, by severity (captured ${capturedAt ? fmtDateTime(capturedAt) : '-'} -- a snapshot, same get_tech_advisor_snapshot() call TechDashboardPage uses; see that page's own caption for why this is a snapshot, not a live poll). ${fmt(totalFindings)} total findings across both categories.`} />
           <MetricBarChart
             data={[
               { name: 'Error', value: severityTotals.ERROR, color: RED },
@@ -371,7 +371,7 @@ export default function CoDirectorDashboardPage() {
             }}>
               <UserCheck size={18} style={{ flexShrink: 0 }} color={coachSnapshot?.real_live_coaches > 0 ? GREEN : RED} />
               <p style={{ fontFamily: FONT_SANS, fontSize: '13px', color: NAVY, margin: 0, lineHeight: 1.55 }}>
-                <strong>{coachSnapshot ? fmt(coachSnapshot.real_live_coaches) : '—'} real, live Elevation coach{coachSnapshot?.real_live_coaches === 1 ? '' : 'es'}</strong> recruited to date
+                <strong>{coachSnapshot ? fmt(coachSnapshot.real_live_coaches) : '-'} real, live Elevation coach{coachSnapshot?.real_live_coaches === 1 ? '' : 'es'}</strong> recruited to date
                 {coachSnapshot && coachSnapshot.real_live_coaches === 0 && ' -- genuinely 0, not rounded up (see Outreach Hub for the breakdown).'}
               </p>
             </div>
@@ -425,7 +425,7 @@ export default function CoDirectorDashboardPage() {
                       <tr key={`${d.category}-${i}`}>
                         <td><HubBadge hub={meta.hub} label={meta.label} /></td>
                         <td style={{ fontWeight: 600, minWidth: '200px', maxWidth: '220px', whiteSpace: 'normal' }}>{d.label}</td>
-                        <td style={{ minWidth: '200px', maxWidth: '320px', whiteSpace: 'normal', color: GREY }}>{d.detail || '—'}</td>
+                        <td style={{ minWidth: '200px', maxWidth: '320px', whiteSpace: 'normal', color: GREY }}>{d.detail || '-'}</td>
                         <td style={{ whiteSpace: 'nowrap' }}>{fmtDateTime(d.flagged_at)}</td>
                       </tr>
                     )
@@ -542,7 +542,7 @@ export default function CoDirectorDashboardPage() {
                       <td><HubBadge hub={g.team} label={HUB_LABELS[g.team] || g.team} /></td>
                       <td style={{ minWidth: '160px', maxWidth: '320px', whiteSpace: 'normal' }}>{g.title}</td>
                       <td style={{ whiteSpace: 'nowrap' }}>{new Date(g.month).toLocaleDateString('en-IE', { month: 'long', year: 'numeric' })}</td>
-                      <td style={{ color: GREY }}>{g.target_value != null ? `${g.current_value ?? 0} / ${g.target_value} ${g.target_unit || ''}` : '—'}</td>
+                      <td style={{ color: GREY }}>{g.target_value != null ? `${g.current_value ?? 0} / ${g.target_value} ${g.target_unit || ''}` : '-'}</td>
                       <td style={{ textTransform: 'capitalize' }}>{g.status.replace('_', ' ')}</td>
                       <td style={{ whiteSpace: 'nowrap' }}>{fmtDateTime(g.updated_at)}</td>
                     </tr>

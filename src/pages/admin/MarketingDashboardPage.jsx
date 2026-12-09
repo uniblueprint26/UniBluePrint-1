@@ -89,8 +89,8 @@ const PAGE_STYLES = `
   @media (max-width: 1100px) { .mh-two-col { grid-template-columns: minmax(0, 1fr); } }
 `
 
-function fmt(n) { return n === null || n === undefined ? '—' : n.toLocaleString('en-IE') }
-function fmtDate(d) { return d ? new Date(d).toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' }) : '—' }
+function fmt(n) { return n === null || n === undefined ? '-' : n.toLocaleString('en-IE') }
+function fmtDate(d) { return d ? new Date(d).toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' }) : '-' }
 
 
 export default function MarketingDashboardPage() {
@@ -505,7 +505,7 @@ export default function MarketingDashboardPage() {
                   {signups.map(s => (
                     <tr key={s.id}>
                       <td style={{ fontWeight: 600 }}>{s.email}</td>
-                      <td>{s.source || '—'}</td>
+                      <td>{s.source || '-'}</td>
                       <td><StatusDot status={s.marketing_consent ? 'green' : 'grey'} showLabel label={s.marketing_consent ? 'Yes' : 'No'} /></td>
                       <td>{fmtDate(s.created_at)}</td>
                     </tr>

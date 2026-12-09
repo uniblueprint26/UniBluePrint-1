@@ -51,7 +51,7 @@ const PAGE_STYLES = `
 `
 
 function fmt(n) {
-  if (n === null || n === undefined) return '—'
+  if (n === null || n === undefined) return '-'
   if (typeof n === 'number' && n >= 1000) return n.toLocaleString('en-IE')
   return String(n)
 }
@@ -297,8 +297,8 @@ export default function OperationsDashboardPage() {
     { key: 'inQueue',    label: 'Tickets in queue right now',  value: snapshot?.queued ?? 0,          icon: ListChecks,   tone: 'neutral' },
     { key: 'inProgress', label: 'Tickets in progress',         value: snapshot?.in_progress ?? 0,     icon: Timer,        tone: 'neutral' },
     { key: 'completed',  label: 'Completed today',             value: snapshot?.completed_today ?? 0, icon: CheckCircle2, tone: 'good' },
-    { key: 'toAssign',   label: 'Average time-to-assignment',  value: queueTimes.avg_assignment_minutes != null ? `${queueTimes.avg_assignment_minutes} min` : '—', icon: Clock, tone: 'neutral' },
-    { key: 'toDeliver',  label: 'Average time-to-delivery',    value: queueTimes.avg_delivery_hours != null ? `${queueTimes.avg_delivery_hours} hrs` : '—', icon: Truck, tone: 'neutral' },
+    { key: 'toAssign',   label: 'Average time-to-assignment',  value: queueTimes.avg_assignment_minutes != null ? `${queueTimes.avg_assignment_minutes} min` : '-', icon: Clock, tone: 'neutral' },
+    { key: 'toDeliver',  label: 'Average time-to-delivery',    value: queueTimes.avg_delivery_hours != null ? `${queueTimes.avg_delivery_hours} hrs` : '-', icon: Truck, tone: 'neutral' },
     { key: 'overdue',    label: 'Tickets overdue',             value: queueTimes.overdue_count ?? 0,  icon: AlertTriangle, tone: 'bad' },
   ]
 
@@ -442,7 +442,7 @@ export default function OperationsDashboardPage() {
                         <td>{r.name || r.email || 'Registered app user'}</td>
                         <td>{new Date(r.requested_at).toLocaleDateString('en-IE')}</td>
                         <td style={{ color: overdue ? RED : undefined, fontWeight: overdue ? '600' : undefined }}>
-                          {overdue ? 'Overdue — was ' : ''}{new Date(r.due_at).toLocaleDateString('en-IE')}
+                          {overdue ? 'Overdue: was ' : ''}{new Date(r.due_at).toLocaleDateString('en-IE')}
                         </td>
                         <td style={{ textTransform: 'capitalize' }}>{r.status.replace('_', ' ')}</td>
                         <td>

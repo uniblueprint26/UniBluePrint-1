@@ -18,7 +18,7 @@ export const DIMENSIONS = [
     label: 'Accuracy',
     description: 'Does the output accurately reflect what the student submitted?',
     anchors: {
-      1: 'Output contradicts the submission — flag immediately',
+      1: 'Output contradicts the submission, flag immediately',
       3: 'Mostly accurate with minor misalignments',
       5: 'Every factual detail matches the submission exactly',
     },
@@ -28,9 +28,9 @@ export const DIMENSIONS = [
     label: 'Quality',
     description: 'Is this output genuinely good?',
     anchors: {
-      1: 'Poor — would not represent the student well',
-      3: 'Adequate — gets the job done but not remarkable',
-      5: 'Excellent — would impress a professional reviewer',
+      1: 'Poor: would not represent the student well',
+      3: 'Adequate: gets the job done but not remarkable',
+      5: 'Excellent: would impress a professional reviewer',
     },
   },
   {
@@ -38,17 +38,17 @@ export const DIMENSIONS = [
     label: 'Completeness',
     description: 'Does the output contain everything it should?',
     anchors: {
-      1: 'Significant sections missing — flag immediately',
+      1: 'Significant sections missing, flag immediately',
       3: 'One minor element missing',
-      5: 'Everything present — nothing missing',
+      5: 'Everything present: nothing missing',
     },
   },
   {
     key: 'tone',
     label: 'Tone and Voice',
-    description: 'Does it sound like a professional version of this student — not a robot?',
+    description: 'Does it sound like a professional version of this student, not a robot?',
     anchors: {
-      1: 'Clearly AI-generated — no human voice present',
+      1: 'Clearly AI-generated: no human voice present',
       3: 'Professional but generic',
       5: 'Sounds authentically like a professional version of this specific student',
     },
@@ -58,9 +58,9 @@ export const DIMENSIONS = [
     label: 'Deliverability',
     description: 'Could the student use this right now without changing anything?',
     anchors: {
-      1: 'Not deliverable — placeholder brackets, incomplete sentences, formatting errors',
+      1: 'Not deliverable: placeholder brackets, incomplete sentences, formatting errors',
       3: 'Minor tidy-up needed before use',
-      5: 'Ready to use immediately — zero action required from the student',
+      5: 'Ready to use immediately: zero action required from the student',
     },
   },
 ]
@@ -68,10 +68,10 @@ export const DIMENSIONS = [
 const SCORE_COLOURS = { 1: '#DC2626', 2: '#F59E0B', 3: '#1E3A5F', 4: '#1E3A5F', 5: '#16A34A' }
 
 export function compositeBand(total) {
-  if (total >= 21) return { colour: '#16A34A', label: 'Excellent — ready to approve' }
-  if (total >= 16) return { colour: '#1E3A5F', label: 'Good — approve with thorough note' }
-  if (total >= 11) return { colour: '#F59E0B', label: 'Borderline — review carefully' }
-  return { colour: '#DC2626', label: 'Low score — consider flagging' }
+  if (total >= 21) return { colour: '#16A34A', label: 'Excellent: ready to approve' }
+  if (total >= 16) return { colour: '#1E3A5F', label: 'Good: approve with thorough note' }
+  if (total >= 11) return { colour: '#F59E0B', label: 'Borderline: review carefully' }
+  return { colour: '#DC2626', label: 'Low score: consider flagging' }
 }
 
 const SLIDER_CSS = `
@@ -109,7 +109,7 @@ function DimensionRow({ dimension, score, onScore }) {
             color: scored ? SCORE_COLOURS[score] : '#D1D5DB',
           }}
         >
-          {scored ? score : '—'}
+          {scored ? score : '-'}
         </span>
       </div>
 
@@ -119,7 +119,7 @@ function DimensionRow({ dimension, score, onScore }) {
         value={scored ? score : 3}
         style={{ background: track, marginTop: '10px' }}
         aria-label={`${dimension.label}: ${dimension.description}`}
-        aria-valuetext={scored ? `${score} of 5 — ${dimension.anchors[score] || ''}` : 'Not scored yet'}
+        aria-valuetext={scored ? `${score} of 5: ${dimension.anchors[score] || ''}` : 'Not scored yet'}
         onChange={(e) => onScore(Number(e.target.value))}
         // A click that lands on the value the thumb already rests at fires no
         // change event, so committing on pointer/key release is what lets a
@@ -129,7 +129,7 @@ function DimensionRow({ dimension, score, onScore }) {
       />
 
       <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: scored ? '#6B7280' : '#9CA3AF', marginTop: '6px', lineHeight: 1.5, minHeight: '18px' }}>
-        {scored ? (dimension.anchors[score] || '') : 'Not scored yet — drag or click to score'}
+        {scored ? (dimension.anchors[score] || '') : 'Not scored yet: drag or click to score'}
       </p>
     </div>
   )
@@ -153,7 +153,7 @@ export default function QualityScorecard({ scores, onChange }) {
           Your Quality Review
         </span>
         <span style={{ fontFamily: "'DM Serif Display', serif", fontSize: '18px', color: complete ? band.colour : '#D1D5DB' }}>
-          {complete ? `${total}/25` : '—/25'}
+          {complete ? `${total}/25` : '-/25'}
         </span>
       </div>
 
@@ -168,7 +168,7 @@ export default function QualityScorecard({ scores, onChange }) {
 
       <div style={{ marginTop: '22px', paddingTop: '18px', borderTop: '1px solid rgba(30,58,95,0.08)', textAlign: 'center' }}>
         <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '32px', color: complete ? band.colour : '#D1D5DB' }}>
-          {complete ? `${total}/25` : '—'}
+          {complete ? `${total}/25` : '-'}
         </p>
         <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: complete ? band.colour : '#9CA3AF', marginTop: '2px' }}>
           {complete ? band.label : 'Score all five dimensions to see your composite'}

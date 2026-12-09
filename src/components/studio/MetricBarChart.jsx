@@ -15,7 +15,7 @@ import { ChartSkeleton } from './Skeleton'
 export default function MetricBarChart({
   data = [],
   accentColor = NAVY,
-  valueFormatter = n => (n == null ? '—' : n.toLocaleString('en-IE')),
+  valueFormatter = n => (n == null ? '-' : n.toLocaleString('en-IE')),
   emptyLabel = 'Nothing recorded yet.',
   nameWidth = 160,
   legend,
@@ -60,7 +60,7 @@ export default function MetricBarChart({
                   fontFamily: FONT_SANS, fontSize: '11px', fontWeight: 600, color: GREY,
                   background: SAND, borderRadius: '999px', padding: '3px 10px', lineHeight: 1.4,
                 }}>
-                  TBD{d.tbdReason ? ` — ${d.tbdReason}` : ' — not yet tracked'}
+                  TBD{d.tbdReason ? `: ${d.tbdReason}` : ': not yet tracked'}
                 </span>
               </div>
             ) : (

@@ -280,7 +280,7 @@ function profileCheckRows(profileKnown) {
 function summaryRows(form, tier) {
   return [
     ['Field', form.field || 'Not given'],
-    ['Showcasing', form.work_type ? `${form.work_type.slice(0, 40)}${form.work_type.length > 40 ? '…' : ''}` : '—'],
+    ['Showcasing', form.work_type ? `${form.work_type.slice(0, 40)}${form.work_type.length > 40 ? '…' : ''}` : '-'],
     ['Existing presence', form.existing_presence || 'None yet'],
     ['Turnaround', tier === 'premium' ? 'Premium, same day' : 'Standard, 48 hours'],
   ]

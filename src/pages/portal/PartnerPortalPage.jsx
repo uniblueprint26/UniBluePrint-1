@@ -48,7 +48,7 @@ const TIER_LABEL = { access: 'Access', plus: 'Plus', signature: 'Signature' }
 const PAYMENT_OPTION_LABEL = { fixed: 'Fixed (Option A)', negotiated: 'Negotiated (Option B)' }
 
 function fmt(n) {
-  if (n === null || n === undefined) return '—'
+  if (n === null || n === undefined) return '-'
   return Number(n).toLocaleString('en-IE')
 }
 
@@ -143,7 +143,7 @@ function ComparisonBar({ label, yourValue, categoryValue, categoryLabel = 'Categ
           <div style={{ height: '100%', width: `${yourPct}%`, borderRadius: '5px', background: NAVY }} />
         </div>
         <span style={{ fontFamily: SANS, fontSize: '12px', fontWeight: '700', color: NAVY, width: '52px', textAlign: 'right', flexShrink: 0 }}>
-          {Number.isFinite(yourValue) ? `${Math.round(yourValue * 10) / 10}${suffix}` : '—'}
+          {Number.isFinite(yourValue) ? `${Math.round(yourValue * 10) / 10}${suffix}` : '-'}
         </span>
       </div>
 
@@ -153,7 +153,7 @@ function ComparisonBar({ label, yourValue, categoryValue, categoryLabel = 'Categ
           <div style={{ height: '100%', width: `${catPct}%`, borderRadius: '5px', background: AMBER }} />
         </div>
         <span style={{ fontFamily: SANS, fontSize: '12px', fontWeight: '700', color: '#B45309', width: '52px', textAlign: 'right', flexShrink: 0 }}>
-          {Number.isFinite(categoryValue) ? `${Math.round(categoryValue * 10) / 10}${suffix}` : '—'}
+          {Number.isFinite(categoryValue) ? `${Math.round(categoryValue * 10) / 10}${suffix}` : '-'}
         </span>
       </div>
 
@@ -371,7 +371,7 @@ export default function PartnerPortalPage() {
         <StatTile icon={Ticket} label="Deal claims" value={fmt(stats.claims)} />
         <StatTile
           icon={Percent} label="Redemption rate"
-          value={redemptionRatePct != null ? `${redemptionRatePct.toFixed(1)}%` : '—'}
+          value={redemptionRatePct != null ? `${redemptionRatePct.toFixed(1)}%` : '-'}
           caption={redemptionRatePct == null ? 'Not enough data yet -- shows once your listing has views.' : 'Share of views that turned into a claim.'}
         />
       </div>
@@ -446,7 +446,7 @@ export default function PartnerPortalPage() {
             )}
 
             <p style={{ fontFamily: SANS, fontSize: '11px', color: MUTED, marginTop: '14px', lineHeight: 1.6 }}>
-              This shows your own tier and terms only — never another partner's. Questions about your tier or terms go to your Partnership Contact or Finance.
+              This shows your own tier and terms only, never another partner's. Questions about your tier or terms go to your Partnership Contact or Finance.
             </p>
           </>
         )}
@@ -487,7 +487,7 @@ export default function PartnerPortalPage() {
           <div className="ppp-highlight-grid" style={{ marginBottom: '24px' }}>
             <div style={{ background: 'rgba(22,163,74,0.08)', borderRadius: '12px', padding: '18px 20px' }}>
               <p style={{ fontFamily: SERIF, fontSize: '26px', color: GREEN }}>
-                {viewsMultiplier != null ? `${viewsMultiplier.toFixed(1)}x` : '—'}
+                {viewsMultiplier != null ? `${viewsMultiplier.toFixed(1)}x` : '-'}
               </p>
               <p style={{ fontFamily: SANS, fontSize: '13px', color: GREY, marginTop: '6px', lineHeight: 1.55 }}>
                 {viewsMultiplier != null
@@ -497,7 +497,7 @@ export default function PartnerPortalPage() {
             </div>
             <div style={{ background: 'rgba(30,58,95,0.06)', borderRadius: '12px', padding: '18px 20px' }}>
               <p style={{ fontFamily: SERIF, fontSize: '26px', color: NAVY }}>
-                {redemptionDeltaPp != null ? `${redemptionDeltaPp >= 0 ? '+' : ''}${redemptionDeltaPp.toFixed(1)}pp` : '—'}
+                {redemptionDeltaPp != null ? `${redemptionDeltaPp >= 0 ? '+' : ''}${redemptionDeltaPp.toFixed(1)}pp` : '-'}
               </p>
               <p style={{ fontFamily: SANS, fontSize: '13px', color: GREY, marginTop: '6px', lineHeight: 1.55 }}>
                 {redemptionDeltaPp != null
@@ -576,7 +576,7 @@ export default function PartnerPortalPage() {
                 {categoryLabel}
               </span>
               <span style={{ background: 'rgba(20,90,62,0.1)', color: '#145A3E', borderRadius: '6px', padding: '3px 10px', fontFamily: SANS, fontSize: '11px', fontWeight: '600' }}>
-                {deal.discount_percent ? `${deal.discount_percent}% off — ` : ''}{deal.title}
+                {deal.discount_percent ? `${deal.discount_percent}% off, ` : ''}{deal.title}
               </span>
             </div>
 

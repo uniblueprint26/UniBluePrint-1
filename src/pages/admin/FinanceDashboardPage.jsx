@@ -65,14 +65,14 @@ const PAGE_STYLES = `
 `
 
 function fmtEuro(cents) {
-  if (cents === null || cents === undefined) return '—'
+  if (cents === null || cents === undefined) return '-'
   return `€${(cents / 100).toLocaleString('en-IE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 }
 function fmt(n) {
-  if (n === null || n === undefined) return '—'
+  if (n === null || n === undefined) return '-'
   return n.toLocaleString('en-IE')
 }
-function pctWhole(x) { return x == null ? '—' : `${Number(x).toFixed(1)}%` }
+function pctWhole(x) { return x == null ? '-' : `${Number(x).toFixed(1)}%` }
 function safeNumber(v, def = 0) { const n = Number(v); return Number.isFinite(n) ? n : def }
 
 
@@ -638,7 +638,7 @@ export default function FinanceDashboardPage() {
                       <tr key={f.id}>
                         <td style={{ fontWeight: 600 }}>{f.coach_slug}</td>
                         <td>{fmtEuro(f.gross_amount_cents)}</td>
-                        <td style={{ color: RED }}>{f.error_message || '—'}</td>
+                        <td style={{ color: RED }}>{f.error_message || '-'}</td>
                         <td>{new Date(f.attempted_at).toLocaleDateString('en-IE')}</td>
                       </tr>
                     ))}
@@ -704,11 +704,11 @@ export default function FinanceDashboardPage() {
                     <tr key={`${c.entity_type}:${c.entity_id}`}>
                       <td style={{ fontWeight: 600 }}>{c.display_name}</td>
                       <td style={{ textTransform: 'capitalize' }}>{c.entity_type}</td>
-                      <td style={{ whiteSpace: 'normal', minWidth: '160px', maxWidth: '280px' }}>{c.category || '—'}</td>
+                      <td style={{ whiteSpace: 'normal', minWidth: '160px', maxWidth: '280px' }}>{c.category || '-'}</td>
                       <td>{c.tier ? TIER_LABELS[c.tier] || c.tier : <span style={{ color: MUTED }}>Unassigned</span>}</td>
-                      <td style={{ textTransform: 'capitalize' }}>{c.payment_option || '—'}</td>
-                      {isLead && <td>{c.negotiated_commission_pct != null ? pctWhole(c.negotiated_commission_pct) : '—'}</td>}
-                      <td>{c.founding_badge ? <StatusDot status="green" label="Founding badge" showLabel /> : <span style={{ color: MUTED }}>—</span>}</td>
+                      <td style={{ textTransform: 'capitalize' }}>{c.payment_option || '-'}</td>
+                      {isLead && <td>{c.negotiated_commission_pct != null ? pctWhole(c.negotiated_commission_pct) : '-'}</td>}
+                      <td>{c.founding_badge ? <StatusDot status="green" label="Founding badge" showLabel /> : <span style={{ color: MUTED }}>-</span>}</td>
                       <td><StatusDot status={c.is_active ? 'green' : 'red'} label={c.is_active ? 'Active' : 'Inactive'} showLabel /></td>
                     </tr>
                   ))}
@@ -770,7 +770,7 @@ export default function FinanceDashboardPage() {
                   ))}
                 </div>
                 <p style={{ fontFamily: FONT_SANS, fontSize: '12.5px', color: GREY, lineHeight: 1.55, margin: 0, background: '#FFFFFF', border: `1px solid ${BORDER}`, borderRadius: '8px', padding: '10px 12px' }}>
-                  <strong>{scoreState[group]} — {SCORE_ANCHORS[group][scoreState[group]][0]}.</strong> {SCORE_ANCHORS[group][scoreState[group]][1]}
+                  <strong>{scoreState[group]}: {SCORE_ANCHORS[group][scoreState[group]][0]}.</strong> {SCORE_ANCHORS[group][scoreState[group]][1]}
                 </p>
               </div>
             ))}
@@ -796,8 +796,8 @@ export default function FinanceDashboardPage() {
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '12px', alignItems: 'end', marginBottom: '12px' }}>
                 <Field label="Commercial tier">
                   <select value={modelTier} onChange={e => setModelTier(e.target.value)} style={inputStyle}>
-                    <option value="access">Access — €15 + 10%</option>
-                    <option value="plus">Plus — €45 + 8%</option>
+                    <option value="access">Access: €15 + 10%</option>
+                    <option value="plus">Plus: €45 + 8%</option>
                   </select>
                 </Field>
                 <Field label="Monthly partner revenue (€)">
@@ -843,7 +843,7 @@ export default function FinanceDashboardPage() {
             cells={[
               { key: 'option-a-revenue', label: 'Option A revenue', value: fmtEuro(Math.round(pricing.a * 100)), icon: Receipt, accent: NAVY },
               { key: 'option-b-revenue', label: 'Option B revenue', value: fmtEuro(Math.round(pricing.bb * 100)), icon: Receipt, accent: HUB_ACCENTS.finance },
-              { key: 'equivalent-b-rate', label: 'Equivalent B rate', value: pricing.eq != null ? pctWhole(pricing.eq * 100) : '—', icon: TrendingUp, accent: GREEN },
+              { key: 'equivalent-b-rate', label: 'Equivalent B rate', value: pricing.eq != null ? pctWhole(pricing.eq * 100) : '-', icon: TrendingUp, accent: GREEN },
             ]}
           />
 

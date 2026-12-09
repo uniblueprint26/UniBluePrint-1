@@ -84,13 +84,13 @@ const PAGE_STYLES = `
   @media (max-width: 1100px) { .tc-two-col { grid-template-columns: minmax(0, 1fr); } }
 `
 
-function fmt(n) { return n === null || n === undefined ? '—' : n.toLocaleString('en-IE') }
+function fmt(n) { return n === null || n === undefined ? '-' : n.toLocaleString('en-IE') }
 function fmtEuro(cents) {
-  if (cents === null || cents === undefined) return '—'
+  if (cents === null || cents === undefined) return '-'
   return `€${(cents / 100).toLocaleString('en-IE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 }
 function fmtDateTime(d) {
-  return d ? new Date(d).toLocaleString('en-IE', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'
+  return d ? new Date(d).toLocaleString('en-IE', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '-'
 }
 
 
@@ -308,7 +308,7 @@ export default function TechDashboardPage() {
   const heroCharts = [
     {
       key: 'security-findings', eyebrow: 'Live Health', title: 'Security advisor findings',
-      caption: `Real Supabase security-advisor counts by severity (captured ${capturedAt ? fmtDateTime(capturedAt) : '—'} -- a snapshot, not a live poll; see caption below).`,
+      caption: `Real Supabase security-advisor counts by severity (captured ${capturedAt ? fmtDateTime(capturedAt) : '-'} -- a snapshot, not a live poll; see caption below).`,
       data: [
         { name: 'Error', value: severityTotals.security.ERROR, color: RED },
         { name: 'Warn', value: severityTotals.security.WARN, color: AMBER },
@@ -411,7 +411,7 @@ export default function TechDashboardPage() {
         <div id="tech-health" >
           <Card style={{ marginBottom: 'var(--studio-gap)' }}>
             <SectionTitle eyebrow="Snapshot" title="Health at a glance"
-              caption={`Captured ${capturedAt ? fmtDateTime(capturedAt) : '—'} via Supabase's security + performance advisors and its deployed Edge Function list -- both are Management-API-only checks this web app cannot poll live with its anon/authenticated keys, so this is a real, timestamped snapshot rather than a live-refreshing page. Refreshing it today means re-running the advisor check and inserting a new batch (manual) -- an automated refresh is real future work, not built here.`} />
+              caption={`Captured ${capturedAt ? fmtDateTime(capturedAt) : '-'} via Supabase's security + performance advisors and its deployed Edge Function list -- both are Management-API-only checks this web app cannot poll live with its anon/authenticated keys, so this is a real, timestamped snapshot rather than a live-refreshing page. Refreshing it today means re-running the advisor check and inserting a new batch (manual) -- an automated refresh is real future work, not built here.`} />
             <StatStrip
               columns={4}
               cells={[
@@ -554,7 +554,7 @@ export default function TechDashboardPage() {
                           </span>
                         )}
                       </td>
-                      <td style={{ minWidth: '200px', maxWidth: '240px', whiteSpace: 'normal', color: idea.reviewer_notes ? GREY : MUTED }}>{idea.reviewer_notes || '—'}</td>
+                      <td style={{ minWidth: '200px', maxWidth: '240px', whiteSpace: 'normal', color: idea.reviewer_notes ? GREY : MUTED }}>{idea.reviewer_notes || '-'}</td>
                       <td>{fmtDateTime(idea.created_at)}</td>
                     </tr>
                   ))}

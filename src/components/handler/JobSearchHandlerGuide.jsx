@@ -19,7 +19,7 @@ export default function JobSearchHandlerGuide({ guide }) {
       <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
         <ShieldAlert size={16} color="#9C6B26" aria-hidden="true" />
         <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', fontWeight: 700, color: '#9C6B26', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-          Handler only — do not share this section with the student
+          Handler only: do not share this section with the student
         </p>
       </div>
       {guide.redirect_to_interview_prep && (

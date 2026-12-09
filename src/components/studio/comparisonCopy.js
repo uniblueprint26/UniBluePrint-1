@@ -18,17 +18,17 @@ export function describeVsTop(value, topValue, { unit = '', higherIsBetter = tru
     return `Not enough real activity yet ${noun} to compare against the top performer in your category.`
   }
   if (topValue === 0) {
-    return `No one in your category has real activity ${noun} yet — once there's real volume, this will show how close you are to the top.`
+    return `No one in your category has real activity ${noun} yet: once there's real volume, this will show how close you are to the top.`
   }
   const atTop = higherIsBetter ? value >= topValue : value <= topValue
   if (atTop) {
-    return `You're leading your category ${noun} — the top spot other performers are chasing.`
+    return `You're leading your category ${noun}: the top spot other performers are chasing.`
   }
   const gapPct = higherIsBetter
     ? Math.round(((topValue - value) / topValue) * 100)
     : Math.round(((value - topValue) / topValue) * 100)
   const safeGap = Math.max(gapPct, 1)
-  return `You're ${safeGap}% away from the top performer in your category ${noun}${unit ? ` (${unit})` : ''} — closing that gap is well within reach.`
+  return `You're ${safeGap}% away from the top performer in your category ${noun}${unit ? ` (${unit})` : ''}: closing that gap is well within reach.`
 }
 
 /** Compares against the lowest performer -- always framed as a lead, never "at least you're not last". */
@@ -38,30 +38,30 @@ export function describeVsLowest(value, lowestValue, { unit = '', higherIsBetter
   }
   const ahead = higherIsBetter ? value - lowestValue : lowestValue - value
   if (ahead <= 0) {
-    return `Every category comparison starts somewhere — ${noun}'s real numbers are the baseline to build from.`
+    return `Every category comparison starts somewhere, ${noun}'s real numbers are the baseline to build from.`
   }
-  return `You're ahead of the category floor by ${Math.abs(Math.round(ahead))}${unit ? ` ${unit}` : ''} ${noun} — solid ground to keep building on.`
+  return `You're ahead of the category floor by ${Math.abs(Math.round(ahead))}${unit ? ` ${unit}` : ''} ${noun}: solid ground to keep building on.`
 }
 
 /** Self vs self, last period -- the "you vs you" comparison, always growth-framed. */
 export function describeVsSelfLastPeriod(value, lastValue, { unit = '', higherIsBetter = true, periodLabel = 'last period' } = {}) {
   if (value == null || lastValue == null) {
-    return `No comparable data from ${periodLabel} yet — this will fill in as more real activity happens.`
+    return `No comparable data from ${periodLabel} yet: this will fill in as more real activity happens.`
   }
   if (lastValue === 0 && value === 0) {
-    return `No real activity yet this period or ${periodLabel} — nothing to compare until real numbers land.`
+    return `No real activity yet this period or ${periodLabel}: nothing to compare until real numbers land.`
   }
   if (lastValue === 0) {
-    return `Up from zero ${periodLabel} — real momentum building from a standing start.`
+    return `Up from zero ${periodLabel}: real momentum building from a standing start.`
   }
   const changePct = Math.round(((value - lastValue) / lastValue) * 100)
   const improved = higherIsBetter ? changePct > 0 : changePct < 0
   const flat = changePct === 0
-  if (flat) return `Holding steady with ${periodLabel} — consistent is its own kind of progress.`
+  if (flat) return `Holding steady with ${periodLabel}: consistent is its own kind of progress.`
   const magnitude = Math.abs(changePct)
   return improved
-    ? `Up ${magnitude}% on ${periodLabel}${unit ? ` (${unit})` : ''} — real forward motion.`
-    : `${magnitude}% off ${periodLabel}'s pace — plenty of room to build back toward it.`
+    ? `Up ${magnitude}% on ${periodLabel}${unit ? ` (${unit})` : ''}: real forward motion.`
+    : `${magnitude}% off ${periodLabel}'s pace: plenty of room to build back toward it.`
 }
 
 /** Builds the full three-line comparison set the widget renders. */

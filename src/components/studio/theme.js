@@ -173,7 +173,7 @@ export function isZeroish(value) {
   if (typeof value === 'number') return value === 0
   if (typeof value !== 'string') return false
   const s = value.trim()
-  return s === '—' || s === '' || /^[^\d]*0(?:[.,]0+)?[^\d]*$/.test(s)
+  return s === '-' || s === '' || /^[^\d]*0(?:[.,]0+)?[^\d]*$/.test(s)
 }
 
 // Per-hub accent colors, layered on top of the shared navy/cream/gold base.

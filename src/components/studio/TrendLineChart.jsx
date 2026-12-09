@@ -32,7 +32,7 @@ export default function TrendLineChart({
   series,
   accentColor = '#1E3A5F',
   height = 160,
-  valueFormatter = n => (n == null ? '—' : n.toLocaleString('en-IE')),
+  valueFormatter = n => (n == null ? '-' : n.toLocaleString('en-IE')),
   emptyLabel = 'Not enough real data yet to show a trend.',
   loading = false,
   exportFilename = 'trend-chart',

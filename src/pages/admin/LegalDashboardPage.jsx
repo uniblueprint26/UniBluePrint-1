@@ -59,8 +59,8 @@ const PAGE_STYLES = `
   @media (max-width: 1100px) { .lg-two-col { grid-template-columns: minmax(0, 1fr); } }
 `
 
-function fmt(n) { return n === null || n === undefined ? '—' : n.toLocaleString('en-IE') }
-function fmtDate(d) { return d ? new Date(d).toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' }) : '—' }
+function fmt(n) { return n === null || n === undefined ? '-' : n.toLocaleString('en-IE') }
+function fmtDate(d) { return d ? new Date(d).toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' }) : '-' }
 
 
 export default function LegalDashboardPage() {
@@ -307,7 +307,7 @@ export default function LegalDashboardPage() {
   const glanceItems = [
     { key: 'signed', label: 'Contracts signed', value: fmt(contractsByStatus.signed), sub: `of ${fmt(contracts.length)} tracked` },
     { key: 'gdpr', label: 'GDPR requests open', value: fmt(gdprOpenCount), health: gdprOverdueCount > 0 ? 'critical' : gdprOpenCount > 0 ? 'warning' : 'good' },
-    { key: 'ack', label: 'Avg. acknowledgement coverage', value: ackCoverage.length ? `${Math.round(ackCoverage.reduce((s, a) => s + (a.coverage_pct || 0), 0) / ackCoverage.length)}%` : '—' },
+    { key: 'ack', label: 'Avg. acknowledgement coverage', value: ackCoverage.length ? `${Math.round(ackCoverage.reduce((s, a) => s + (a.coverage_pct || 0), 0) / ackCoverage.length)}%` : '-' },
   ]
 
   return (
@@ -389,8 +389,8 @@ export default function LegalDashboardPage() {
                         </select>
                         <span style={{ marginLeft: '10px', display: 'inline-flex', verticalAlign: 'middle' }}><StatusDot status={CONTRACT_STATUS_DOT[c.status]} /></span>
                       </td>
-                      <td style={{ minWidth: '200px', maxWidth: '320px', whiteSpace: 'normal', color: c.notes ? GREY : MUTED }}>{c.notes || '—'}</td>
-                      <td>{c.last_checked_by_label || '—'}</td>
+                      <td style={{ minWidth: '200px', maxWidth: '320px', whiteSpace: 'normal', color: c.notes ? GREY : MUTED }}>{c.notes || '-'}</td>
+                      <td>{c.last_checked_by_label || '-'}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -451,7 +451,7 @@ export default function LegalDashboardPage() {
                     {DOC_TYPE_LABELS[a.document_type] || a.document_type}
                   </p>
                   <p style={{ fontFamily: FONT_SERIF, fontSize: '30px', lineHeight: 1.1, color: a.coverage_pct > 0 ? NAVY : GREY, margin: '8px 0 6px' }}>
-                    {a.coverage_pct != null ? `${a.coverage_pct}%` : '—'}
+                    {a.coverage_pct != null ? `${a.coverage_pct}%` : '-'}
                   </p>
                   <p style={{ fontFamily: FONT_SANS, fontSize: '12.5px', color: GREY, margin: 0, lineHeight: 1.5 }}>
                     {fmt(a.acknowledged_count)} of {fmt(a.active_user_count)} active users

@@ -550,7 +550,7 @@ export default function HandlerQueuePage() {
   )
 }
 
-function fmt(n) { return n === null || n === undefined ? '—' : Number(n).toLocaleString('en-IE') }
+function fmt(n) { return n === null || n === undefined ? '-' : Number(n).toLocaleString('en-IE') }
 
 
 function ClaimButton({ s, claimingId, onClaim }) {
@@ -621,7 +621,7 @@ function QueueRow({ submission: s, action, onClick, clickable, operationsView })
         {s.turnaround_deadline && (
           <p style={{ display: 'flex', alignItems: 'center', gap: '4px', fontFamily: "'DM Sans', sans-serif", fontSize: '11.5px', color: overdue ? '#DC2626' : '#9CA3AF', marginTop: '4px' }}>
             <Clock size={11} aria-hidden="true" />
-            {overdue ? 'Overdue — due ' : 'Due '}{new Date(s.turnaround_deadline).toLocaleString('en-IE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
+            {overdue ? 'Overdue: due ' : 'Due '}{new Date(s.turnaround_deadline).toLocaleString('en-IE', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })}
           </p>
         )}
         {/* Time sitting unclaimed — separate from the delivery deadline above.
@@ -709,7 +709,7 @@ function SubmissionDetail({ submission, mode, onBack, onResolved }) {
   // Operations keeps the original path — the scorecard is the Handler's own
   // review of their ticket, and Operations acting on an escalation is not that.
   const handleAction = (label, fn) => runLocked(async () => {
-    if (!noteValid) { setError('Add a note — at least two sentences — before submitting a decision.'); return }
+    if (!noteValid) { setError('Add a note: at least two sentences, before submitting a decision.'); return }
     setActing(label)
     setError('')
     try {
@@ -724,7 +724,7 @@ function SubmissionDetail({ submission, mode, onBack, onResolved }) {
 
   const submitDecision = (decision, override = false) => runLocked(async () => {
     if (!scorecardComplete) { setError('Score all five quality dimensions before submitting a decision.'); return }
-    if (!noteValid) { setError('Add a note — at least two sentences — before submitting a decision.'); return }
+    if (!noteValid) { setError('Add a note: at least two sentences, before submitting a decision.'); return }
     if (decision === 'approved' && hasCriticalScore) {
       setError('A score of 1 indicates a serious quality issue. Flag this ticket to Operations instead.')
       return
@@ -812,7 +812,7 @@ function SubmissionDetail({ submission, mode, onBack, onResolved }) {
             <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '28px', color: '#1E3A5F', marginTop: '4px' }}>{detail.title}</h1>
             {mode === 'operations' && submission.escalation_reason && (
               <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#DC2626', marginTop: '6px' }}>
-                Escalated: {submission.escalation_reason} — was due {submission.deadline_was ? new Date(submission.deadline_was).toLocaleString('en-IE') : 'unknown'}
+                Escalated: {submission.escalation_reason}, was due {submission.deadline_was ? new Date(submission.deadline_was).toLocaleString('en-IE') : 'unknown'}
               </p>
             )}
           </div>
@@ -822,7 +822,7 @@ function SubmissionDetail({ submission, mode, onBack, onResolved }) {
           </FormCard>
 
           {/* Handler Guidance sits between the student's submission and the AI
-              output on purpose — it's meant to inform the review, not confirm
+              output on purpose, it's meant to inform the review, not confirm
               it after the fact. Job Search Support carries a richer, purpose-
               built guide (diagnostic questions, talking points, a wellbeing
               flag) instead of the generic handler_notes array every other
@@ -834,7 +834,7 @@ function SubmissionDetail({ submission, mode, onBack, onResolved }) {
             ) : (
               <div style={{ border: '2px dashed #9C6B26', borderRadius: '12px', padding: '20px', background: '#FFFFFF', borderLeft: '3px solid #1E3A5F' }}>
                 <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13.5px', color: '#6B7280', lineHeight: 1.6 }}>
-                  No Handler guide found for this session — the strategy has already been delivered to the student; use the diagnostic questions in the intake form above to run the advisory conversation.
+                  No Handler guide found for this session, the strategy has already been delivered to the student; use the diagnostic questions in the intake form above to run the advisory conversation.
                 </p>
               </div>
             )
@@ -953,7 +953,7 @@ function NoteField({ note, setNote, noteValid, label, disabled }) {
     <>
       <label htmlFor="handler_note" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', fontWeight: 500, color: disabled ? '#9CA3AF' : '#1E3A5F', display: 'block', marginBottom: '6px' }}>
         {label || 'Handler note'} <span style={{ color: '#DC2626' }}>*</span>
-        <span style={{ fontWeight: 400, color: '#9CA3AF' }}> — at least two sentences, required for any decision</span>
+        <span style={{ fontWeight: 400, color: '#9CA3AF' }}>: at least two sentences, required for any decision</span>
       </label>
       <textarea
         id="handler_note" value={note} onChange={(e) => setNote(e.target.value)} rows={4} maxLength={2000}

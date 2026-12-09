@@ -77,8 +77,8 @@ const PAGE_STYLES = `
   @media (max-width: 1100px) { .oh-two-col { grid-template-columns: minmax(0, 1fr); } }
 `
 
-function fmt(n) { return n === null || n === undefined ? '—' : n.toLocaleString('en-IE') }
-function fmtDate(d) { return d ? new Date(d).toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' }) : '—' }
+function fmt(n) { return n === null || n === undefined ? '-' : n.toLocaleString('en-IE') }
+function fmtDate(d) { return d ? new Date(d).toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' }) : '-' }
 function todayLocalISO() {
   const d = new Date()
   d.setMinutes(d.getMinutes() - d.getTimezoneOffset())
@@ -539,7 +539,7 @@ export default function OutreachDashboardPage() {
                     <tr key={c.id}>
                       <td style={{ fontWeight: 600 }}>{c.entity_name}</td>
                       <td>{ENTITY_TYPE_LABELS[c.entity_type] || c.entity_type}</td>
-                      <td>{c.contact_channel || '—'}</td>
+                      <td>{c.contact_channel || '-'}</td>
                       <td>
                         <select
                           value={c.status}
@@ -551,7 +551,7 @@ export default function OutreachDashboardPage() {
                         </select>
                         <span style={{ marginLeft: '10px', display: 'inline-flex', verticalAlign: 'middle' }}><StatusDot status={CONTACT_STATUS_DOT[c.status]} /></span>
                       </td>
-                      <td style={{ minWidth: '200px', maxWidth: '240px', whiteSpace: 'normal', color: c.notes ? GREY : MUTED }}>{c.notes || '—'}</td>
+                      <td style={{ minWidth: '200px', maxWidth: '240px', whiteSpace: 'normal', color: c.notes ? GREY : MUTED }}>{c.notes || '-'}</td>
                       <td>{fmtDate(c.contacted_at)}</td>
                       <td>{c.logged_by_label}</td>
                     </tr>

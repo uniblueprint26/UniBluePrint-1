@@ -91,11 +91,11 @@ const EVENT_LABELS = {
 // the Co-Director Hub) -- a stuck team_tasks row isn't owned by any one
 // hub, and this is Desmond's own rollup, not Daniel's.
 const DECISION_CATEGORY_META = {
-  legal_contract_needs_fix: { label: 'Legal — contract needs a fix', hub: 'legal' },
-  money_request_pending: { label: 'Finance — money request', hub: 'finance' },
-  tech_idea_escalated: { label: 'Tech — idea escalated', hub: 'tech' },
+  legal_contract_needs_fix: { label: 'Legal: contract needs a fix', hub: 'legal' },
+  money_request_pending: { label: 'Finance: money request', hub: 'finance' },
+  tech_idea_escalated: { label: 'Tech: idea escalated', hub: 'tech' },
   team_task_overdue: { label: 'Overdue team task', hub: 'founder' },
-  outreach_contact_stalled: { label: 'Outreach — contact stalled', hub: 'outreach' },
+  outreach_contact_stalled: { label: 'Outreach: contact stalled', hub: 'outreach' },
 }
 
 const PAGE_STYLES = `
@@ -106,15 +106,15 @@ const PAGE_STYLES = `
 `
 
 function fmt(n) {
-  if (n === null || n === undefined) return '—'
+  if (n === null || n === undefined) return '-'
   return Number(n).toLocaleString('en-IE')
 }
 function fmtEuro(cents) {
-  if (cents === null || cents === undefined) return '—'
+  if (cents === null || cents === undefined) return '-'
   return `€${(cents / 100).toLocaleString('en-IE', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`
 }
 function fmtDateTime(d) {
-  return d ? new Date(d).toLocaleString('en-IE', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '—'
+  return d ? new Date(d).toLocaleString('en-IE', { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : '-'
 }
 
 function HubBadge({ hub, label }) {
@@ -664,9 +664,9 @@ export default function FounderDashboardPage() {
                 columns={1}
                 style={{ opacity: loading ? 0.6 : 1 }}
                 cells={[
-                  { key: 'cancellation', label: `Pro cancellation, this period`, sub: `${fmt(retention.canceled_in_range)} canceled`, value: retention.cancellation_rate != null ? `${retention.cancellation_rate}%` : '—', icon: AlertTriangle, accent: RED },
-                  { key: 'tenure', label: 'Average tenure, active subscriptions', value: retention.avg_active_sub_months != null ? `${retention.avg_active_sub_months} mo` : '—', icon: Clock, accent: NAVY },
-                  { key: 'conversion', label: 'Free → Pro conversion rate', value: retention.conversion_rate != null ? `${retention.conversion_rate}%` : '—', icon: TrendingUp, accent: GREEN },
+                  { key: 'cancellation', label: `Pro cancellation, this period`, sub: `${fmt(retention.canceled_in_range)} canceled`, value: retention.cancellation_rate != null ? `${retention.cancellation_rate}%` : '-', icon: AlertTriangle, accent: RED },
+                  { key: 'tenure', label: 'Average tenure, active subscriptions', value: retention.avg_active_sub_months != null ? `${retention.avg_active_sub_months} mo` : '-', icon: Clock, accent: NAVY },
+                  { key: 'conversion', label: 'Free → Pro conversion rate', value: retention.conversion_rate != null ? `${retention.conversion_rate}%` : '-', icon: TrendingUp, accent: GREEN },
                 ]}
               />
             </Card>
@@ -802,7 +802,7 @@ export default function FounderDashboardPage() {
                       <tr key={`${d.category}-${i}`}>
                         <td><HubBadge hub={meta.hub} label={meta.label} /></td>
                         <td style={{ fontWeight: 600, minWidth: '200px', maxWidth: '220px', whiteSpace: 'normal' }}>{d.label}</td>
-                        <td style={{ minWidth: '200px', maxWidth: '320px', whiteSpace: 'normal', color: GREY }}>{d.detail || '—'}</td>
+                        <td style={{ minWidth: '200px', maxWidth: '320px', whiteSpace: 'normal', color: GREY }}>{d.detail || '-'}</td>
                         <td style={{ whiteSpace: 'nowrap' }}>{fmtDateTime(d.flagged_at)}</td>
                       </tr>
                     )
@@ -975,7 +975,7 @@ export default function FounderDashboardPage() {
                       <td><HubBadge hub={g.team} label={HUB_LABELS[g.team] || g.team} /></td>
                       <td style={{ minWidth: '160px', maxWidth: '320px', whiteSpace: 'normal' }}>{g.title}</td>
                       <td style={{ whiteSpace: 'nowrap' }}>{new Date(g.month).toLocaleDateString('en-IE', { month: 'long', year: 'numeric' })}</td>
-                      <td style={{ color: GREY }}>{g.target_value != null ? `${g.current_value ?? 0} / ${g.target_value} ${g.target_unit || ''}` : '—'}</td>
+                      <td style={{ color: GREY }}>{g.target_value != null ? `${g.current_value ?? 0} / ${g.target_value} ${g.target_unit || ''}` : '-'}</td>
                       <td style={{ textTransform: 'capitalize' }}>{g.status.replace('_', ' ')}</td>
                       <td style={{ whiteSpace: 'nowrap' }}>{fmtDateTime(g.updated_at)}</td>
                     </tr>
