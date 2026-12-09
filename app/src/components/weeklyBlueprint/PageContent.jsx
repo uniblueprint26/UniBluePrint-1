@@ -351,7 +351,7 @@ export default function PageContent({ page, navigation, onJump, onOpenPost, data
             <>
               <Text style={styles.pageHeading}>{g.title}</Text>
               <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}><Text style={styles.bodyText}>{g.body}</Text></ScrollView>
-              <Text style={styles.needHelpLabel}>There's more to this guide...</Text>
+              <Text style={styles.needHelpLabel}>There's more to this guide…</Text>
               <TouchableOpacity
                 style={styles.adRightCta}
                 activeOpacity={0.85}

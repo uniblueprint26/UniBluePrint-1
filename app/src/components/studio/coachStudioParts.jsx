@@ -103,7 +103,7 @@ export function EditProfileSection({ userId }) {
               multiline
               numberOfLines={5}
               textAlignVertical="top"
-              placeholder="Tell people what you help with and how you work..."
+              placeholder="Tell people what you help with and how you work…"
               placeholderTextColor={colors.light}
             />
             <Text style={[styles.editLabel, { marginTop: spacing.md }]}>Share prompt (optional)</Text>

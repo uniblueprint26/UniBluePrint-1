@@ -110,7 +110,7 @@ export function EnquiryModal({ visible, onClose, coach, userId, onSent, navigati
               </Text>
               <TextInput
                 style={m.input}
-                placeholder="e.g. I'd like to enquire about the 8-week package, starting availability..."
+                placeholder="e.g. I'd like to enquire about the 8-week package, starting availability…"
                 placeholderTextColor={colors.light}
                 value={message}
                 onChangeText={setMessage}
@@ -226,7 +226,7 @@ export function RateCoachModal({ visible, onClose, coach, userId, onRated }) {
               </View>
               <TextInput
                 style={m.input}
-                placeholder="Optional: say a bit more about your experience..."
+                placeholder="Optional: say a bit more about your experience…"
                 placeholderTextColor={colors.light}
                 value={comment}
                 onChangeText={setComment}

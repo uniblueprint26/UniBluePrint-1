@@ -99,7 +99,7 @@ function ContentField({ field, value, onChange }) {
           onChangeText={t => onChange(t.split('\n'))}
           multiline
           textAlignVertical="top"
-          placeholder="One entry per line..."
+          placeholder="One entry per line…"
           placeholderTextColor={colors.light}
         />
       </>

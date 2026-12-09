@@ -141,7 +141,7 @@ export default function PostAdModal({ visible, onClose }) {
             <TextInput style={m.input} placeholder="e.g. Photography Sessions, €90 per shoot" placeholderTextColor={colors.light} value={title} onChangeText={setTitle} maxLength={80} />
 
             <Text style={[m.label, { marginTop: 20 }]}>Description</Text>
-            <TextInput style={[m.input, m.textArea]} placeholder="Describe your service, pricing, location, and how to get in touch..." placeholderTextColor={colors.light} value={description} onChangeText={setDescription} multiline maxLength={300} textAlignVertical="top" />
+            <TextInput style={[m.input, m.textArea]} placeholder="Describe your service, pricing, location, and how to get in touch…" placeholderTextColor={colors.light} value={description} onChangeText={setDescription} multiline maxLength={300} textAlignVertical="top" />
             <Text style={m.charCount}>{description.length}/300</Text>
 
             <Text style={[m.label, { marginTop: 20 }]}>Link (optional)</Text>
@@ -189,7 +189,7 @@ export default function PostAdModal({ visible, onClose }) {
             </View>
 
             <TouchableOpacity style={[m.submitBtn, (!canSubmit || submitting) && m.submitBtnDisabled]} onPress={handleSubmit} disabled={!canSubmit || submitting} activeOpacity={0.8}>
-              <Text style={m.submitBtnText}>{submitting ? 'Submitting...' : 'Submit Ad for Review'}</Text>
+              <Text style={m.submitBtnText}>{submitting ? 'Submitting…' : 'Submit Ad for Review'}</Text>
             </TouchableOpacity>
             <Text style={m.submitNote}>Ads are reviewed by the UniBlueprint team before going live. We'll be in touch within 24 hours.</Text>
             <Text style={m.submitNote}>

@@ -102,7 +102,7 @@ const STEPS = [
     title: 'Anything you\'re unsure how to present?',
     subtitle: 'A gap, a weak-fit story, a question you don\'t know how to angle, tell us and your Handler will double-check it specifically.',
     optional: true,
-    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Optional..." />,
+    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Optional…" />,
   },
   {
     key: 'tier',

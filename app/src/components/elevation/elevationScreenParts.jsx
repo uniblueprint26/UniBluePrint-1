@@ -78,7 +78,7 @@ export function FindCoachModal({ visible, onClose, userId }) {
               </Text>
               <TextInput
                 style={fm.input}
-                placeholder="e.g. Looking for a Maths grind, twice a week..."
+                placeholder="e.g. Looking for a Maths grind, twice a week…"
                 placeholderTextColor={colors.light}
                 value={message}
                 onChangeText={setMessage}

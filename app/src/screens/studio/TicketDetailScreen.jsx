@@ -302,7 +302,7 @@ export default function TicketDetailScreen({ navigation, route }) {
   if (status === 'loading') {
     return (
       <View style={styles.screen}>
-        <ScreenHeader variant="navy" onBack={safeGoBack} backLabel="Queue" eyebrow="TICKET" title="Loading..." style={styles.heroBlock} titleStyle={styles.heroTitle} />
+        <ScreenHeader variant="navy" onBack={safeGoBack} backLabel="Queue" eyebrow="TICKET" title="Loading…" style={styles.heroBlock} titleStyle={styles.heroTitle} />
         <ActivityIndicator color={colors.textPrimary} style={{ marginTop: 40 }} />
       </View>
     )

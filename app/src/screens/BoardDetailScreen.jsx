@@ -1156,7 +1156,7 @@ function BoardDetailInner({ navigation, route }) {
           <View style={[styles.solutionInputRow, { paddingBottom: insets.bottom + 10 }]}>
             <TextInput
               style={styles.solutionInput}
-              placeholder="Share a solution..."
+              placeholder="Share a solution…"
               placeholderTextColor={colors.light}
               value={solutionDraft}
               onChangeText={setSolutionDraft}

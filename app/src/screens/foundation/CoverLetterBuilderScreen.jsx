@@ -83,7 +83,7 @@ function getSteps(colors) {
     title: 'Have the job ad?',
     subtitle: 'Paste the job ad if you have one, it sharpens the letter toward exactly what they asked for.',
     optional: true,
-    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Paste the job ad if you have one..." minHeight={160} />,
+    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Paste the job ad if you have one…" minHeight={160} />,
   },
   {
     key: 'has_no_experience',
@@ -113,21 +113,21 @@ function getSteps(colors) {
     title: 'Any extra background context?',
     subtitle: 'A short summary of your background, if you want to add context beyond what you just wrote, leave blank and we\'ll pull from your profile instead.',
     optional: true,
-    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Optional..." />,
+    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Optional…" />,
   },
   {
     key: 'why_this_company',
     title: 'Why this company?',
     subtitle: 'Why this company, specifically? A real reason, a project they do, something true about them, beats a generic compliment.',
     optional: true,
-    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Optional..." />,
+    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Optional…" />,
   },
   {
     key: 'unsure_about',
     title: 'Anything you\'re unsure how to present?',
     subtitle: 'A gap, a career change, something unconventional, tell us and your Handler will double-check it specifically.',
     optional: true,
-    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Optional..." />,
+    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Optional…" />,
   },
   {
     key: 'tone',

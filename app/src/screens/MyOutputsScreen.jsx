@@ -171,7 +171,7 @@ export default function MyOutputsScreen({ navigation }) {
         <PageTitle title="Outputs" subtitle="Your finished documents, checked by a real person." style={{ paddingHorizontal: 0 }} />
 
         {loading ? (
-          <Text style={styles.loadingText}>Loading your outputs...</Text>
+          <Text style={styles.loadingText}>Loading your outputs…</Text>
         ) : rows.length === 0 ? (
           <Card style={styles.emptyCard}>
             <FileText size={36} color={colors.textSecondary} />

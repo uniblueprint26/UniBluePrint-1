@@ -219,21 +219,21 @@ function getSteps(colors) {
     title: 'What do you most want us to highlight?',
     subtitle: 'Societies, awards, projects, volunteering, anything that makes you stand out.',
     optional: true,
-    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Tell us what you're proud of..." />,
+    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Tell us what you're proud of…" />,
   },
   {
     key: 'existing_cv_text',
     title: 'Have an existing CV?',
     subtitle: 'Paste it here and we’ll use it as a real source, improving the writing, not starting from nothing.',
     optional: true,
-    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Paste your existing CV text..." minHeight={160} />,
+    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Paste your existing CV text…" minHeight={160} />,
   },
   {
     key: 'unsure_about',
     title: 'Anything you’re unsure how to present?',
     subtitle: 'A gap year, a career change, something unconventional, tell us and your Handler will double-check it specifically.',
     optional: true,
-    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Optional..." />,
+    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Optional…" />,
   },
   {
     key: '_targeting',
@@ -244,7 +244,7 @@ function getSteps(colors) {
         <View><FieldLabel hint="Optional">Target role</FieldLabel><FormTextInput value={values.target_role} onChangeText={t => setValue('target_role', t)} placeholder="e.g. Marketing Intern" /></View>
         <View><FieldLabel required>Target industry</FieldLabel><FormTextInput value={values.target_industry} onChangeText={t => setValue('target_industry', t)} placeholder="e.g. Tech, Finance" /></View>
         <View><FieldLabel hint="Optional">Target company</FieldLabel><FormTextInput value={values.target_company} onChangeText={t => setValue('target_company', t)} placeholder="e.g. Stripe" /></View>
-        <View><FieldLabel hint="Optional">Job description</FieldLabel><FormTextArea value={values.job_description} onChangeText={t => setValue('job_description', t)} placeholder="Paste the job ad if you have one..." /></View>
+        <View><FieldLabel hint="Optional">Job description</FieldLabel><FormTextArea value={values.job_description} onChangeText={t => setValue('job_description', t)} placeholder="Paste the job ad if you have one…" /></View>
       </View>
     ),
     // generate-cv/index.ts hard-requires target_industry (422 "Target
@@ -274,7 +274,7 @@ function getSteps(colors) {
     key: 'specific_requests',
     title: 'Anything else specific you want included?',
     optional: true,
-    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Optional..." />,
+    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Optional…" />,
   },
   {
     key: 'tier',

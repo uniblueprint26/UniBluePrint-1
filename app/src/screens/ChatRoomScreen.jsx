@@ -278,7 +278,7 @@ export default function ChatRoomScreen({ navigation, route }) {
       <View style={[s.inputBar, { paddingBottom: insets.bottom > 0 ? insets.bottom + 4 : 16 }]}>
         <TextInput
           style={s.input}
-          placeholder="Write a message..."
+          placeholder="Write a message…"
           placeholderTextColor={colors.light}
           value={input}
           onChangeText={setInput}

@@ -1047,7 +1047,7 @@ export default function SignUpScreen({ navigation }) {
               <View style={styles.customInterestRow}>
                 <TextInput
                   style={styles.customInterestInput}
-                  placeholder="Add your own interest..."
+                  placeholder="Add your own interest…"
                   placeholderTextColor={colors.light}
                   value={customInterestText}
                   onChangeText={setCustomInterestText}

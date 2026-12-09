@@ -67,7 +67,7 @@ export const CAMPUS_BOARDS = [
     fields: [
       { key: 'post_type', label: 'Post type', type: T.SELECT, required: true, options: ['Looking for room', 'Room available', 'Flat to share'] },
       { key: 'title', label: 'Title', type: T.TEXT, required: true, placeholder: 'e.g. Room near UCD, bills included' },
-      { key: 'description', label: 'Description', type: T.TEXTAREA, required: true, placeholder: 'Bedroom size, house rules, who you’re looking for...' },
+      { key: 'description', label: 'Description', type: T.TEXTAREA, required: true, placeholder: 'Bedroom size, house rules, who you’re looking for…' },
       { key: 'rent_per_month', label: 'Rent per month (€)', type: T.DECIMAL, placeholder: 'e.g. 600' },
       { key: 'location', label: 'Location', type: T.TEXT, required: true, placeholder: 'e.g. Smithfield, Dublin 7' },
       { key: 'available_from', label: 'Available from', type: T.DATE, placeholder: 'YYYY-MM-DD' },
@@ -176,7 +176,7 @@ export const CAMPUS_BOARDS = [
     postCta: 'Report an item',
     fields: [
       { key: 'status', label: 'Found or lost?', type: T.SELECT, required: true, options: ['Found', 'Lost'] },
-      { key: 'item_description', label: 'Item description', type: T.TEXTAREA, required: true, placeholder: 'Colour, brand, any distinguishing details...' },
+      { key: 'item_description', label: 'Item description', type: T.TEXTAREA, required: true, placeholder: 'Colour, brand, any distinguishing details…' },
       { key: 'location', label: 'Location found / last seen', type: T.TEXT, required: true },
       { key: 'date_occurred', label: 'Date', type: T.DATE, placeholder: 'YYYY-MM-DD' },
       { key: 'contact_method', label: 'Contact method', type: T.TEXT, required: true },

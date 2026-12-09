@@ -60,7 +60,7 @@ const STEPS = [
     key: 'work_type',
     title: 'What kind of work do you want to showcase?',
     subtitle: 'Projects, coursework, freelance work, coaching sessions, designs, be specific about what you actually have or want to build.',
-    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Tell us what you'd showcase..." minHeight={120} />,
+    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Tell us what you'd showcase…" minHeight={120} />,
     validate: value => (isBlank(value) ? 'Please tell us what you want to showcase.' : null),
   },
   {
@@ -68,21 +68,21 @@ const STEPS = [
     title: 'Do you already have anything online?',
     subtitle: 'A GitHub, a Behance, a site, an Instagram, tell us what exists already so we build on it rather than starting you over.',
     optional: true,
-    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Optional..." />,
+    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Optional…" />,
   },
   {
     key: 'career_goal',
     title: 'What\'s this portfolio ultimately for?',
     subtitle: 'Landing a specific role, freelance clients, a course application, whatever the end goal is.',
     optional: true,
-    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Leave blank and we'll use your profile goals instead..." />,
+    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Leave blank and we'll use your profile goals instead…" />,
   },
   {
     key: 'unsure_about',
     title: 'Anything you\'re unsure about?',
     subtitle: 'Whether you have enough to show, how to present a weak or unfinished piece, something else, tell us and your Campus Handler will double-check it specifically.',
     optional: true,
-    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Optional..." />,
+    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Optional…" />,
   },
   {
     key: 'tier',

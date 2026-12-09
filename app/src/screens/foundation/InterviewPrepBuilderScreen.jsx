@@ -80,14 +80,14 @@ const STEPS = [
     title: 'Your relevant background',
     subtitle: 'A short summary of your relevant background for this interview, leave blank and we\'ll pull from your profile.',
     optional: true,
-    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Optional..." minHeight={120} />,
+    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Optional…" minHeight={120} />,
   },
   {
     key: 'unsure_about',
     title: 'Anything you\'re unsure how to prepare for?',
     subtitle: 'A format you\'ve never done, a weak area, a gap you don\'t know how to field, tell us and your Handler will double-check it specifically.',
     optional: true,
-    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Optional..." />,
+    render: (value, onChange) => <FormTextArea value={value} onChangeText={onChange} placeholder="Optional…" />,
   },
   {
     key: 'tier',

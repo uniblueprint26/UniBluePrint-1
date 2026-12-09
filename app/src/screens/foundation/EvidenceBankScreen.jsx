@@ -339,9 +339,9 @@ export default function EvidenceBankScreen({ navigation }) {
         {/* Counts in one envelope card */}
         <View style={[styles.counts, { backgroundColor: paper.body, borderColor: paper.edge }]}>
           {[
-            [loading ? '...' : storiesCount, 'Stories'],
-            [statCounts.applications === null ? '...' : statCounts.applications, 'Applications'],
-            [statCounts.interviews === null ? '...' : statCounts.interviews, 'Interviews'],
+            [loading ? '…' : storiesCount, 'Stories'],
+            [statCounts.applications === null ? '…' : statCounts.applications, 'Applications'],
+            [statCounts.interviews === null ? '…' : statCounts.interviews, 'Interviews'],
           ].map(([n, label], i) => (
             <View key={label} style={[styles.countCell, i > 0 && { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: paper.edge }]}>
               <Text style={styles.countNum}>{n}</Text>

@@ -72,7 +72,7 @@ function summarise(step, values) {
   const v = values[k]
   if (v === null || v === undefined || v === '') return ''
   if (typeof v === 'boolean') return v ? 'Yes' : 'No'
-  if (typeof v === 'string') { const t = v.trim().replace(/\s+/g, ' '); return /^[a-z0-9_]+$/.test(t) ? prettify(t) : (t.length > 70 ? t.slice(0, 67) + '...' : t) }
+  if (typeof v === 'string') { const t = v.trim().replace(/\s+/g, ' '); return /^[a-z0-9_]+$/.test(t) ? prettify(t) : (t.length > 70 ? t.slice(0, 67) + '…' : t) }
   if (Array.isArray(v)) {
     if (v.length === 0) return ''
     if (typeof v[0] === 'string') return `${v.length} added`

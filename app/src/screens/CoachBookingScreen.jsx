@@ -389,7 +389,7 @@ export default function CoachBookingScreen({ route, navigation }) {
           </View>
           <TextInput
             style={styles.input}
-            placeholder="e.g. What you'd like to focus on this session..."
+            placeholder="e.g. What you'd like to focus on this session…"
             placeholderTextColor={colors.light}
             value={message}
             onChangeText={setMessage}

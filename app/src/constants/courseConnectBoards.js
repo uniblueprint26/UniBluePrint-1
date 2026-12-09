@@ -159,7 +159,7 @@ export const COURSE_BOARDS = [
     fields: [
       { key: 'industry', label: 'Industry', type: T.SELECT, required: true, options: INDUSTRY_CATEGORIES },
       { key: 'title', label: 'Title', type: T.TEXT, required: true },
-      { key: 'body', label: 'Post', type: T.TEXTAREA, required: true, placeholder: 'Ask a question, share news, or start a discussion...' },
+      { key: 'body', label: 'Post', type: T.TEXTAREA, required: true, placeholder: 'Ask a question, share news, or start a discussion…' },
     ],
     filters: [
       { key: 'industry', label: 'Industry', type: T.SELECT, options: INDUSTRY_CATEGORIES },

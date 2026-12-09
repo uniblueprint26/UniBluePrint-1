@@ -127,7 +127,7 @@ export default function InterestsModal({ visible, onClose }) {
           <View style={s.customRow}>
             <TextInput
               style={s.customInput}
-              placeholder="Add your own interest..."
+              placeholder="Add your own interest…"
               placeholderTextColor={colors.light}
               value={customText}
               onChangeText={setCustomText}

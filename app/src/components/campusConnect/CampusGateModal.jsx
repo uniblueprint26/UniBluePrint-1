@@ -33,7 +33,7 @@ function copyFor(userType) {
     return {
       title: 'Select your training provider',
       sub: 'Posting to your Campus Connect group needs your training provider on file first. Browsing does not.',
-      placeholder: 'Search your training centre or college...',
+      placeholder: 'Search your training centre or college…',
     }
   }
   if (userType === USER_TYPE_WORKER) {
@@ -46,7 +46,7 @@ function copyFor(userType) {
   return {
     title: 'Select your campus',
     sub: 'Posting to a Campus Connect board needs your institution on file first. Browsing does not.',
-    placeholder: 'Search your college or institute...',
+    placeholder: 'Search your college or institute…',
   }
 }
 
