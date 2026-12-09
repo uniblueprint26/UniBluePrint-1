@@ -1,0 +1,108 @@
+import { View, Animated, StyleSheet } from 'react-native'
+import Reanimated, { useAnimatedStyle, interpolate, Extrapolation } from 'react-native-reanimated'
+import { useTheme } from '../../context/ThemeContext'
+import { SCREEN_W } from './weeklyData'
+import { weeklyStyles } from './weeklyStyles'
+import PageContent from './PageContent'
+
+export function MagazinePage({ page, index, active, near, scrollX, navigation, onJump, onOpenPost, data, isPro, reduce }) {
+  const { colors, isDark } = useTheme()
+  const styles = weeklyStyles(colors)
+  const W = SCREEN_W
+  const range = [(index - 1) * W, index * W, (index + 1) * W]
+  const rotateY = scrollX.interpolate({ inputRange: range, outputRange: ['0deg', '0deg', '-62deg'], extrapolate: 'clamp' })
+  const opacity = scrollX.interpolate({ inputRange: range, outputRange: [0.9, 1, 0.5], extrapolate: 'clamp' })
+  const inShadow = scrollX.interpolate({ inputRange: range, outputRange: [0.32, 0, 0], extrapolate: 'clamp' })
+  const outShade = scrollX.interpolate({ inputRange: range, outputRange: [0, 0, 0.4], extrapolate: 'clamp' })
+
+  if (reduce) {
+    // Reduced motion: plain paging, no turn, no fade, no shading.
+    return (
+      <View pointerEvents={active ? 'auto' : 'none'} style={[styles.page, { backgroundColor: colors.background }]}>
+        {near ? <PageContent page={page} navigation={navigation} onJump={onJump} onOpenPost={onOpenPost} data={data} isPro={isPro} /> : null}
+        <View pointerEvents="none" style={[styles.spine, { backgroundColor: isDark ? 'rgba(0,0,0,0.35)' : 'rgba(30,58,95,0.10)' }]} />
+      </View>
+    )
+  }
+
+  return (
+    <Animated.View
+      pointerEvents={active ? 'auto' : 'none'}
+      style={[
+        styles.page,
+        {
+          backgroundColor: colors.background,
+          transformOrigin: 'left center',
+          transform: [{ perspective: 1000 }, { rotateY }],
+          opacity,
+        },
+      ]}
+    >
+      {near ? <PageContent page={page} navigation={navigation} onJump={onJump} onOpenPost={onOpenPost} data={data} isPro={isPro} /> : null}
+      <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: '#000', opacity: inShadow }]} />
+      <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: '#000', opacity: outShade }]} />
+      {/* The fold at the spine. */}
+      <View pointerEvents="none" style={[styles.spine, { backgroundColor: isDark ? 'rgba(0,0,0,0.35)' : 'rgba(30,58,95,0.10)' }]} />
+    </Animated.View>
+  )
+}
+
+// ── True page turn (reanimated) ─────────────────────────────────────────────
+// Every page is pinned to the same spot on screen, stacked with the earlier
+// pages on top. As you swipe, the top page swings about its left edge (the
+// spine) like a leaf of a book, to the far side, and reveals the next page
+// that was lying underneath. The turning page darkens as it lifts and the
+// page underneath starts in its shadow. Runs on the UI thread. Used when
+// reduced motion is off; otherwise the hinge and fade version above is used.
+
+export function TurnPage({ page, index, total, active, near, turnX, navigation, onJump, onOpenPost, data, isPro }) {
+  const { colors, isDark } = useTheme()
+  const styles = weeklyStyles(colors)
+  const W = SCREEN_W
+
+  const pageStyle = useAnimatedStyle(() => {
+    const p = turnX.value / W - index // 0 when this page is the open one
+    // A page that is out of sight needs no turning. Skipping the maths for it means only the two or
+    // three pages in view are worked on each frame, not all of them.
+    if (p <= -1 || p >= 0.5) return { opacity: 0 }
+    const angle = interpolate(p, [0, 1], [0, -180], Extrapolation.CLAMP)
+    return {
+      zIndex: total - index,
+      opacity: p <= -1 || p >= 0.5 ? 0 : 1,
+      transform: [
+        { translateX: turnX.value - index * W },
+        { perspective: 1200 },
+        { rotateY: `${angle}deg` },
+      ],
+    }
+  })
+  // Darkens as the page lifts, and the page underneath starts in shadow.
+  const shadeStyle = useAnimatedStyle(() => {
+    const p = turnX.value / W - index
+    return { opacity: p >= 0 ? interpolate(p, [0, 0.5], [0, 0.4], Extrapolation.CLAMP) : interpolate(p, [-1, 0], [0.35, 0], Extrapolation.CLAMP) }
+  })
+
+  return (
+    <Reanimated.View
+      pointerEvents={active ? 'auto' : 'none'}
+      style={[
+        styles.page,
+        { backgroundColor: colors.background, transformOrigin: 'left center', backfaceVisibility: 'hidden' },
+        pageStyle,
+      ]}
+    >
+      {near ? <PageContent page={page} navigation={navigation} onJump={onJump} onOpenPost={onOpenPost} data={data} isPro={isPro} /> : null}
+      <Reanimated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: '#000' }, shadeStyle]} />
+      <View pointerEvents="none" style={[styles.spine, { backgroundColor: isDark ? 'rgba(0,0,0,0.35)' : 'rgba(30,58,95,0.10)' }]} />
+    </Reanimated.View>
+  )
+}
+
+// ── Fixed 26-page structure ──────────────────────────────────────────────────
+// Was 28 pages; trimmed by two, both merges rather than content cuts:
+//  - campus-events-highlight (a whole page repeating just the first line of
+//    campus-events-1's own list) folded into a highlight card at the top of
+//    campus-events-1 — same "week's top event" treatment, no page of its own.
+//  - ubp-board + week-ahead (two short bullet-list pages, identical layout)
+//    combined onto one page as two stacked sections.
+
