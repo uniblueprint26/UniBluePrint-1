@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ChevronDown, Plus, Sun, Moon, ArrowLeft, Lock, X, LogOut, ExternalLink, House, Users, ListChecks, ChartColumn, UserRound, ArrowLeftRight, LayoutDashboard } from 'lucide-react'
+import { ChevronDown, Plus, Sun, Moon, ArrowLeft, Lock, X, LogOut, House, Users, ListChecks, ChartColumn, UserRound, ArrowLeftRight, Globe } from 'lucide-react'
 import './portal.css'
-import { PORTAL_HUBS, PALETTE, OVERVIEW_TEAMS, heroInk, hubClassicPath } from './hubs'
+import { PORTAL_HUBS, PALETTE, OVERVIEW_TEAMS, heroInk } from './hubs'
 import { loadHubRaw, buildHubKpis } from './kpis'
 import { kindsFor, kindDef, phaseOf, statusForPhase, lastPhase } from './teamConfig'
 import { loadPortalBase, loadOverviewTeams, saveNotes, setPosition, setReportsTo, setTeamRoleName, createPortalTask, updatePortalTask, watchTasks } from './data'
 import { getTeamTasks } from '../../lib/studioMetrics'
-import { Avatar, Pill, Kpi, Card, Empty, Sheet, Check48, ItemList, Bars, Line, Donut, Rows } from './ui'
+import { Avatar, Pill, Kpi, Card, Empty, Sheet, Check48, ItemList, Bars, Line, Donut, Rows, UbpWordmark } from './ui'
+import { PriorityMark } from '../priority/PriorityShell'
 import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../lib/supabase'
 import { useStudioTheme } from '../studio/useStudioTheme'
@@ -148,21 +149,23 @@ export default function PortalApp({ hub }) {
   const open = t => setSheet({ type: 'detail', id: t.id })
 
   return (
-    <div className="pt" data-theme={isDark ? 'dark' : 'light'} style={{ '--hub': PALETTE[hub].a, '--hub-deep': PALETTE[hub].d, '--hub-soft': PALETTE[hub].s, '--hub-mid': PALETTE[hub].m, '--hub-ink': heroInk(PALETTE[hub].a), '--hub-text': PALETTE[hub].d }}>
+    <div className="pt" data-theme={isDark ? 'dark' : 'light'} data-hub={hub} style={{ '--hub': PALETTE[hub].a, '--hub-deep': PALETTE[hub].d, '--hub-soft': PALETTE[hub].s, '--hub-mid': PALETTE[hub].m, '--hub-ink': hub === 'co_director' ? '#070707' : heroInk(PALETTE[hub].a), '--hub-text': PALETTE[hub].d }}>
       <div className="app" data-testid="portal-app">
         <div className="bar gutter">
           <div className="sl">
             {person ? (
               <button type="button" className="ibtn" onClick={() => setPersonId(null)} aria-label="Back"><ArrowLeft size={20} /></button>
+            ) : hub === 'co_director' ? (
+              <Link to="/" className="brand priobrand" aria-label="Priority"><PriorityMark size={34} /><span className="chrome pword">Priority</span></Link>
             ) : (
-              <button type="button" className="ibtn" onClick={toggle} aria-label={isDark ? 'Switch to light' : 'Switch to dark'}>{isDark ? <Sun size={18} /> : <Moon size={18} />}</button>
+              <Link to="/" className="brand" aria-label="UBP home"><UbpWordmark height={34} /></Link>
             )}
           </div>
           <button type="button" className="title" onClick={() => otherHubs.length && setSheet('hubs')} aria-label="Switch team" style={{ cursor: otherHubs.length ? 'pointer' : 'default' }}>
             {person ? firstName(person.full_name) : cfg.label}
             {!person && otherHubs.length ? <ChevronDown size={16} /> : null}
           </button>
-          <div className="sr"><Link to={hubClassicPath(hub)} className="ibtn" aria-label="Classic dashboard" title="Classic dashboard"><ExternalLink size={17} /></Link></div>
+          <div className="sr"><button type="button" className="ibtn" onClick={toggle} aria-label={isDark ? 'Switch to light' : 'Switch to dark'}>{isDark ? <Sun size={18} /> : <Moon size={18} />}</button></div>
         </div>
 
         <div className="content gutter">
@@ -221,7 +224,7 @@ export default function PortalApp({ hub }) {
           ) })}
           <div className="navfoot">
             {otherHubs.length ? <button type="button" className="navlink" onClick={() => setSheet('hubs')}><ArrowLeftRight size={17} aria-hidden="true" />Switch team</button> : null}
-            <Link to={hubClassicPath(hub)} className="navlink"><LayoutDashboard size={17} aria-hidden="true" />Classic dashboard</Link>
+            <Link to="/" className="navlink"><Globe size={17} aria-hidden="true" />Back to the website</Link>
             <button type="button" className="navlink" onClick={toggle}>{isDark ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}{isDark ? 'Light mode' : 'Dark mode'}</button>
           </div>
         </nav>
@@ -699,7 +702,7 @@ function MeScreen({ hub, cfg, user, me, roleTitle, isLead, otherHubs, isDark, to
       ) : null}
       <Card title="Display">
         <button type="button" className="opt" style={{ width: '100%' }} onClick={toggle}>{isDark ? 'Switch to light mode' : 'Switch to dark mode'}</button>
-        <Link to={hubClassicPath(hub)} className="opt" style={{ display: 'flex', alignItems: 'center', width: '100%', marginTop: 8, textDecoration: 'none', color: 'inherit' }}>Open the classic {cfg.label} dashboard</Link>
+        <Link to="/" className="opt" style={{ display: 'flex', alignItems: 'center', width: '100%', marginTop: 8, textDecoration: 'none', color: 'inherit' }}>Back to the website</Link>
       </Card>
       <Card title="The UBP app">
         <p className="note" style={{ margin: 0 }}>Your login works in the app too. {app ? 'Free to download.' : 'It launches on 26 December.'}</p>

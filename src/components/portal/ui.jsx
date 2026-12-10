@@ -6,6 +6,16 @@ function initials(name = '') {
   return (p[0][0] + (p[1] ? p[1][0] : '')).toUpperCase()
 }
 
+// The UBP wordmark, same as the website. Takes its colour from the text around it.
+export function UbpWordmark({ height = 28 }) {
+  return (
+    <svg height={height} width={Math.round(height * 3)} viewBox="0 0 300 100" role="img" aria-label="UBP" style={{ display: 'block', overflow: 'visible' }}>
+      <text x="150" y="72" textAnchor="middle" fontFamily="'DM Serif Display', serif" fontSize="68" fill="currentColor">UBP</text>
+      <rect x="28" y="83" width="244" height="2" fill="currentColor" />
+    </svg>
+  )
+}
+
 export function Avatar({ name, url, accent, size = 40 }) {
   const style = { width: size, height: size, fontSize: Math.round(size * 0.32) }
   if (url) return <img className="av" src={url} alt="" style={{ ...style, objectFit: 'cover' }} />

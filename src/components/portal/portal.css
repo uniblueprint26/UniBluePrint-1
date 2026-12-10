@@ -365,3 +365,54 @@
 .pt .cdh{font-size:15px;font-weight:700;line-height:1.25}
 .pt .cds{font-size:13px;opacity:.9;margin-top:2px}
 @media (min-width:900px){.pt .content > .countdown{max-width:none}}
+
+/* Full page: the dashboard fills the whole window, above the website header. */
+.pt{position:fixed;inset:0;z-index:300;padding:0;min-height:0;height:auto;overflow:hidden}
+.pt .app{position:relative;width:100%;max-width:none;height:100dvh;min-height:0;margin:0;border:0;border-radius:0;box-shadow:none}
+@media (max-width:899px){.pt .app{height:100dvh}}
+@media (min-width:900px){
+  .pt{padding:0}
+  .pt .app{max-width:none;height:100dvh;min-height:0;border-radius:0;grid-template-columns:248px minmax(0,1fr)}
+  .pt .content{padding:28px max(32px,calc((100% - 1240px) / 2)) 48px}
+}
+@media (min-width:1500px){
+  .pt .content{grid-template-columns:repeat(3,minmax(0,1fr));padding-left:max(32px,calc((100% - 1400px) / 2));padding-right:max(32px,calc((100% - 1400px) / 2))}
+  .pt .content > .card.half{grid-column:auto}
+}
+.pt .bar .sl{min-width:0}
+.pt .brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;padding:0 4px;min-height:44px}
+.pt .brand svg{height:34px;width:auto}
+.pt .bar .sr .ibtn{color:#fff}
+
+/* Priority: Ross's dashboard is black and metallic silver. */
+.chrome{background:linear-gradient(100deg,#8C8C87 0%,#FFFFFF 38%,#B9B9B4 62%,#FFFFFF 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.pt .pword{font-family:'Playfair Display','DM Serif Display',Georgia,serif;font-weight:700;font-size:22px;line-height:1;letter-spacing:.01em}
+.pt .priobrand{gap:12px}
+.pt[data-hub="co_director"] .bar{background:#0B0B0B;border-bottom:0;position:relative}
+.pt[data-hub="co_director"] .bar::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:linear-gradient(100deg,#6F6F6A 0%,#FFFFFF 30%,#B9B9B4 55%,#FFFFFF 80%,#8C8C87 100%)}
+.pt[data-hub="co_director"] .bar .title{color:#E9E8E4}
+.pt[data-hub="co_director"] .eyebrow,.pt[data-hub="co_director"] .h1,.pt[data-hub="co_director"] .sec h2,.pt[data-hub="co_director"] .card h3,.pt[data-hub="co_director"] .kpi .v,.pt[data-hub="co_director"] .kpi .l,.pt[data-hub="co_director"] .sec a{color:#0B0B0B}
+.pt[data-hub="co_director"] .kpi{background:linear-gradient(160deg,#F4F4F2,#E3E3E0);border-color:rgba(11,11,11,.16)}
+.pt[data-hub="co_director"] .card{background:linear-gradient(180deg,#F1F1EF,#FFFFFF 40%);border-color:rgba(11,11,11,.14)}
+.pt[data-hub="co_director"] .countdown{background:radial-gradient(circle at 30% 20%,#1D1D1D 0%,#070707 75%);color:#F2F1EE;border:1px solid rgba(185,185,180,.32)}
+.pt[data-hub="co_director"] .countdown .cdn b,.pt[data-hub="co_director"] .countdown .cdh{background:linear-gradient(100deg,#8C8C87 0%,#FFFFFF 38%,#B9B9B4 62%,#FFFFFF 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.pt[data-hub="co_director"] .nbadge,.pt[data-hub="co_director"] .btn,.pt[data-hub="co_director"] .fab{background:#B9B9B4;color:#070707}
+.pt[data-hub="co_director"] .fab svg{stroke:#070707}
+.pt[data-hub="co_director"] .tabs button.on,.pt[data-hub="co_director"] .chip.on,.pt[data-hub="co_director"] .step.on{background:#0B0B0B;color:#F2F1EE;border-color:#0B0B0B}
+.pt[data-hub="co_director"] .hbar i{background:linear-gradient(90deg,#8C8C87,#0B0B0B)}
+.pt[data-hub="co_director"] .nav{background:#0B0B0B;border-right:1px solid rgba(185,185,180,.25);border-top:1px solid rgba(185,185,180,.25)}
+.pt[data-hub="co_director"] .nav button{color:#B9B9B4}
+.pt[data-hub="co_director"] .nav button.on{color:#FFFFFF}
+.pt[data-hub="co_director"] .nav button.on::before{background:linear-gradient(90deg,#8C8C87,#fff)}
+.pt[data-hub="co_director"] .navwho .nn{color:#F2F1EE}
+.pt[data-hub="co_director"] .navwho .nr{color:#9A9A95}
+.pt[data-hub="co_director"] .navhead,.pt[data-hub="co_director"] .navfoot{border-color:rgba(185,185,180,.25)}
+.pt[data-hub="co_director"] .nick{background:#1A1A1A;color:#F2F1EE}
+@media (min-width:900px){
+  .pt[data-hub="co_director"] .nav > button{color:#C8C8C3}
+  .pt[data-hub="co_director"] .nav > button:hover{background:rgba(185,185,180,.14)}
+  .pt[data-hub="co_director"] .nav > button.on{background:linear-gradient(100deg,#9A9A95,#E6E5E1 55%,#B9B9B4);color:#070707;box-shadow:none}
+  .pt[data-hub="co_director"] .nav .navfoot .navlink{color:#C8C8C3}
+  .pt[data-hub="co_director"] .nav .navfoot .navlink:hover{background:rgba(185,185,180,.14)}
+  .pt[data-hub="co_director"] .navhead .av{background:#1A1A1A;color:#E9E8E4;border:1px solid rgba(185,185,180,.4)}
+}
