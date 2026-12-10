@@ -26,9 +26,9 @@ export function Kpi({ label, value, sub, gold }) {
   )
 }
 
-export function Card({ title, link, onLink, children }) {
+export function Card({ title, link, onLink, half, children }) {
   return (
-    <div className="card">
+    <div className={`card${half ? ' half' : ''}`}>
       {(title || link) && (
         <div className="sec" style={{ marginBottom: 6 }}>
           {title ? <h2>{title}</h2> : <span />}

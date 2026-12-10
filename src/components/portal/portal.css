@@ -279,3 +279,89 @@
 .pt .eyerow .eyebrow{min-width:0}
 .pt .nick{flex:none;font-family:var(--serif);font-style:italic;font-size:13px;line-height:1;padding:5px 11px;border-radius:999px;background:var(--hub-soft);color:var(--hub-deep);border:1px solid color-mix(in srgb,var(--hub) 28%,transparent);white-space:nowrap}
 .pt[data-theme="dark"] .nick{background:rgba(255,255,255,.12);color:var(--ink);border-color:rgba(255,255,255,.2)}
+
+/* Computer screens: a wide workspace with the sections down the left, and cards in two columns. */
+@media (min-width:900px){
+  .pt{padding:24px 24px 48px}
+  .pt .app{max-width:1180px;height:calc(100dvh - 120px);min-height:640px;display:grid;grid-template-columns:208px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);border-radius:20px}
+  .pt .bar{grid-column:1/-1;grid-row:1}
+  .pt .nav{grid-column:1;grid-row:2;flex-direction:column;align-items:stretch;justify-content:flex-start;height:auto;gap:4px;padding:16px 12px;border-top:0;border-right:1px solid color-mix(in srgb,var(--hub) 22%,transparent)}
+  .pt .nav button{flex:none;flex-direction:row;align-items:center;min-height:44px;justify-content:flex-start;padding:0 14px;border-radius:12px;font-size:14px;text-align:left}
+  .pt .nav button.on{background:var(--hub-soft)}
+  .pt .nav button.on::before{top:10px;bottom:10px;left:0;right:auto;width:3px;height:auto;border-radius:0 3px 3px 0}
+  .pt[data-theme="dark"] .nav button.on{background:rgba(255,255,255,.1)}
+  .pt .content{grid-column:2;grid-row:2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start;padding:24px 28px 40px}
+  .pt .content > *:not(.fab){grid-column:1/-1;max-width:780px;width:100%}
+  .pt .content > .greet,.pt .content > .gnote,.pt .content > .kpis{max-width:none}
+  .pt .content > .card.half{grid-column:auto;max-width:none}
+  .pt .kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+  .pt .h1{font-size:38px}
+  .pt .gnote blockquote{font-size:18px;max-width:70ch}
+  .pt .sheetwrap{align-items:center;justify-content:center;flex-direction:row}
+  .pt .sheetwrap .scrim{position:absolute;inset:0}
+  .pt .sheet{position:relative;width:min(520px,92%);max-height:86%;border-radius:20px;padding:22px 24px 24px}
+  .pt .fab{right:32px;bottom:32px}
+  .pt .toast{left:50%;right:auto;transform:translateX(-50%);width:min(420px,90%);bottom:32px}
+}
+
+/* Type: the same DM Sans and DM Serif Display as the website, a little heavier so it reads clearly */
+.pt{font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.pt button,.pt input,.pt select,.pt textarea{font-family:'DM Sans',system-ui,sans-serif}
+.pt .kpi .l,.pt .goalrow,.pt .step,.pt .tabs button,.pt .chip{font-weight:600}
+.pt .nav button{font-weight:600}
+.pt .sub,.pt .note{color:#4A5260}
+.pt[data-theme="dark"] .sub,.pt[data-theme="dark"] .note{color:var(--mut)}
+.pt .nbadge{margin-left:8px;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:var(--hub);color:var(--hub-ink,#fff);font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+.pt .navhead,.pt .navfoot{display:none}
+.pt .nav button.on .nbadge{background:var(--hub-ink,#fff);color:var(--hub)}
+@media (max-width:899px){.pt .nav button{flex-direction:row;align-items:center;justify-content:center;gap:0}.pt .nbadge{margin-left:5px;min-width:18px;height:18px;font-size:10.5px;padding:0 5px}}
+@media (min-width:900px){
+  .pt .app{grid-template-columns:240px minmax(0,1fr)}
+  .pt .nav{background:color-mix(in srgb,var(--hub) 7%,#fff);padding:18px 14px;gap:6px}
+  .pt .navhead{display:flex;align-items:center;gap:12px;padding:6px 8px 16px;margin-bottom:8px;border-bottom:1px solid color-mix(in srgb,var(--hub) 20%,transparent)}
+  .pt .navwho{min-width:0}
+  .pt .navwho .nn{font-family:'DM Serif Display',Georgia,serif;font-size:19px;line-height:1.15;color:var(--hub-deep);overflow-wrap:anywhere}
+  .pt .navwho .nr{font-size:12px;line-height:1.3;color:#4A5260;margin-top:2px;overflow-wrap:anywhere}
+  .pt .nav > button{min-height:48px;padding:0 16px;border-radius:12px;font-size:15.5px;font-weight:600;color:#2B3A52;justify-content:space-between}
+  .pt .nav > button:hover{background:color-mix(in srgb,var(--hub) 12%,#fff)}
+  .pt .nav > button.on{background:var(--hub);color:var(--hub-ink,#fff);box-shadow:0 4px 12px color-mix(in srgb,var(--hub) 30%,transparent)}
+  .pt .nav > button.on::before{display:none}
+  .pt .navfoot{display:flex;flex-direction:column;gap:2px;margin-top:auto;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--hub) 20%,transparent)}
+  .pt .nav .navfoot .navlink{display:flex;flex:none;flex-direction:row;align-items:center;justify-content:flex-start;width:100%;min-height:40px;padding:0 16px;border:0;border-radius:10px;background:transparent;font-size:14px;font-weight:600;color:var(--hub-deep);text-decoration:none;text-align:left}
+  .pt .nav .navfoot .navlink:hover{background:color-mix(in srgb,var(--hub) 12%,#fff)}
+  .pt[data-theme="dark"] .nav{background:#223F66}
+  .pt[data-theme="dark"] .nav > button{color:var(--ink)}
+  .pt[data-theme="dark"] .nav > button.on{background:var(--hub);color:var(--hub-ink,#fff)}
+  .pt[data-theme="dark"] .navwho .nn,.pt[data-theme="dark"] .nav .navfoot .navlink{color:var(--ink)}
+  .pt[data-theme="dark"] .navwho .nr{color:var(--mut)}
+}
+
+/* Small line icons: nav, footer links and the team list. Plain, no coloured circles. */
+.pt .navl{display:inline-flex;align-items:center;gap:12px;min-width:0}
+.pt .navl svg{flex:none}
+.pt .optrow{display:flex;align-items:center;gap:12px}
+.pt .optrow .dot{flex:none;width:12px;height:12px;border-radius:50%}
+.pt .nav .navfoot .navlink{gap:12px}
+.pt .nav .navfoot .navlink svg{flex:none;opacity:.85}
+@media (max-width:899px){
+  .pt .nav{height:66px}
+  .pt .nav button{flex-direction:column;gap:2px;font-size:11.5px;padding-top:2px}
+  .pt .navl{flex-direction:column;gap:3px}
+  .pt .nav button.on .navl svg{stroke-width:2.4}
+  .pt .nbadge{position:absolute;top:4px;left:calc(50% + 6px);margin:0}
+}
+@media (min-width:900px){
+  .pt .nav > button .navl{gap:12px}
+  .pt .nav > button svg{opacity:.9}
+}
+/* DM Serif Display only comes in one weight; ask for it, so the browser does not smear a fake bold. */
+.pt .h1,.pt .kpi .v,.pt .sec h2,.pt .card h3,.pt .bar .title,.pt .sheet h3,.pt .navwho .nn,.pt .bigcount b,.pt .gnote blockquote,.pt .nick{font-weight:400}
+
+/* Launch countdown */
+.pt .countdown{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:16px;background:var(--hub);color:var(--hub-ink,#fff)}
+.pt .cdn{display:flex;align-items:baseline;gap:6px;flex:none}
+.pt .cdn b{font-family:'DM Serif Display',Georgia,serif;font-weight:400;font-size:46px;line-height:1}
+.pt .cdn span{font-size:14px;font-weight:600;opacity:.9}
+.pt .cdh{font-size:15px;font-weight:700;line-height:1.25}
+.pt .cds{font-size:13px;opacity:.9;margin-top:2px}
+@media (min-width:900px){.pt .content > .countdown{max-width:none}}

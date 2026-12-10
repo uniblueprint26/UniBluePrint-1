@@ -1,13 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ChevronDown, Plus, Sun, Moon, ArrowLeft, Lock, X, LogOut, ExternalLink } from 'lucide-react'
+import { ChevronDown, Plus, Sun, Moon, ArrowLeft, Lock, X, LogOut, ExternalLink, House, Users, ListChecks, ChartColumn, UserRound, ArrowLeftRight, LayoutDashboard } from 'lucide-react'
 import './portal.css'
 import { PORTAL_HUBS, PALETTE, OVERVIEW_TEAMS, heroInk, hubClassicPath } from './hubs'
 import { loadHubRaw, buildHubKpis } from './kpis'
 import { kindsFor, kindDef, phaseOf, statusForPhase, lastPhase } from './teamConfig'
 import { loadPortalBase, loadOverviewTeams, saveNotes, setPosition, setReportsTo, setTeamRoleName, createPortalTask, updatePortalTask, watchTasks } from './data'
 import { getTeamTasks } from '../../lib/studioMetrics'
-import { getQuotePool } from '../studio/quotes'
 import { Avatar, Pill, Kpi, Card, Empty, Sheet, Check48, ItemList, Bars, Line, Donut, Rows } from './ui'
 import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../lib/supabase'
@@ -15,25 +14,39 @@ import { useStudioTheme } from '../studio/useStudioTheme'
 import { hubsAccessibleTo } from '../studio/hubRegistry'
 import { launchState } from '../../config/launch'
 
+// The order teams are always listed in.
+const HUB_ORDER = ['outreach', 'marketing', 'finance', 'tech', 'legal', 'operations', 'handler', 'founder', 'co_director']
 const TABS = [
-  { key: 'home', label: 'Home' },
-  { key: 'team', label: 'My team' },
-  { key: 'tasks', label: 'Tasks' },
-  { key: 'reports', label: 'Reports' },
-  { key: 'me', label: 'Me' },
+  { key: 'home', label: 'Home', Icon: House },
+  { key: 'team', label: 'My team', Icon: Users },
+  { key: 'tasks', label: 'Tasks', Icon: ListChecks },
+  { key: 'reports', label: 'Reports', Icon: ChartColumn },
+  { key: 'me', label: 'Me', Icon: UserRound },
 ]
 
 function greetingWord() {
   const h = new Date().getHours()
   return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'
 }
-// The personal note the founder wrote for this person, else the team note, else a line from the hub's own pool.
-// The pool line changes each day, so the greeting never sits still. These are the same notes the classic dashboards use.
-function greetingNote(hub, greeting) {
-  if (greeting?.message) return { text: greeting.message, label: greeting.source === 'user' ? 'A note for you' : greeting.source === 'team' ? 'From the team' : 'Welcome back' }
-  const pool = getQuotePool(hub)
-  const day = Math.floor(Date.now() / 86400000)
-  return { text: pool[day % pool.length], label: 'Welcome back' }
+// The personal note you wrote for this person, else your note for the team. If there is neither, nothing shows.
+function greetingNote(greeting) {
+  if (!greeting?.message) return null
+  return { text: greeting.message, label: greeting.source === 'user' ? 'A note for you' : greeting.source === 'team' ? 'From the team' : 'Welcome back' }
+}
+const LAUNCH_DAY = new Date(2026, 11, 26)
+function daysToLaunch() {
+  const now = new Date()
+  return Math.ceil((LAUNCH_DAY - new Date(now.getFullYear(), now.getMonth(), now.getDate())) / 86400000)
+}
+function LaunchCountdown() {
+  const days = daysToLaunch()
+  const live = days <= 0
+  return (
+    <div className="countdown" role="status" aria-label={live ? 'UBP has launched' : `${days} days until UBP launches`}>
+      <div className="cdn"><b>{live ? 'Live' : days}</b>{live ? null : <span>{days === 1 ? 'day' : 'days'}</span>}</div>
+      <div className="cdt"><div className="cdh">{live ? 'UBP has launched' : 'Until UBP launches'}</div><div className="cds">Saturday 26 December 2026</div></div>
+    </div>
+  )
 }
 const firstName = n => String(n || '').trim().split(/\s+/)[0] || 'there'
 
@@ -91,7 +104,14 @@ export default function PortalApp({ hub }) {
     return mine.length ? mine : rows
   }, [base, isLead, user])
   const roleTitle = me?.role_title || (isLead ? 'Team leader' : 'Team member')
-  const otherHubs = useMemo(() => hubsAccessibleTo(roles, hub), [roles, hub])
+  const otherHubs = useMemo(() => {
+    const list = [...hubsAccessibleTo(roles, hub)]
+    // Operations has its own dashboard but is not in the shared hub list yet.
+    if (hub !== 'operations' && (roles || []).some(r => ['operations', 'founder', 'admin', 'co_director'].includes(r)) && !list.some(h => h.key === 'operations')) {
+      list.push({ key: 'operations', label: 'Operations', path: '/admin/operations' })
+    }
+    return list.sort((a, b) => HUB_ORDER.indexOf(a.key) - HUB_ORDER.indexOf(b.key))
+  }, [roles, hub])
 
   const tk = new Date().toISOString().slice(0, 10)
   const myTasks = useMemo(() => (base?.tasks || []).filter(t => t.assigned_to === user?.id && t.status !== 'done'), [base, user])
@@ -173,7 +193,7 @@ export default function PortalApp({ hub }) {
         {sheet === 'hubs' && (
           <Sheet title="Switch team" onClose={() => setSheet(null)}>
             {otherHubs.map(h => (
-              <button key={h.key} type="button" className="opt" onClick={() => { setSheet(null); navigate(h.path) }}>{h.label}</button>
+              <button key={h.key} type="button" className="opt optrow" onClick={() => { setSheet(null); navigate(h.path) }}><i className="dot" style={{ background: PALETTE[h.key]?.a || 'var(--hub)' }} />{h.label}</button>
             ))}
           </Sheet>
         )}
@@ -189,11 +209,21 @@ export default function PortalApp({ hub }) {
         {toast ? <div className="toast" role="status">{toast}</div> : null}
 
         <nav className="nav" aria-label="Portal sections">
-          {TABS.map(({ key, label: l }) => { const label = key === 'team' && cfg.overview ? 'Teams' : l; return (
+          <div className="navhead">
+            <Avatar name={me?.full_name || user?.email} url={me?.avatar_url} accent={cfg.accent} size={40} />
+            <div className="navwho"><div className="nn">{base?.display?.greeting_name || firstName(me?.full_name || user?.user_metadata?.full_name || user?.email)}</div><div className="nr">{roleTitle}</div></div>
+          </div>
+          {TABS.map(({ key, label: l, Icon }) => { const label = key === 'team' && cfg.overview ? 'Teams' : l; return (
             <button key={key} type="button" className={tab === key && !person ? 'on' : ''} onClick={() => { setPersonId(null); setTab(key) }} aria-current={tab === key && !person ? 'page' : undefined}>
-              {label}
+              <span className="navl"><Icon size={19} strokeWidth={2} aria-hidden="true" /><span>{label}</span></span>
+              {key === 'tasks' && base && needs > 0 ? <span className="nbadge" aria-label={`${needs} for you`}>{needs}</span> : null}
             </button>
           ) })}
+          <div className="navfoot">
+            {otherHubs.length ? <button type="button" className="navlink" onClick={() => setSheet('hubs')}><ArrowLeftRight size={17} aria-hidden="true" />Switch team</button> : null}
+            <Link to={hubClassicPath(hub)} className="navlink"><LayoutDashboard size={17} aria-hidden="true" />Classic dashboard</Link>
+            <button type="button" className="navlink" onClick={toggle}>{isDark ? <Sun size={17} aria-hidden="true" /> : <Moon size={17} aria-hidden="true" />}{isDark ? 'Light mode' : 'Dark mode'}</button>
+          </div>
         </nav>
       </div>
     </div>
@@ -231,7 +261,8 @@ function HomeScreen({ hub, cfg, base, kpis, me, roleTitle, isLead, myTeam, myTas
         <h1 className="h1">{greetingWord()}, {first}</h1>
         <div className="sub">{summary}{live ? <span className="livedot" title="Updating live"><i />Live</span> : null}</div>
       </div>
-      {(() => { const g = greetingNote(hub, base.greeting); return (
+      {!cfg.overview ? <LaunchCountdown /> : null}
+      {(() => { const g = greetingNote(base.greeting); return !g ? null : (
         <figure className="gnote">
           <div className="gl">{g.label}{roleTitle ? ` · ${roleTitle}` : ''}</div>
           <blockquote>{g.text}</blockquote>
@@ -249,17 +280,17 @@ function HomeScreen({ hub, cfg, base, kpis, me, roleTitle, isLead, myTeam, myTas
       {(kpis?.charts || []).map(c => <ChartCard key={c.title} c={c} />)}
 
       {cfg.overview && overview ? (
-        <Card title="Teams" link="All teams" onLink={() => setTab('team')}>
+        <Card half title="Teams" link="All teams" onLink={() => setTab('team')}>
           {overview.map(o => <button type="button" key={o.hub} className="li btnrow" onClick={() => navigate(PORTAL_HUBS[o.hub].path)}><span className="av" style={{ background: PORTAL_HUBS[o.hub].accent, color: '#fff' }}>{PORTAL_HUBS[o.hub].label[0]}</span><div className="m"><div className="t">{PORTAL_HUBS[o.hub].label}</div><div className="s">{o.people.length} {o.people.length === 1 ? 'person' : 'people'}</div></div></button>)}
         </Card>
       ) : null}
 
       {(cfg.key === 'handler' || cfg.key === 'operations') ? (
-        <Card title="The queue"><p className="note" style={{ margin: 0 }}>Claim, review and deliver tickets in the full queue.</p><Link to="/handler/queue/classic" className="btn wide linkbtn">Open the ticket queue</Link></Card>
+        <Card half title="The queue"><p className="note" style={{ margin: 0 }}>Claim, review and deliver tickets in the full queue.</p><Link to="/handler/queue/classic" className="btn wide linkbtn">Open the ticket queue</Link></Card>
       ) : null}
 
       {isLead && !cfg.overview && (
-        <Card title="My team today" link="See all" onLink={() => setTab('team')}>
+        <Card half title="My team today" link="See all" onLink={() => setTab('team')}>
           {myTeam.length === 0 ? <Empty>No one is in your team yet. Add people from My team.</Empty> : myTeam.slice(0, 4).map(p => (
             <button type="button" key={p.user_id} className="li btnrow" onClick={() => { setPersonId(p.user_id) }}>
               <Avatar name={p.full_name} url={p.avatar_url} accent={cfg.accent} />
@@ -270,7 +301,7 @@ function HomeScreen({ hub, cfg, base, kpis, me, roleTitle, isLead, myTeam, myTas
         </Card>
       )}
 
-      <Card title="Needs me" link="All tasks" onLink={() => setTab('tasks')}>
+      <Card half title="Needs me" link="All tasks" onLink={() => setTab('tasks')}>
         {myTasks.length === 0 && incoming.length === 0 ? <Empty>You are all caught up.</Empty> : null}
         {myTasks.slice(0, 5).map(t => (
           <Check48 key={t.id} done={false} onToggle={() => toggleTask(t)} onOpen={() => open(t)} label={t.title} sub={taskSub(hub, t)} right={<Pill tone={dueLabel(t).startsWith('Overdue') ? 'warn' : 'wait'}>{phaseOf(kindDef(hub, t.kind), t)}</Pill>} />
@@ -280,7 +311,7 @@ function HomeScreen({ hub, cfg, base, kpis, me, roleTitle, isLead, myTeam, myTas
         ))}
       </Card>
 
-      <Card title="Team goals">
+      <Card half title="Team goals">
         {base.goals.length === 0 ? <Empty>No goals set this month.</Empty> : base.goals.slice(0, 4).map(g => {
           const target = Number(g.target_value) || 0, cur = Number(g.current_value) || 0
           const pctDone = target > 0 ? Math.min(100, Math.round((cur / target) * 100)) : 0
@@ -592,7 +623,7 @@ function AddPersonSheet({ hub, base, user, onClose, flash, reload }) {
 /* ───────── Charts ───────── */
 function ChartCard({ c }) {
   return (
-    <Card title={c.title}>
+    <Card half title={c.title}>
       {c.kind === 'list' ? <ItemList items={c.items} empty={c.empty} /> : c.kind === 'launch' ? <LaunchBody c={c} /> : c.kind === 'line' ? <Line points={c.points} money={c.money} /> : c.kind === 'bars' ? <Bars rows={c.rows} money={c.money} pct={c.pct} /> : c.kind === 'donut' ? <Donut parts={c.parts} centre={c.centre} sub={c.sub} /> : <Rows rows={c.rows || []} />}
     </Card>
   )
@@ -613,7 +644,7 @@ function SwitchChart({ tabs }) {
   const [i, setI] = useState(0)
   const t = tabs[i]
   return (
-    <Card title={t.title}>
+    <Card half title={t.title}>
       <div className="tabs" style={{ marginBottom: 10 }}>{tabs.map((x, k) => <button key={x.label} type="button" className={k === i ? 'on' : ''} onClick={() => setI(k)}>{x.label}</button>)}</div>
       <Line points={t.points} />
     </Card>
