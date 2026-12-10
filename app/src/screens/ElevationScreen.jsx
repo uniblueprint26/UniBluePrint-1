@@ -44,24 +44,6 @@ export function coachSlug(id) {
 // chips (optional, up to 3 short words): the speciality chips on the swipe card. Without it
 // they come from the services list, then the category.
 export const COACHES = [
-  // ── Academic ──
-  {
-    id: 1, name: '500+ with Eman', category: 'Academic Grinds', filter: 'Academic Grinds',
-    availability: 'taking',
-    slug: 'eman', verified: true,
-    chips: ['LC Maths', 'LC Biology', 'LC Physics'],
-    heroImage: require('../../assets/coaches/eman/hero.jpg'),
-    // New profile photo: the round photo on the profile and the featured card picture.
-    // The existing 500+ with Eman logo stays as the banner.
-    avatar: require('../../assets/coaches/eman/pfp.jpg'),
-    cardImage: require('../../assets/coaches/eman/pfp.jpg'),
-    bannerFit: 'contain', bannerBg: '#0E0E10',
-    location: 'Dublin', from: 'Available on request',
-    tagline: 'From under 400 points to 500+, proven study strategy.',
-    services: ['Leaving Cert Maths', 'Leaving Cert Biology', 'Leaving Cert Physics'],
-    bio: "Hi, I'm Emmanuel, a UCD student who transformed my own Leaving Cert performance, taking my points from under 400 to 500+ in just a few months. Now I help students do the same, specialising in Leaving Cert Maths, Biology, and Physics, combining proven study strategies, smarter revision techniques, and exam-focused approaches to help students understand the material, maximise their marks, and make significant grade improvements. I'm not here to just teach you what's in the textbook, I'm here to show you how to study smarter, approach questions strategically, and perform when it matters most. If you're aiming for 500+, I'll help you build the structure, confidence, and exam technique to give yourself the best possible shot at getting there.",
-  },
-
   // ── Sports ──
   {
     id: 2, name: 'JMC Fitness', category: 'Sports Coaching', filter: 'Fitness',
@@ -448,7 +430,7 @@ export default function ElevationScreen({ navigation }) {
             <ProUpgradeGate
               variant="screen"
               title="Elevation Blueprint is a Pro feature"
-              message="Coaching across fitness, academic grinds, finance, and marketing is part of Pro. Upgrade to browse coaches and send booking requests."
+              message="Coaching across fitness, finance, and marketing is part of Pro. Upgrade to browse coaches and send booking requests."
             />
           ) : (
           <>
@@ -460,7 +442,7 @@ export default function ElevationScreen({ navigation }) {
             contentContainerStyle={styles.filterPillRow}
             style={[styles.filterPillScroll, { marginTop: spacing.md, marginBottom: spacing.sm }]}
           >
-            {FILTERS.map(({ label, filter, Icon }) => (
+            {FILTERS.filter(f => f.filter === 'All' || COACHES.some(c => c.filter === f.filter)).map(({ label, filter, Icon }) => (
               <TouchableOpacity
                 key={filter}
                 style={[styles.filterPill, active === filter && styles.filterPillActive]}

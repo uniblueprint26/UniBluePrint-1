@@ -73,7 +73,7 @@ function __gs_STEPS(colors, foundationOpen) {
     key: 'elevation', accent: PILLARS.elevation.color, Icon: TrendingUp,
     title: 'Elevation Blueprint', tagline: 'Coaches, one enquiry away',
     body: 'Browse coaches across fitness, academics, finance and marketing. Every coach profile follows the same layout: a full bio, services, and a clear way to reach them.',
-    chips: ['All Coaches', 'Fitness', 'Academic Grinds', 'Finance', 'Marketing'],
+    chips: ['All Coaches', 'Fitness', 'Finance', 'Marketing'],
   },
   {
     key: 'elevation-detail', accent: PILLARS.elevation.color, Icon: TrendingUp,
