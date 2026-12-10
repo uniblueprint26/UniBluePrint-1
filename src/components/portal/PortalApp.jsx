@@ -11,6 +11,7 @@ import { supabase } from '../../lib/supabase'
 import { useStudioTheme } from '../studio/useStudioTheme'
 import { hubsAccessibleTo } from '../studio/hubRegistry'
 import { launchState } from '../../config/launch'
+import { ILLUSTRATIONS } from './illustrations'
 
 const TABS = [
   { key: 'home', label: 'Home', Icon: Home },
@@ -156,7 +157,7 @@ function HomeScreen({ cfg, base, kpis, me, roleTitle, isLead, myTeam, myTasks, i
     <>
       <div className="hero" style={{ color: ink }}>
         <div className="ubpmark" aria-hidden="true">UBP</div>
-        <svg className="heroart" width="170" height="150" viewBox="0 0 170 150" fill="none" aria-hidden="true"><circle cx="124" cy="46" r="26" stroke="currentColor" strokeWidth="2" /><circle cx="124" cy="46" r="46" stroke="currentColor" strokeWidth="2" opacity=".7" /><circle cx="124" cy="46" r="66" stroke="currentColor" strokeWidth="2" opacity=".45" /><circle cx="124" cy="46" r="86" stroke="currentColor" strokeWidth="2" opacity=".25" /></svg>
+        <div className="ill" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ILLUSTRATIONS[cfg.key] || '' }} />
         <div className="mini" style={{ color: ink, opacity: 0.85 }}>{cfg.label} team {'·'} {roleTitle}{isLead && !/lead/i.test(roleTitle) ? ' · Leader' : ''}</div>
         <div className="big" style={{ marginTop: 6 }}>{greetingWord()}, {first}</div>
         <div style={{ opacity: 0.9, fontSize: 13, marginTop: 4 }}>

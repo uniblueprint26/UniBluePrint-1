@@ -166,32 +166,35 @@
 .pt .chip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .pt .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 
-/* Team look: a tinted page, a tonal hero from the deep to the bright shade of the team colour, soft tinted number cards.
-   UBP navy and cream stay in the text. Each team sets --hub, --hub-deep, --hub-soft and --hub-mid. */
-.pt{background:color-mix(in srgb,var(--hub,#1E3A5F) 17%,#F3EEE5)}
-.pt .app{background:color-mix(in srgb,var(--hub,#1E3A5F) 15%,#F3EEE5)}
+/* Team look: clean cream page, a coloured bar, a tonal hero with its own illustration, tinted number cards,
+   and charts with a team-colour rule. UBP navy and cream stay in the text. Each team sets --hub, --hub-deep, --hub-soft, --hub-mid. */
+.pt{background:#EDE6DA}
+.pt .app{background:#F3EEE5}
 .pt .bar{background:var(--hub-deep);color:#fff;border-bottom:0}
-.pt .bar .title,.pt .bar .ibtn{color:#fff}
-.pt .bar a.ibtn{color:#fff}
-.pt .nav{background:color-mix(in srgb,var(--hub) 8%,#fff);border-top:3px solid var(--hub)}
+.pt .bar .title,.pt .bar .ibtn,.pt .bar a.ibtn{color:#fff}
+.pt .nav{background:color-mix(in srgb,var(--hub) 7%,#fff);border-top:3px solid var(--hub)}
 .pt .nav button{color:var(--mut)}
 .pt .nav button.on{color:var(--hub-deep);font-weight:700;position:relative}
 .pt .nav button.on svg{color:var(--hub)}
 .pt .nav button.on::before{content:"";position:absolute;top:-9px;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:var(--hub-deep)}
-.pt .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--hub-deep),var(--hub));color:#fff;box-shadow:0 10px 24px color-mix(in srgb,var(--hub) 35%,transparent);padding:18px 18px 16px;border-radius:22px}
+.pt .hero{position:relative;overflow:hidden;min-height:176px;background:linear-gradient(135deg,var(--hub-deep),var(--hub));color:#fff;box-shadow:0 10px 24px color-mix(in srgb,var(--hub) 30%,transparent);padding:18px 18px 16px;border-radius:22px}
 .pt .hero::after{display:none}
-.pt .hero .heroart{position:absolute;right:-12px;top:-6px;color:rgba(255,255,255,.2);pointer-events:none}
-.pt .hero .ubpmark{position:absolute;right:16px;top:14px;font-family:var(--serif);font-size:19px;line-height:1;padding-bottom:3px;border-bottom:1.5px solid currentColor;z-index:1}
-.pt .hero > div:not(.ubpmark){position:relative;z-index:1}
-.pt .hero .mini{max-width:calc(100% - 64px)}
+.pt .hero .ill{position:absolute;right:-6px;bottom:-12px;width:170px;height:128px;--ill:rgba(255,255,255,.95);--ill2:rgba(255,255,255,.5);--ill3:rgba(255,255,255,.2);pointer-events:none}
+.pt .hero .ill svg{width:170px;height:128px;display:block}
+.pt .hero .ubpmark{display:none}
+.pt .hero > div:not(.ill){position:relative;z-index:1;max-width:57%}
+.pt .hero .big{font-size:25px}
+.pt .hero .mini{font-size:10.5px}
+.pt .hero div[style*="opacity"]{font-size:12px !important}
 .pt .kpis{gap:10px}
-.pt .kpi{background:color-mix(in srgb,var(--hub) 13%,#fff);border:1px solid color-mix(in srgb,var(--hub) 28%,transparent);border-left:1px solid color-mix(in srgb,var(--hub) 28%,transparent);border-radius:18px;padding:12px 13px}
+.pt .kpi{background:linear-gradient(160deg,color-mix(in srgb,var(--hub) 16%,#fff),color-mix(in srgb,var(--hub) 8%,#fff));border:1px solid color-mix(in srgb,var(--hub) 30%,transparent);border-left:1px solid color-mix(in srgb,var(--hub) 30%,transparent);border-radius:18px;padding:12px 13px}
 .pt .kpi .l{display:flex;align-items:center;gap:7px;color:var(--hub-deep)}
-.pt .kpi .ki{width:26px;height:26px;border-radius:9px;background:var(--hub);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.pt .kpi .ki{width:26px;height:26px;border-radius:9px;background:var(--hub);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:none;box-shadow:0 4px 10px color-mix(in srgb,var(--hub) 35%,transparent)}
 .pt .kpi .v{color:var(--hub-deep);font-size:30px}
 .pt .kpi .v.gold{color:#8A6A1F}
-.pt .card{border:1px solid color-mix(in srgb,var(--hub) 22%,transparent);box-shadow:0 6px 18px color-mix(in srgb,var(--hub) 14%,transparent)}
-.pt .sec h2,.pt .card h3{color:var(--hub-deep)}
+.pt .card{background:linear-gradient(180deg,color-mix(in srgb,var(--hub) 9%,#fff) 0,#fff 46%);border:1px solid color-mix(in srgb,var(--hub) 26%,transparent);border-top:3px solid var(--hub);box-shadow:0 6px 18px color-mix(in srgb,var(--hub) 14%,transparent);border-radius:20px}
+.pt .sec h2,.pt .card h3{color:var(--hub-deep);display:flex;align-items:center;gap:8px}
+.pt .sec h2::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--hub);flex:none}
 .pt .sec a{color:var(--hub-deep)}
 .pt .hbar{background:var(--hub-soft)}
 .pt .hbar i{background:linear-gradient(90deg,var(--hub-mid),var(--hub))}
@@ -202,10 +205,12 @@
 .pt .box{border-color:var(--hub)}
 .pt .fab{background:var(--hub);box-shadow:0 6px 18px color-mix(in srgb,var(--hub) 40%,transparent)}
 .pt .pill.wait{background:var(--hub-soft);color:var(--hub-deep)}
-.pt[data-theme="dark"]{background:color-mix(in srgb,var(--hub,#1E3A5F) 16%,#17304C)}
-.pt[data-theme="dark"] .app{background:color-mix(in srgb,var(--hub) 14%,#1E3A5F)}
+.pt .h1{color:var(--hub-deep)}
+.pt[data-theme="dark"]{background:#17304C}
+.pt[data-theme="dark"] .app{background:#1E3A5F}
 .pt[data-theme="dark"] .bar{background:color-mix(in srgb,var(--hub-deep) 80%,#10213A)}
 .pt[data-theme="dark"] .nav{background:#2B4A74}
 .pt[data-theme="dark"] .kpi{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14)}
-.pt[data-theme="dark"] .kpi .l,.pt[data-theme="dark"] .kpi .v,.pt[data-theme="dark"] .sec h2,.pt[data-theme="dark"] .sec a,.pt[data-theme="dark"] .card h3{color:var(--ink)}
+.pt[data-theme="dark"] .card{background:#2B4A74;border-color:rgba(255,255,255,.14);border-top-color:var(--hub)}
+.pt[data-theme="dark"] .kpi .l,.pt[data-theme="dark"] .kpi .v,.pt[data-theme="dark"] .sec h2,.pt[data-theme="dark"] .sec a,.pt[data-theme="dark"] .card h3,.pt[data-theme="dark"] .h1{color:var(--ink)}
 .pt[data-theme="dark"] .tabs button{background:rgba(255,255,255,.1);color:var(--ink)}
