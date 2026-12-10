@@ -23,7 +23,16 @@ export async function loadPortalBase(hub) {
     const { data } = await supabase.from('portal_member_notes').select('member_id, nickname, traits').eq('hub', hub)
     notes = Object.fromEntries((data || []).map(r => [r.member_id, { nickname: r.nickname || '', traits: r.traits || [] }]))
   }
-  return { tasks, goals, requests, isLead, greeting, team: team || [], notes }
+  // What this person is greeted as, and a leader's own nickname. Each person can read only their own row.
+  let display = { greeting_name: '', leader_nickname: '' }
+  try {
+    const { data: auth } = await supabase.auth.getUser()
+    if (auth?.user?.id) {
+      const { data } = await supabase.from('portal_person_display').select('greeting_name, leader_nickname').eq('user_id', auth.user.id).maybeSingle()
+      if (data) display = { greeting_name: data.greeting_name || '', leader_nickname: data.leader_nickname || '' }
+    }
+  } catch { /* the greeting falls back to their first name */ }
+  return { tasks, goals, requests, isLead, greeting, team: team || [], notes, display }
 }
 
 export async function saveNotes(hub, memberId, userId, { nickname, traits }) {

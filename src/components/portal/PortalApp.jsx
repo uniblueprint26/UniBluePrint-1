@@ -213,7 +213,8 @@ function dueLabel(t) {
 
 /* ───────── Home ───────── */
 function HomeScreen({ hub, cfg, base, kpis, me, roleTitle, isLead, myTeam, myTasks, incoming, needs, dueToday, user, toggleTask, open, setTab, setPersonId, overview, navigate, live }) {
-  const first = firstName(me?.full_name || user?.user_metadata?.full_name || user?.email)
+  const first = base.display?.greeting_name || firstName(me?.full_name || user?.user_metadata?.full_name || user?.email)
+  const nick = base.display?.leader_nickname || ''
   const tasksByUser = id => base.tasks.filter(t => t.assigned_to === id && t.status !== 'done').length
   const summary = [
     needs ? `${needs} thing${needs === 1 ? '' : 's'} need you` : 'Nothing needs you right now',
@@ -223,7 +224,10 @@ function HomeScreen({ hub, cfg, base, kpis, me, roleTitle, isLead, myTeam, myTas
   return (
     <>
       <div className="greet">
-        <div className="eyebrow">{[cfg.overview ? cfg.label : `${cfg.label} team`, roleTitle.toLowerCase() === cfg.label.toLowerCase() ? '' : roleTitle, isLead && !cfg.overview && !/lead/i.test(roleTitle) ? 'Leader' : ''].filter(Boolean).join(' · ')}</div>
+<div className="eyerow">
+                  <div className="eyebrow">{[cfg.overview ? cfg.label : `${cfg.label} team`, roleTitle.toLowerCase() === cfg.label.toLowerCase() ? '' : roleTitle, isLead && !cfg.overview && !/lead/i.test(roleTitle) ? 'Leader' : ''].filter(Boolean).join(' · ')}</div>
+          {nick ? <span className="nick" title="Your nickname">{nick}</span> : null}
+        </div>
         <h1 className="h1">{greetingWord()}, {first}</h1>
         <div className="sub">{summary}{live ? <span className="livedot" title="Updating live"><i />Live</span> : null}</div>
       </div>
