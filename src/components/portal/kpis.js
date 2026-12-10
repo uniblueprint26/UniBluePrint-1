@@ -7,6 +7,7 @@ import {
   getFinancePendingCoachPayouts, getMoneyRequests, getFinanceCoachPayoutSummary,
   getTechAdvisorSnapshot, getTechEdgeFunctionSnapshot, getTechIdeas, getTechIdeasTriagedTrend,
   getLegalContracts, getLegalGdprRequests, getLegalAcknowledgementCoverage, getLegalContractsResolvedTrend,
+  getHandlerQueueSnapshot, getHandlerTicketsByWeek, getHandlerTicketsResolvedComparison, getCoDirectorPendingDecisions,
 } from '../../lib/studioMetrics'
 
 const n = v => (v == null || Number.isNaN(Number(v)) ? 0 : Number(v))
@@ -145,6 +146,49 @@ const LOADERS = {
     }
   },
 }
+
+async function ticketKpis() {
+  const [snap, weeks, cmp] = await Promise.all([safe(getHandlerQueueSnapshot), safe(getHandlerTicketsByWeek), safe(() => getHandlerTicketsResolvedComparison('week'))])
+  return {
+    home: [
+      { label: 'Open tickets', value: num(snap?.open_tickets), sub: `${num(snap?.unclaimed_tickets)} not claimed yet` },
+      { label: 'Escalated', value: num(snap?.escalated_open), sub: `${num(snap?.overdue_open)} overdue` },
+      { label: 'Resolved this week', value: num(snap?.delivered_this_week), sub: cmp ? `${n(cmp.resolved_last_period)} last week` : '' },
+      { label: 'Avg. resolution', value: `${n(snap?.avg_resolution_hours_this_week).toFixed(1)}h`, sub: 'this week' },
+    ],
+    reports: [
+      { title: 'Tickets opened and resolved', series: (weeks || []).map(w => ({ label: String(w.week_label || '').slice(0, 5), value: n(w.resolved_count) })) },
+      { title: 'Queue right now', bars: [
+        { label: 'Premium open', value: n(snap?.premium_open) }, { label: 'Standard open', value: n(snap?.standard_open) },
+        { label: 'Escalated', value: n(snap?.escalated_open) }, { label: 'Overdue', value: n(snap?.overdue_open) },
+      ] },
+    ],
+  }
+}
+LOADERS.operations = ticketKpis
+LOADERS.handler = ticketKpis
+
+// Founder and Co-Director: the company at a glance, built from each team's own numbers.
+async function overviewKpis() {
+  const [fin, out, mkt, tech, leg, tix, decisions] = await Promise.all([
+    LOADERS.finance(), LOADERS.outreach(), LOADERS.marketing(), LOADERS.tech(), LOADERS.legal(), ticketKpis(), safe(getCoDirectorPendingDecisions),
+  ])
+  const pick = (r, label) => (r.home || []).find(h => h.label === label)
+  return {
+    home: [pick(fin, 'Estimated MRR'), pick(fin, 'Pro subscribers'), pick(out, 'Active partners'), pick(tix, 'Open tickets')].filter(Boolean),
+    decisions: decisions || [],
+    reports: [
+      { title: 'Finance', rows: (fin.home || []).map(h => [h.label, h.value]) },
+      { title: 'Outreach', rows: (out.home || []).map(h => [h.label, h.value]) },
+      { title: 'Marketing', rows: (mkt.home || []).map(h => [h.label, h.value]) },
+      { title: 'Tech', rows: (tech.home || []).map(h => [h.label, h.value]) },
+      { title: 'Legal', rows: (leg.home || []).map(h => [h.label, h.value]) },
+      { title: 'Support tickets', rows: (tix.home || []).map(h => [h.label, h.value]) },
+    ],
+  }
+}
+LOADERS.founder = overviewKpis
+LOADERS.co_director = overviewKpis
 
 export async function loadHubKpis(hub) {
   const fn = LOADERS[hub]

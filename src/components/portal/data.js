@@ -51,3 +51,13 @@ export async function setTeamRoleName(hub, title) {
 }
 
 export { createTeamTask, setTeamTaskStatus }
+
+// Founder and Co-Director: every team with its people, for the Teams tab.
+export async function loadOverviewTeams(hubs) {
+  const out = []
+  await Promise.all(hubs.map(async h => {
+    const { data } = await supabase.rpc('portal_team', { p_hub: h })
+    out.push({ hub: h, people: data || [] })
+  }))
+  return hubs.map(h => out.find(o => o.hub === h)).filter(Boolean)
+}

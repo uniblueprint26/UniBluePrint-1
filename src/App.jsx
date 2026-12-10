@@ -272,6 +272,14 @@ function AppRoutes() {
           path="/handler/queue"
           element={
             <RequireRole roles={['handler', 'operations', 'co_director', 'founder', 'admin']}>
+              <PortalApp hub="handler" />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/handler/queue/classic"
+          element={
+            <RequireRole roles={['handler', 'operations', 'co_director', 'founder', 'admin']}>
               <HandlerQueuePage />
             </RequireRole>
           }
@@ -329,12 +337,28 @@ function AppRoutes() {
           path="/admin/founder"
           element={
             <RequireRole allow={['founder', 'admin', 'co_director']}>
+              <PortalApp hub="founder" />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/admin/founder/classic"
+          element={
+            <RequireRole allow={['founder', 'admin', 'co_director']}>
               <FounderDashboardPage />
             </RequireRole>
           }
         />
         <Route
           path="/admin/operations"
+          element={
+            <RequireRole allow={['operations', 'founder', 'admin', 'co_director']}>
+              <PortalApp hub="operations" />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/admin/operations/classic"
           element={
             <RequireRole allow={['operations', 'founder', 'admin', 'co_director']}>
               <OperationsDashboardPage />
@@ -423,6 +447,14 @@ function AppRoutes() {
         />
         <Route
           path="/admin/co-director"
+          element={
+            <RequireRole allow={['co_director', 'founder', 'admin']}>
+              <PortalApp hub="co_director" />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/admin/co-director/classic"
           element={
             <RequireRole allow={['co_director', 'founder', 'admin']}>
               <CoDirectorDashboardPage />

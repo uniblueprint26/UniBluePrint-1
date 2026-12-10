@@ -2,9 +2,9 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ChevronDown, Home, Users, ListChecks, BarChart3, User, Plus, Sun, Moon, ArrowLeft, Lock, X, LogOut, ExternalLink } from 'lucide-react'
 import './portal.css'
-import { PORTAL_HUBS, heroInk, hubClassicPath } from './hubs'
+import { PORTAL_HUBS, OVERVIEW_TEAMS, heroInk, hubText, hubClassicPath } from './hubs'
 import { loadHubKpis } from './kpis'
-import { loadPortalBase, saveNotes, setPosition, setReportsTo, setTeamRoleName, createTeamTask, setTeamTaskStatus } from './data'
+import { loadPortalBase, loadOverviewTeams, saveNotes, setPosition, setReportsTo, setTeamRoleName, createTeamTask, setTeamTaskStatus } from './data'
 import { Avatar, Pill, Kpi, Card, Empty, Sheet, Check48, Bars, Line, Rows } from './ui'
 import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../lib/supabase'
@@ -36,6 +36,7 @@ export default function PortalApp({ hub }) {
   const [personId, setPersonId] = useState(null)
   const [base, setBase] = useState(null)
   const [kpis, setKpis] = useState(null)
+  const [overview, setOverview] = useState(null)
   const [error, setError] = useState('')
   const [sheet, setSheet] = useState(null)
   const [toast, setToast] = useState('')
@@ -47,7 +48,10 @@ export default function PortalApp({ hub }) {
     try { setBase(await loadPortalBase(hub)) } catch (e) { setError(e?.message || 'Could not load your team.') }
   }, [hub])
 
-  useEffect(() => { setBase(null); setKpis(null); setTab('home'); setPersonId(null); reload(); loadHubKpis(hub).then(setKpis) }, [hub, reload])
+  useEffect(() => {
+    setBase(null); setKpis(null); setOverview(null); setTab('home'); setPersonId(null); reload(); loadHubKpis(hub).then(setKpis)
+    if (PORTAL_HUBS[hub].overview) loadOverviewTeams(OVERVIEW_TEAMS).then(setOverview)
+  }, [hub, reload])
 
   const me = useMemo(() => base?.team.find(t => t.user_id === user?.id) || null, [base, user])
   const isLead = !!base?.isLead
@@ -74,7 +78,7 @@ export default function PortalApp({ hub }) {
   const person = personId ? base?.team.find(t => t.user_id === personId) : null
 
   return (
-    <div className="pt" data-theme={isDark ? 'dark' : 'light'} style={{ '--hub': cfg.accent, padding: '20px 12px 40px' }}>
+    <div className="pt" data-theme={isDark ? 'dark' : 'light'} style={{ '--hub': cfg.accent, '--hub-ink': heroInk(cfg.accent), '--hub-text': hubText(cfg.accent), padding: '20px 12px 40px' }}>
       <div className="app" data-testid="portal-app">
         <div className="bar gutter">
           <div className="sl">
@@ -102,7 +106,9 @@ export default function PortalApp({ hub }) {
           ) : person ? (
             <PersonScreen {...{ hub, cfg, base, person, isLead, user, flash, reload, setSheet }} />
           ) : tab === 'home' ? (
-            <HomeScreen {...{ cfg, base, kpis, me, roleTitle, isLead, myTeam, myTasks, incoming, needs, user, toggleTask, setTab, setPersonId }} />
+            <HomeScreen {...{ cfg, base, kpis, me, roleTitle, isLead, myTeam, myTasks, incoming, needs, user, toggleTask, setTab, setPersonId, overview, navigate }} />
+          ) : tab === 'team' && cfg.overview ? (
+            <OverviewTeams {...{ overview, navigate }} />
           ) : tab === 'team' ? (
             <TeamScreen {...{ hub, cfg, base, isLead, myTeam, me, setPersonId, setSheet, flash, reload }} />
           ) : tab === 'tasks' ? (
@@ -130,11 +136,11 @@ export default function PortalApp({ hub }) {
         {toast ? <div className="toast" role="status">{toast}</div> : null}
 
         <nav className="nav" aria-label="Portal sections">
-          {TABS.map(({ key, label, Icon }) => (
+          {TABS.map(({ key, label: l, Icon }) => { const label = key === 'team' && cfg.overview ? 'Teams' : l; return (
             <button key={key} type="button" className={tab === key && !person ? 'on' : ''} onClick={() => { setPersonId(null); setTab(key) }} aria-current={tab === key && !person ? 'page' : undefined}>
               <Icon size={22} />{label}
             </button>
-          ))}
+          ) })}
         </nav>
       </div>
     </div>
@@ -142,17 +148,18 @@ export default function PortalApp({ hub }) {
 }
 
 /* ───────── Home ───────── */
-function HomeScreen({ cfg, base, kpis, me, roleTitle, isLead, myTeam, myTasks, incoming, needs, user, toggleTask, setTab, setPersonId }) {
+function HomeScreen({ cfg, base, kpis, me, roleTitle, isLead, myTeam, myTasks, incoming, needs, user, toggleTask, setTab, setPersonId, overview, navigate }) {
   const ink = heroInk(cfg.accent)
   const first = firstName(me?.full_name || user?.user_metadata?.full_name || user?.email)
   const tasksByUser = id => base.tasks.filter(t => t.assigned_to === id && t.status !== 'done').length
   return (
     <>
-      <div className="hero" style={{ background: `linear-gradient(135deg, ${cfg.accent}, #14243B)`, color: ink }}>
-        <div className="mini" style={{ color: ink, opacity: 0.85 }}>{cfg.label} team {'·'} {roleTitle}{isLead ? ' · Leader' : ''}</div>
+      <div className="hero" style={{ color: ink }}>
+        <div className="ubpmark" aria-hidden="true">UBP</div>
+        <div className="mini" style={{ color: ink, opacity: 0.85 }}>{cfg.label} team {'·'} {roleTitle}{isLead && !/lead/i.test(roleTitle) ? ' · Leader' : ''}</div>
         <div className="big" style={{ marginTop: 6 }}>{greetingWord()}, {first}</div>
         <div style={{ opacity: 0.9, fontSize: 13, marginTop: 4 }}>
-          {needs ? `${needs} thing${needs === 1 ? '' : 's'} need you today` : 'Nothing needs you right now'}{isLead ? ` · ${myTeam.length} ${myTeam.length === 1 ? 'person' : 'people'} in your team` : ''}
+          {needs ? `${needs} thing${needs === 1 ? '' : 's'} need you today` : 'Nothing needs you right now'}{cfg.overview ? (overview ? ` · ${overview.length} teams, ${overview.reduce((s, o) => s + o.people.length, 0)} people` : '') : isLead ? ` · ${myTeam.length} ${myTeam.length === 1 ? 'person' : 'people'} in your team` : ''}
         </div>
       </div>
 
@@ -163,7 +170,23 @@ function HomeScreen({ cfg, base, kpis, me, roleTitle, isLead, myTeam, myTasks, i
       </div>
       {kpis?.failed ? <p className="note">Some numbers could not load. Pull to refresh or try again in a minute.</p> : null}
 
-      {isLead && (
+      {cfg.overview && kpis?.decisions?.length ? (
+        <Card title="Needs a decision">
+          {kpis.decisions.slice(0, 4).map((d, i) => <div className="row" key={i}><span style={{ fontSize: 14 }}>{d.label}</span><Pill tone="warn">{d.category}</Pill></div>)}
+        </Card>
+      ) : null}
+
+      {cfg.overview && overview ? (
+        <Card title="Teams" link="All teams" onLink={() => setTab('team')}>
+          {overview.map(o => <button type="button" key={o.hub} className="li" style={{ width: '100%', border: 0, background: 'transparent', textAlign: 'left', borderTop: '1px solid var(--line)' }} onClick={() => navigate(PORTAL_HUBS[o.hub].path)}><span className="av" style={{ background: PORTAL_HUBS[o.hub].accent, color: '#fff' }}>{PORTAL_HUBS[o.hub].label[0]}</span><div className="m"><div className="t">{PORTAL_HUBS[o.hub].label}</div><div className="s">{o.people.length} {o.people.length === 1 ? 'person' : 'people'}</div></div></button>)}
+        </Card>
+      ) : null}
+
+      {(cfg.key === 'handler' || cfg.key === 'operations') ? (
+        <Card title="The queue"><p className="note" style={{ margin: 0 }}>Claim, review and deliver tickets in the full queue.</p><Link to="/handler/queue/classic" className="btn wide" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>Open the ticket queue</Link></Card>
+      ) : null}
+
+      {isLead && !cfg.overview && (
         <Card title="My team today" link="See all" onLink={() => setTab('team')}>
           {myTeam.length === 0 ? <Empty>No one is in your team yet. Add people from My team.</Empty> : myTeam.slice(0, 4).map(p => (
             <button type="button" key={p.user_id} className="li" style={{ width: '100%', border: 0, background: 'transparent', textAlign: 'left', borderTop: '1px solid var(--line)' }} onClick={() => { setPersonId(p.user_id) }}>
@@ -235,6 +258,30 @@ function TeamScreen({ cfg, base, isLead, myTeam, me, setPersonId, setSheet }) {
         ))}
       </Card>
       {isLead ? <button type="button" className="btn wide" onClick={() => setSheet({ type: 'add' })}>Add someone to my team</button> : null}
+    </>
+  )
+}
+
+/* ───────── Founder and Co-Director: every team ───────── */
+function OverviewTeams({ overview, navigate }) {
+  return (
+    <>
+      <div className="h1" style={{ fontSize: 28 }}>Teams</div>
+      {!overview ? <Card><p className="note" style={{ margin: 0 }}>Loading the teams...</p></Card> : overview.map(o => {
+        const t = PORTAL_HUBS[o.hub]
+        const leads = o.people.filter(p => p.is_lead).map(p => p.full_name)
+        return (
+          <Card key={o.hub}>
+            <button type="button" className="li" style={{ width: '100%', border: 0, background: 'transparent', textAlign: 'left', padding: 0 }} onClick={() => navigate(t.path)}>
+              <span className="av" style={{ background: t.accent, color: '#fff' }}>{t.label[0]}</span>
+              <div className="m"><div className="t">{t.label}</div><div className="s">{o.people.length} {o.people.length === 1 ? 'person' : 'people'}{leads.length ? ` \u00b7 Led by ${leads.join(', ')}` : ''}</div></div>
+            </button>
+            {o.people.length === 0 ? <Empty>No one in this team yet.</Empty> : o.people.map(p => (
+              <div className="row" key={p.user_id}><span style={{ fontSize: 14 }}>{p.full_name}{p.position_number ? <span className="pill wait" style={{ marginLeft: 8 }}>{p.position_number}</span> : null}</span><span className="sub">{p.role_title || (p.is_lead ? 'Leader' : 'Team member')}</span></div>
+            ))}
+          </Card>
+        )
+      })}
     </>
   )
 }
