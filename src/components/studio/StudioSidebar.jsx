@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Menu, X, Search } from 'lucide-react'
 import { FONT_SANS } from './theme'
+import { launchState } from '../../config/launch'
 
 // Studio Phase 12 -- persistent left sidebar nav, replacing the old
 // horizontal SectionJumpNav pill row (same scroll-anchor mechanism: every
@@ -162,6 +163,11 @@ export const SIDEBAR_STYLES = `
     margin-left: auto; font-size: 10px; font-weight: 700; color: var(--studio-muted); border: 1px solid var(--studio-border-strong);
     border-radius: 4px; padding: 1px 5px; flex-shrink: 0;
   }
+  .studio-sidebar-app { margin-top: auto; padding: 12px; border: 1px solid var(--studio-border-strong); border-radius: 10px; background: var(--studio-white); font-family: ${FONT_SANS}; }
+  .studio-sidebar-app strong { display: block; font-size: 12.5px; color: var(--studio-navy); }
+  .studio-sidebar-app span { display: block; font-size: 11.5px; line-height: 1.5; color: var(--studio-grey); margin-top: 3px; }
+  .studio-sidebar-app a { display: inline-block; margin-top: 8px; font-size: 12px; font-weight: 700; color: var(--studio-accent); text-decoration: underline; text-underline-offset: 2px; }
+  .studio-sidebar-app + .studio-sidebar-commands { margin-top: 14px; }
   .studio-sidebar-commands { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--studio-border); }
   .studio-sidebar-commands ul { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-direction: column; gap: 5px; }
   .studio-sidebar-commands li {
@@ -183,6 +189,7 @@ export const SIDEBAR_STYLES = `
 export default function StudioSidebar({ hubKey, sections = [], title, open, onClose, onOpenPalette }) {
   const [activeId, setActiveId] = useState(sections[0]?.id)
   const grouped = groupSections(hubKey, sections)
+  const appLive = launchState().stage === 'live'
 
   function go(id) {
     setActiveId(id)
@@ -233,6 +240,13 @@ export default function StudioSidebar({ hubKey, sections = [], title, open, onCl
             ))}
           </div>
         ))}
+
+        {/* Website and app are one account: same login, same data. */}
+        <div className="studio-sidebar-app">
+          <strong>The UBP app</strong>
+          <span>Your login works in the app too. {appLive ? 'Free to download.' : 'It launches on 26 December.'}</span>
+          {appLive && <a href="/download">Get the app</a>}
+        </div>
 
         {/* Studio Phase 14 -- the permanent, short "Commands" help section
             every new teammate can read without being told, per the brief
