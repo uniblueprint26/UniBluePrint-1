@@ -1,16 +1,27 @@
-import { HUB_ACCENTS } from '../studio/theme'
+// Tonal palette per team: a = accent, d = deep, s = soft tint, m = mid tint. Curated, quieter than the classic accents.
+export const PALETTE = {
+  outreach: { a: '#C2456E', d: '#8A2C4E', s: '#F8E6EC', m: '#E9A9BD' },
+  marketing: { a: '#5B5FC7', d: '#3B3E94', s: '#E8E9F9', m: '#AEB1EA' },
+  finance: { a: '#8A4FA3', d: '#5C3374', s: '#EFE4F4', m: '#C9A6D9' },
+  tech: { a: '#CC7433', d: '#8F4F1F', s: '#F9E9DB', m: '#EBBF98' },
+  legal: { a: '#2E8E83', d: '#1D635A', s: '#DDF0EC', m: '#98D1C9' },
+  operations: { a: '#3B73C6', d: '#2A5799', s: '#E0EAF8', m: '#A9C3E8' },
+  handler: { a: '#A8793A', d: '#775420', s: '#F4EBDD', m: '#DCC297' },
+  founder: { a: '#C99A1F', d: '#8A6808', s: '#F8EDC8', m: '#E6CB7C' },
+  co_director: { a: '#5C6F85', d: '#3F4F62', s: '#E4E9EF', m: '#AFBCCB' },
+}
 
 // The team hubs that use the new portal design. Colours come from the one shared HUB_ACCENTS table.
 export const PORTAL_HUBS = {
-  outreach: { key: 'outreach', label: 'Outreach', accent: HUB_ACCENTS.outreach, path: '/admin/outreach', blurb: 'Partners, contacts and the campaign board' },
-  marketing: { key: 'marketing', label: 'Marketing', accent: HUB_ACCENTS.marketing, path: '/admin/marketing', blurb: 'Featured content, leads and campaigns' },
-  finance: { key: 'finance', label: 'Finance', accent: HUB_ACCENTS.finance, path: '/admin/finance', blurb: 'Revenue, margin and payouts' },
-  tech: { key: 'tech', label: 'Tech', accent: HUB_ACCENTS.tech, path: '/admin/tech', blurb: 'Platform health, ideas and QA' },
-  legal: { key: 'legal', label: 'Legal', accent: HUB_ACCENTS.legal, path: '/admin/legal', blurb: 'Contracts, GDPR and compliance' },
-  operations: { key: 'operations', label: 'Operations', accent: HUB_ACCENTS.operations, path: '/admin/operations', blurb: 'Tickets, members and announcements' },
-  handler: { key: 'handler', label: 'Campus handlers', accent: HUB_ACCENTS.handler, path: '/handler/queue', blurb: 'The live ticket queue' },
-  founder: { key: 'founder', label: 'Founder', accent: HUB_ACCENTS.founder, path: '/admin/founder', blurb: 'The whole company', overview: true },
-  co_director: { key: 'co_director', label: 'Co-Director', accent: HUB_ACCENTS.co_director, path: '/admin/co-director', blurb: 'Every team in one place', overview: true },
+  outreach: { key: 'outreach', label: 'Outreach', accent: '#C2456E', path: '/admin/outreach', blurb: 'Partners, contacts and the campaign board' },
+  marketing: { key: 'marketing', label: 'Marketing', accent: '#5B5FC7', path: '/admin/marketing', blurb: 'Featured content, leads and campaigns' },
+  finance: { key: 'finance', label: 'Finance', accent: '#8A4FA3', path: '/admin/finance', blurb: 'Revenue, margin and payouts' },
+  tech: { key: 'tech', label: 'Tech', accent: '#CC7433', path: '/admin/tech', blurb: 'Platform health, ideas and QA' },
+  legal: { key: 'legal', label: 'Legal', accent: '#2E8E83', path: '/admin/legal', blurb: 'Contracts, GDPR and compliance' },
+  operations: { key: 'operations', label: 'Operations', accent: '#3B73C6', path: '/admin/operations', blurb: 'Tickets, members and announcements' },
+  handler: { key: 'handler', label: 'Campus handlers', accent: '#A8793A', path: '/handler/queue', blurb: 'The live ticket queue' },
+  founder: { key: 'founder', label: 'Founder', accent: '#C99A1F', path: '/admin/founder', blurb: 'The whole company', overview: true },
+  co_director: { key: 'co_director', label: 'Co-Director', accent: '#5C6F85', path: '/admin/co-director', blurb: 'Every team in one place', overview: true },
 }
 
 // Teams listed on the Founder and Co-Director "Teams" tab, in the agreed order.

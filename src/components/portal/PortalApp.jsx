@@ -2,10 +2,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { ChevronDown, Home, Users, ListChecks, BarChart3, User, Plus, Sun, Moon, ArrowLeft, Lock, X, LogOut, ExternalLink } from 'lucide-react'
 import './portal.css'
-import { PORTAL_HUBS, OVERVIEW_TEAMS, heroInk, hubText, hubClassicPath } from './hubs'
+import { PORTAL_HUBS, PALETTE, OVERVIEW_TEAMS, heroInk, hubText, hubClassicPath } from './hubs'
 import { loadHubKpis } from './kpis'
 import { loadPortalBase, loadOverviewTeams, saveNotes, setPosition, setReportsTo, setTeamRoleName, createTeamTask, setTeamTaskStatus } from './data'
-import { Avatar, Pill, Kpi, Card, Empty, Sheet, Check48, Bars, Line, Rows } from './ui'
+import { Avatar, Pill, Kpi, Card, Empty, Sheet, Check48, Bars, Line, Donut, Rows } from './ui'
 import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../lib/supabase'
 import { useStudioTheme } from '../studio/useStudioTheme'
@@ -78,7 +78,7 @@ export default function PortalApp({ hub }) {
   const person = personId ? base?.team.find(t => t.user_id === personId) : null
 
   return (
-    <div className="pt" data-theme={isDark ? 'dark' : 'light'} style={{ '--hub': cfg.accent, '--hub-ink': heroInk(cfg.accent), '--hub-text': hubText(cfg.accent), padding: '20px 12px 40px' }}>
+    <div className="pt" data-theme={isDark ? 'dark' : 'light'} style={{ '--hub': PALETTE[hub].a, '--hub-deep': PALETTE[hub].d, '--hub-soft': PALETTE[hub].s, '--hub-mid': PALETTE[hub].m, '--hub-ink': heroInk(PALETTE[hub].a), '--hub-text': PALETTE[hub].d, padding: '20px 12px 40px' }}>
       <div className="app" data-testid="portal-app">
         <div className="bar gutter">
           <div className="sl">
@@ -156,6 +156,7 @@ function HomeScreen({ cfg, base, kpis, me, roleTitle, isLead, myTeam, myTasks, i
     <>
       <div className="hero" style={{ color: ink }}>
         <div className="ubpmark" aria-hidden="true">UBP</div>
+        <svg className="heroart" width="170" height="150" viewBox="0 0 170 150" fill="none" aria-hidden="true"><circle cx="124" cy="46" r="26" stroke="currentColor" strokeWidth="2" /><circle cx="124" cy="46" r="46" stroke="currentColor" strokeWidth="2" opacity=".7" /><circle cx="124" cy="46" r="66" stroke="currentColor" strokeWidth="2" opacity=".45" /><circle cx="124" cy="46" r="86" stroke="currentColor" strokeWidth="2" opacity=".25" /></svg>
         <div className="mini" style={{ color: ink, opacity: 0.85 }}>{cfg.label} team {'·'} {roleTitle}{isLead && !/lead/i.test(roleTitle) ? ' · Leader' : ''}</div>
         <div className="big" style={{ marginTop: 6 }}>{greetingWord()}, {first}</div>
         <div style={{ opacity: 0.9, fontSize: 13, marginTop: 4 }}>
@@ -168,7 +169,9 @@ function HomeScreen({ cfg, base, kpis, me, roleTitle, isLead, myTeam, myTasks, i
           k.label ? <Kpi key={k.label} {...k} /> : <div key={i} className="kpi"><div className="l">&nbsp;</div><div className="v">-</div></div>
         ))}
       </div>
-      {kpis?.failed ? <p className="note">Some numbers could not load. Pull to refresh or try again in a minute.</p> : null}
+      {kpis?.failed ? <p className="note">Some numbers could not load. Try again in a minute.</p> : null}
+      {cfg.overview && kpis?.switcher ? <SwitchChart tabs={kpis.switcher} /> : null}
+      {(kpis?.charts || []).map(c => <ChartCard key={c.title} c={c} />)}
 
       {cfg.overview && kpis?.decisions?.length ? (
         <Card title="Needs a decision">
@@ -435,17 +438,35 @@ function AddPersonSheet({ hub, base, user, onClose, flash, reload }) {
   )
 }
 
+/* ───────── Charts ───────── */
+function ChartCard({ c }) {
+  return (
+    <Card title={c.title}>
+      {c.kind === 'line' ? <Line points={c.points} money={c.money} /> : c.kind === 'bars' ? <Bars rows={c.rows} money={c.money} pct={c.pct} /> : c.kind === 'donut' ? <Donut parts={c.parts} centre={c.centre} sub={c.sub} /> : <Rows rows={c.rows || []} />}
+    </Card>
+  )
+}
+
+function SwitchChart({ tabs }) {
+  const [i, setI] = useState(0)
+  const t = tabs[i]
+  return (
+    <Card title={t.title}>
+      <div className="tabs" style={{ marginBottom: 10 }}>{tabs.map((x, k) => <button key={x.label} type="button" className={k === i ? 'on' : ''} onClick={() => setI(k)}>{x.label}</button>)}</div>
+      <Line points={t.points} />
+    </Card>
+  )
+}
+
 /* ───────── Reports ───────── */
 function ReportsScreen({ cfg, kpis, base, openCount }) {
   const byStatus = s => base.tasks.filter(t => t.status === s).length
+  const doneBy = Object.values(base.tasks.filter(t => t.status === 'done' && t.assignee_name).reduce((m, t) => { m[t.assignee_name] = m[t.assignee_name] || { label: t.assignee_name, value: 0 }; m[t.assignee_name].value += 1; return m }, {})).sort((x, y) => y.value - x.value).slice(0, 6)
   return (
     <>
       <div className="h1" style={{ fontSize: 28 }}>{cfg.label} numbers</div>
-      {!kpis ? <Card><p className="note" style={{ margin: 0 }}>Loading the numbers...</p></Card> : kpis.reports.map(r => (
-        <Card key={r.title} title={r.title}>
-          {r.series ? <Line points={r.series} /> : r.bars ? <Bars rows={r.bars} money={r.money} pct={r.pct} /> : <Rows rows={r.rows || []} />}
-        </Card>
-      ))}
+      {!kpis ? <Card><p className="note" style={{ margin: 0 }}>Loading the numbers...</p></Card> : kpis.reports.map(r => <ChartCard key={r.title} c={r} />)}
+      {doneBy.length ? <Card title="Who did what"><Bars rows={doneBy} /></Card> : null}
       <Card title="Team tasks">
         <Bars rows={[{ label: 'To do', value: byStatus('todo') }, { label: 'Doing', value: byStatus('in_progress') }, { label: 'Done', value: byStatus('done') }]} />
         <p className="note" style={{ margin: '8px 0 0' }}>{openCount} open across the team.</p>
