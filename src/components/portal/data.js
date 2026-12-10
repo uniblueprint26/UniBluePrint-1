@@ -1,7 +1,6 @@
 import { supabase } from '../../lib/supabase'
 import {
   getTeamTasks, listStudioGoals, listStudioRequests, getIsTeamLead, getActiveStudioGreeting,
-  createTeamTask, setTeamTaskStatus,
 } from '../../lib/studioMetrics'
 
 const val = r => (r && r.value !== undefined ? r.value : null)
@@ -50,7 +49,36 @@ export async function setTeamRoleName(hub, title) {
   return data
 }
 
-export { createTeamTask, setTeamTaskStatus }
+// Tasks: typed, with a phase. The database keeps the status in step with the phase.
+export async function createPortalTask(hub, f) {
+  const { data, error } = await supabase.rpc('portal_create_task', {
+    _team: hub, _title: f.title, _kind: f.kind || null, _phase: f.phase || null, _status: f.status || 'todo',
+    _description: f.description || null, _target_date: f.targetDate || null, _assigned_to: f.assignedTo || null,
+  })
+  if (error) throw error
+  return data
+}
+
+export async function updatePortalTask(id, f) {
+  const { error } = await supabase.rpc('portal_update_task', {
+    _id: id, _title: f.title ?? null, _description: f.description ?? null,
+    _target_date: f.targetDate || null, _clear_target_date: !!f.clearDate,
+    _assigned_to: f.assignedTo || null, _clear_assigned: !!f.clearAssigned,
+    _phase: f.phase ?? null, _status: f.status ?? null, _extended: !!f.extended,
+  })
+  if (error) throw error
+}
+
+// Live: call back whenever a task changes in these teams. Returns an unsubscribe function.
+export function watchTasks(onChange, onStatus) {
+  const name = `portal-tasks-${Math.random().toString(36).slice(2, 8)}`
+  // No filter: the database only sends changes to tasks this person may see, and the event body can arrive
+  // empty for protected rows, so any change just means "reload the tasks".
+  const ch = supabase.channel(name)
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'team_tasks' }, payload => onChange(payload))
+    .subscribe(status => { if (onStatus) onStatus(status) })
+  return () => { try { supabase.removeChannel(ch) } catch { /* ignore */ } }
+}
 
 // Founder and Co-Director: every team with its people, for the Teams tab.
 export async function loadOverviewTeams(hubs) {

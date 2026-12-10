@@ -1,6 +1,4 @@
-import { Check, Users, Send, Flag, Eye, Star, Mail, TrendingUp, Euro, Zap, AlertTriangle, Lightbulb, FileText, ShieldCheck, ListChecks, Ticket, Handshake } from 'lucide-react'
-
-const ICONS = { users: Users, send: Send, check: Check, flag: Flag, eye: Eye, star: Star, mail: Mail, trend: TrendingUp, euro: Euro, bolt: Zap, alert: AlertTriangle, bulb: Lightbulb, file: FileText, shield: ShieldCheck, tasks: ListChecks, ticket: Ticket, partner: Handshake }
+import { Check } from 'lucide-react'
 
 function initials(name = '') {
   const p = String(name).trim().split(/\s+/).filter(Boolean)
@@ -18,11 +16,10 @@ export function Pill({ tone = 'wait', children }) {
   return <span className={`pill ${tone}`}>{children}</span>
 }
 
-export function Kpi({ label, value, sub, gold, icon }) {
-  const Icon = ICONS[icon]
+export function Kpi({ label, value, sub, gold }) {
   return (
     <div className="kpi">
-      <div className="l">{Icon ? <span className="ki"><Icon size={14} /></span> : null}{label}</div>
+      <div className="l">{label}</div>
       <div className={`v${gold ? ' gold' : ''}`}>{value}</div>
       <div className="sub">{sub || ' '}</div>
     </div>
@@ -59,17 +56,29 @@ export function Sheet({ title, onClose, children }) {
   )
 }
 
-export function Check48({ done, onToggle, label, sub, right }) {
+export function Check48({ done, onToggle, onOpen, label, sub, right }) {
   return (
-    <button type="button" className="chk" onClick={onToggle} aria-pressed={done}>
-      <span className="box" style={done ? { background: 'var(--ink)', color: 'var(--card)' } : undefined}>{done ? <Check size={14} /> : null}</span>
-      <span style={{ flex: 1, minWidth: 0, textAlign: 'left' }}>
-        <span style={{ display: 'block', fontWeight: 600, textDecoration: done ? 'line-through' : 'none', opacity: done ? 0.6 : 1 }}>{label}</span>
-        {sub ? <span className="sub" style={{ display: 'block' }}>{sub}</span> : null}
-      </span>
+    <div className="chk">
+      <button type="button" className="boxbtn" onClick={onToggle} aria-pressed={done} aria-label={done ? 'Mark as not done' : 'Mark as done'}>
+        <span className="box" style={done ? { background: 'var(--hub)', borderColor: 'var(--hub)', color: '#fff' } : undefined}>{done ? <Check size={14} /> : null}</span>
+      </button>
+      <button type="button" className="chkmain" onClick={onOpen || onToggle}>
+        <span className="chkt" style={{ textDecoration: done ? 'line-through' : 'none', opacity: done ? 0.6 : 1 }}>{label}</span>
+        {sub ? <span className="sub chks">{sub}</span> : null}
+      </button>
       {right}
-    </button>
+    </div>
   )
+}
+
+export function ItemList({ items, empty }) {
+  if (!items.length) return <Empty>{empty || 'Nothing here yet.'}</Empty>
+  return items.map((it, i) => (
+    <div className="li" key={i}>
+      <div className="m"><div className="t wrap">{it.t}</div>{it.s ? <div className="s">{it.s}</div> : null}</div>
+      {it.pill ? <Pill tone="wait">{it.pill}</Pill> : null}
+    </div>
+  ))
 }
 
 export function Bars({ rows, money, pct }) {

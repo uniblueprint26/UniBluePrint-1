@@ -1,32 +1,41 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ChevronDown, Home, Users, ListChecks, BarChart3, User, Plus, Sun, Moon, ArrowLeft, Lock, X, LogOut, ExternalLink } from 'lucide-react'
+import { ChevronDown, Plus, Sun, Moon, ArrowLeft, Lock, X, LogOut, ExternalLink } from 'lucide-react'
 import './portal.css'
-import { PORTAL_HUBS, PALETTE, OVERVIEW_TEAMS, heroInk, hubText, hubClassicPath } from './hubs'
-import { loadHubKpis } from './kpis'
-import { loadPortalBase, loadOverviewTeams, saveNotes, setPosition, setReportsTo, setTeamRoleName, createTeamTask, setTeamTaskStatus } from './data'
-import { Avatar, Pill, Kpi, Card, Empty, Sheet, Check48, Bars, Line, Donut, Rows } from './ui'
+import { PORTAL_HUBS, PALETTE, OVERVIEW_TEAMS, heroInk, hubClassicPath } from './hubs'
+import { loadHubRaw, buildHubKpis } from './kpis'
+import { kindsFor, kindDef, phaseOf, statusForPhase, lastPhase } from './teamConfig'
+import { loadPortalBase, loadOverviewTeams, saveNotes, setPosition, setReportsTo, setTeamRoleName, createPortalTask, updatePortalTask, watchTasks } from './data'
+import { getTeamTasks } from '../../lib/studioMetrics'
+import { getQuotePool } from '../studio/quotes'
+import { Avatar, Pill, Kpi, Card, Empty, Sheet, Check48, ItemList, Bars, Line, Donut, Rows } from './ui'
 import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../lib/supabase'
 import { useStudioTheme } from '../studio/useStudioTheme'
 import { hubsAccessibleTo } from '../studio/hubRegistry'
 import { launchState } from '../../config/launch'
-import { ILLUSTRATIONS } from './illustrations'
 
 const TABS = [
-  { key: 'home', label: 'Home', Icon: Home },
-  { key: 'team', label: 'My team', Icon: Users },
-  { key: 'tasks', label: 'Tasks', Icon: ListChecks },
-  { key: 'reports', label: 'Reports', Icon: BarChart3 },
-  { key: 'me', label: 'Me', Icon: User },
+  { key: 'home', label: 'Home' },
+  { key: 'team', label: 'My team' },
+  { key: 'tasks', label: 'Tasks' },
+  { key: 'reports', label: 'Reports' },
+  { key: 'me', label: 'Me' },
 ]
 
 function greetingWord() {
   const h = new Date().getHours()
   return h < 12 ? 'Good morning' : h < 18 ? 'Good afternoon' : 'Good evening'
 }
+// The personal note the founder wrote for this person, else the team note, else a line from the hub's own pool.
+// The pool line changes each day, so the greeting never sits still. These are the same notes the classic dashboards use.
+function greetingNote(hub, greeting) {
+  if (greeting?.message) return { text: greeting.message, label: greeting.source === 'user' ? 'A note for you' : greeting.source === 'team' ? 'From the team' : 'Welcome back' }
+  const pool = getQuotePool(hub)
+  const day = Math.floor(Date.now() / 86400000)
+  return { text: pool[day % pool.length], label: 'Welcome back' }
+}
 const firstName = n => String(n || '').trim().split(/\s+/)[0] || 'there'
-const statusLabel = s => (s === 'in_progress' ? 'Doing' : s === 'done' ? 'Done' : 'To do')
 
 export default function PortalApp({ hub }) {
   const cfg = PORTAL_HUBS[hub]
@@ -36,11 +45,12 @@ export default function PortalApp({ hub }) {
   const [tab, setTab] = useState('home')
   const [personId, setPersonId] = useState(null)
   const [base, setBase] = useState(null)
-  const [kpis, setKpis] = useState(null)
+  const [raw, setRaw] = useState(null)
   const [overview, setOverview] = useState(null)
   const [error, setError] = useState('')
   const [sheet, setSheet] = useState(null)
   const [toast, setToast] = useState('')
+  const [live, setLive] = useState(false)
 
   const flash = useCallback(msg => { setToast(msg); setTimeout(() => setToast(''), 2600) }, [])
 
@@ -50,9 +60,26 @@ export default function PortalApp({ hub }) {
   }, [hub])
 
   useEffect(() => {
-    setBase(null); setKpis(null); setOverview(null); setTab('home'); setPersonId(null); reload(); loadHubKpis(hub).then(setKpis)
+    setBase(null); setRaw(null); setOverview(null); setTab('home'); setPersonId(null); setLive(false); reload(); loadHubRaw(hub).then(setRaw)
     if (PORTAL_HUBS[hub].overview) loadOverviewTeams(OVERVIEW_TEAMS).then(setOverview)
   }, [hub, reload])
+
+  // Live: when anyone on the team adds or moves a task, the list and the numbers update on their own.
+  useEffect(() => {
+    let timer = null
+    const refresh = () => {
+      clearTimeout(timer)
+      timer = setTimeout(async () => {
+        try { const t = await getTeamTasks(hub); setBase(b => (b ? { ...b, tasks: t.value } : b)) } catch { /* keep what we have */ }
+        if (PORTAL_HUBS[hub].overview) loadHubRaw(hub).then(r => setRaw(r))
+      }, 350)
+    }
+    const off = watchTasks(refresh, status => setLive(status === 'SUBSCRIBED'))
+    const slow = setInterval(() => { if (!document.hidden) loadHubRaw(hub).then(r => setRaw(r)) }, 90000)
+    return () => { clearTimeout(timer); clearInterval(slow); off() }
+  }, [hub])
+
+  const kpis = useMemo(() => (raw && base ? buildHubKpis(hub, raw, base.tasks) : null), [hub, raw, base])
 
   const me = useMemo(() => base?.team.find(t => t.user_id === user?.id) || null, [base, user])
   const isLead = !!base?.isLead
@@ -66,20 +93,42 @@ export default function PortalApp({ hub }) {
   const roleTitle = me?.role_title || (isLead ? 'Team leader' : 'Team member')
   const otherHubs = useMemo(() => hubsAccessibleTo(roles, hub), [roles, hub])
 
+  const tk = new Date().toISOString().slice(0, 10)
   const myTasks = useMemo(() => (base?.tasks || []).filter(t => t.assigned_to === user?.id && t.status !== 'done'), [base, user])
   const openCount = (base?.tasks || []).filter(t => t.status !== 'done').length
   const incoming = (base?.requests || []).filter(r => r.status === 'pending' && r.direction === 'incoming')
   const needs = myTasks.length + incoming.length
+  const dueToday = myTasks.filter(t => t.target_date && t.target_date <= tk).length
 
-  async function toggleTask(t) {
-    const next = t.status === 'done' ? 'todo' : 'done'
-    try { await setTeamTaskStatus(t.id, next); await reload() } catch (e) { flash(e?.message || 'Could not update that task.') }
+  // Change a task: the screen updates straight away, then the database confirms.
+  async function changeTask(t, patch, extra = {}) {
+    const prev = base.tasks
+    setBase(b => ({ ...b, tasks: b.tasks.map(x => (x.id === t.id ? { ...x, ...patch, updated_at: new Date().toISOString() } : x)) }))
+    try {
+      await updatePortalTask(t.id, extra.api || {
+        phase: patch.phase, status: patch.status, targetDate: patch.target_date, clearDate: patch.target_date === null,
+        extended: extra.extended, title: patch.title, description: patch.description, assignedTo: patch.assigned_to, clearAssigned: patch.assigned_to === null,
+      })
+    } catch (e) {
+      setBase(b => ({ ...b, tasks: prev })); flash(e?.message || 'Could not update that task.')
+    }
+  }
+
+  function toggleTask(t) {
+    const def = kindDef(hub, t.kind)
+    if (t.status === 'done') {
+      const back = def.phases[Math.max(0, def.phases.length - 2)]
+      changeTask(t, { phase: back, status: statusForPhase(def, back) })
+    } else {
+      changeTask(t, { phase: lastPhase(def), status: 'done' })
+    }
   }
 
   const person = personId ? base?.team.find(t => t.user_id === personId) : null
+  const open = t => setSheet({ type: 'detail', id: t.id })
 
   return (
-    <div className="pt" data-theme={isDark ? 'dark' : 'light'} style={{ '--hub': PALETTE[hub].a, '--hub-deep': PALETTE[hub].d, '--hub-soft': PALETTE[hub].s, '--hub-mid': PALETTE[hub].m, '--hub-ink': heroInk(PALETTE[hub].a), '--hub-text': PALETTE[hub].d, padding: '20px 12px 40px' }}>
+    <div className="pt" data-theme={isDark ? 'dark' : 'light'} style={{ '--hub': PALETTE[hub].a, '--hub-deep': PALETTE[hub].d, '--hub-soft': PALETTE[hub].s, '--hub-mid': PALETTE[hub].m, '--hub-ink': heroInk(PALETTE[hub].a), '--hub-text': PALETTE[hub].d }}>
       <div className="app" data-testid="portal-app">
         <div className="bar gutter">
           <div className="sl">
@@ -105,15 +154,15 @@ export default function PortalApp({ hub }) {
           ) : !base ? (
             <Card><p className="note" style={{ margin: 0 }}>Loading your {cfg.label} team...</p></Card>
           ) : person ? (
-            <PersonScreen {...{ hub, cfg, base, person, isLead, user, flash, reload, setSheet }} />
+            <PersonScreen {...{ hub, cfg, base, person, isLead, user, flash, reload, setSheet, open }} />
           ) : tab === 'home' ? (
-            <HomeScreen {...{ cfg, base, kpis, me, roleTitle, isLead, myTeam, myTasks, incoming, needs, user, toggleTask, setTab, setPersonId, overview, navigate }} />
+            <HomeScreen {...{ hub, cfg, base, kpis, me, roleTitle, isLead, myTeam, myTasks, incoming, needs, dueToday, user, toggleTask, open, setTab, setPersonId, overview, navigate, live }} />
           ) : tab === 'team' && cfg.overview ? (
             <OverviewTeams {...{ overview, navigate }} />
           ) : tab === 'team' ? (
             <TeamScreen {...{ hub, cfg, base, isLead, myTeam, me, setPersonId, setSheet, flash, reload }} />
           ) : tab === 'tasks' ? (
-            <TasksScreen {...{ base, user, toggleTask, setSheet }} />
+            <TasksScreen {...{ hub, base, user, toggleTask, open, setSheet, live }} />
           ) : tab === 'reports' ? (
             <ReportsScreen {...{ cfg, kpis, base, openCount }} />
           ) : (
@@ -129,7 +178,10 @@ export default function PortalApp({ hub }) {
           </Sheet>
         )}
         {sheet && typeof sheet === 'object' && sheet.type === 'task' && (
-          <TaskSheet {...{ hub, base, user, onClose: () => setSheet(null), flash, reload, preset: sheet.assignee }} />
+          <TaskSheet {...{ hub, base, user, onClose: () => setSheet(null), flash, preset: sheet.assignee, onCreated: t => setBase(b => ({ ...b, tasks: [t, ...b.tasks] })) }} />
+        )}
+        {sheet && typeof sheet === 'object' && sheet.type === 'detail' && base?.tasks.find(t => t.id === sheet.id) && (
+          <TaskDetail {...{ hub, base, user, task: base.tasks.find(t => t.id === sheet.id), onClose: () => setSheet(null), changeTask }} />
         )}
         {sheet && typeof sheet === 'object' && sheet.type === 'add' && (
           <AddPersonSheet {...{ hub, base, user, onClose: () => setSheet(null), flash, reload }} />
@@ -137,9 +189,9 @@ export default function PortalApp({ hub }) {
         {toast ? <div className="toast" role="status">{toast}</div> : null}
 
         <nav className="nav" aria-label="Portal sections">
-          {TABS.map(({ key, label: l, Icon }) => { const label = key === 'team' && cfg.overview ? 'Teams' : l; return (
+          {TABS.map(({ key, label: l }) => { const label = key === 'team' && cfg.overview ? 'Teams' : l; return (
             <button key={key} type="button" className={tab === key && !person ? 'on' : ''} onClick={() => { setPersonId(null); setTab(key) }} aria-current={tab === key && !person ? 'page' : undefined}>
-              <Icon size={22} />{label}
+              {label}
             </button>
           ) })}
         </nav>
@@ -148,22 +200,39 @@ export default function PortalApp({ hub }) {
   )
 }
 
+const todayStr = () => new Date().toISOString().slice(0, 10)
+const addDays = (dateStr, days) => { const d = new Date(`${dateStr}T12:00:00`); d.setDate(d.getDate() + days); return d.toISOString().slice(0, 10) }
+const niceDate = s => (s ? new Date(`${s}T12:00:00`).toLocaleDateString('en-IE', { day: 'numeric', month: 'short' }) : '')
+function dueLabel(t) {
+  if (!t.target_date || t.status === 'done') return ''
+  const tk = todayStr()
+  if (t.target_date < tk) return `Overdue, ${niceDate(t.target_date)}`
+  if (t.target_date === tk) return 'Due today'
+  return `Due ${niceDate(t.target_date)}`
+}
+
 /* ───────── Home ───────── */
-function HomeScreen({ cfg, base, kpis, me, roleTitle, isLead, myTeam, myTasks, incoming, needs, user, toggleTask, setTab, setPersonId, overview, navigate }) {
-  const ink = heroInk(cfg.accent)
+function HomeScreen({ hub, cfg, base, kpis, me, roleTitle, isLead, myTeam, myTasks, incoming, needs, dueToday, user, toggleTask, open, setTab, setPersonId, overview, navigate, live }) {
   const first = firstName(me?.full_name || user?.user_metadata?.full_name || user?.email)
   const tasksByUser = id => base.tasks.filter(t => t.assigned_to === id && t.status !== 'done').length
+  const summary = [
+    needs ? `${needs} thing${needs === 1 ? '' : 's'} need you` : 'Nothing needs you right now',
+    dueToday ? `${dueToday} due today` : '',
+    cfg.overview ? (overview ? `${overview.length} teams, ${overview.reduce((s, o) => s + o.people.length, 0)} people` : '') : isLead ? `${myTeam.length} ${myTeam.length === 1 ? 'person' : 'people'} in your team` : '',
+  ].filter(Boolean).join(' · ')
   return (
     <>
-      <div className="hero" style={{ color: ink }}>
-        <div className="ubpmark" aria-hidden="true">UBP</div>
-        <div className="ill" aria-hidden="true" dangerouslySetInnerHTML={{ __html: ILLUSTRATIONS[cfg.key] || '' }} />
-        <div className="mini" style={{ color: ink, opacity: 0.85 }}>{cfg.label} team {'·'} {roleTitle}{isLead && !/lead/i.test(roleTitle) ? ' · Leader' : ''}</div>
-        <div className="big" style={{ marginTop: 6 }}>{greetingWord()}, {first}</div>
-        <div style={{ opacity: 0.9, fontSize: 13, marginTop: 4 }}>
-          {needs ? `${needs} thing${needs === 1 ? '' : 's'} need you today` : 'Nothing needs you right now'}{cfg.overview ? (overview ? ` · ${overview.length} teams, ${overview.reduce((s, o) => s + o.people.length, 0)} people` : '') : isLead ? ` · ${myTeam.length} ${myTeam.length === 1 ? 'person' : 'people'} in your team` : ''}
-        </div>
+      <div className="greet">
+        <div className="eyebrow">{[cfg.overview ? cfg.label : `${cfg.label} team`, roleTitle.toLowerCase() === cfg.label.toLowerCase() ? '' : roleTitle, isLead && !cfg.overview && !/lead/i.test(roleTitle) ? 'Leader' : ''].filter(Boolean).join(' · ')}</div>
+        <h1 className="h1">{greetingWord()}, {first}</h1>
+        <div className="sub">{summary}{live ? <span className="livedot" title="Updating live"><i />Live</span> : null}</div>
       </div>
+      {(() => { const g = greetingNote(hub, base.greeting); return (
+        <figure className="gnote">
+          <div className="gl">{g.label}{roleTitle ? ` · ${roleTitle}` : ''}</div>
+          <blockquote>{g.text}</blockquote>
+        </figure>
+      ) })()}
 
       <div className="kpis">
         {(kpis?.home || (kpis ? [] : [{}, {}, {}, {}])).map((k, i) => (
@@ -172,28 +241,23 @@ function HomeScreen({ cfg, base, kpis, me, roleTitle, isLead, myTeam, myTasks, i
       </div>
       {kpis?.failed ? <p className="note">Some numbers could not load. Try again in a minute.</p> : null}
       {cfg.overview && kpis?.switcher ? <SwitchChart tabs={kpis.switcher} /> : null}
+      {cfg.overview && kpis?.cards ? kpis.cards.map(c => <ChartCard key={c.title} c={c} />) : null}
       {(kpis?.charts || []).map(c => <ChartCard key={c.title} c={c} />)}
-
-      {cfg.overview && kpis?.decisions?.length ? (
-        <Card title="Needs a decision">
-          {kpis.decisions.slice(0, 4).map((d, i) => <div className="row" key={i}><span style={{ fontSize: 14 }}>{d.label}</span><Pill tone="warn">{d.category}</Pill></div>)}
-        </Card>
-      ) : null}
 
       {cfg.overview && overview ? (
         <Card title="Teams" link="All teams" onLink={() => setTab('team')}>
-          {overview.map(o => <button type="button" key={o.hub} className="li" style={{ width: '100%', border: 0, background: 'transparent', textAlign: 'left', borderTop: '1px solid var(--line)' }} onClick={() => navigate(PORTAL_HUBS[o.hub].path)}><span className="av" style={{ background: PORTAL_HUBS[o.hub].accent, color: '#fff' }}>{PORTAL_HUBS[o.hub].label[0]}</span><div className="m"><div className="t">{PORTAL_HUBS[o.hub].label}</div><div className="s">{o.people.length} {o.people.length === 1 ? 'person' : 'people'}</div></div></button>)}
+          {overview.map(o => <button type="button" key={o.hub} className="li btnrow" onClick={() => navigate(PORTAL_HUBS[o.hub].path)}><span className="av" style={{ background: PORTAL_HUBS[o.hub].accent, color: '#fff' }}>{PORTAL_HUBS[o.hub].label[0]}</span><div className="m"><div className="t">{PORTAL_HUBS[o.hub].label}</div><div className="s">{o.people.length} {o.people.length === 1 ? 'person' : 'people'}</div></div></button>)}
         </Card>
       ) : null}
 
       {(cfg.key === 'handler' || cfg.key === 'operations') ? (
-        <Card title="The queue"><p className="note" style={{ margin: 0 }}>Claim, review and deliver tickets in the full queue.</p><Link to="/handler/queue/classic" className="btn wide" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>Open the ticket queue</Link></Card>
+        <Card title="The queue"><p className="note" style={{ margin: 0 }}>Claim, review and deliver tickets in the full queue.</p><Link to="/handler/queue/classic" className="btn wide linkbtn">Open the ticket queue</Link></Card>
       ) : null}
 
       {isLead && !cfg.overview && (
         <Card title="My team today" link="See all" onLink={() => setTab('team')}>
           {myTeam.length === 0 ? <Empty>No one is in your team yet. Add people from My team.</Empty> : myTeam.slice(0, 4).map(p => (
-            <button type="button" key={p.user_id} className="li" style={{ width: '100%', border: 0, background: 'transparent', textAlign: 'left', borderTop: '1px solid var(--line)' }} onClick={() => { setPersonId(p.user_id) }}>
+            <button type="button" key={p.user_id} className="li btnrow" onClick={() => { setPersonId(p.user_id) }}>
               <Avatar name={p.full_name} url={p.avatar_url} accent={cfg.accent} />
               <div className="m"><div className="t">{p.full_name}</div><div className="s">{p.role_title || 'Team member'}</div></div>
               <Pill tone={tasksByUser(p.user_id) ? 'warn' : 'ok'}>{tasksByUser(p.user_id)} open</Pill>
@@ -204,8 +268,8 @@ function HomeScreen({ cfg, base, kpis, me, roleTitle, isLead, myTeam, myTasks, i
 
       <Card title="Needs me" link="All tasks" onLink={() => setTab('tasks')}>
         {myTasks.length === 0 && incoming.length === 0 ? <Empty>You are all caught up.</Empty> : null}
-        {myTasks.slice(0, 4).map(t => (
-          <Check48 key={t.id} done={false} onToggle={() => toggleTask(t)} label={t.title} sub={t.batch_label || (t.target_date ? `Due ${t.target_date}` : '')} right={<Pill tone={t.status === 'in_progress' ? 'wait' : 'warn'}>{statusLabel(t.status)}</Pill>} />
+        {myTasks.slice(0, 5).map(t => (
+          <Check48 key={t.id} done={false} onToggle={() => toggleTask(t)} onOpen={() => open(t)} label={t.title} sub={taskSub(hub, t)} right={<Pill tone={dueLabel(t).startsWith('Overdue') ? 'warn' : 'wait'}>{phaseOf(kindDef(hub, t.kind), t)}</Pill>} />
         ))}
         {incoming.slice(0, 3).map(r => (
           <div className="row" key={r.id}><span style={{ fontSize: 14 }}>Request from {r.requester_team}: {r.message}</span><Pill tone="warn">Review</Pill></div>
@@ -218,18 +282,20 @@ function HomeScreen({ cfg, base, kpis, me, roleTitle, isLead, myTeam, myTasks, i
           const pctDone = target > 0 ? Math.min(100, Math.round((cur / target) * 100)) : 0
           return (
             <div key={g.id} style={{ marginTop: 10 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: 13 }}><span>{g.title}</span><b>{cur} of {target}{g.target_unit ? ` ${g.target_unit}` : ''}</b></div>
-              <div className="hbar"><i style={{ width: `${pctDone}%`, background: 'var(--hub)' }} /></div>
+              <div className="goalrow"><span>{g.title}</span><b>{cur} of {target}{g.target_unit ? ` ${g.target_unit}` : ''}</b></div>
+              <div className="hbar"><i style={{ width: `${pctDone}%` }} /></div>
             </div>
           )
         })}
       </Card>
 
-      {base.greeting?.message ? (
-        <Card><div style={{ fontWeight: 700, fontSize: 13 }}>{base.greeting.source === 'team' ? 'From the team' : base.greeting.source === 'user' ? 'A note for you' : 'Welcome back'}</div><div className="note" style={{ marginTop: 4 }}>{base.greeting.message}</div></Card>
-      ) : null}
     </>
   )
+}
+
+function taskSub(hub, t) {
+  const def = kindDef(hub, t.kind)
+  return [def.key === 'general' ? '' : def.label, dueLabel(t), t.source === 'system' ? 'From UBP' : ''].filter(Boolean).join(' · ')
 }
 
 /* ───────── My team ───────── */
@@ -291,7 +357,7 @@ function OverviewTeams({ overview, navigate }) {
 }
 
 /* ───────── Person ───────── */
-function PersonScreen({ hub, cfg, base, person, isLead, user, flash, reload, setSheet }) {
+function PersonScreen({ hub, cfg, base, person, isLead, user, flash, reload, setSheet, open }) {
   const note = base.notes[person.user_id] || { nickname: '', traits: [] }
   const [nick, setNick] = useState(note.nickname)
   const [traits, setTraits] = useState(note.traits)
@@ -300,7 +366,7 @@ function PersonScreen({ hub, cfg, base, person, isLead, user, flash, reload, set
   const [saving, setSaving] = useState(false)
   useEffect(() => { setNick(note.nickname); setTraits(note.traits); setPos(person.position_number ? String(person.position_number) : '') }, [person.user_id]) // eslint-disable-line react-hooks/exhaustive-deps
   const theirs = base.tasks.filter(t => t.assigned_to === person.user_id)
-  const open = theirs.filter(t => t.status !== 'done')
+  const openTasks = theirs.filter(t => t.status !== 'done')
   const done = theirs.filter(t => t.status === 'done')
   const canEdit = isLead && person.user_id !== user?.id
 
@@ -333,7 +399,7 @@ function PersonScreen({ hub, cfg, base, person, isLead, user, flash, reload, set
       </div>
       <div className="kpis">
         <Kpi label="Tasks done" value={done.length} sub="all time" />
-        <Kpi label="Open tasks" value={open.length} sub={open.length ? 'in progress' : 'all clear'} />
+        <Kpi label="Open tasks" value={openTasks.length} sub={openTasks.length ? 'in progress' : 'all clear'} />
       </div>
 
       {canEdit ? (
@@ -355,8 +421,8 @@ function PersonScreen({ hub, cfg, base, person, isLead, user, flash, reload, set
       ) : null}
 
       <Card title={`${firstName(person.full_name)}'s tasks`} link={isLead ? 'Assign' : ''} onLink={() => setSheet({ type: 'task', assignee: person.user_id })}>
-        {open.length === 0 ? <Empty>Nothing open.</Empty> : open.map(t => (
-          <div className="row" key={t.id}><span style={{ fontSize: 14, fontWeight: 600 }}>{t.title}</span><Pill tone={t.status === 'in_progress' ? 'wait' : 'warn'}>{statusLabel(t.status)}</Pill></div>
+        {openTasks.length === 0 ? <Empty>Nothing open.</Empty> : openTasks.map(t => (
+          <button type="button" className="li btnrow" key={t.id} onClick={() => open(t)}><div className="m"><div className="t wrap">{t.title}</div><div className="s">{taskSub(hub, t)}</div></div><Pill tone="wait">{phaseOf(kindDef(hub, t.kind), t)}</Pill></button>
         ))}
       </Card>
       {isLead && person.reports_to === user?.id ? <button type="button" className="btn wide" style={{ background: 'transparent', color: 'var(--ink)', border: '1px solid var(--line)' }} onClick={remove}>Remove from my team</button> : null}
@@ -365,11 +431,20 @@ function PersonScreen({ hub, cfg, base, person, isLead, user, flash, reload, set
 }
 
 /* ───────── Tasks ───────── */
-function TasksScreen({ base, user, toggleTask, setSheet }) {
+function TasksScreen({ hub, base, user, toggleTask, open, setSheet, live }) {
   const [view, setView] = useState('list')
   const [who, setWho] = useState('all')
-  const tasks = (base.tasks || []).filter(t => who === 'all' || t.assigned_to === user?.id)
+  const [kind, setKind] = useState('all')
+  const kinds = kindsFor(hub).filter(k => base.tasks.some(t => (t.kind || 'general') === k.key))
+  const tasks = (base.tasks || []).filter(t => (who === 'all' || t.assigned_to === user?.id) && (kind === 'all' || (t.kind || 'general') === kind))
   const cols = [['todo', 'To do'], ['in_progress', 'Doing'], ['done', 'Done']]
+  const row = t => {
+    const def = kindDef(hub, t.kind)
+    const late = dueLabel(t).startsWith('Overdue')
+    return <Check48 key={t.id} done={t.status === 'done'} onToggle={() => toggleTask(t)} onOpen={() => open(t)} label={t.title}
+      sub={[t.assignee_name && t.assignee_name !== 'Unassigned' ? t.assignee_name : 'Unassigned', def.key === 'general' ? '' : def.label, dueLabel(t), t.source === 'system' ? 'From UBP' : ''].filter(Boolean).join(' · ')}
+      right={<Pill tone={t.status === 'done' ? 'ok' : late ? 'warn' : 'wait'}>{phaseOf(def, t)}</Pill>} />
+  }
   return (
     <>
       <div className="tabs">
@@ -378,39 +453,52 @@ function TasksScreen({ base, user, toggleTask, setSheet }) {
         <button type="button" className={view === 'list' ? 'on' : ''} onClick={() => setView('list')}>List</button>
         <button type="button" className={view === 'board' ? 'on' : ''} onClick={() => setView('board')}>Board</button>
       </div>
+      {kinds.length > 1 ? (
+        <div className="tabs">
+          <button type="button" className={kind === 'all' ? 'on' : ''} onClick={() => setKind('all')}>Every type</button>
+          {kinds.map(k => <button key={k.key} type="button" className={kind === k.key ? 'on' : ''} onClick={() => setKind(k.key)}>{k.label}</button>)}
+        </div>
+      ) : null}
+      {live ? <div className="sub"><span className="livedot" title="Updating live"><i />Live. Changes by your team appear here on their own.</span></div> : null}
       {view === 'list' ? (
         <Card>
-          {tasks.length === 0 ? <Empty>No tasks yet. Tap + to add one.</Empty> : tasks.map(t => (
-            <Check48 key={t.id} done={t.status === 'done'} onToggle={() => toggleTask(t)} label={t.title} sub={[t.assignee_name, t.batch_label, t.target_date ? `Due ${t.target_date}` : ''].filter(Boolean).join(' · ')} right={<Pill tone={t.status === 'done' ? 'ok' : t.status === 'in_progress' ? 'wait' : 'warn'}>{statusLabel(t.status)}</Pill>} />
-          ))}
+          {tasks.length === 0 ? <Empty>No tasks yet. Tap + to add one.</Empty> : tasks.map(row)}
         </Card>
       ) : cols.map(([key, label]) => (
         <Card key={key} title={`${label} (${tasks.filter(t => t.status === key).length})`}>
-          {tasks.filter(t => t.status === key).length === 0 ? <Empty>Empty.</Empty> : tasks.filter(t => t.status === key).map(t => (
-            <Check48 key={t.id} done={t.status === 'done'} onToggle={() => toggleTask(t)} label={t.title} sub={t.assignee_name || 'Unassigned'} />
-          ))}
+          {tasks.filter(t => t.status === key).length === 0 ? <Empty>Empty.</Empty> : tasks.filter(t => t.status === key).map(row)}
         </Card>
       ))}
-      <button type="button" className="fab" onClick={() => setSheet({ type: 'task' })} aria-label="Add a task" style={{ background: 'var(--hub)' }}><Plus size={24} color="#fff" /></button>
+      <button type="button" className="fab" onClick={() => setSheet({ type: 'task' })} aria-label="Add a task"><Plus size={24} color="#fff" /></button>
     </>
   )
 }
 
-function TaskSheet({ hub, base, user, onClose, flash, reload, preset }) {
+function TaskSheet({ hub, base, user, onClose, flash, preset, onCreated }) {
+  const kinds = kindsFor(hub)
+  const [kind, setKind] = useState(kinds[0].key)
   const [title, setTitle] = useState('')
-  const [assignee, setAssignee] = useState(preset || '')
+  const [assignee, setAssignee] = useState(preset || user?.id || '')
   const [due, setDue] = useState('')
+  const [notes, setNotes] = useState('')
   const [busy, setBusy] = useState(false)
+  const def = kindDef(hub, kind)
   async function submit() {
     if (!title.trim()) return
     setBusy(true)
     try {
-      await createTeamTask(hub, { title: title.trim(), targetDate: due || null, assignedTo: assignee || null })
-      await reload(); onClose(); flash('Task added')
+      const phase = def.phases[0]
+      const id = await createPortalTask(hub, { title: title.trim(), kind, phase, status: statusForPhase(def, phase), targetDate: due || null, assignedTo: assignee || null, description: notes })
+      const who = assignee ? base.team.find(t => t.user_id === assignee) : null
+      onCreated({ id, team: hub, title: title.trim(), description: notes || null, status: statusForPhase(def, phase), batch_label: null, target_date: due || null, assigned_to: assignee || null, assignee_name: who?.full_name || (assignee === user?.id ? 'You' : 'Unassigned'), kind: kind === 'general' ? null : kind, phase, source: 'manual', extended_count: 0, created_by: user?.id, created_at: new Date().toISOString(), updated_at: new Date().toISOString() })
+      onClose(); flash('Task added')
     } catch (e) { flash(e?.message || 'Could not add that task.') } finally { setBusy(false) }
   }
   return (
     <Sheet title="New task" onClose={onClose}>
+      <div className="k sub">Type</div>
+      <div className="chips">{kinds.map(k => <button key={k.key} type="button" className={`chip${kind === k.key ? ' on' : ''}`} onClick={() => setKind(k.key)}>{k.label}</button>)}</div>
+      <div className="sub" style={{ marginTop: -4 }}>Phases: {def.phases.join(', ')}</div>
       <label className="f">What needs doing<input className="in" value={title} onChange={e => setTitle(e.target.value)} placeholder="For example: follow up with 4 student unions" autoFocus /></label>
       <label className="f">Assign to
         <select className="in" value={assignee} onChange={e => setAssignee(e.target.value)}>
@@ -420,7 +508,65 @@ function TaskSheet({ hub, base, user, onClose, flash, reload, preset }) {
         </select>
       </label>
       <label className="f">Due date (optional)<input className="in" type="date" value={due} onChange={e => setDue(e.target.value)} /></label>
+      <label className="f">Notes (optional)<textarea className="in" rows={2} value={notes} onChange={e => setNotes(e.target.value)} /></label>
       <button type="button" className="btn wide" onClick={submit} disabled={busy || !title.trim()}>{busy ? 'Adding...' : 'Add task'}</button>
+    </Sheet>
+  )
+}
+
+function TaskDetail({ hub, base, user, task, onClose, changeTask }) {
+  const def = kindDef(hub, task.kind)
+  const phase = phaseOf(def, task)
+  const idx = def.phases.indexOf(phase)
+  const next = def.phases[idx + 1]
+  const [title, setTitle] = useState(task.title)
+  const [notes, setNotes] = useState(task.description || '')
+  const [assignee, setAssignee] = useState(task.assigned_to || '')
+  const [due, setDue] = useState(task.target_date || '')
+  useEffect(() => { setDue(task.target_date || '') }, [task.target_date])
+  const setPhase = p => changeTask(task, { phase: p, status: statusForPhase(def, p) })
+  const extend = days => {
+    const from = task.target_date && task.target_date > todayStr() ? task.target_date : todayStr()
+    changeTask(task, { target_date: addDays(from, days) }, { extended: true })
+  }
+  function save() {
+    const patch = {}
+    if (title.trim() && title.trim() !== task.title) patch.title = title.trim()
+    if ((notes || '') !== (task.description || '')) patch.description = notes
+    if ((assignee || '') !== (task.assigned_to || '')) { patch.assigned_to = assignee || null; patch.assignee_name = base.team.find(t => t.user_id === assignee)?.full_name || (assignee === user?.id ? 'You' : 'Unassigned') }
+    if ((due || '') !== (task.target_date || '')) patch.target_date = due || null
+    if (Object.keys(patch).length) changeTask(task, patch)
+    onClose()
+  }
+  return (
+    <Sheet title={def.key === 'general' ? 'Task' : def.label} onClose={save}>
+      <label className="f">Task<input className="in" value={title} onChange={e => setTitle(e.target.value)} maxLength={140} /></label>
+      <div className="k sub">Phase</div>
+      <div className="steps" role="group" aria-label="Phase">
+        {def.phases.map((p, i) => <button key={p} type="button" className={`step${i === idx ? ' on' : ''}${i < idx ? ' past' : ''}`} onClick={() => setPhase(p)} aria-pressed={i === idx}>{p}</button>)}
+      </div>
+      {next ? (
+        <button type="button" className="btn wide" style={{ marginTop: 0 }} onClick={() => setPhase(next)}>{idx + 1 === def.phases.length - 1 ? `Finish: ${next}` : `Move to ${next}`}</button>
+      ) : (
+        <button type="button" className="btn wide ghost" style={{ marginTop: 0 }} onClick={() => setPhase(def.phases[Math.max(0, def.phases.length - 2)])}>Reopen this task</button>
+      )}
+      <div className="k sub">Due {task.target_date ? niceDate(task.target_date) : '(no date)'}{task.extended_count ? ` · extended ${task.extended_count} time${task.extended_count === 1 ? '' : 's'}` : ''}</div>
+      <div className="chips">
+        <button type="button" className="chip" onClick={() => extend(1)}>+1 day</button>
+        <button type="button" className="chip" onClick={() => extend(3)}>+3 days</button>
+        <button type="button" className="chip" onClick={() => extend(7)}>+1 week</button>
+      </div>
+      <label className="f">Pick a date<input className="in" type="date" value={due} onChange={e => setDue(e.target.value)} /></label>
+      <label className="f">Assigned to
+        <select className="in" value={assignee} onChange={e => setAssignee(e.target.value)}>
+          <option value="">Nobody yet</option>
+          <option value={user?.id}>Me</option>
+          {base.team.filter(t => t.user_id !== user?.id).map(t => <option key={t.user_id} value={t.user_id}>{t.full_name}</option>)}
+        </select>
+      </label>
+      <label className="f">Notes<textarea className="in" rows={3} value={notes} onChange={e => setNotes(e.target.value)} placeholder="Add an update" /></label>
+      {task.source === 'system' ? <div className="sub">From UBP. Added by the system, and closed automatically when the real thing is done.</div> : null}
+      <button type="button" className="btn wide" style={{ marginTop: 0 }} onClick={save}>Save and close</button>
     </Sheet>
   )
 }
@@ -443,8 +589,19 @@ function AddPersonSheet({ hub, base, user, onClose, flash, reload }) {
 function ChartCard({ c }) {
   return (
     <Card title={c.title}>
-      {c.kind === 'line' ? <Line points={c.points} money={c.money} /> : c.kind === 'bars' ? <Bars rows={c.rows} money={c.money} pct={c.pct} /> : c.kind === 'donut' ? <Donut parts={c.parts} centre={c.centre} sub={c.sub} /> : <Rows rows={c.rows || []} />}
+      {c.kind === 'list' ? <ItemList items={c.items} empty={c.empty} /> : c.kind === 'launch' ? <LaunchBody c={c} /> : c.kind === 'line' ? <Line points={c.points} money={c.money} /> : c.kind === 'bars' ? <Bars rows={c.rows} money={c.money} pct={c.pct} /> : c.kind === 'donut' ? <Donut parts={c.parts} centre={c.centre} sub={c.sub} /> : <Rows rows={c.rows || []} />}
     </Card>
+  )
+}
+
+function LaunchBody({ c }) {
+  const pctDone = c.total ? Math.round((c.done / c.total) * 100) : 0
+  return (
+    <>
+      <div className="bigcount"><b>{c.days}</b><span>{c.days === 1 ? 'day to go' : 'days to go'}</span></div>
+      {c.total ? <><div className="goalrow"><span>Ready</span><b>{c.done} of {c.total}</b></div><div className="hbar"><i style={{ width: `${pctDone}%` }} /></div></> : <Empty>Add launch tasks from Tasks with the type Launch task.</Empty>}
+      <ItemList items={c.items} empty="" />
+    </>
   )
 }
 
