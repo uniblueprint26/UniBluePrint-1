@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { NAVY, FONT_SERIF, FONT_SANS, tint } from './theme'
 import { getQuotePool } from './quotes'
 import { getActiveStudioGreeting } from '../../lib/studioMetrics'
+import { useAuth } from '../../context/AuthContext'
+import { supabase } from '../../lib/supabase'
 
 // Studio Phase 12 -- replaces QuoteBanner as what StudioShell renders near
 // the top of every hub. Same spot, same job (a welcome moment), but now a
@@ -20,6 +22,23 @@ import { getActiveStudioGreeting } from '../../lib/studioMetrics'
 // small caption, so it reads as a genuine welcome rather than decoration.
 export default function GreetingBanner({ hubKey, accentColor = NAVY }) {
   const [state, setState] = useState({ loading: true, message: null, source: 'quote' })
+  const { user } = useAuth()
+  const [roleTitle, setRoleTitle] = useState('')
+
+  // The viewer's own role name (for example "Campus Growth Lead"), from their own user_roles row.
+  // Row level security already limits this read to the signed-in person's own rows.
+  useEffect(() => {
+    if (!user?.id) { setRoleTitle(''); return }
+    let cancelled = false
+    supabase.from('user_roles').select('role, role_title').eq('user_id', user.id)
+      .then(({ data, error }) => {
+        if (cancelled || error) return
+        const rows = (data || []).filter(r => r.role_title)
+        const mine = rows.find(r => r.role === hubKey) || rows[0]
+        setRoleTitle(mine?.role_title || '')
+      })
+    return () => { cancelled = true }
+  }, [user?.id, hubKey])
 
   useEffect(() => {
     let cancelled = false
@@ -67,6 +86,7 @@ export default function GreetingBanner({ hubKey, accentColor = NAVY }) {
           color: accentColor, margin: '0 0 4px',
         }}>
           {state.source === 'user' ? 'A note for you' : state.source === 'team' ? 'From the team' : 'Welcome back'}
+          {roleTitle ? ` \u00b7 ${roleTitle}` : ''}
         </p>
         <blockquote
           key={state.message}
