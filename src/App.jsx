@@ -40,6 +40,7 @@ const SubscriptionManagementPage = lazy(() => import('./pages/SubscriptionManage
 const NotFoundPage = lazy(() => import('./pages/NotFoundPage'))
 const ServerErrorPage = lazy(() => import('./pages/ServerErrorPage'))
 
+const PortalApp = lazy(() => import('./components/portal/PortalApp'))
 const FounderDashboardPage = lazy(() => import('./pages/admin/FounderDashboardPage'))
 const OperationsDashboardPage = lazy(() => import('./pages/admin/OperationsDashboardPage'))
 const FinanceDashboardPage = lazy(() => import('./pages/admin/FinanceDashboardPage'))
@@ -344,12 +345,28 @@ function AppRoutes() {
           path="/admin/finance"
           element={
             <RequireRole allow={['finance', 'founder', 'admin', 'co_director']}>
+              <PortalApp hub="finance" />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/admin/finance/classic"
+          element={
+            <RequireRole allow={['finance', 'founder', 'admin', 'co_director']}>
               <FinanceDashboardPage />
             </RequireRole>
           }
         />
         <Route
           path="/admin/legal"
+          element={
+            <RequireRole allow={['legal', 'founder', 'admin', 'co_director']}>
+              <PortalApp hub="legal" />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/admin/legal/classic"
           element={
             <RequireRole allow={['legal', 'founder', 'admin', 'co_director']}>
               <LegalDashboardPage />
@@ -360,6 +377,14 @@ function AppRoutes() {
           path="/admin/tech"
           element={
             <RequireRole allow={['tech', 'founder', 'admin', 'co_director']}>
+              <PortalApp hub="tech" />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/admin/tech/classic"
+          element={
+            <RequireRole allow={['tech', 'founder', 'admin', 'co_director']}>
               <TechDashboardPage />
             </RequireRole>
           }
@@ -368,12 +393,28 @@ function AppRoutes() {
           path="/admin/outreach"
           element={
             <RequireRole allow={['outreach', 'founder', 'admin', 'co_director']}>
+              <PortalApp hub="outreach" />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/admin/outreach/classic"
+          element={
+            <RequireRole allow={['outreach', 'founder', 'admin', 'co_director']}>
               <OutreachDashboardPage />
             </RequireRole>
           }
         />
         <Route
           path="/admin/marketing"
+          element={
+            <RequireRole allow={['marketing', 'founder', 'admin', 'co_director']}>
+              <PortalApp hub="marketing" />
+            </RequireRole>
+          }
+        />
+        <Route
+          path="/admin/marketing/classic"
           element={
             <RequireRole allow={['marketing', 'founder', 'admin', 'co_director']}>
               <MarketingDashboardPage />
