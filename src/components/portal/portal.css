@@ -166,21 +166,31 @@
 .pt .chip{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .pt .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 
-/* Hub branding: every team shows in its own colour, with UBP on it. No black fades. */
+/* UBP look with a colour per team: UBP navy and cream stay constant, the team colour codes the hero, edges and accents. */
 .pt{background:color-mix(in srgb,var(--hub,#1E3A5F) 8%,var(--outer))}
-.pt .hero{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--hub),color-mix(in srgb,var(--hub) 78%,#ffffff));box-shadow:0 10px 26px color-mix(in srgb,var(--hub) 32%,transparent)}
-.pt .hero::after{content:"";position:absolute;right:-26px;top:-26px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.12)}
-.pt .hero .ubpmark{position:absolute;right:16px;top:14px;font-family:var(--serif);font-size:18px;line-height:1;padding-bottom:3px;border-bottom:1.5px solid currentColor;z-index:1}
-.pt .hero > div:not(.ubpmark){position:relative;z-index:1}
+.pt[data-theme="light"]{background:#F5F1E9}
+.pt[data-theme="light"] .bar{background:#1E3A5F;color:#F5F0E8;border-bottom:3px solid var(--hub)}
+.pt[data-theme="light"] .bar .title,.pt[data-theme="light"] .bar .ibtn{color:#F5F0E8}
+.pt[data-theme="light"] .nav{background:#1E3A5F;border-top:3px solid var(--hub)}
+.pt[data-theme="light"] .nav button{color:rgba(245,240,232,.7)}
+.pt[data-theme="light"] .nav button.on{color:#fff;font-weight:700}
+.pt[data-theme="light"] .nav button.on svg{color:#fff}
 .pt .bar{border-bottom:3px solid var(--hub)}
+.pt .nav{border-top:3px solid var(--hub)}
+.pt .nav button.on{position:relative}
+.pt .nav button.on::before{content:"";position:absolute;top:-9px;left:30%;right:30%;height:3px;border-radius:0 0 3px 3px;background:#fff}
+.pt .hero{position:relative;overflow:hidden;background:var(--hub);box-shadow:0 8px 22px color-mix(in srgb,var(--hub) 30%,transparent)}
+.pt .hero::after{content:"";position:absolute;right:-28px;top:-28px;width:124px;height:124px;border-radius:50%;background:rgba(255,255,255,.14)}
+.pt .hero .ubpmark{position:absolute;right:16px;top:14px;font-family:var(--serif);font-size:19px;line-height:1;padding-bottom:3px;border-bottom:1.5px solid currentColor;z-index:1}
+.pt .hero > div:not(.ubpmark){position:relative;z-index:1}
 .pt .btn{background:var(--hub);color:var(--hub-ink,#fff)}
 .pt .btn.wide[style*="transparent"]{background:transparent}
 .pt .chip.on,.pt .tabs button.on,.pt .opt.on{background:var(--hub);color:var(--hub-ink,#fff)}
-.pt .nav button.on{color:var(--hub-text,var(--hub))}
 .pt .box{border-color:var(--hub)}
 .pt .hbar i,.pt .bars i{background:var(--hub)}
 .pt .sec a{color:var(--hub-text,var(--hub))}
 .pt .fab{background:var(--hub);box-shadow:0 6px 18px color-mix(in srgb,var(--hub) 40%,transparent)}
-.pt .kpi{border-top:3px solid var(--hub)}
+.pt .kpi{border-left:4px solid var(--hub);border-radius:14px}
 @media (prefers-color-scheme: dark){.pt:not([data-theme="light"]){background:color-mix(in srgb,var(--hub,#1E3A5F) 14%,#17304C)}}
 .pt[data-theme="dark"]{background:color-mix(in srgb,var(--hub,#1E3A5F) 14%,#17304C)}
+.pt[data-theme="dark"] .bar,.pt[data-theme="dark"] .nav{background:#2B4A74}
