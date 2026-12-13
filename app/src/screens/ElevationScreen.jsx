@@ -378,6 +378,7 @@ export default function ElevationScreen({ navigation }) {
   // Every coach is verified by UBP (verified: true in the data above). The tick shows
   // beside the name on the featured cards and on the profile.
   // Featured order: Milan Piroska first, everyone else shuffled each time the screen opens.
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- COACHES is merged in place, rosterVersion says when
   const ordered = useMemo(() => orderCoaches(COACHES), [rosterVersion])
   const visible = active === 'All' ? ordered : ordered.filter(c => c.filter === active)
 
