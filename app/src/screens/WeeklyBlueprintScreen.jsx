@@ -18,6 +18,7 @@ import { isRealDeal } from '../lib/adBoard'
 import { getPartnerDeals, isListedPartner } from '../lib/partnerDeals'
 import { CURATED_ADS } from '../data/adBoardAds'
 import { normaliseWrapped } from '../lib/wrapped'
+import { cleanStandardContent } from '../lib/weekly/standard'
 import { FOUNDATION_TOPICS, SCREEN_W, NEAR, TURN_OK, buildPages } from '../components/weeklyBlueprint/weeklyData'
 import { MagazinePage, TurnPage } from '../components/weeklyBlueprint/weeklyParts'
 import { weeklyStyles } from '../components/weeklyBlueprint/weeklyStyles'
@@ -126,7 +127,8 @@ export default function WeeklyBlueprintScreen({ navigation }) {
       if (cancelled) return
 
       let issue = (issueRes.status === 'fulfilled' ? issueRes.value.data?.[0] : null) || null
-      let content = issue?.content || {}
+      // Every editorial row is given a safe shape first, so bad data in one row can never crash a page.
+      let content = cleanStandardContent(issue && issue.content && typeof issue.content === 'object' ? issue.content : {})
       // Development only: EXPO_PUBLIC_WRAPPED_FIXTURE=1 loads sample Wrapped pages.
       if (__DEV__ && process.env.EXPO_PUBLIC_WRAPPED_FIXTURE === '1') {
         const fx = require('../dev/wrappedFixture.json')

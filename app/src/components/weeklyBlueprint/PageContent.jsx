@@ -1,5 +1,5 @@
 import * as Clipboard from 'expo-clipboard'
-import { useState } from 'react'
+import { Component, useMemo, useState } from 'react'
 import { View, Text, ScrollView, TouchableOpacity, Linking } from 'react-native'
 import Image from '../ui/Img'
 import { LinearGradient } from 'expo-linear-gradient'
@@ -12,7 +12,8 @@ import { NATIVE_NEUTRAL_BILLING } from '../../constants/platformPolicy'
 import { getPosts, calcReadTime, formatDate } from '../../data/blogPosts'
 import { CATEGORY } from '../../data/adBoardAds'
 import { WrappedPage, WrappedCover } from '../wrapped/WrappedPages'
-import { shade, parsePipe } from './weeklyData'
+import { shade, parsePipe, FOUNDATION_TOPICS } from './weeklyData'
+import { cleanStandardContent } from '../../lib/weekly/standard'
 import { weeklyStyles } from './weeklyStyles'
 
 export function EmptyNote({ children }) {
@@ -21,12 +22,48 @@ export function EmptyNote({ children }) {
   return <Text style={styles.emptyNote}>{children}</Text>
 }
 
-export default function PageContent({ page, navigation, onJump, onOpenPost, data, isPro }) {
+// One page that fails to draw leaves a blank page and nothing else. A bad row of data, a missing
+// field or a page kind this build does not know must never take the whole magazine down.
+class PageSafety extends Component {
+  constructor(props) { super(props); this.state = { failed: false } }
+  static getDerivedStateFromError() { return { failed: true } }
+  componentDidCatch(error) {
+    if (typeof __DEV__ !== 'undefined' && __DEV__) console.warn('Weekly Blueprint page failed to draw', error)
+  }
+  render() {
+    if (this.state.failed) return <View style={{ flex: 1 }} />
+    return this.props.children
+  }
+}
+
+export default function PageContent(props) {
+  if (!props || !props.page || typeof props.page !== 'object') return null
+  return (
+    <PageSafety key={props.page.id || props.page.type}>
+      <PageContentInner {...props} />
+    </PageSafety>
+  )
+}
+
+const NO_LIST = []
+
+function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro }) {
   const { colors } = useTheme()
   const styles = weeklyStyles(colors)
-  const { issue, content, deals, coaches, foundationTopics, lifestylePartners, marketplaceAds, curatedAds, liveBoardAds } = data
-  const issueLabel = issue ? `ISSUE ${issue.issue_number}` : 'THIS WEEK'
-  const theme = issue?.theme
+  const d = data && typeof data === 'object' ? data : {}
+  const issue = d.issue || null
+  // Every editorial row gets a safe shape here, so a bad row of data cannot crash a page.
+  const content = useMemo(() => cleanStandardContent(d.content), [d.content])
+  const deals = Array.isArray(d.deals) ? d.deals : NO_LIST
+  const coaches = Array.isArray(d.coaches) ? d.coaches : NO_LIST
+  const foundationTopics = Array.isArray(d.foundationTopics) ? d.foundationTopics : NO_LIST
+  const lifestylePartners = Array.isArray(d.lifestylePartners) ? d.lifestylePartners : NO_LIST
+  const marketplaceAds = Array.isArray(d.marketplaceAds) ? d.marketplaceAds : NO_LIST
+  const curatedAds = Array.isArray(d.curatedAds) ? d.curatedAds : NO_LIST
+  const liveBoardAds = Array.isArray(d.liveBoardAds) ? d.liveBoardAds : NO_LIST
+  data = d
+  const issueLabel = issue && issue.issue_number != null ? `ISSUE ${issue.issue_number}` : 'THIS WEEK'
+  const theme = typeof issue?.theme === 'string' ? issue.theme : ''
   // Ad Board page only: same branded contact card as AdBoardScreen.jsx,
   // reading real contact info from the backend (see PartnerContactModal /
   // hooks/usePartnerContact.js) instead of the old Alert.alert() fallback
@@ -83,7 +120,7 @@ export default function PageContent({ page, navigation, onJump, onOpenPost, data
           <Text style={styles.pageHeading}>What's inside</Text>
           <View style={styles.tocSheet}>
             <ScrollView showsVerticalScrollIndicator={false}>
-              {page.entries.map((e, n) => (
+              {(Array.isArray(page.entries) ? page.entries : NO_LIST).map((e, n) => (
                 <TouchableOpacity key={`${n}:${e.label}`} style={[styles.tocRow, n > 0 && styles.tocRowBorder]} activeOpacity={0.7} onPress={() => onJump(e.page)}>
                   <Text style={styles.tocNum}>{String(n + 1).padStart(2, '0')}</Text>
                   {!!e.accent && <View style={[styles.tocDot, { backgroundColor: e.accent }]} />}
@@ -192,7 +229,7 @@ export default function PageContent({ page, navigation, onJump, onOpenPost, data
     // ── Foundation Blueprint ────────────────────────────────────────────────
     case 'foundation-1':
     case 'foundation-2': {
-      const topic = page.type === 'foundation-1' ? foundationTopics[0] : foundationTopics[1]
+      const topic = (page.type === 'foundation-1' ? foundationTopics[0] : foundationTopics[1]) || FOUNDATION_TOPICS[page.type === 'foundation-1' ? 0 : 1]
       return (
         <View style={styles.pageInner}>
           <Text style={styles.pageKicker}>{page.type === 'foundation-1' ? 'FOUNDATION FOCUS' : 'BUILD YOUR FOUNDATION'}</Text>

@@ -1,4 +1,4 @@
-// Checks an Ireland 2026 issue file against the real page cleaner in app/src/lib/wrapped.js.
+// Checks an Ireland 2026 issue file against the real page cleaner in app/src/lib/wrappedClean.js.
 //
 //   node docs/release/weekly-issue-1/validate-issue.mjs docs/release/weekly-issue-1/issue-1-locked.json
 //   node docs/release/weekly-issue-1/validate-issue.mjs docs/release/weekly-issue-1/preview-edition.json
@@ -20,9 +20,8 @@ const file = process.argv[2]
 const fix = process.argv.includes('--fix-timeline')
 if (!file) { console.error('Give the path to an issue JSON file.'); process.exit(2) }
 
-// Load wrapped.js without its React Native import.
-const wrappedSrc = fs.readFileSync(path.resolve(here, '../../../app/src/lib/wrapped.js'), 'utf8')
-  .replace(/^import \{ linking \} from .*$/m, 'const linking = {}')
+// Load wrappedClean.js (the pure part of wrapped.js, no React Native import).
+const wrappedSrc = fs.readFileSync(path.resolve(here, '../../../app/src/lib/wrappedClean.js'), 'utf8')
 const tmp = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'wrapped-')), 'wrapped.mjs')
 fs.writeFileSync(tmp, wrappedSrc)
 const { cleanPage, normaliseWrapped, WRAPPED_KINDS } = await import(pathToFileURL(tmp).href)
