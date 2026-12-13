@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useMemo } from 'react'
 import { View, Text, ScrollView, TouchableOpacity, Animated, AccessibilityInfo } from 'react-native'
 import Reanimated, { useSharedValue, useAnimatedScrollHandler, runOnJS } from 'react-native-reanimated'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { Plus, ChevronRight, ChevronLeft, Menu } from 'lucide-react-native'
+import { Plus, ChevronRight, ChevronLeft, Menu, Bookmark, Share2 } from 'lucide-react-native'
 import UBPLogo from '../components/ui/UBPLogo'
 import PostAdModal from '../components/ads/PostAdModal'
 import { COACHES } from './ElevationScreen'
@@ -19,7 +19,10 @@ import { getPartnerDeals, isListedPartner } from '../lib/partnerDeals'
 import { CURATED_ADS } from '../data/adBoardAds'
 import { normaliseWrapped } from '../lib/wrapped'
 import { cleanStandardContent } from '../lib/weekly/standard'
-import { FOUNDATION_TOPICS, SCREEN_W, NEAR, TURN_OK, buildPages } from '../components/weeklyBlueprint/weeklyData'
+import { normaliseLayout, buildLayoutPages } from '../lib/weekly/layout'
+import { fetchIssue, recordPageView, listSavedPages, savePage, unsavePage } from '../lib/weeklyApi'
+import { shareWeeklyPage } from '../lib/weeklyShare'
+import { FOUNDATION_TOPICS, SCREEN_W, NEAR, TURN_OK, buildPages, pageTitleOf, pageIdOf } from '../components/weeklyBlueprint/weeklyData'
 import { MagazinePage, TurnPage } from '../components/weeklyBlueprint/weeklyParts'
 import { weeklyStyles } from '../components/weeklyBlueprint/weeklyStyles'
 
@@ -44,7 +47,7 @@ import { weeklyStyles } from '../components/weeklyBlueprint/weeklyStyles'
 // on) is synced to their account via weekly_issue_reading_progress so
 // reopening the magazine resumes where they left off, on any device.
 
-export default function WeeklyBlueprintScreen({ navigation }) {
+export default function WeeklyBlueprintScreen({ navigation, route }) {
   const { colors } = useTheme()
   const styles = weeklyStyles(colors)
   // Cream strip under the status bar — the global light icons are invisible
@@ -57,8 +60,16 @@ export default function WeeklyBlueprintScreen({ navigation }) {
   const [pageIndex, setPageIndex] = useState(0)
   const [loading, setLoading] = useState(true)
   const [progressReady, setProgressReady] = useState(false)
+  // The team can open any issue in the app (a draft or a preview only issue) with route.params.issueId.
+  // The archive opens past issues the same way. Without it, the current live issue is shown.
+  const wantedIssueId = route && route.params && typeof route.params.issueId === 'string' ? route.params.issueId : null
+  const wantedPage = route && route.params ? Math.floor(Number(route.params.page)) : NaN
+  const [saved, setSaved] = useState({})
+  const [shareNote, setShareNote] = useState('')
+  const shotRefs = useRef({})
+  const sharePageRef = useRef(() => {})
   const [screenData, setScreenData] = useState({
-    issue: null, content: {}, wrapped: null, deals: [], coaches: [], foundationTopics: FOUNDATION_TOPICS.slice(0, 2),
+    issue: null, content: {}, wrapped: null, layout: null, deals: [], coaches: [], foundationTopics: FOUNDATION_TOPICS.slice(0, 2),
     lifestylePartners: [], marketplaceAds: [], curatedAds: CURATED_ADS, liveBoardAds: [],
   })
   // Coaches and partners come from COACHES and PARTNERS, which the roster store
@@ -73,6 +84,9 @@ export default function WeeklyBlueprintScreen({ navigation }) {
       : []
     return {
       ...screenData,
+      accent: screenData.layout ? screenData.layout.accent : null,
+      registerShot: (i, el) => { shotRefs.current[i] = el },
+      sharePage: () => sharePageRef.current(),
       coaches: picked.filter(Boolean),
       lifestylePartners: PARTNERS.filter(p => p.filterKey === 'fashion' && p.status === 'live'),
       deals: [
@@ -82,10 +96,15 @@ export default function WeeklyBlueprintScreen({ navigation }) {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps -- rosterVersion changes when COACHES and PARTNERS are merged in place
   }, [screenData, rosterVersion])
-  const PAGES = useMemo(
-    () => buildPages(foundationOpen, screenData.content, screenData.wrapped),
-    [foundationOpen, screenData.content, screenData.wrapped],
-  )
+  // An issue with a layout (written by the website editor) decides its own page order. Without one, or
+  // if the layout has nothing drawable, the classic page list is used exactly as before.
+  const PAGES = useMemo(() => {
+    if (screenData.layout) {
+      const fromLayout = buildLayoutPages(screenData.layout, { content: screenData.content, foundationOpen })
+      if (fromLayout.length > 0) return fromLayout
+    }
+    return buildPages(foundationOpen, screenData.content, screenData.wrapped)
+  }, [foundationOpen, screenData.content, screenData.wrapped, screenData.layout])
   const scrollRef = useRef(null)
   const scrollX = useRef(new Animated.Value(0)).current
   const turnX = useSharedValue(0)
@@ -116,7 +135,9 @@ export default function WeeklyBlueprintScreen({ navigation }) {
       // forever — each query degrades to empty data on its own, the rest
       // still render.
       const [issueRes, dealsRes, marketplaceRes, liveAdsRes, progressRes] = await Promise.allSettled([
-        supabase.rpc('get_current_weekly_issue'),
+        wantedIssueId
+          ? fetchIssue(wantedIssueId).then(row => ({ data: row ? [row] : [] }))
+          : supabase.rpc('get_current_weekly_issue'),
         supabase.from('deals').select('*, partners(*)').eq('active', true),
         supabase.from('ads').select('*').eq('active', true).contains('boards', ['marketplace']),
         supabase.from('ads').select('*').eq('active', true).overlaps('boards', ['cross-ireland', 'campus', 'course']),
@@ -135,8 +156,13 @@ export default function WeeklyBlueprintScreen({ navigation }) {
         content = { ...content, wrapped: fx.wrapped }
         issue = issue || { id: 'fixture', issue_number: 1, theme: fx.theme, content }
       }
+      // The issue layout (content.layout), written by the website editor. Absent or unusable means the
+      // classic page list is used. Wrapped style pages inside a layout share its sections.
+      const layout = normaliseLayout(content.layout)
       // Ireland Wrapped pages (issue.content.wrapped). Absent or empty means the magazine is as it always was.
-      const wrapped = normaliseWrapped(content.wrapped)
+      const wrapped = layout
+        ? { sections: layout.sections, pages: layout.pages.filter(p => p.kind === 'wrapped' && p.w).map(p => p.w), cover: { title: '', byline: '' } }
+        : normaliseWrapped(content.wrapped)
       const issueNumber = issue?.issue_number ?? 1
 
       const eligibleCoaches = COACHES.filter(c => !c.shell && c.bio)
@@ -152,6 +178,7 @@ export default function WeeklyBlueprintScreen({ navigation }) {
         issue,
         content,
         wrapped,
+        layout,
         // Real partner deals from the roster first, then any real database rows for partners not already listed.
         deals: [
           ...getPartnerDeals(),
@@ -176,9 +203,13 @@ export default function WeeklyBlueprintScreen({ navigation }) {
       const progress = progressRes.status === 'fulfilled' ? progressRes.value.data : null
       let startPage = 0
       if (progress && issue && progress.issue_id === issue.id) {
-        const total = buildPages(foundationOpen, content, wrapped).length
-        startPage = Math.min(Math.max(progress.last_page, 0), total - 1)
+        const total = layout
+          ? buildLayoutPages(layout, { content, foundationOpen }).length
+          : buildPages(foundationOpen, content, wrapped).length
+        startPage = Math.min(Math.max(progress.last_page, 0), Math.max(0, total - 1))
       }
+      // A link or the archive can ask for a page: route.params.page is the page number as shown (1 is the cover).
+      if (Number.isFinite(wantedPage) && wantedPage >= 1) startPage = wantedPage - 1
       setPageIndex(startPage)
       setLoading(false)
       requestAnimationFrame(() => {
@@ -190,13 +221,15 @@ export default function WeeklyBlueprintScreen({ navigation }) {
     }
     load()
     return () => { cancelled = true }
-  }, [user?.id])
+    // Loads once per member and issue. The page asked for and the Foundation switch are read at that moment.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [user?.id, wantedIssueId])
 
   // Persist the reading position, debounced, once the initial restore above
   // has actually happened — otherwise this would immediately overwrite a
   // saved position with 0 before the jump-to-saved-page runs.
   useEffect(() => {
-    if (!progressReady || !user?.id || !screenData.issue?.id) return
+    if (!progressReady || !user?.id || !screenData.issue?.id || screenData.issue.is_live === false) return
     const t = setTimeout(() => {
       supabase.rpc('save_weekly_reading_progress', {
         p_issue_id: screenData.issue.id,
@@ -204,7 +237,7 @@ export default function WeeklyBlueprintScreen({ navigation }) {
       }).then(({ error }) => { if (error) console.warn('save_weekly_reading_progress failed', error) })
     }, 600)
     return () => clearTimeout(t)
-  }, [pageIndex, progressReady, user?.id, screenData.issue?.id])
+  }, [pageIndex, progressReady, user?.id, screenData.issue?.id, screenData.issue?.is_live])
 
   function jumpTo(rawIndex) {
     // Page numbers in Wrapped data can be wrong, so the target is kept in range.
@@ -217,6 +250,56 @@ export default function WeeklyBlueprintScreen({ navigation }) {
     scrollRef.current?.scrollTo({ x: index * SCREEN_W, animated: !far })
     if (far) setPageIndex(index)
   }
+
+
+  // Page views: one anonymous row per member per page. A page counts as read when it stayed open for
+  // a few seconds before the reader moved on. Only live issues are counted, never a preview.
+  const countViews = !!(progressReady && user?.id && screenData.issue?.id && screenData.issue.id !== 'fixture' && screenData.issue.is_live !== false)
+  const viewRef = useRef(null)
+  const seenRef = useRef(new Set())
+  useEffect(() => {
+    if (!countViews || !PAGES[pageIndex]) return undefined
+    const issueId = screenData.issue.id
+    const prev = viewRef.current
+    if (prev && prev.index !== pageIndex && Date.now() - prev.at >= 3000) recordPageView(issueId, prev.pageId, prev.index, true)
+    const pageId = pageIdOf(PAGES[pageIndex], pageIndex)
+    viewRef.current = { index: pageIndex, pageId, at: Date.now() }
+    if (!seenRef.current.has(pageId)) { seenRef.current.add(pageId); recordPageView(issueId, pageId, pageIndex, false) }
+    return undefined
+  }, [pageIndex, countViews, PAGES, screenData.issue?.id])
+  useEffect(() => () => {
+    const prev = viewRef.current
+    if (prev && Date.now() - prev.at >= 3000 && screenData.issue?.id) recordPageView(screenData.issue.id, prev.pageId, prev.index, true)
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- runs on leaving the screen
+  }, [])
+
+  // Saved pages: a small list a member can come back to (Past issues, Saved pages).
+  useEffect(() => {
+    let alive = true
+    if (!user?.id) return undefined
+    listSavedPages().then(rows => { if (alive) setSaved(Object.fromEntries(rows.map(r => [`${r.issue_id}:${r.page_id}`, true]))) })
+    return () => { alive = false }
+  }, [user?.id])
+  const realIssue = !!(screenData.issue?.id && screenData.issue.id !== 'fixture')
+  const currentPageId = PAGES[pageIndex] ? pageIdOf(PAGES[pageIndex], pageIndex) : ''
+  const savedHere = !!saved[`${screenData.issue?.id}:${currentPageId}`]
+  async function toggleSave() {
+    if (!user?.id || !realIssue || !currentPageId) return
+    const key = `${screenData.issue.id}:${currentPageId}`
+    const next = !saved[key]
+    setSaved(m => ({ ...m, [key]: next }))
+    const ok = next
+      ? await savePage({ user_id: user.id, issue_id: screenData.issue.id, page_id: currentPageId, page_index: pageIndex, title: pageTitleOf(PAGES[pageIndex]).slice(0, 120), issue_number: screenData.issue.issue_number ?? null })
+      : await unsavePage(user.id, screenData.issue.id, currentPageId)
+    if (!ok) setSaved(m => ({ ...m, [key]: !next }))
+  }
+
+  // Share the open page as a picture, with a short message and a link.
+  async function sharePage() {
+    const out = await shareWeeklyPage(shotRefs.current[pageIndex], screenData.issue, pageTitleOf(PAGES[pageIndex]))
+    if (out === 'copied') { setShareNote('Copied. Paste it anywhere you like.'); setTimeout(() => setShareNote(''), 2600) }
+  }
+  sharePageRef.current = sharePage
 
   return (
     <View style={[styles.screen, { paddingTop: insets.top }]}>
@@ -247,6 +330,13 @@ export default function WeeklyBlueprintScreen({ navigation }) {
         </TouchableOpacity>
       </View>
 
+      {!loading && screenData.issue && screenData.issue.is_live === false ? (
+        <View style={styles.previewBanner} accessibilityRole="alert">
+          <Text style={styles.previewBannerText}>Preview only. Members cannot see this issue yet.</Text>
+        </View>
+      ) : null}
+      {shareNote ? <View style={styles.previewBanner} accessibilityLiveRegion="polite"><Text style={styles.previewBannerText}>{shareNote}</Text></View> : null}
+
       {loading ? (
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }}>
           <UBPLogo height={26} color={colors.textPrimary} />
@@ -268,6 +358,7 @@ export default function WeeklyBlueprintScreen({ navigation }) {
                   key={i}
                   page={page}
                   index={i}
+                  total={PAGES.length}
                   active={i === pageIndex}
                   near={Math.abs(i - pageIndex) <= NEAR}
                   scrollX={scrollX}
@@ -325,6 +416,7 @@ export default function WeeklyBlueprintScreen({ navigation }) {
                 key={i}
                 page={page}
                 index={i}
+                total={PAGES.length}
                 active={i === pageIndex}
                 near={Math.abs(i - pageIndex) <= NEAR}
                 scrollX={scrollX}
@@ -354,6 +446,29 @@ export default function WeeklyBlueprintScreen({ navigation }) {
             <View style={styles.pagerTrack}>
               <View style={[styles.pagerFill, { width: `${((pageIndex + 1) / PAGES.length) * 100}%` }]} />
             </View>
+            {realIssue && user?.id ? (
+              <TouchableOpacity
+                style={styles.pagerBtn}
+                activeOpacity={0.7}
+                onPress={toggleSave}
+                hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+                accessibilityRole="button"
+                accessibilityLabel={savedHere ? 'Remove this page from saved pages' : 'Save this page for later'}
+                accessibilityState={{ selected: savedHere }}
+              >
+                <Bookmark size={18} color={colors.textPrimary} fill={savedHere ? colors.textPrimary : 'transparent'} />
+              </TouchableOpacity>
+            ) : null}
+            <TouchableOpacity
+              style={styles.pagerBtn}
+              activeOpacity={0.7}
+              onPress={sharePage}
+              hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
+              accessibilityRole="button"
+              accessibilityLabel="Share this page"
+            >
+              <Share2 size={18} color={colors.textPrimary} />
+            </TouchableOpacity>
             <TouchableOpacity
               style={styles.pagerBtn}
               activeOpacity={0.7}

@@ -12,6 +12,9 @@ import { NATIVE_NEUTRAL_BILLING } from '../../constants/platformPolicy'
 import { getPosts, calcReadTime, formatDate } from '../../data/blogPosts'
 import { CATEGORY } from '../../data/adBoardAds'
 import { WrappedPage, WrappedCover } from '../wrapped/WrappedPages'
+import CoverPage from './CoverPage'
+import BlocksPage from './BlocksPage'
+import { isHex } from '../../lib/weekly/text'
 import { shade, parsePipe, FOUNDATION_TOPICS } from './weeklyData'
 import { cleanStandardContent } from '../../lib/weekly/standard'
 import { weeklyStyles } from './weeklyStyles'
@@ -38,16 +41,19 @@ class PageSafety extends Component {
 
 export default function PageContent(props) {
   if (!props || !props.page || typeof props.page !== 'object') return null
+  // The wrapping view is what "Share this page as a picture" captures.
   return (
-    <PageSafety key={props.page.id || props.page.type}>
-      <PageContentInner {...props} />
-    </PageSafety>
+    <View ref={props.shotRef} collapsable={false} style={{ flex: 1 }}>
+      <PageSafety key={props.page.id || props.page.type}>
+        <PageContentInner {...props} />
+      </PageSafety>
+    </View>
   )
 }
 
 const NO_LIST = []
 
-function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro }) {
+function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, index = 0, total = 1 }) {
   const { colors } = useTheme()
   const styles = weeklyStyles(colors)
   const d = data && typeof data === 'object' ? data : {}
@@ -61,6 +67,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro })
   const marketplaceAds = Array.isArray(d.marketplaceAds) ? d.marketplaceAds : NO_LIST
   const curatedAds = Array.isArray(d.curatedAds) ? d.curatedAds : NO_LIST
   const liveBoardAds = Array.isArray(d.liveBoardAds) ? d.liveBoardAds : NO_LIST
+  const accent = isHex(d.accent) ? d.accent : '#1E3A5F'
   data = d
   const issueLabel = issue && issue.issue_number != null ? `ISSUE ${issue.issue_number}` : 'THIS WEEK'
   const theme = typeof issue?.theme === 'string' ? issue.theme : ''
@@ -95,6 +102,13 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro })
           </LinearGradient>
         </TouchableOpacity>
       )
+
+    // Cover and blocks pages from the issue layout (see lib/weekly/layout.js).
+    case 'cover-v2':
+      return <CoverPage page={page} index={index} total={total} issue={issue} accent={accent} onNext={() => onJump(index + 1)} />
+
+    case 'blocks':
+      return <BlocksPage page={page.page} issue={issue} accent={accent} navigation={navigation} onShare={d.sharePage} />
 
     // Ireland Wrapped cover (issue data: theme and issue number).
     case 'wrapped-cover':

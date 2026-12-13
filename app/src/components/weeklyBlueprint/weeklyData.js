@@ -53,6 +53,35 @@ export const lineCount = v => (Array.isArray(v?.lines) ? v.lines.filter(l => typ
 
 export const hasText = v => typeof v === 'string' && v.trim().length > 0
 
+// A short title for a page, for the saved pages list and for sharing.
+const STANDARD_TITLES = {
+  contents: "What's inside", 'deals-1': 'Deals & Discounts', 'deals-2': 'More deals', 'deal-room': 'The Deal Room',
+  'coach-1': 'Coach Spotlight', 'coach-2': 'Coach Spotlight', 'foundation-1': 'Foundation Focus', 'foundation-2': 'Foundation Focus',
+  'campus-events-1': 'Campus Connect', 'campus-events-2': 'More events', 'off-campus': "What's on around Ireland",
+  'student-spotlight-grid': 'Student Spotlight', 'student-spotlight-featured': 'Student story', 'campus-guide': 'Campus Guide',
+  'lifestyle-edit': 'The Lifestyle Edit', blog: 'From the blog', marketplace: 'The Marketplace', team: 'Meet the Team',
+  'money-moves': 'Money Moves', 'coach-board': 'The Coach Board', 'ubp-board-week-ahead': 'The UBP Board', 'ad-board': 'The Ad Board',
+  'blueprint-feature': 'Blueprint feature', 'founders-note': "Founders' note", closing: "That's a wrap", cover: 'Cover',
+}
+export function pageTitleOf(page) {
+  if (!page) return ''
+  if (page.type === 'blocks') {
+    const p = page.page || {}
+    const head = (p.blocks || []).find(b => b.type === 'headline' || b.type === 'subhead')
+    return p.title || p.toc || (head && head.text) || 'Page'
+  }
+  if (page.type === 'cover-v2') return (page.cover && page.cover.title && page.cover.title.replace(/\n/g, ' ')) || 'Cover'
+  if (page.type === 'wrapped') return (page.w && (page.w.heading || page.w.kicker)) || 'Page'
+  return STANDARD_TITLES[page.type] || 'Page'
+}
+
+// A stable id for a page, used for page views, saved pages and polls.
+export function pageIdOf(page, index) {
+  if (page && page.id) return String(page.id)
+  if (page && page.type === 'wrapped') return `w${page.n}`
+  return page && page.type ? String(page.type) : `i${index}`
+}
+
 export function buildPages(foundationOpen, content = {}, wrapped = null) {
   const c = content || {}
   const ss = c.student_spotlight || {}

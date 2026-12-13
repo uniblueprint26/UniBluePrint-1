@@ -7,14 +7,16 @@ export function weeklyStyles(colors) {
   screen: { flex: 1, backgroundColor: colors.background },
 
   topBar: {
-    backgroundColor: colors.chromeBg, paddingHorizontal: spacing.md, paddingTop: 12, paddingBottom: 14,
+    backgroundColor: colors.chromeBg, paddingHorizontal: spacing.md, paddingTop: 6, paddingBottom: 6,
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10,
   },
-  backBtn: { flexDirection: 'row', alignItems: 'center', gap: 3, flexShrink: 0 },
+  backBtn: { flexDirection: 'row', alignItems: 'center', gap: 3, flexShrink: 0, minHeight: 44, paddingRight: 6 },
   backBtnText: { fontFamily: fonts.sansMedium, fontSize: 14, color: colors.chromeFg },
   topBarPageNum: { fontFamily: fonts.sansMedium, fontSize: 12, color: 'rgba(245,240,232,0.5)', fontVariant: ['tabular-nums'] },
-  menuBtn: { width: 30, height: 30, alignItems: 'center', justifyContent: 'center' },
-  postBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: colors.chromeFg, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 7 },
+  menuBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  postBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: colors.chromeFg, borderRadius: radius.pill, paddingHorizontal: 14, minHeight: 44 },
+  previewBanner: { backgroundColor: colors.surfaceAlt, borderBottomWidth: 1, borderBottomColor: colors.border, paddingHorizontal: spacing.md, paddingVertical: 8 },
+  previewBannerText: { fontFamily: fonts.sansMedium, fontSize: 12.5, color: colors.textPrimary, textAlign: 'center' },
   postBtnText: { fontFamily: fonts.sansSemiBold, fontSize: 12.5, color: colors.chromeBg },
 
   page: { width: SCREEN_W, flex: 1 },
@@ -152,7 +154,7 @@ export function weeklyStyles(colors) {
 
   // Pager controls
   pagerControls: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: spacing.md, paddingTop: 12, backgroundColor: colors.background, borderTopWidth: 1, borderTopColor: 'rgba(30,58,95,0.08)' },
-  pagerBtn: { width: 36, height: 36, borderRadius: 18, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+  pagerBtn: { width: 44, height: 44, borderRadius: 22, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
   pagerTrack: { flex: 1, height: 4, borderRadius: 2, backgroundColor: 'rgba(30,58,95,0.1)', overflow: 'hidden' },
   pagerFill: { height: 4, borderRadius: 2, backgroundColor: colors.accentBg },
   })

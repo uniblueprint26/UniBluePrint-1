@@ -41,7 +41,10 @@ export const BLOCK_SPECS = {
   },
   kicker: {
     label: 'Small label', group: 'text',
-    fields: [f('text', 'text', 'Label', { max: 60, req: true, hint: 'A few words, shown small and spaced out.' })],
+    fields: [
+      f('text', 'text', 'Label', { max: 60, req: true, hint: 'A few words, shown small and spaced out.' }),
+      f('align', 'select', 'Align', { options: ['left', 'centre'], labels: ['Left', 'Centre'], def: 'left' }),
+    ],
     sample: { text: 'Your label here' },
   },
   subhead: {

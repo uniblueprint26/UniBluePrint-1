@@ -5,7 +5,12 @@ import { SCREEN_W } from './weeklyData'
 import { weeklyStyles } from './weeklyStyles'
 import PageContent from './PageContent'
 
-export function MagazinePage({ page, index, active, near, scrollX, navigation, onJump, onOpenPost, data, isPro, reduce }) {
+// The screen keeps a ref to each open page so it can share the page as a picture.
+function shotRefFor(data, index) {
+  return data && typeof data.registerShot === 'function' ? el => data.registerShot(index, el) : undefined
+}
+
+export function MagazinePage({ page, index, total, active, near, scrollX, navigation, onJump, onOpenPost, data, isPro, reduce }) {
   const { colors, isDark } = useTheme()
   const styles = weeklyStyles(colors)
   const W = SCREEN_W
@@ -19,7 +24,7 @@ export function MagazinePage({ page, index, active, near, scrollX, navigation, o
     // Reduced motion: plain paging, no turn, no fade, no shading.
     return (
       <View pointerEvents={active ? 'auto' : 'none'} style={[styles.page, { backgroundColor: colors.background }]}>
-        {near ? <PageContent page={page} navigation={navigation} onJump={onJump} onOpenPost={onOpenPost} data={data} isPro={isPro} /> : null}
+        {near ? <PageContent page={page} index={index} total={total} shotRef={shotRefFor(data, index)} navigation={navigation} onJump={onJump} onOpenPost={onOpenPost} data={data} isPro={isPro} /> : null}
         <View pointerEvents="none" style={[styles.spine, { backgroundColor: isDark ? 'rgba(0,0,0,0.35)' : 'rgba(30,58,95,0.10)' }]} />
       </View>
     )
@@ -38,7 +43,7 @@ export function MagazinePage({ page, index, active, near, scrollX, navigation, o
         },
       ]}
     >
-      {near ? <PageContent page={page} navigation={navigation} onJump={onJump} onOpenPost={onOpenPost} data={data} isPro={isPro} /> : null}
+      {near ? <PageContent page={page} index={index} total={total} shotRef={shotRefFor(data, index)} navigation={navigation} onJump={onJump} onOpenPost={onOpenPost} data={data} isPro={isPro} /> : null}
       <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: '#000', opacity: inShadow }]} />
       <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: '#000', opacity: outShade }]} />
       {/* The fold at the spine. */}
@@ -91,7 +96,7 @@ export function TurnPage({ page, index, total, active, near, turnX, navigation, 
         pageStyle,
       ]}
     >
-      {near ? <PageContent page={page} navigation={navigation} onJump={onJump} onOpenPost={onOpenPost} data={data} isPro={isPro} /> : null}
+      {near ? <PageContent page={page} index={index} total={total} shotRef={shotRefFor(data, index)} navigation={navigation} onJump={onJump} onOpenPost={onOpenPost} data={data} isPro={isPro} /> : null}
       <Reanimated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: '#000' }, shadeStyle]} />
       <View pointerEvents="none" style={[styles.spine, { backgroundColor: isDark ? 'rgba(0,0,0,0.35)' : 'rgba(30,58,95,0.10)' }]} />
     </Reanimated.View>
