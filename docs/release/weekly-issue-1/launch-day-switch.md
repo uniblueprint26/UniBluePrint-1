@@ -45,9 +45,53 @@ node docs/release/weekly-issue-1/validate-issue.mjs docs/release/weekly-issue-1/
 select key, value from public.app_flags where key like 'awards_%' or key = 'capsule_open_at';
 ```
 
-5. Look at issue 1 as a founder. Issue 1 is unpublished, so the normal Weekly Blueprint screen will not show it. Use the editor to read the pages. Do not publish it early as a test: publishing sends the notification to every member.
+5. Look at issue 1 as a founder. Issue 1 is unpublished, so the normal Weekly Blueprint screen will not show it. Use the editor to read the pages. Do not publish it early as a test: publishing sends the notification to every member. With the new migrations applied, the editor's "Open as a reader" button opens any issue, published or not, for founder and Operations, in the app's real reader.
 
-## The switch (26 December)
+## Recommended: schedule it for 26 December, 09:00 Dublin time
+
+This needs the four weekly migrations applied first (see `writer-guide.md`, section 9). Then issue 1 can be set up days ahead and goes live by itself at 09:00 Dublin time on 26 December 2026 (09:00 UTC, because Ireland is on winter time then).
+
+How it works:
+- Setting `published = true` with a `publish_at` in the future does not show the issue yet. Until `publish_at` passes, `get_current_weekly_issue()` and the member read rules still return the Preview edition (issue 0). At 09:00 issue 1 takes over without any other change.
+- A job (`weekly-notify-due-issues`, pg_cron, every minute) sends "The Weekly Blueprint is out" within a minute of `publish_at`. The issue records `notified_at` in the same statement that claims it, so the notification can never go out twice, even if you unpublish and publish again, or two things run at once.
+- Issues that were already published when the migration ran are marked as notified, so nothing is re-sent for them.
+
+In the website editor (Tools tab, The Weekly Blueprint, issue 1): ask for a review, approve (the founder can approve their own work), then on the Publish tab choose 26/12/2026 09:00 and press Schedule. The status pill reads "Scheduled". The editor refuses a time in the past and any issue with check errors.
+
+Or in the SQL editor, which is the same thing and skips the approval step (the approval rule applies to people using the website, not to the database owner):
+
+```sql
+update public.weekly_issues
+   set publish_at = '2026-12-26 09:00:00 Europe/Dublin',
+       published  = true
+ where issue_number = 1;
+```
+
+Check it:
+
+```sql
+select issue_number, published, publish_at, notified_at, preview_only
+from public.weekly_issues order by issue_number;
+-- issue 1: published true, publish_at 2026-12-26 09:00:00+00, notified_at null until 09:00.
+-- Before 09:00 this still returns the Preview (issue 0):
+select issue_number from public.get_current_weekly_issue();
+```
+
+Silent launch: set `notified_at` before publishing and nobody is notified (the job and the trigger both skip an issue that has `notified_at`).
+
+```sql
+update public.weekly_issues set notified_at = now() where issue_number = 1;
+```
+
+To send it later anyway, use "Send the notification now" in the editor, or clear it: `update public.weekly_issues set notified_at = null where issue_number = 1;` and the next minute's job sends it (only if the issue is live).
+
+Check pg_cron is on: `select jobname, schedule, active from cron.job where jobname = 'weekly-notify-due-issues';` It must return one active row. If it returns nothing (pg_cron off), the issue still goes live on time but the notification does not send. Run `select public.weekly_notify_due_issues();` after 09:00, or press "Send the notification now".
+
+To cancel before 09:00: `update public.weekly_issues set published = false, publish_at = null where issue_number = 1;` (or Unpublish in the editor). Members never saw it.
+
+The manual switch below still works exactly as before and is the fallback if the schedule has a problem (for example if the migrations could not be applied in time). With the new migrations in place the manual switch also respects `notified_at`: the notification is sent once, at that moment.
+
+## The switch by hand (fallback)
 
 Run this in the Supabase SQL editor. It is one transaction, so members never see a gap.
 
@@ -58,7 +102,13 @@ begin;
 commit;
 ```
 
-Publishing issue 1 sends every member the "The Weekly Blueprint is out" notification, with the body "Ireland 2026". That is wanted on launch day. If you want it silent, run the same block wrapped like this (switch the trigger off, run the block, switch it back on):
+Publishing issue 1 sends every member the "The Weekly Blueprint is out" notification, with the body "Ireland 2026". That is wanted on launch day. If you want it silent, set `notified_at` first (works with and without the new migrations once they are applied):
+
+```sql
+update public.weekly_issues set notified_at = now() where issue_number = 1;
+```
+
+Before the new migrations are applied, the only silent route is to switch the trigger off, run the block, and switch it back on:
 
 ```sql
 alter table public.weekly_issues disable trigger trg_notify_weekly_issue_published;
@@ -98,7 +148,7 @@ begin;
 commit;
 ```
 
-Members go straight back to the preview. Fix the pages in the editor and switch again. Each time an issue goes from unpublished to published the notification fires again. For the rollback and for any second switch, wrap the block in the disable trigger and enable trigger lines above to keep it quiet.
+Members go straight back to the preview. Fix the pages in the editor and switch again. With the new migrations, the notification fires only once per issue (`notified_at`), so a rollback and a second switch stay quiet by themselves. Without them, each time an issue goes from unpublished to published the notification fires again, so wrap the block in the disable trigger and enable trigger lines above.
 
 ## Known app points to settle before the freeze
 
