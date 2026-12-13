@@ -40,13 +40,13 @@ function cleanToc(v) {
   return t || undefined
 }
 
-function cleanBlocksPage(raw) {
+function cleanBlocksPage(raw, opts = {}) {
   return {
     tone: oneOf(raw.tone, PAGE_TONES, 'paper'),
     layout: oneOf(raw.layout, PAGE_LAYOUTS, 'stack'),
     title: cap(raw.title, 80),
     backdrop: cleanBackdrop(raw.backdrop),
-    blocks: cleanBlocks(raw.blocks),
+    blocks: cleanBlocks(raw.blocks, { keepEmpty: !!opts.keepEmpty }),
   }
 }
 
@@ -63,7 +63,7 @@ export function cleanLayoutPage(raw, index, opts = {}) {
   }
   if (kind === 'cover') return { ...base, kind, cover: cleanCover(raw) }
   if (kind === 'blocks') {
-    const p = cleanBlocksPage(raw)
+    const p = cleanBlocksPage(raw, opts)
     if (!opts.keepEmpty && p.blocks.length === 0) return null
     return { ...base, kind, ...p }
   }
