@@ -13,6 +13,7 @@ import { useLightBackgroundStatusBar } from '../hooks/useStatusBarStyle'
 import { useAuth } from '../context/AuthContext'
 import { useFoundationEnabled } from '../hooks/useAppFlags'
 import { PARTNERS } from '../data/lifestylePartners'
+import { useRoster } from '../lib/rosterStore'
 import { isRealDeal } from '../lib/adBoard'
 import { getPartnerDeals, isListedPartner } from '../lib/partnerDeals'
 import { CURATED_ADS } from '../data/adBoardAds'
@@ -59,6 +60,27 @@ export default function WeeklyBlueprintScreen({ navigation }) {
     issue: null, content: {}, wrapped: null, deals: [], coaches: [], foundationTopics: FOUNDATION_TOPICS.slice(0, 2),
     lifestylePartners: [], marketplaceAds: [], curatedAds: CURATED_ADS, liveBoardAds: [],
   })
+  // Coaches and partners come from COACHES and PARTNERS, which the roster store
+  // merges in place when the team changes them in the portal. Worked out here at
+  // render time so a late roster still shows.
+  const rosterVersion = useRoster()
+  const screenView = useMemo(() => {
+    const issueNumber = screenData.issue?.issue_number ?? 1
+    const eligible = COACHES.filter(c => !c.shell && c.bio)
+    const picked = eligible.length
+      ? [eligible[issueNumber % eligible.length], eligible[(issueNumber + 1) % eligible.length]]
+      : []
+    return {
+      ...screenData,
+      coaches: picked.filter(Boolean),
+      lifestylePartners: PARTNERS.filter(p => p.filterKey === 'fashion' && p.status === 'live'),
+      deals: [
+        ...getPartnerDeals(),
+        ...screenData.deals.filter(d => !String(d.key).startsWith('partner-deal:')),
+      ],
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- rosterVersion changes when COACHES and PARTNERS are merged in place
+  }, [screenData, rosterVersion])
   const PAGES = useMemo(
     () => buildPages(foundationOpen, screenData.content, screenData.wrapped),
     [foundationOpen, screenData.content, screenData.wrapped],
@@ -250,7 +272,7 @@ export default function WeeklyBlueprintScreen({ navigation }) {
                   navigation={navigation}
                   onJump={jumpTo}
                   onOpenPost={() => { setModalVisible(true) }}
-                  data={screenData}
+                  data={screenView}
                   isPro={isPro}
                   reduce
                 />
@@ -278,7 +300,7 @@ export default function WeeklyBlueprintScreen({ navigation }) {
                   navigation={navigation}
                   onJump={jumpTo}
                   onOpenPost={() => { setModalVisible(true) }}
-                  data={screenData}
+                  data={screenView}
                   isPro={isPro}
                 />
               ))}
@@ -307,7 +329,7 @@ export default function WeeklyBlueprintScreen({ navigation }) {
                 navigation={navigation}
                 onJump={jumpTo}
                 onOpenPost={() => { setModalVisible(true) }}
-                data={screenData}
+                data={screenView}
                 isPro={isPro}
               />
             ))}

@@ -37,6 +37,12 @@ function parseEuroCents(raw) {
 }
 
 export function getCoachPricingShape(coach) {
+  // Prices the team typed in the portal are shown to members, but the server only
+  // charges the prices it holds itself (create-coach-checkout-session). So a coach
+  // with portal prices takes enquiries and intro calls, and nothing is charged
+  // for a price the server does not know. See lib/rosterMerge.js (rosterPrices).
+  if (coach?.rosterPrices) return { kind: 'enquiry' }
+
   if (Array.isArray(coach?.pricelist) && coach.pricelist.length > 0) {
     const items = coach.pricelist.map(item => {
       const cents = parseEuroCents(item.price)

@@ -4,6 +4,7 @@ import { useNavigation } from '@react-navigation/native'
 import { fonts, radius } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { COACHES } from '../../screens/ElevationScreen'
+import { useRoster } from '../../lib/rosterStore'
 
 // Budgeting Investment tab: investment guidance points only to Zainab Adeyemi
 // (Soft Life Investing), a finance coach in Elevation. The card opens her
@@ -15,6 +16,7 @@ const PARTNER_LINE = 'Personal finance and investing guidance from a finance coa
 export default function InvestmentPartnerPlaceholder() {
   const { colors } = useTheme()
   const navigation = useNavigation()
+  useRoster() // COACHES is merged in place, this redraws when the roster arrives
   const coach = COACHES.find(c => c.id === COACH_ID)
   if (!coach) return null
   return (

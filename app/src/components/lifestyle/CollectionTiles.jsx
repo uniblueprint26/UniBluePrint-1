@@ -36,13 +36,15 @@ import { CATEGORY_META } from './PartnerCards'
 import { fonts, radius, shadows } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { PARTNERS } from '../../data/lifestylePartners'
+import { registerRosterDerived } from '../../lib/rosterStore'
+import { replaceInPlace } from '../../lib/rosterMerge'
 import { useComingSoonEnabled } from '../../constants/comingSoon'
 
 // ─── Curated roster ───────────────────────────────────────────────────────────
 // id -> productLabel (a display name for what's being shown; the partner's
 // own `category`/`deal` fields are pulled straight from lifestylePartners.js,
 // nothing duplicated here). First entry is the hero spot.
-export const FEATURED_DEALS = [
+const FEATURED_BASE = [
   { id: 'zvisionapparel',    productLabel: 'Custom Embroidered Hoodie' },
   { id: 'saiemsent',         productLabel: 'Signature Streetwear Drop' },
   { id: 'elect',             productLabel: 'Faith-Led Streetwear' },
@@ -61,11 +63,22 @@ export const FEATURED_DEALS = [
   { id: 'poiemadexigns',     productLabel: 'Brand & Web Package' },
   { id: 'kelan',             productLabel: 'Photo & Video Package' },
 ]
-  .map(d => ({ ...d, partner: PARTNERS.find(p => p.id === d.id) }))
-  .filter(d => d.partner) // defensive, never render a tile for an id that moved/was removed
 
-export const HERO = FEATURED_DEALS[0]
-export const GRID = FEATURED_DEALS.slice(1)
+// Rebuilt in place whenever the roster changes, so a partner the team hides or
+// edits from the portal is hidden or edited here too. Screens that read these
+// call useRoster() to redraw. HERO keeps its identity and is refilled.
+export const FEATURED_DEALS = []
+export const GRID = []
+export const HERO = {}
+registerRosterDerived(() => {
+  const list = FEATURED_BASE
+    .map(d => ({ ...d, partner: PARTNERS.find(p => p.id === d.id) }))
+    .filter(d => d.partner) // defensive, never render a tile for an id that moved/was removed/hidden
+  replaceInPlace(FEATURED_DEALS, list)
+  replaceInPlace(GRID, list.slice(1))
+  Object.keys(HERO).forEach(k => { delete HERO[k] })
+  Object.assign(HERO, list[0] || {})
+})
 
 const CATEGORY_ICON_FALLBACK = { fitness: ShoppingBag, beauty: Sparkles, fashion: ShoppingBag, food: UtensilsCrossed, services: Wrench }
 

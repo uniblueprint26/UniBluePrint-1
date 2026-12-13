@@ -5,6 +5,7 @@ import { ToolScreen, Card, Eyebrow, H2, Body } from '../components/explore/ToolB
 import { PILLARS } from '../constants/pillars'
 import { COACHES } from './ElevationScreen'
 import { PARTNERS } from '../data/lifestylePartners'
+import { useRoster } from '../lib/rosterStore'
 import { MENTAL_HEALTH_CATEGORIES } from '../data/mentalHealthSupport'
 import { useFoundationOrdering } from '../hooks/useAppFlags'
 import { useTheme } from '../context/ThemeContext'
@@ -27,6 +28,7 @@ const PREVIEW = 5
 export default function ParentInfoScreen({ navigation }) {
   const { colors } = useTheme()
   const { teaser } = useFoundationOrdering()
+  useRoster() // COACHES and PARTNERS are merged in place, this redraws when the roster arrives
   const [allCoaches, setAllCoaches] = useState(false)
   const [allPartners, setAllPartners] = useState(false)
 

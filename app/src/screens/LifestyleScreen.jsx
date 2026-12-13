@@ -19,6 +19,7 @@ import { pillarTint } from '../constants/pillarTints'
 import { fonts, spacing, radius, shadows } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
 import { PARTNERS, MYSTERY_MAP_COUNTIES } from '../data/lifestylePartners'
+import { useRoster } from '../lib/rosterStore'
 
 // Re-exported so existing imports elsewhere in the app (FounderPortalScreen,
 // PartnerMap) keep working — the actual data lives in one shared module so
@@ -33,8 +34,9 @@ export { PARTNERS, MYSTERY_MAP_COUNTIES }
 // 19-item roster inline: a 2-up grid of 4 (2 rows) plus the hero reads as
 // a generous taste of the shop without turning the hub itself into the
 // full storefront — LifestyleFeaturedDealsScreen stays the place for that.
-const LIVE_PARTNERS = PARTNERS.filter(p => p.status === 'live')
-const SHELL_PARTNERS = PARTNERS.filter(p => p.status === 'shell')
+// Live and coming soon partners are worked out inside the screen (from PARTNERS,
+// which the roster store merges in place), so partners the team adds, changes or
+// hides from the portal show up without a new build.
 
 // Fisher-Yates. The wallet is shuffled every time the screen is opened.
 function shuffled(list) {
@@ -84,8 +86,15 @@ export default function LifestyleScreen({ navigation, route }) {
   const { height: winH } = useWindowDimensions()
   const wallet = useWallet()
   const comingSoonOn = useComingSoonEnabled()
-  const order = useMemo(() => shuffled(LIVE_PARTNERS), [])
+  const rosterVersion = useRoster()
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- PARTNERS is merged in place, rosterVersion says when
+  const livePartners = useMemo(() => PARTNERS.filter(p => p.status === 'live'), [rosterVersion])
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- same as above
+  const shellPartners = useMemo(() => PARTNERS.filter(p => p.status === 'shell'), [rosterVersion])
+  const order = useMemo(() => shuffled(livePartners), [livePartners])
   const cfgCache = useRef({})
+  const cfgCacheVersion = useRef(rosterVersion)
+  if (cfgCacheVersion.current !== rosterVersion) { cfgCacheVersion.current = rosterVersion; cfgCache.current = {} }
   const getCfg = p => (cfgCache.current[p.id] ||= getCardConfig(p))
   const [filter, setFilter] = useState('all')
   const [query, setQuery] = useState('')
@@ -95,8 +104,8 @@ export default function LifestyleScreen({ navigation, route }) {
   const accent = pillarTint('lifestyle', isDark)
   const q = query.trim().toLowerCase()
   const visiblePartners = order.filter(p => (filter === 'all' || p.filterKey === filter) && (!q || p.brand.toLowerCase().includes(q)))
-  const updates = usePartnerUpdates(LIVE_PARTNERS)
-  const openPartner = open ? LIVE_PARTNERS.find(p => p.id === open.id) : null
+  const updates = usePartnerUpdates(livePartners)
+  const openPartner = open ? livePartners.find(p => p.id === open.id) : null
 
   // Tapping a card: work out where it sits on the screen so the open card can rise from there.
   function openCard(partner, cardRef) {
@@ -125,7 +134,7 @@ export default function LifestyleScreen({ navigation, route }) {
     const id = route?.params?.highlightId
     if (id && forwardedHighlight.current !== id) {
       forwardedHighlight.current = id
-      const p = LIVE_PARTNERS.find(x => x.id === id)
+      const p = livePartners.find(x => x.id === id)
       if (p) openCard(p, null)
       else navigation.navigate('LifestylePartners', { highlightId: id })
     }
@@ -252,7 +261,7 @@ export default function LifestyleScreen({ navigation, route }) {
 
         <PartnerWallet
           partners={visiblePartners}
-          soon={comingSoonOn && filter === 'all' && !q ? SHELL_PARTNERS : []}
+          soon={comingSoonOn && filter === 'all' && !q ? shellPartners : []}
           getCfg={getCfg}
           wallet={wallet}
           hiddenId={open?.id}

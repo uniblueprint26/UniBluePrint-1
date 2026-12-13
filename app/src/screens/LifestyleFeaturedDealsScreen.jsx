@@ -31,7 +31,7 @@
  * contact/claim flow either way. No in-app checkout anywhere on this
  * screen, by design.
  */
-import { useRef, useState, useCallback, useEffect } from 'react'
+import { useRef, useState, useCallback, useEffect, useMemo } from 'react'
 import {
   View, Text, TouchableOpacity, StyleSheet, FlatList,
 } from 'react-native'
@@ -51,6 +51,7 @@ import { fonts, spacing, radius } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
 import { PARTNERS } from '../data/lifestylePartners'
 import { getPartnerDeals } from '../lib/partnerDeals'
+import { useRoster } from '../lib/rosterStore'
 
 // One real partner deal: logo, partner name, the deal exactly as the partner
 // wrote it, and a code with a Copy button when the deal has one.
@@ -119,7 +120,9 @@ export default function LifestyleFeaturedDealsScreen({ navigation }) {
   const styles = __gs_styles(colors)
   const collectionStyles = getCollectionStyles(colors)
   const insets = useSafeAreaInsets()
-  const partnerDeals = useRef(getPartnerDeals()).current
+  const rosterVersion = useRoster()
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- PARTNERS is merged in place, rosterVersion says when
+  const partnerDeals = useMemo(() => getPartnerDeals(), [rosterVersion])
   const [detailPartnerId, setDetailPartnerId] = useState(null)
   const [expandPartnerId, setExpandPartnerId] = useState(null)
   const [codePartnerId, setCodePartnerId] = useState(null)
@@ -171,6 +174,7 @@ export default function LifestyleFeaturedDealsScreen({ navigation }) {
             <PageTitle title="The Collection" subtitle="Real products from real partners. No checkout here, every item ends with a direct message to the person behind it." />
             <View style={styles.content}>
               {/* Hero product spot */}
+              {HERO.partner ? (
               <TouchableOpacity activeOpacity={0.9} onPress={() => setExpandPartnerId(HERO.id)}>
                 <View style={collectionStyles.heroCard}>
                   <ProductPlaceholder partner={HERO.partner} hero />
@@ -185,6 +189,7 @@ export default function LifestyleFeaturedDealsScreen({ navigation }) {
                   </View>
                 </View>
               </TouchableOpacity>
+              ) : null}
 
               <SectionHeader eyebrow="Shop the edit" title="More from the collection" style={{ marginTop: spacing.xl }} />
             </View>

@@ -23,6 +23,9 @@
 // fetch the actual contact info with hooks/usePartnerContact.js, keyed by
 // each partner's `id` here (== that table's partner_slug).
 
+import { registerRosterTarget, registerRosterDerived } from '../lib/rosterStore'
+import { replaceInPlace } from '../lib/rosterMerge'
+
 // Cosmetic-only display transform for a "coming soon" partner's name — every
 // non-space character becomes '?', so "Whip Wizardz" reads "???? ???????":
 // same word/letter shape, nothing of the real name legible. Purely a display
@@ -673,6 +676,13 @@ export const PARTNERS = [
   { id: 'pkglam',       brand: 'The PK Glam',             initials: 'PK', initBg: '#D97706', filterKey: 'beauty', county: 'Kildare', category: 'Beauty', status: 'shell' },
 ]
 
+// The team adds, changes and hides partners from the portal (tables
+// roster_partners and roster_coaches). lib/roster.js fetches them and the roster
+// store merges them into THIS array in place, so every file that imports PARTNERS
+// sees them. The list above stays as the offline base. Screens that read PARTNERS
+// while they render call useRoster() so they redraw when the roster arrives.
+registerRosterTarget('partners', PARTNERS)
+
 // ─── Shuffle helpers ──────────────────────────────────────────────────────────
 // Real, per-load randomisation for "The Collection" — previously PARTNERS was
 // always shown in the same fixed array order every time. Fisher-Yates, run
@@ -706,4 +716,7 @@ export const MYSTERY_MAP_COUNTIES = [
 // Collection" grid (LifestyleScreen) reads instead of PARTNERS directly, so
 // the mix of deals/showcases genuinely differs load to load rather than
 // always opening on the same handful of brands at the top of the array.
-export const SHUFFLED_LIVE_PARTNERS = shuffle(PARTNERS.filter(p => p.status === 'live'))
+export const SHUFFLED_LIVE_PARTNERS = []
+registerRosterDerived(() => {
+  replaceInPlace(SHUFFLED_LIVE_PARTNERS, shuffle(PARTNERS.filter(p => p.status === 'live')))
+})
