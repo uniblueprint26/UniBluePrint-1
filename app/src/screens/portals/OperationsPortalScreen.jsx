@@ -7,6 +7,7 @@ import Card from '../../components/ui/Card'
 import ScreenHeader from '../../components/ui/ScreenHeader'
 import StatTile from '../../components/ui/StatTile'
 import PartnerTieringAdmin from '../../components/portals/PartnerTieringAdmin'
+import SwitchesPanel from '../../components/portals/SwitchesPanel'
 import { fonts, spacing, radius } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { formatNumber } from '../../utils/formatNumber'
@@ -163,6 +164,11 @@ export default function OperationsPortalScreen({ navigation }) {
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.sectionRow}>
+          <Text style={styles.sectionEyebrow}>SWITCHES</Text>
+        </View>
+        <SwitchesPanel />
+
+        <View style={[styles.sectionRow, { marginTop: spacing.xl }]}>
           <Inbox size={14} color={colors.textPrimary} />
           <Text style={styles.sectionEyebrow}>REQUEST QUEUE</Text>
         </View>

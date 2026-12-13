@@ -3,6 +3,7 @@ import { ActivityIndicator, Alert, Modal, ScrollView, Text, TextInput, Touchable
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { ArrowRight, CheckCircle2, ChevronRight, Clock, Image as ImageIcon, Inbox, Newspaper, Plus, Receipt, ShieldAlert, Sparkles, Trash2, Users, X } from 'lucide-react-native'
 import Card from '../../components/ui/Card'
+import SwitchesPanel from '../../components/portals/SwitchesPanel'
 import ScreenHeader from '../../components/ui/ScreenHeader'
 import StatTile, { StatTileRow } from '../../components/ui/StatTile'
 import PartnerTieringAdmin from '../../components/portals/PartnerTieringAdmin'
@@ -185,6 +186,11 @@ export default function FounderPortalScreen({ navigation }) {
         )}
 
         <View style={styles.sectionRow}>
+          <Text style={styles.sectionEyebrow}>SWITCHES</Text>
+        </View>
+        <SwitchesPanel />
+
+        <View style={[styles.sectionRow, { marginTop: spacing.xl }]}>
           <Users size={14} color={colors.textPrimary} />
           <Text style={styles.sectionEyebrow}>PLATFORM</Text>
         </View>
