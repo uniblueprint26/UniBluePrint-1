@@ -20,6 +20,11 @@
 // error message. The portal shows it once and the team saves it in the team
 // password manager. A reset makes a new one.
 //
+// Safety: a team account is never linked to a partner or coach and never has
+// its password changed here. An existing account that is not linked yet is
+// linked and left alone (no password made). Only an account already linked to
+// the partner or coach can be reset.
+//
 // Body (single):
 //   { kind: 'partner' | 'coach', slug, email?, display_name?, reset?, allow_external_email? }
 //   partner: slug is partners.partner_slug (for example 'energie').
@@ -124,6 +129,15 @@ class UserFacingError extends Error {
 type Admin = any
 
 // ── Lookups and links ───────────────────────────────────────────────────────
+// A team account (founder, operations, co_director, admin) is never linked to a partner or coach
+// and never has its password changed here, so a team member cannot take over another team
+// member's account by asking for a login on their email address.
+async function isTeamAccount(admin: Admin, userId: string): Promise<boolean> {
+  const { data, error } = await admin.from('user_roles').select('role').eq('user_id', userId).in('role', TEAM_ROLES)
+  if (error) throw new UserFacingError('Could not check that account.', 500)
+  return Array.isArray(data) && data.length > 0
+}
+
 async function findUserIdByEmail(admin: Admin, email: string): Promise<string | null> {
   const { data, error } = await admin.rpc('roster_user_id_by_email', { _email: email })
   if (!error) return typeof data === 'string' ? data : null
@@ -213,6 +227,7 @@ async function handleItem(admin: Admin, item: Item, allowReset: boolean): Promis
     const linkedEmail = linked?.user?.email
     if (linkedEmail) {
       if (!wantReset) return { kind: target.kind, slug: target.slug, email: linkedEmail, created: false, exists: true }
+      if (await isTeamAccount(admin, target.linkedUserId)) throw new UserFacingError('That is a team account. Its password is not changed here.', 403)
       const password = generatePassword()
       const { error } = await admin.auth.admin.updateUserById(target.linkedUserId, { password })
       if (error) throw new UserFacingError('Could not reset the password.', 502)
@@ -229,13 +244,12 @@ async function handleItem(admin: Admin, item: Item, allowReset: boolean): Promis
 
   // 3. An account with this email already exists but is not linked yet.
   const existingId = await findUserIdByEmail(admin, email)
+  // It is linked and nothing else changes. No password is made or changed for an account that was
+  // not created for this partner or coach. Use Reset password once it is linked.
   if (existingId) {
+    if (await isTeamAccount(admin, existingId)) throw new UserFacingError('That email belongs to a team account. Use another email.', 403)
     await ensureRoleAndLink(admin, target, existingId)
-    if (!wantReset) return { kind: target.kind, slug: target.slug, email, created: false, exists: true }
-    const password = generatePassword()
-    const { error } = await admin.auth.admin.updateUserById(existingId, { password })
-    if (error) throw new UserFacingError('Could not reset the password.', 502)
-    return { kind: target.kind, slug: target.slug, email, created: false, password }
+    return { kind: target.kind, slug: target.slug, email, created: false, exists: true }
   }
 
   // 4. Create it.
