@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { Platform } from 'react-native'
 import { StatusBar } from 'expo-status-bar'
 import * as SplashScreen from 'expo-splash-screen'
@@ -157,12 +157,22 @@ export default function App() {
     }
   }, [fontsReady, webFontsSettled])
 
+  // The intro (LoadingScreen) holds the first screen until it has finished, never more than
+  // 3 seconds. The phone's own splash is hidden as soon as the intro's first frame is on
+  // screen, because that frame is the same picture.
+  const [introDone, setIntroDone] = useState(false)
+  const hideNativeSplash = useCallback(() => { SplashScreen.hideAsync().catch(() => {}) }, [])
   useEffect(() => {
-    if (appReady) SplashScreen.hideAsync().catch(() => {})
-  }, [appReady])
+    if (appReady) hideNativeSplash()
+  }, [appReady, hideNativeSplash])
+  useEffect(() => {
+    // Safety: if the intro never reports back, move on after 3.5 seconds.
+    const id = setTimeout(() => setIntroDone(true), 3500)
+    return () => clearTimeout(id)
+  }, [])
 
-  if (!appReady) {
-    return <LoadingScreen />
+  if (!appReady || !introDone) {
+    return <LoadingScreen onShown={hideNativeSplash} onDone={() => setIntroDone(true)} />
   }
 
   return (
