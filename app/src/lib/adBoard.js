@@ -23,6 +23,7 @@ import { UBP_CARDS, UBP_PLACEMENTS, EXAMPLE_TUTORS, EXAMPLE_LISTINGS, PLACEMENT_
 import { isFoundationEnabledNow } from '../hooks/useAppFlags'
 import { NATIVE_NEUTRAL_BILLING } from '../constants/platformPolicy'
 import { getPartnerDeals, isListedPartner } from './partnerDeals'
+import { normaliseLayout, coverThumb, estimateReadingMinutes } from './weekly/layout'
 
 export const AD_BOARD_KINDS = ['deals', 'jobs', 'tutors', 'marketplace']
 
@@ -335,9 +336,12 @@ export async function fetchListings(kind) {
 }
 
 /**
- * fetchCurrentIssue() → { number, theme } | null
+ * fetchCurrentIssue() → { id, number, theme, coverUrl, readingMinutes } | null
  * The current Weekly Blueprint issue, for the magazine card. Any failure
- * returns null and the card uses its fixed headline.
+ * returns null and the card uses its fixed headline. The cover picture and
+ * reading time come from the issue's own columns when they are there, and
+ * otherwise from its layout row, so the card works before and after the
+ * database update.
  */
 export async function fetchCurrentIssue() {
   try {
@@ -345,7 +349,18 @@ export async function fetchCurrentIssue() {
     if (error) return null
     const row = data?.[0]
     if (!row) return null
-    return { number: row.issue_number ?? null, theme: row.theme || null }
+    let coverUrl = typeof row.cover_url === 'string' ? row.cover_url : ''
+    let readingMinutes = Number(row.reading_minutes) || 0
+    if (!coverUrl || !readingMinutes) {
+      try {
+        const layout = normaliseLayout(row.content?.layout)
+        if (layout) {
+          if (!coverUrl) coverUrl = coverThumb(layout)
+          if (!readingMinutes) readingMinutes = estimateReadingMinutes(layout)
+        }
+      } catch { /* the card still draws without them */ }
+    }
+    return { id: row.id ?? null, number: row.issue_number ?? null, theme: row.theme || null, coverUrl, readingMinutes }
   } catch {
     return null
   }

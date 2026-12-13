@@ -88,9 +88,10 @@ export function isoToDublinLocal(iso) {
   return new Date(t + tzOffsetMinutes(t, TZ) * 60000).toISOString().slice(0, 16)
 }
 
-export function formatDublin(iso) {
+export function formatDublin(iso, { dateOnly = false } = {}) {
   const t = Date.parse(iso || '')
   if (Number.isNaN(t)) return ''
+  if (dateOnly) return new Date(t).toLocaleDateString('en-IE', { timeZone: TZ, day: 'numeric', month: 'short', year: 'numeric' })
   return new Date(t).toLocaleString('en-IE', { timeZone: TZ, day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false })
 }
 

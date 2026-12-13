@@ -126,14 +126,13 @@ function normaliseLayoutUnsafe(raw, opts) {
 export function buildLayoutPages(layout, { content, foundationOpen = true } = {}) {
   if (!layout) return []
   const out = []
-  let contentsAt = -1
   const entries = []
   const sectionSeen = new Set()
   layout.pages.forEach(p => {
     const at = out.length
     if (p.kind === 'standard') {
       if (!standardAvailable(p.key, content, foundationOpen)) return
-      if (p.key === 'contents') { contentsAt = at; out.push({ type: 'contents', id: p.id, entries }); return }
+      if (p.key === 'contents') { out.push({ type: 'contents', id: p.id, entries }); return }
       out.push({ type: p.key, id: p.id })
       const info = standardInfo(p.key)
       const label = p.toc === false ? '' : (p.toc || (info && info.toc) || '')
@@ -152,7 +151,6 @@ export function buildLayoutPages(layout, { content, foundationOpen = true } = {}
       }
     }
   })
-  void contentsAt
   return out
 }
 

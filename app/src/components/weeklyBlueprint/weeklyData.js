@@ -21,7 +21,7 @@ export const FOUNDATION_TOPICS = [
   },
   {
     service: 'LinkedIn Optimisation',
-    tip: 'Your headline is not just your job title, it is the one line that shows up in search results and under your name everywhere on the platform. Use it to say what you offer, not just what you\'re studying: "Business | Marketing & data analytics | Available from June 2026" tells a recruiter immediately whether to click through.',
+    tip: 'Your headline is not just your job title, it is the one line that shows up in search results and under your name everywhere on the platform. Use it to say what you offer, not just what you do now: "Business | Marketing & data analytics | Open to work" tells a recruiter immediately whether to click through.',
   },
   {
     service: 'Interview Preparation',

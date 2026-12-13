@@ -101,7 +101,7 @@ export default function AdBoardScreen({ navigation }) {
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load() }} tintColor={t.accent} colors={[t.accent]} />}
       >
         <View style={s.pad}>
-          <WeeklyHero issue={issue} onPress={() => navigation.navigate('WeeklyBlueprint')} />
+          <WeeklyHero issue={issue} onPress={() => navigation.navigate('WeeklyBlueprint')} onPastIssues={() => navigation.navigate('WeeklyArchive')} />
         </View>
 
         <View style={s.gapTop}>

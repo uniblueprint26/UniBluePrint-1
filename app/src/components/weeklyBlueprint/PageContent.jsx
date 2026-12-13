@@ -146,6 +146,15 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
             </ScrollView>
           </View>
           <Text style={styles.tocHint}>Tap a section to turn straight to it.</Text>
+          <TouchableOpacity
+            style={{ minHeight: 44, alignItems: 'center', justifyContent: 'center' }}
+            activeOpacity={0.7}
+            accessibilityRole="button"
+            accessibilityLabel="Past issues and saved pages"
+            onPress={() => { try { navigation?.navigate('WeeklyArchive') } catch { /* the link is optional */ } }}
+          >
+            <Text style={[styles.tocHint, { textDecorationLine: 'underline' }]}>Past issues and saved pages</Text>
+          </TouchableOpacity>
         </View>
       )
 
@@ -196,7 +205,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
       return (
         <LinearGradient colors={[shade(colors.chromeBg, -10), colors.chromeBg, shade(colors.chromeBg, 12)]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.pageInner, styles.postPage]}>
           <View style={{ flex: 1 }} />
-          <Crown size={34} color="#F5BA0B" strokeWidth={1.5} />
+          <Crown size={34} color={colors.chromeFg} strokeWidth={1.5} />
           <Text style={styles.postPageTitle}>The Deal Room</Text>
           <Text style={[styles.postPageBody, { marginTop: 10 }]}>
             {isPro
@@ -278,7 +287,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
       return (
         <View style={styles.pageInner}>
           <Text style={styles.pageKicker}>CAMPUS CONNECT</Text>
-          <Text style={styles.pageHeading}>{page.type === 'campus-events-1' ? "What's happening on your campus?" : 'More across Ireland'}</Text>
+          <Text style={styles.pageHeading}>{page.type === 'campus-events-1' ? "What's happening in your community?" : 'More across Ireland'}</Text>
           {page.type === 'campus-events-1' && !!hEvent && (
             <View style={styles.eventHighlightCard}>
               <Text style={styles.eventHighlightKicker}>THIS WEEK'S TOP EVENT</Text>
@@ -288,7 +297,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
           )}
           <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ marginTop: 16 }}>
             {slice.length === 0 ? (
-              <EmptyNote>No campus events published for this issue yet.</EmptyNote>
+              <EmptyNote>No events published for this issue yet.</EmptyNote>
             ) : slice.map((line, i) => {
               const [institution, event, date, location] = parsePipe(line)
               return (
@@ -319,7 +328,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
       const cities = Object.keys(byCity)
       return (
         <View style={styles.pageInner}>
-          <Text style={styles.pageKicker}>TAKING A TRIP OFF CAMPUS?</Text>
+          <Text style={styles.pageKicker}>TRAVELLING THIS WEEK?</Text>
           <Text style={styles.pageHeading}>What's on around Ireland</Text>
           <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ marginTop: 16 }}>
             {cities.length === 0 ? (
@@ -395,9 +404,9 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
       const g = content.campus_guide || {}
       return (
         <View style={styles.pageInner}>
-          <Text style={styles.pageKicker}>THIS WEEK'S CAMPUS GUIDE</Text>
+          <Text style={styles.pageKicker}>THIS WEEK'S COMMUNITY GUIDE</Text>
           {!g.title ? (
-            <EmptyNote>No campus guide published for this issue yet.</EmptyNote>
+            <EmptyNote>No guide published for this issue yet.</EmptyNote>
           ) : (
             <>
               <Text style={styles.pageHeading}>{g.title}</Text>
@@ -408,7 +417,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
                 activeOpacity={0.85}
                 onPress={() => navigation.getParent()?.navigate('Home', { screen: 'CampusConnect' })}
               >
-                <Text style={styles.adRightCtaText}>Find Out More in Campus Connect</Text>
+                <Text style={styles.adRightCtaText}>Find out more in Campus Connect</Text>
                 <ChevronRight size={14} color={colors.accentFg} />
               </TouchableOpacity>
             </>

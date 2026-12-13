@@ -6,7 +6,7 @@ import { getPosts, calcReadTime, formatDate } from '../../data/blogPosts'
 import { useFoundationEnabled } from '../../hooks/useAppFlags'
 import { useAdTokens } from './adTheme'
 
-// "This week's blogs": a short, sideways row of the latest posts, read from the
+// "Latest blogs": a short, sideways row of the latest posts, read from the
 // same data the Blog screen uses. See all opens the Blog screen.
 export default function BlogRow({ onOpenPost, onSeeAll }) {
   const t = useAdTokens()
@@ -19,7 +19,7 @@ export default function BlogRow({ onOpenPost, onSeeAll }) {
   return (
     <View>
       <View style={s.head}>
-        <Text style={[s.heading, { color: colors.textPrimary }]}>This week's blogs</Text>
+        <Text style={[s.heading, { color: colors.textPrimary }]}>Latest blogs</Text>
         <TouchableOpacity onPress={onSeeAll} style={s.seeAll} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="See all blog posts">
           <Text style={[s.seeAllText, { color: t.accentText }]}>See all</Text>
           <ChevronRight size={15} color={t.accentText} strokeWidth={2.2} />

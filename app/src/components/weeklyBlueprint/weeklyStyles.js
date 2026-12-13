@@ -93,20 +93,15 @@ export function weeklyStyles(colors) {
 
   // Events
   eventHighlightCard: {
-    backgroundColor: '#B45309', borderRadius: radius.card,
+    backgroundColor: colors.chromeBg, borderRadius: radius.card,
     paddingHorizontal: 16, paddingVertical: 14, marginTop: 16,
   },
   eventHighlightKicker: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: 'rgba(245,240,232,0.75)', letterSpacing: 1, textTransform: 'uppercase' },
-  // eventHighlightCard's own bg is a fixed brand-orange hex (unrelated to
-  // the navy/cream dark-mode swap, like its kicker/sub siblings right above
-  // and below which already use fixed rgba(245,240,232,…) literals) — the
-  // literal colors.cream here happens to equal that same fixed value in
-  // both palettes, so it's left as-is rather than swapped to a token whose
-  // *role* (chrome/accent surface text) this card isn't.
+  // The highlight card sits on the chrome colour, so its text stays cream.
   eventHighlightTitle: { fontFamily: fonts.serif, fontSize: 17, color: colors.cream, marginTop: 6, lineHeight: 22 },
   eventHighlightSub: { fontFamily: fonts.sans, fontSize: 12, color: 'rgba(245,240,232,0.75)', marginTop: 4 },
   eventRow: { paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: 'rgba(30,58,95,0.06)' },
-  eventInstitution: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: '#B45309', textTransform: 'uppercase', letterSpacing: 0.5 },
+  eventInstitution: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.textPrimary, textTransform: 'uppercase', letterSpacing: 0.5 },
   eventTitle: { fontFamily: fonts.sansSemiBold, fontSize: 14, color: colors.textPrimary, marginTop: 3 },
   eventMetaRow: { flexDirection: 'row', gap: 6, marginTop: 3 },
   eventMeta: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted },

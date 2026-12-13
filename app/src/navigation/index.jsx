@@ -48,6 +48,7 @@ import LifestyleBudgetingPreviewScreen from '../screens/LifestyleBudgetingPrevie
 import AdBoardScreen       from '../screens/AdBoardScreen'
 import AdBoardBasketScreen from '../screens/AdBoardBasketScreen'
 import WeeklyBlueprintScreen from '../screens/WeeklyBlueprintScreen'
+import WeeklyArchiveScreen from '../screens/WeeklyArchiveScreen'
 import AwardsVotingScreen from '../screens/AwardsVotingScreen'
 import BlogScreen          from '../screens/BlogScreen'
 import MarketplaceScreen   from '../screens/MarketplaceScreen'
@@ -303,6 +304,7 @@ function AdBoardStack() {
       <Stack.Screen name="AdBoardMain"  component={AdBoardScreen} />
       <Stack.Screen name="AdBoardBasket" component={AdBoardBasketScreen} />
       <Stack.Screen name="WeeklyBlueprint" component={WeeklyBlueprintScreen} />
+      <Stack.Screen name="WeeklyArchive" component={WeeklyArchiveScreen} />
       <Stack.Screen name="AwardsVoting" component={AwardsVotingScreen} />
       <Stack.Screen name="Blog"         component={BlogScreen} />
       <Stack.Screen name="Marketplace"  component={MarketplaceScreen} />
