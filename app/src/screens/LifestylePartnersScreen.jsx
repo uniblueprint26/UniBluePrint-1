@@ -35,6 +35,7 @@ import RedemptionCodeSheet from '../components/lifestyle/RedemptionCodeSheet'
 import { fonts, spacing, radius } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
 import { PARTNERS } from '../data/lifestylePartners'
+import { useRoster } from '../lib/rosterStore'
 
 const CATEGORY_KEYS = FILTERS.filter(f => f.key !== 'all').map(f => f.key)
 
@@ -45,6 +46,7 @@ export default function LifestylePartnersScreen({ navigation, route }) {
   const insets = useSafeAreaInsets()
   const [comingSoonOpen, setComingSoonOpen] = useState(false)
   const comingSoonOn = useComingSoonEnabled()
+  useRoster() // PARTNERS is merged in place, this redraws when the roster arrives
   const [expandPartnerId, setExpandPartnerId] = useState(null)
   const [detailPartnerId, setDetailPartnerId] = useState(route?.params?.highlightId || null)
   const [codePartnerId, setCodePartnerId] = useState(null)

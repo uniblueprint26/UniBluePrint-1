@@ -13,6 +13,7 @@ import { formatNumber } from '../../utils/formatNumber'
 import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../lib/supabase'
 import { coachSlug } from '../ElevationScreen'
+import { useRoster } from '../../lib/rosterStore'
 import { FEATURED_TYPES, FEATURED_TYPE_LABEL, LIVE_COACHES, LIVE_PARTNERS, nameForFeatured } from '../../components/portals/founderPortalData'
 import { PhotoPickerModal } from '../../components/portals/founderPortalParts'
 import { founderPortalPm, founderPortalStyles } from '../../components/portals/founderPortalStyles'
@@ -23,6 +24,7 @@ export default function FounderPortalScreen({ navigation }) {
   const pm = founderPortalPm(colors)
   const insets = useSafeAreaInsets()
   const { setPortalMode } = useAuth()
+  useRoster() // LIVE_COACHES and LIVE_PARTNERS are rebuilt when the roster changes
 
   const [loading, setLoading]   = useState(true)
   const [loadError, setLoadError] = useState(null)

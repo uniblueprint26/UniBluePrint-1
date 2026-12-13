@@ -8,6 +8,7 @@ import BankCard from '../components/lifestyle/wallet/BankCard'
 import PartnerLinks from '../components/lifestyle/wallet/PartnerLinks'
 import { useCardWidth } from '../components/lifestyle/wallet/PartnerWallet'
 import { PARTNERS } from '../data/lifestylePartners'
+import { useRoster } from '../lib/rosterStore'
 import { getCardConfig, endsTag } from '../data/partnerCards'
 import { usePartnerContact } from '../hooks/usePartnerContact'
 import { useBrandFollow } from '../hooks/useBrandFollow'
@@ -128,6 +129,7 @@ export default function PartnerProfileScreen({ navigation, route }) {
   const { colors } = useTheme()
   const insets = useSafeAreaInsets()
   const id = route?.params?.partnerId
+  useRoster() // PARTNERS is merged in place, this redraws when the roster arrives
   const partner = PARTNERS.find(p => p.id === id && p.status === 'live')
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>

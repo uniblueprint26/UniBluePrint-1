@@ -5,6 +5,7 @@ import { colors, fonts, spacing, radius } from '../../constants/theme'
 import { PARTNERS, MYSTERY_MAP_COUNTIES } from '../../data/lifestylePartners'
 import { COACHES } from '../../screens/ElevationScreen'
 import { useComingSoonEnabled } from '../../constants/comingSoon'
+import { useRoster } from '../../lib/rosterStore'
 import { COUNTY_CENTROIDS, countyFromLocation, jitterFor, distanceKm, MUTED_MAP_STYLE } from '../../constants/mapGeo'
 
 // ─── Design tokens — same palette as the website map ─────────────────────────
@@ -66,8 +67,8 @@ function buildCoachPins() {
     .filter(Boolean)
 }
 
-const PARTNER_PINS = buildPartnerPins()
-const COACH_PINS = buildCoachPins()
+// Built from PARTNERS and COACHES inside the component (see allPins below), so
+// partners and coaches the team adds from the portal get a pin too.
 
 // ─── A single pin ───────────────────────────────────────────────────────────
 function PinView({ kind, live }) {
@@ -98,9 +99,11 @@ export default function PartnerMap({ onViewListing, navigation }) {
 
   // Greyed pins for partners who are not live yet only show while the coming soon switch is on.
   const comingSoonOn = useComingSoonEnabled()
+  const rosterVersion = useRoster()
   const allPins = useMemo(
-    () => [...PARTNER_PINS, ...COACH_PINS].filter(p => comingSoonOn || (p.kind !== 'mystery' && !(p.kind === 'partner' && !p.live))),
-    [comingSoonOn],
+    () => [...buildPartnerPins(), ...buildCoachPins()].filter(p => comingSoonOn || (p.kind !== 'mystery' && !(p.kind === 'partner' && !p.live))),
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- rosterVersion changes when PARTNERS and COACHES are merged in place
+    [comingSoonOn, rosterVersion],
   )
 
   const nearbySorted = useMemo(() => {

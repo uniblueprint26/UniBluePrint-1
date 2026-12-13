@@ -6,6 +6,7 @@ import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import { PILLARS } from '../constants/pillars'
 import FeaturedCoaches from '../components/elevation/FeaturedCoaches'
 import { orderCoaches } from '../lib/coachDisplay'
+import { registerRosterTarget, useRoster } from '../lib/rosterStore'
 import { pillarTint } from '../constants/pillarTints'
 import ProUpgradeGate from '../components/ui/ProUpgradeGate'
 import SlowLoad from '../components/ui/SlowLoad'
@@ -351,6 +352,11 @@ export const COACHES = [
   },
 ]
 
+// The team adds, changes and hides coaches from the portal. lib/roster.js fetches
+// them and the roster store merges them into COACHES above, in place. The list
+// above stays as the offline base.
+registerRosterTarget('coaches', COACHES)
+
 // ─── Groups (used when filter = All) ─────────────────────────────────────────
 
 export default function ElevationScreen({ navigation }) {
@@ -365,13 +371,15 @@ export default function ElevationScreen({ navigation }) {
   // unlike Lifestyle Blueprint, free tier gets no browse-only allowance
   // here. See hooks/useProAccess.js (task #56/D2: "Gate it behind isPro").
   const { canAccess: hasProAccess, loading: proLoading } = useProAccess()
+  const rosterVersion = useRoster()
   const [active, setActive] = useState('All')
   const [findCoachOpen, setFindCoachOpen] = useState(false)
 
   // Every coach is verified by UBP (verified: true in the data above). The tick shows
   // beside the name on the featured cards and on the profile.
   // Featured order: Milan Piroska first, everyone else shuffled each time the screen opens.
-  const ordered = useMemo(() => orderCoaches(COACHES), [])
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- COACHES is merged in place, rosterVersion says when
+  const ordered = useMemo(() => orderCoaches(COACHES), [rosterVersion])
   const visible = active === 'All' ? ordered : ordered.filter(c => c.filter === active)
 
   const academicBanner = (

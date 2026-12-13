@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '../../lib/supabase'
 import { Card, Empty, Pill } from './ui'
+import RosterTools from './roster/RosterTools'
 
 // Founder and Operations tools. Switches first: every switch the team may flip without a
 // new build, grouped and described in plain words. The list comes from public.app_flag_defs,
@@ -139,6 +140,7 @@ export default function ToolsScreen({ hub, flash }) {
     <>
       <h1 className="h1" style={{ margin: '4px 0 10px' }}>Tools</h1>
       <SwitchesCard flash={flash} />
+      <RosterTools flash={flash} />
     </>
   )
 }

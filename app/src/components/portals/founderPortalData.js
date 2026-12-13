@@ -3,10 +3,13 @@ import { CAREER_SERVICES } from '../../screens/FoundationScreen'
 import { PARTNERS } from '../../data/lifestylePartners'
 import { CAMPUS_BOARDS } from '../../constants/campusBoards'
 import { COURSE_BOARDS } from '../../constants/courseConnectBoards'
+import { registerRosterDerived } from '../../lib/rosterStore'
+import { replaceInPlace } from '../../lib/rosterMerge'
 
-export const LIVE_COACHES  = COACHES.filter(c => !c.shell)
-
-export const LIVE_PARTNERS = PARTNERS.filter(p => p.status === 'live')
+// Rebuilt in place whenever the roster changes (see lib/rosterStore.js), so
+// coaches and partners the team adds from the portal appear here without a build.
+export const LIVE_COACHES  = []
+export const LIVE_PARTNERS = []
 
 // ── Home "Spotlight" carousel — minimal curation UI ─────────────────────────
 // Full CRUD lives in the featured_content table (RLS: Founder/Operations
@@ -22,11 +25,11 @@ export const FEATURED_TYPES = [
   },
   {
     type: 'coach', label: 'Coach',
-    options: LIVE_COACHES.map(c => ({ refId: String(c.id), name: c.name })),
+    options: [],
   },
   {
     type: 'lifestyle_partner', label: 'Lifestyle Partner',
-    options: LIVE_PARTNERS.map(p => ({ refId: p.id, name: p.brand })),
+    options: [],
   },
   {
     type: 'campus_board', label: 'Campus Board',
@@ -37,6 +40,15 @@ export const FEATURED_TYPES = [
     options: COURSE_BOARDS.map(b => ({ refId: b.key, name: b.title })),
   },
 ]
+
+registerRosterDerived(() => {
+  replaceInPlace(LIVE_COACHES, COACHES.filter(c => !c.shell))
+  replaceInPlace(LIVE_PARTNERS, PARTNERS.filter(p => p.status === 'live'))
+  const coachGroup = FEATURED_TYPES.find(t => t.type === 'coach')
+  const partnerGroup = FEATURED_TYPES.find(t => t.type === 'lifestyle_partner')
+  if (coachGroup) coachGroup.options = LIVE_COACHES.map(c => ({ refId: String(c.id), name: c.name }))
+  if (partnerGroup) partnerGroup.options = LIVE_PARTNERS.map(p => ({ refId: p.id, name: p.brand }))
+})
 
 export const FEATURED_TYPE_LABEL = Object.fromEntries(FEATURED_TYPES.map(t => [t.type, t.label]))
 

@@ -33,6 +33,7 @@ import ErrorBoundary from './src/components/ErrorBoundary'
 import ReportProvider from './src/components/safety/ReportProvider'
 import OfflineBanner from './src/components/ui/OfflineBanner'
 import { refreshAppFlags } from './src/hooks/useAppFlags'
+import { startRoster } from './src/lib/roster'
 import { installWebAlert } from './src/lib/webAlert'
 
 // DEV ONLY card gallery, for screenshots of the real card and coach components on web.
@@ -134,6 +135,11 @@ export default function App() {
   // Remote switches (public.app_flags) start loading straight away, so the
   // Foundation switch is known before the first screen needs it.
   useEffect(() => { refreshAppFlags() }, [])
+
+  // The partner and coach roster the team manages in the portal. The last good
+  // answer is read from the device first, then a fresh one is fetched, and it is
+  // refreshed when the app returns to the foreground (at most every 10 minutes).
+  useEffect(() => startRoster(), [])
 
   const fontsReady = fontsLoaded || fontError
   const webFontsSettled = useWebFontsSettled(fontsReady)

@@ -23,3 +23,20 @@ done
 Install the CLI (https://supabase.com/docs/guides/local-development/cli/getting-started), clone the repo, check out the branch, and run the same loop. `--use-api` means Docker is not needed.
 
 Never paste the access token into chat.
+
+---
+
+# Deploy admin-create-login (partner and coach logins)
+
+This function lets the Founder and Operations portals create a login (email and generated password) for a partner or a coach. It is new, so it is not live until you deploy it. Its JWT check stays on (the default). It needs no extra secrets.
+
+Apply the three roster migrations first (see `docs/release/roster-and-logins.md`), then deploy:
+
+```
+export SUPABASE_ACCESS_TOKEN=PASTE_TOKEN_HERE
+npx --yes supabase@latest functions deploy admin-create-login --project-ref ozpeofkvnpikhopkgcxc --use-api
+```
+
+Check it: https://supabase.com/dashboard/project/ozpeofkvnpikhopkgcxc/functions shows `admin-create-login` with a version today.
+
+Only a signed in user with the founder, operations, co_director or admin role can call it. Everyone else gets 403. Passwords are returned once in the response and are never logged or stored.
