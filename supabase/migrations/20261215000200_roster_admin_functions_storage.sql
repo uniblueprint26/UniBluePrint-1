@@ -167,6 +167,22 @@ $$;
 revoke all on function public.admin_roster_logins() from public, anon;
 grant execute on function public.admin_roster_logins() to authenticated, service_role;
 
+-- ── 3b. Find an account by email (edge function only) ────────────────────────
+-- admin-create-login uses this to see whether an email already has an account.
+-- Not callable by members: only the service role can run it.
+create or replace function public.roster_user_id_by_email(_email text)
+returns uuid
+language sql
+stable
+security definer
+set search_path = public
+as $$
+  select u.id from auth.users u where lower(u.email) = lower(_email) limit 1
+$$;
+
+revoke all on function public.roster_user_id_by_email(text) from public, anon, authenticated;
+grant execute on function public.roster_user_id_by_email(text) to service_role;
+
 -- ── 4. Storage: roster-media (logos, hero and gallery pictures) ──────────────
 -- Public read, like the other image buckets. Only the team can write.
 -- Path used by the portal: partners/<id>/<file> and coaches/<id>/<file>.
