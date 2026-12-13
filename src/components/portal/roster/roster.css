@@ -1,0 +1,47 @@
+/* Roster tools (Partners, Coaches, Logins) in the Founder and Operations Tools tab.
+   Uses the portal tokens, so light and dark both follow the portal. */
+.pt .rs-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:2px 0 4px}
+.pt .rs-tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--info-bg);color:var(--ink);font-size:14px;font-weight:500;white-space:nowrap}
+.pt .rs-tabs button[aria-selected="true"]{background:var(--ink);color:var(--card);font-weight:700}
+.pt .rs-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.pt .rs-bar .in{flex:1 1 200px;min-width:0}
+.pt .rs-filters{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 6px}
+.pt .rs-count{font-size:12px;color:var(--mut);margin:4px 0}
+.pt .rs-primary{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:var(--ink);color:var(--card);font-size:14px;font-weight:700;white-space:nowrap}
+.pt .rs-primary:disabled{opacity:.55;cursor:default}
+.pt .rs-ghost{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:13px;font-weight:700;white-space:nowrap;margin-top:6px}
+.pt .rs-ghost:disabled{opacity:.55;cursor:default}
+.pt .rs-x{min-height:36px;padding:0 10px;border:0;background:transparent;color:var(--mut);font-size:12px;text-decoration:underline;white-space:nowrap}
+.pt .rs-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:10px 0;border-top:1px solid var(--line)}
+.pt .rs-row:first-of-type{border-top:0}
+.pt .rs-main{flex:1 1 220px;min-width:0}
+.pt .rs-name{font-size:14px;font-weight:700;overflow-wrap:anywhere}
+.pt .rs-sub{font-size:12px;color:var(--mut);overflow-wrap:anywhere}
+.pt .rs-side{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-left:auto}
+.pt .rs-form{display:grid;gap:4px}
+.pt .rs-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0 14px}
+.pt .rs-field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px;min-width:0}
+.pt .rs-label{font-size:12px;font-weight:700;color:var(--mut)}
+.pt .rs-hint{font-size:12px;color:var(--mut);line-height:1.4}
+.pt .rs-err{font-size:13px;color:#B42318;line-height:1.4}
+.pt .rs-ok{font-size:13px;color:var(--ok)}
+.pt .rs-select{appearance:auto;padding:0 10px}
+.pt .rs-check{display:flex;align-items:center;gap:10px;min-height:44px;font-size:14px}
+.pt .rs-check input{width:20px;height:20px;accent-color:var(--ink)}
+.pt .rs-price{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) auto;gap:6px;align-items:center;margin-bottom:6px}
+.pt .rs-pics{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+.pt .rs-pic{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:96px}
+.pt .rs-pic img{width:96px;height:96px;object-fit:cover;border-radius:12px;border:1px solid var(--line);background:var(--tab)}
+.pt .rs-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.pt .rs-preview{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--bg);display:flex;gap:12px;align-items:flex-start;min-width:0}
+.pt .rs-preview .rs-badge{flex:none;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:16px;overflow:hidden}
+.pt .rs-preview .rs-badge img{width:100%;height:100%;object-fit:cover}
+.pt .rs-preview .rs-pt{font-family:var(--serif);font-size:18px;line-height:1.2;overflow-wrap:anywhere}
+.pt .rs-ticks{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--ok-bg);color:var(--ok);vertical-align:middle}
+.pt .rs-pw{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:15px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:var(--card);overflow-wrap:anywhere;user-select:all}
+.pt .rs-warn{padding:10px 12px;border-radius:12px;background:var(--warn-bg);color:var(--warn);font-size:13px;line-height:1.45}
+.pt .rs-box{padding:12px;border-radius:14px;border:1px solid var(--line);background:var(--card);display:grid;gap:6px}
+@media (max-width:520px){
+  .pt .rs-price{grid-template-columns:1fr}
+  .pt .rs-side{margin-left:0}
+}
