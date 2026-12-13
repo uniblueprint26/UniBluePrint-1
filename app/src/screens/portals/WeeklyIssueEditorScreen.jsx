@@ -10,6 +10,7 @@ import { useTheme } from '../../context/ThemeContext'
 import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../lib/supabase'
 import { useSafeGoBack } from '../../hooks/useSafeGoBack'
+import { issueStatus, STATUS_LABELS } from '../../lib/weekly/publish'
 
 // Editorial content for the 10 Weekly Blueprint content sections that have
 // no other real data source (see supabase/migrations/20260829160000_weekly_blueprint.sql
@@ -211,8 +212,17 @@ export default function WeeklyIssueEditorScreen({ navigation }) {
       setActiveIssue(data)
       setIssues(prev => prev.map(i => i.id === data.id ? data : i))
     } else {
-      Alert.alert('Something went wrong', 'Please try again.')
+      // The database refuses a publish that breaks the rules (not approved yet, or marked preview only).
+      // Its message is written for people, so show it.
+      const msg = typeof error.message === 'string' && /approv|preview|review/i.test(error.message) ? error.message : 'Please try again.'
+      Alert.alert('Could not change this issue', msg)
     }
+  }
+
+  // Open the issue in the reader, the way members will see it. The team can open drafts and
+  // preview only issues this way. The reader shows a banner when it is not live.
+  function openAsReader(issue) {
+    try { navigation.getParent()?.navigate('AdBoard', { screen: 'WeeklyBlueprint', params: { issueId: issue.id } }) } catch { /* nothing to open */ }
   }
 
   function requestSetPublished(v) {
@@ -336,9 +346,9 @@ export default function WeeklyIssueEditorScreen({ navigation }) {
                   <Text style={s.issueTitle}>Issue {issue.issue_number}{issue.theme ? `, ${issue.theme}` : ''}</Text>
                   <Text style={s.issueSub}>Week of {issue.week_of}</Text>
                 </View>
-                <View style={[s.statusBadge, issue.published && s.statusBadgeLive]}>
-                  <Text style={[s.statusBadgeText, issue.published && s.statusBadgeTextLive]}>
-                    {issue.published ? 'Live' : 'Draft'}
+                <View style={[s.statusBadge, issueStatus(issue) === 'live' && s.statusBadgeLive]}>
+                  <Text style={[s.statusBadgeText, issueStatus(issue) === 'live' && s.statusBadgeTextLive]}>
+                    {STATUS_LABELS[issueStatus(issue)] || 'Draft'}
                   </Text>
                 </View>
               </Card>
@@ -361,6 +371,12 @@ export default function WeeklyIssueEditorScreen({ navigation }) {
               placeholder="e.g. Back to Campus"
               placeholderTextColor={colors.light}
             />
+            <TouchableOpacity style={[s.saveBtn, { marginTop: 14 }]} activeOpacity={0.85} onPress={() => openAsReader(activeIssue)} accessibilityRole="button">
+              <Text style={s.saveBtnText}>Open as a reader</Text>
+            </TouchableOpacity>
+            <Text style={[s.fieldHint, { marginTop: 8 }]}>
+              Status: {STATUS_LABELS[issueStatus(activeIssue)] || 'Draft'}. For covers, pages, templates, scheduling and review, use the Weekly Blueprint editor in the Tools tab on the website.
+            </Text>
             <View style={s.publishRow}>
               <View style={{ flex: 1 }}>
                 <Text style={s.fieldLabel}>Published</Text>
