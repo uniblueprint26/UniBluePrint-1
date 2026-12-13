@@ -1,4 +1,5 @@
 import { supabase } from './supabase'
+import { payForFoundation } from './foundationOrder'
 
 /**
  * Submits a generated document into the Campus Handler review pipeline.
@@ -9,8 +10,8 @@ import { supabase } from './supabase'
  * both writes inside one function body — a single transaction — so they commit
  * together or not at all, and it verifies ownership of the document server-side.
  *
- * Also records the turnaround tier at the point of submission (not on
- * payment — nothing currently charges for premium) and stamps a turnaround
+ * Takes payment first (see foundationOrder.js), then records the turnaround
+ * tier and stamps a turnaround
  * deadline computed from it, and queues the submission into handler_queue so
  * it's immediately visible to Handlers.
  *
@@ -22,6 +23,9 @@ import { supabase } from './supabase'
  * @returns {Promise<string>}   the new submission id
  */
 export async function submitForReview(table, documentId, serviceName, notes, tier = 'standard') {
+  // Payment comes first. This resolves only once Stripe has confirmed the charge (or it was
+  // already paid), and rejects if ordering is closed or the member cancels.
+  await payForFoundation({ table, documentId, tier, serviceLabel: String(serviceName || '').split(',')[0] })
   const { data, error } = await supabase.rpc('submit_document_for_review', {
     p_table: table,
     p_document_id: documentId,

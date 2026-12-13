@@ -57,10 +57,17 @@ export default function MyDocumentsPage() {
             title: src.title(r),
             status: r.status || 'draft',
             createdAt: r.created_at,
+            submissionId: r.submission_id || null,
           }))
         }),
       )
-      setRows(results.flat().sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)))
+      // Orders placed before production starts wait in the queue. Show when it starts.
+      const { data: held } = await supabase
+        .from('submissions').select('id, release_at').eq('user_id', user.id).gt('release_at', new Date().toISOString())
+      const heldBy = new Map((held || []).map((h) => [h.id, h.release_at]))
+      setRows(results.flat()
+        .map((r) => ({ ...r, queuedUntil: r.submissionId ? heldBy.get(r.submissionId) || null : null }))
+        .sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt)))
     } catch (err) {
       setError(err.message || 'Could not load your documents.')
     } finally {
@@ -113,7 +120,7 @@ export default function MyDocumentsPage() {
                   <div style={{ flex: 1, minWidth: 0 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                       <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: 700, color: '#5B6270', textTransform: 'uppercase', letterSpacing: '0.05em' }}>{row.label}</span>
-                      <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: 600, color: s.fg, background: s.bg, padding: '2px 8px', borderRadius: '10px' }}>{s.label}</span>
+                      <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: 600, color: s.fg, background: s.bg, padding: '2px 8px', borderRadius: '10px' }}>{row.queuedUntil && row.status === 'submitted' ? `In the queue, production starts ${new Date(row.queuedUntil).toLocaleDateString('en-IE', { timeZone: 'Europe/Dublin', day: 'numeric', month: 'long' })}` : s.label}</span>
                     </div>
                     <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14.5px', fontWeight: 600, color: '#1E3A5F', marginTop: '5px' }}>{row.title}</p>
                     <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270', marginTop: '2px' }}>

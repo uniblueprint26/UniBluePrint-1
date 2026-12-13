@@ -8,6 +8,7 @@ import CookieBanner from './CookieBanner'
 import BackToTop from '../ui/BackToTop'
 import Breadcrumbs from '../ui/Breadcrumbs'
 import SearchModal from '../ui/SearchModal'
+import FoundationPayOverlay from '../foundation/FoundationPayOverlay'
 
 const SITE_URL = 'https://uniblueprint.ie'
 
@@ -39,6 +40,7 @@ export default function Layout() {
         <meta name="twitter:image" content={`${SITE_URL}/og-image.png`} />
         <link rel="canonical" href={canonical} />
       </Helmet>
+      <FoundationPayOverlay />
       <a href="#main-content" className="skip-link">Skip to main content</a>
       {!isInternalPortal && <div className="no-print"><TrialBanner /></div>}
       <Navbar onSearchOpen={() => setSearchOpen(true)} />

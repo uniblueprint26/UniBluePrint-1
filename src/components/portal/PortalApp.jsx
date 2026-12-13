@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ChevronDown, Plus, Sun, Moon, ArrowLeft, Lock, X, LogOut, House, Users, ListChecks, ChartColumn, UserRound, ArrowLeftRight, Globe } from 'lucide-react'
+import { ChevronDown, Plus, Sun, Moon, ArrowLeft, Lock, X, LogOut, House, Users, ListChecks, ChartColumn, UserRound, ArrowLeftRight, Globe, SlidersHorizontal } from 'lucide-react'
 import './portal.css'
 import { PORTAL_HUBS, PALETTE, OVERVIEW_TEAMS, heroInk } from './hubs'
 import { loadHubRaw, buildHubKpis } from './kpis'
@@ -9,6 +9,7 @@ import { loadPortalBase, loadOverviewTeams, saveNotes, setPosition, setReportsTo
 import { getTeamTasks } from '../../lib/studioMetrics'
 import { Avatar, Pill, Kpi, Card, Empty, Sheet, Check48, ItemList, Bars, Line, Donut, Rows, UbpWordmark } from './ui'
 import { PriorityMark } from '../priority/PriorityShell'
+import ToolsScreen from './Tools'
 import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../lib/supabase'
 import { useStudioTheme } from '../studio/useStudioTheme'
@@ -24,6 +25,9 @@ const TABS = [
   { key: 'reports', label: 'Reports', Icon: ChartColumn },
   { key: 'me', label: 'Me', Icon: UserRound },
 ]
+// Founder, Co-Director and Operations also get the Tools tab (switches, and the tools added after it).
+const TOOLS_TAB = { key: 'tools', label: 'Tools', Icon: SlidersHorizontal }
+const TOOLS_HUBS = ['founder', 'co_director', 'operations']
 
 function greetingWord() {
   const h = new Date().getHours()
@@ -186,6 +190,8 @@ export default function PortalApp({ hub }) {
             <TeamScreen {...{ hub, cfg, base, isLead, myTeam, me, setPersonId, setSheet, flash, reload }} />
           ) : tab === 'tasks' ? (
             <TasksScreen {...{ hub, base, user, toggleTask, open, setSheet, live }} />
+          ) : tab === 'tools' && TOOLS_HUBS.includes(hub) ? (
+            <ToolsScreen {...{ hub, flash }} />
           ) : tab === 'reports' ? (
             <ReportsScreen {...{ cfg, kpis, base, openCount }} />
           ) : (
@@ -216,7 +222,7 @@ export default function PortalApp({ hub }) {
             <Avatar name={me?.full_name || user?.email} url={me?.avatar_url} accent={cfg.accent} size={40} />
             <div className="navwho"><div className="nn">{base?.display?.greeting_name || firstName(me?.full_name || user?.user_metadata?.full_name || user?.email)}</div><div className="nr">{roleTitle}</div></div>
           </div>
-          {TABS.map(({ key, label: l, Icon }) => { const label = key === 'team' && cfg.overview ? 'Teams' : l; return (
+          {(TOOLS_HUBS.includes(hub) ? [...TABS.slice(0, 4), TOOLS_TAB, TABS[4]] : TABS).map(({ key, label: l, Icon }) => { const label = key === 'team' && cfg.overview ? 'Teams' : l; return (
             <button key={key} type="button" className={tab === key && !person ? 'on' : ''} onClick={() => { setPersonId(null); setTab(key) }} aria-current={tab === key && !person ? 'page' : undefined}>
               <span className="navl"><Icon size={19} strokeWidth={2} aria-hidden="true" /><span>{label}</span></span>
               {key === 'tasks' && base && needs > 0 ? <span className="nbadge" aria-label={`${needs} for you`}>{needs}</span> : null}

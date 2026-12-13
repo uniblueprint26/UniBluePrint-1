@@ -86,6 +86,15 @@ Deno.serve(async req => {
 
     const { document_table, document_id, tier } = await req.json()
 
+    // The switch the founder flips from the portal (app_flags.foundation_ordering_enabled).
+    // Enforced here so nobody can order by calling this function while ordering is closed.
+    const supabaseFlags = createClient(Deno.env.get('SUPABASE_URL')!, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
+    const { data: orderingFlag } = await supabaseFlags
+      .from('app_flags').select('value').eq('key', 'foundation_ordering_enabled').maybeSingle()
+    if (orderingFlag?.value !== true) {
+      return jsonResponse({ error: 'Foundation ordering is not open yet. It opens in January.' }, 403)
+    }
+
     const pricing = PRICING[document_table]
     if (!pricing) return jsonResponse({ error: `Unknown document_table: ${document_table}` }, 422)
     if (tier !== 'standard' && tier !== 'premium') return jsonResponse({ error: `Unsupported tier: ${tier}` }, 422)
@@ -202,7 +211,7 @@ Deno.serve(async req => {
       .update({ stripe_checkout_session_id: session.id, updated_at: new Date().toISOString() })
       .eq('id', paymentRow.id)
 
-    return jsonResponse({ url: session.url, payment_id: paymentRow.id })
+    return jsonResponse({ url: session.url, payment_id: paymentRow.id, amount_cents: unitAmount, service_name: serviceName })
   } catch (err) {
     console.error('create-foundation-checkout-session error:', err)
     return jsonResponse({ error: err instanceof Error ? err.message : 'Unknown error' }, 502)
