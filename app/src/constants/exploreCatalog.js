@@ -3,7 +3,7 @@ import {
   Tag, ShieldCheck, Leaf, Search, Bus, Wallet, Briefcase, CheckCheck, Hourglass,
   Building2, Flag, Sparkles, BookOpen, Radio, CircleHelp, LayoutGrid, Handshake, Receipt, Mail,
 } from 'lucide-react-native'
-import { COURSE_COMPASS, KOBO, SCOUT, ROOMY } from './partnerBrands'
+import { COURSE_COMPASS, KOBO, SCOUT, ROOMY, ORBITS } from './partnerBrands'
 import { priorityChrome } from './priorityTheme'
 
 // The Explore catalog: one place that says what exists in the app.
@@ -127,7 +127,7 @@ export const PARTNERS = [
 ]
 
 // The Explore partner strip (it swipes by itself): the two above, then Kobo,
-// ScoutByRohi and Roomy.ie, then the real Lifestyle partners
+// ScoutByRohi, Orbits and Roomy.ie, then the real Lifestyle partners
 // (see LIFESTYLE_STRIP_IDS and the strip in screens/ExploreScreen.jsx).
 export const STRIP_PARTNERS = [
   ...PARTNERS,
@@ -146,6 +146,14 @@ export const STRIP_PARTNERS = [
     gradient: [SCOUT.forest, '#0F4A37'], darkGradient: ['#082A20', SCOUT.forest], darkRing: 'rgba(18,183,111,0.4)',
     ctaBg: SCOUT.signal, ctaFg: SCOUT.forest,
     nameFont: 'DMSerifDisplay_400Regular', bodyFont: 'DMSans_400Regular', ctaFont: 'DMSans_600SemiBold',
+  },
+  {
+    key: 'orbits', name: 'Orbits', blurb: 'Jobs for students. Find your orbit.',
+    mark: 'image', logo: require('../../assets/partners/orbits/logo.png'), action: { route: 'OrbitsPartner' }, cta: 'Open', logoTile: ORBITS.paper,
+    bg: ORBITS.indigo, fg: ORBITS.paper, accent: ORBITS.lilac, markBg: 'rgba(185,192,255,0.14)',
+    gradient: [ORBITS.indigo, ORBITS.indigoMid], darkGradient: [ORBITS.indigoDeep, ORBITS.indigo], darkRing: 'rgba(185,192,255,0.35)',
+    ctaBg: '#FFFFFF', ctaFg: ORBITS.indigo,
+    nameFont: ORBITS.fonts.heading, bodyFont: ORBITS.fonts.body, ctaFont: ORBITS.fonts.bodySemi,
   },
   {
     key: 'roomy', name: 'Roomy.ie', blurb: 'Rooms and homes across Ireland',

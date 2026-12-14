@@ -58,6 +58,8 @@ const BASE = [
   { path: ['Campus Connect', 'Ranked'], words: 'ranked leaderboard', nav: H('CampusRanked'), pillar: 'campus', about: 'How campuses rank' },
   { path: ['Campus Connect', 'Roomy.ie'], words: 'roomy accommodation rent room digs', nav: H('RoomyPartner'), pillar: 'campus', about: 'Our accommodation partner' },
 
+  { path: ['Explore', 'Orbits'], words: 'orbits jobs student part time work placement', nav: H('OrbitsPartner'), pillar: 'course', about: 'Jobs for students' },
+
   // Course Connect
   { path: ['Course Connect'], words: 'course connect across ireland talk', nav: H('CourseConnect'), pillar: 'course', about: 'Everyone in Ireland, one place to talk' },
   { path: ['Course Connect', 'Questions and answers'], words: 'q and a questions ask answer help', nav: H('ModuleQA'), pillar: 'course', about: 'Ask and answer' },

@@ -7,6 +7,7 @@ Apple (guideline 5.2) and Google (intellectual property policy) can ask for proo
 | ScoutByRohi (scoutbyrohi.com, Rohi Aluede) | Name, compass logo, wordmark and colours | Given to the founder, confirmed 19 November 2026 | Founder | To add |
 | Kobo (kobopayments.com) | Name, dotted K logo, wordmark and colours | Given to the founder, confirmed 19 November 2026 | Founder | To add |
 | Course Compass | Name, logo and colours | Given to the founder, confirmed 19 November 2026 | Founder | To add |
+| Orbits (orbitsjobs.com) | Name, wordmark and indigo colour | Partner confirmed by the founder, 14 December 2026 | Founder | To add |
 | Priority Events | Name, P badge, black and silver look | Partnership in place, wording of "presented by" still to be agreed | Founder | To add |
 
 ## Rules for using partner marks in the app and marketing

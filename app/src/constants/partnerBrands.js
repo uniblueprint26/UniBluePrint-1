@@ -64,6 +64,22 @@ export const SCOUT = {
   fonts: { heading: 'DMSerifDisplay_400Regular', body: 'DMSans_400Regular', bodyMedium: 'DMSans_500Medium', bodySemi: 'DMSans_600SemiBold' },
 }
 
+// Orbits (orbitsjobs.com), the student jobs app. Palette read from the Orbits logo (indigo
+// #232654, DM Sans stands in for their wordmark type). Tagline "Find your orbit." is theirs.
+export const ORBITS = {
+  name: 'Orbits',
+  indigo: '#232654',
+  indigoDeep: '#161838',
+  indigoMid: '#2F3470',
+  lilac: '#B9C0FF',
+  paper: '#F4F5FB',
+  siteUrl: 'https://www.orbitsjobs.com',
+  aboutUrl: 'https://www.orbitsjobs.com/about',
+  iosUrl: 'https://apps.apple.com/ie/app/orbits-jobs-for-students/id6791163865',
+  androidUrl: 'https://play.google.com/store/apps/details?id=ie.orbits.app',
+  fonts: { heading: 'DMSans_700Bold', body: 'DMSans_400Regular', bodyMedium: 'DMSans_500Medium', bodySemi: 'DMSans_600SemiBold' },
+}
+
 // Roomy.ie (roomy.ie), the accommodation partner. Colours are taken from the
 // roomy.ie site: blue theme colour #2563eb, dark green #1a2e1a, and the
 // neon green outline house in their logo. They use system sans type.

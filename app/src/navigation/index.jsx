@@ -108,6 +108,7 @@ import InternshipsScreen from '../screens/explore/InternshipsScreen'
 import ScholarshipsScreen from '../screens/explore/ScholarshipsScreen'
 import KoboPartnerScreen from '../screens/explore/KoboPartnerScreen'
 import ScoutPartnerScreen from '../screens/explore/ScoutPartnerScreen'
+import OrbitsPartnerScreen from '../screens/explore/OrbitsPartnerScreen'
 import RoomyPartnerScreen from '../screens/explore/RoomyPartnerScreen'
 
 // Priority — UniBlueprint's events arm. Events come from the database; tickets
@@ -248,6 +249,7 @@ function HomeStack() {
       <Stack.Screen name="Scholarships" component={ScholarshipsScreen} />
       <Stack.Screen name="KoboPartner" component={KoboPartnerScreen} />
       <Stack.Screen name="ScoutPartner" component={ScoutPartnerScreen} />
+      <Stack.Screen name="OrbitsPartner" component={OrbitsPartnerScreen} />
       <Stack.Screen name="CoachProfile"  component={CoachProfileScreen} />
       <Stack.Screen name="CoachBooking"  component={CoachBookingScreen} />
       <Stack.Screen name="ChatRoom"      component={ChatRoomScreen}     />
