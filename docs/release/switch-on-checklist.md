@@ -146,4 +146,15 @@ Undo for the new one: `delete from public.app_flag_defs where key in ('kobo_visi
 
 ## 13. Checks run on this branch
 
-Run from the worktree. Results are recorded in the report that came with this branch. Not run: a real device, a store build, the card gallery with flags on, dark mode review on a phone.
+Run in the worktree on branch `polish-s3-app`.
+
+| Check | Result |
+|---|---|
+| `npx eslint --no-ignore` on the 91 changed app files, from the repo root | 12 errors, 24 warnings. Four errors are the expected `require()` image asset errors. The other six errors are in lines that this branch did not write (ScreenHeader 127, useAppFlags 114, BoardDetailScreen 378 and 428, HomeScreen 199, ModuleQAScreen 261, checked with git blame). Warnings are hook dependency and fast refresh notes. |
+| `npx eslint` on changed src files (without `--no-ignore`) | Every app file is ignored by the root config, so it checks nothing. The `--no-ignore` run above is the real check. |
+| `npm run build` (website) | Passes. |
+| `npx vitest run` | 14 files, 150 tests, all pass. These are website tests. The app has no unit tests. |
+| `npx expo export --platform android` | Passes, one Android bundle, 12MB. Output folder deleted. |
+| Migration `20261217000100` on a scratch Postgres | Run twice, no error, rows as expected. Scratch database dropped, scratch server stopped. |
+
+Not run: a real device or simulator, the card gallery with flags on, a dark mode review on a phone, any production system.
