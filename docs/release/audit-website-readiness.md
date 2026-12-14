@@ -32,7 +32,7 @@ Both exist in the code (`src/App.jsx`). They go live when the site is merged int
 
 * **Coach ratings are readable by any signed in member, user id included.** The rule `anyone_read_coach_ratings` is `select ... using (true)`. The app only reads the member's own rating, and shows no public average. To close it, change the rule to the member's own rows and give the average through the summary view. It needs a database change, so it is held for the founder's go. Until then the policy says only that ratings are linked to the account and help members choose a coach.
 * **Verified ticks (O10).** Needs a written sentence for what "Verified by UBP" means and proof for each ticked partner and coach. Without it, remove the ticks.
-* **Download page** still says "coming soon" with two store buttons that do not link anywhere. Fine before launch. After launch, link them to the real store pages.
+* **Download page** still says "coming soon" with two store buttons that do not link anywhere. Fine before launch. On launch day, paste the store addresses into the `store_url_ios` and `store_url_android` switches (Tools tab). See `launch-day-and-email-setup.md`.
 * **Legal sign-off** on `policy-changes-for-legal.md` (two new rows added today).
 
 ## Reviews and ratings: should Lifestyle get the same as coaches?

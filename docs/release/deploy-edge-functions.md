@@ -40,3 +40,27 @@ npx --yes supabase@latest functions deploy admin-create-login --project-ref ozpe
 Check it: https://supabase.com/dashboard/project/ozpeofkvnpikhopkgcxc/functions shows `admin-create-login` with a version today.
 
 Only a signed in user with the founder, operations, co_director or admin role can call it. Everyone else gets 403. Passwords are returned once in the response and are never logged or stored.
+
+---
+
+# Deploy the website functions (written 14 December 2026, not deployed)
+
+Three functions changed. Nothing here has been deployed. Deploy them after applying migration `20261214000100` and before launch day. Keep each function's current JWT setting (check it in the dashboard first). The website calls the two form functions with the public key and no signed in user.
+
+* `create-checkout-session`: Pro checkout. Now refuses with 403 before `pro_checkout_open_at` (falls back to 1 February 2027 if the switch is missing). Plan names are "Pro, monthly" and "Pro, yearly". No trial price.
+* `notify-team-submission`: now accepts `team_application` and `partnership_enquiry`, escapes the text, and only sends if a matching row was saved in the last 15 minutes.
+* `send-form-confirmation`: new plain wording, no em dashes, no early access template, and only sends to an address saved in the last 15 minutes.
+
+Both form functions import `_shared/formSubmissions.ts`, which the deploy command picks up from the repo. All three need `SUPABASE_SERVICE_ROLE_KEY`, which Supabase adds to every function by itself. Do not paste it anywhere. The email functions also need `RESEND_API_KEY` (see `launch-day-and-email-setup.md`).
+
+```
+export SUPABASE_ACCESS_TOKEN=PASTE_TOKEN_HERE
+for f in create-checkout-session notify-team-submission send-form-confirmation; do
+  npx --yes supabase@latest functions deploy $f --project-ref ozpeofkvnpikhopkgcxc --use-api
+done
+```
+
+Check: the dashboard shows a new version for each. Then call `create-checkout-session` with a test account before 1 February 2027 and expect 403 with a message that Pro is free until 31 January 2027. Delete the token afterwards.
+
+Migrations from this stream, in order, after the earlier unapplied ones: `20261214000100_launch_store_link_switches.sql`, then `20261214000200_launch_text_cleanup.sql` (apply `20261121500100` before it). Both are idempotent. Neither has been applied.
+

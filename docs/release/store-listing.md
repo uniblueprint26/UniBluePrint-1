@@ -207,7 +207,7 @@ Tracking: **No.** We do not track people across other companies' apps or website
 | Usage data: Product interaction (which partner cards and offers a member opens) | Yes | Yes | No | App functionality |
 | Financial info: Other financial info (budget goals and bill split entries the member types in. Tracking only, no payments) | Yes | Yes | No | App functionality |
 | Other data types (date of birth, course, college, trade, industry, interests) | Yes | Yes | No | App functionality |
-| Diagnostics: Crash data and other diagnostic data | Only when crash reporting (Sentry) is switched on | Yes | No | App functionality |
+| Diagnostics: Crash data and other diagnostic data | Yes. The submitted build lists both in its privacy manifest. Data is only sent when `EXPO_PUBLIC_SENTRY_DSN` is set in the production EAS environment (to confirm which it is) | Yes | No | App functionality |
 
 Not collected:
 
@@ -218,7 +218,7 @@ Not collected:
 * **Motion.** The card tilt and shake effects are switched off in the code. The motion permission and the step counter are removed from the build (`expo-sensors` plugin with `motionPermission: false`, Android `ACTIVITY_RECOGNITION` blocked).
 * Contacts, health and fitness, browsing history, search history, purchases, advertising data, sensitive info.
 
-Check before you submit: the labels above must match `src/pages/legal/PrivacyPage.jsx` and the privacy manifest in `app/app.config.js`. The manifest also lists Other diagnostic data and Crash data, which only apply when `EXPO_PUBLIC_SENTRY_DSN` is set. If you ship without Sentry, answer No to both in App Store Connect and remove them from `privacyManifests` before the build.
+Check before you submit: the labels above must match `src/pages/legal/PrivacyPage.jsx` and the privacy manifest in `app/app.config.js`. The manifest of the submitted build lists Other diagnostic data and Crash data, so answer Yes to both in App Store Connect and Play Data safety, whether or not a Sentry key is set. Do not answer No: it would not match the build under review. Removing them from `privacyManifests` is a native config change and needs a new build, so it is not part of this release.
 
 ---
 
@@ -322,11 +322,11 @@ Lifestyle discount cards. Lifestyle shows a stack of discount cards from Irish p
 
 Hidden extras (Easter eggs). There are six small cosmetic surprises on the cards. They give no prize, no discount and no feature. Each one has a short on screen hint the first time it can happen. Profile shows a private Secrets found line. They are: 1 scratch the panel (or press and hold the masked code) to reveal the member code, 2 tilt the phone to see a hidden slogan, 3 double tap the partner logo for confetti, 4 shake to flip the card, 5 tap the contactless wave, 6 drag the open card down to peel it back. Tilt and shake are switched off in this build, so four are live. The counter on Profile says Secrets found, out of 6.
 
-Elevation. Coaches show as swipe cards with a photo, name, a Verified by UBP tick and a Taking clients or Nearly full tag. A coach profile has a bio, services, Get in touch and Share. There are no prices. For in person coaching only, Book a session opens uniblueprint.ie in the phone browser, where the member arranges and pays the coach for a real world one to one session. Online and digital coaching has no booking button in the app. Follow buttons on partner and coach profiles are switched off in this version.
+Elevation. Coaches show as swipe cards with a photo, name, a Verified by UBP tick (it means UBP checked who the coach is before they were listed. It is not a guarantee of their work) and a Taking clients or Nearly full tag. A coach profile has a bio, services, Get in touch and Share. There are no prices. For in person coaching only, Book a session opens uniblueprint.ie in the phone browser, where the member arranges and pays the coach for a real world one to one session. Online and digital coaching has no booking button in the app. Follow buttons on partner and coach profiles are switched off in this version.
 
 Remote switches. Some features are switched on or off from our server without a new build: Foundation visible (career documents, never orderable in the app), Priority events (hidden), UBP Awards voting (opens after 26 December 2026), Follow on partner and coach profiles (off), and Coming soon tiles (off). None of them enables a purchase, a price or a link to buy in the iOS or Android app. We list them here so nothing is hidden from review.
 
-Partner names and logos. UniBlueprint has written permission from each partner to use its name and logo, kept on file.
+Partner names and logos. Partner permission is being confirmed. Written proof is being gathered and will be on file (see `brand-permissions.md`, column "Written proof stored at"). Do not tell the reviewer that every permission is on file until that column is filled in.
 ```
 
 ### Google Play (App access, Data safety and Policy notes)
@@ -349,7 +349,7 @@ Discount cards, member code and QR: Lifestyle shows discount cards from Irish pa
 
 Coaching: coach profiles show no prices. For in person coaching only, Book a session opens uniblueprint.ie in the phone browser, for a real world one to one session between the member and the coach. It is not a digital good. Online coaching has no booking button.
 
-Financial features: the app has a budgeting tool, a split the bill tracker (tracking only, no money moves) and a guide to grants and schemes. It does not offer loans, banking, trading, crypto, money transfer or payments. The Investing tab is education with a risk warning, for people 18 and over.
+Financial features: the app has a budgeting tool, a split the bill tracker (tracking only, no money moves) and a guide to grants and schemes. It does not offer loans, banking, trading, crypto, money transfer or payments. One partner card (Kobo) links to the partner's own waitlist. The app holds no money and moves none. The Investing tab is education with a risk warning, for people 18 and over.
 
 Health: Lifestyle lists Irish helplines and wellbeing tips and says Not medical advice. The app does not diagnose, treat or measure anything. Fitness coaches are listed as people to contact.
 
@@ -373,7 +373,7 @@ If you hide Foundation for review (recommended, see `store-readiness.md`), no Fo
 | Google Play feature graphic | 1024 x 500 PNG or JPG, no transparency | Made: `docs/release/store-assets/feature-graphic-1024x500.png`. It is plain on purpose (navy, UBP mark, name, tagline). Replace it if you commission something better |
 | Android adaptive icon | 1024 x 1024 foreground, background `#F5F0E8` | Exists: `app/assets/adaptive-icon.png` (in the build) |
 | Splash | `app/assets/splash.png` on navy `#1E3A5F` | Exists (in the build) |
-| iPhone screenshots 6.9 inch | 1320 x 2868 (1290 x 2796 is also accepted for the 6.9 inch slot), PNG or JPG, 1 to 10, at least 3 advised | Missing. Take them from the phone. The five images in `public/app-screens` are 786 x 1704 website mockups of an older design. Do not use them |
+| iPhone screenshots 6.9 inch | 1320 x 2868 (1290 x 2796 is also accepted for the 6.9 inch slot), PNG or JPG, 1 to 10, at least 3 advised | Missing. Take them from the phone. The old website mockups in `public/app-screens` were removed from the website on 14 December 2026 (nothing used them). Do not use mockups |
 | Android phone screenshots | PNG or JPG, 2 to 8, each side 320 to 3840 px, and the long side no more than twice the short side | Missing. A 20:9 phone screenshot (for example 1080 x 2400) is too tall, so crop to 1080 x 1920 first |
 | Tablet screenshots | Optional. The app is iPhone only (`supportsTablet: false`) | Not needed |
 | App preview video | Optional | Skip for version 1 |
@@ -411,7 +411,7 @@ Google changes these forms often. The wording below is the closest match as of N
 | News app | No | |
 | Government app | No | |
 | Data safety | Section 8 | Match the Privacy Policy |
-| Financial features | CONFIRM. Pick the option for personal finance management or budgeting if the form has one. Otherwise pick Other and say: budgeting tool, bill tracker, grants guide, no money moves. Do not tick loans, banking, trading, crypto, payments or money transfer | Kobo is a money transfer partner. It is hidden behind `coming_soon_tiles`. If you ever switch that on, change this answer first |
+| Financial features | CONFIRM. Pick the option for personal finance management or budgeting if the form has one. Otherwise pick Other and say: budgeting tool, bill tracker, grants guide, no money moves. Do not tick loans, banking, trading, crypto, payments or money transfer | Kobo is a money transfer partner. Its Explore card (`kobo_visible`, on by default since 13 December 2026) is a waitlist only, test money only. No money moves in the app. If this answer is "None", add that the app links to a partner waitlist and holds no money. Legal to read this answer once |
 | Health apps | CONFIRM. Declare health and wellbeing content: mental health helplines and wellbeing tips. Not a medical device. No health data collected. Fitness coaching directory only | If the form lists features: none of medical, clinical, disease management or health data tracking |
 | Child safety standards | Required for apps with social features. Standards page: https://uniblueprint.ie/child-safety . In app reporting: yes. Contact: desmond@uniblueprint.ie | Legal to read the page first |
 | Photo and video permissions | Not declared. The app uses the system photo picker, and the camera only inside Live | No READ_MEDIA permission is in the build |

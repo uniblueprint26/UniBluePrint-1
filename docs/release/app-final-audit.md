@@ -62,7 +62,7 @@ Nothing here was run on a phone or simulator. Checks that were run are listed at
 | S3-X7 | Splash | `navigation/index.jsx` `SplashScreen` mounts `LoadingScreen` with no `onDone`, so while the session loads after the App.jsx intro, the full animation can play a second time. | `LoadingScreen` is restricted. Needs a short mode there or a plain navy screen in `navigation/index.jsx`. Report only. | Open |
 | S3-X8 | `app.config.js` (read only) | Camera permission is declared (Live). Microphone is blocked on Android and off on iPhone. Live is photo only (`mute`, `mode="picture"`), so nothing is missing. A Live that records sound would need a new build. | No change. | Explained |
 | S3-X9 | Remaining "student" wording in older screens (for example College reviews, some Explore lists, Module and Freshers in data) | Still college flavoured. | They sit in college specific tools. Not Course Connect or Campus Connect headings. | Open, low |
-| S3-X10 | Pro checkout function `create-checkout` | Does not read `pro_checkout_open_at`. The app and website show the closed state, the server does not enforce it. | Server side, other stream. | Open, see checklist |
+| S3-X10 | Pro checkout function `create-checkout` | Does not read `pro_checkout_open_at`. The app and website show the closed state, the server does not enforce it. | Closed in code by the website stream: `create-checkout-session` now reads `pro_checkout_open_at` and returns 403 before it. Not deployed yet. | Open until the function is deployed, see checklist |
 
 ## D. Legal sensitive lines touched
 

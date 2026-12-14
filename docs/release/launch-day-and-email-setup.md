@@ -8,17 +8,14 @@ Do this after the app is really in the stores, not before. The site never shows 
 
 1. Google: press Publish in Play Console (Publishing overview). Wait until the app page opens at `https://play.google.com/store/apps/details?id=com.uniblueprint.app`.
 2. Apple: press Release on the approved version in App Store Connect (the release setting is manual). Wait until the page opens, then copy its address, `https://apps.apple.com/ie/app/...`.
-3. Edit `src/config/launch.js` only:
-   * `stage: 'live'`
-   * `android.store`: the Play address above
-   * `ios.store`: the App Store address
-4. If only one store is live, fill only that one. The other badge keeps saying coming soon.
-5. Merge to `main`. Netlify deploys from `main`.
-6. Check the home page, Download, Footer and Weekly Blueprint. Every button should now say Download the app.
+3. Phone portal, Tools tab, Switches, Launch group. Paste the store address into `store_url_ios` and `store_url_android` (https only). No deploy and no merge is needed. The website reads them live and updates within about a minute. This needs the migration `20261214000100_launch_store_link_switches.sql` to be applied first.
+4. If only one store is live, fill only that one. The other badge keeps saying "Coming to iOS and Android on 26 December 2026".
+5. Check the home page, Download, Footer and Weekly Blueprint. Every button should now say Download the app and open the store page. The waitlist page sends visitors to Download once a store is live.
+6. To roll back, clear the value in the Tools tab.
 
 ## 2. Email setup (Resend)
 
-The code is already written (`send-form-confirmation`, `notify-team-submission`). It waits for a key. Until the key is set, no confirmation or team emails go out.
+The code is written (`send-form-confirmation`, `notify-team-submission`, shared helper `_shared/formSubmissions.ts`). Both functions now check the email matches a form row saved in the last 15 minutes before they send, and use the service role key Supabase adds to every function. They must be redeployed once (see `deploy-edge-functions.md`) and they wait for the Resend key. Until the key is set, no confirmation or team emails go out.
 
 1. Resend: add the domain `uniblueprint.ie` and add the DNS records it shows at the domain provider. Wait until the domain says Verified.
 2. Resend: create an API key with sending access.

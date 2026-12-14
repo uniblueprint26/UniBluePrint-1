@@ -49,25 +49,15 @@ Check the launch date in that email before you send a batch.
 * Remove people from the test list when early access ends.
 
 ## Launch day: the website switch
-The website has one switch, `src/config/launch.js`. Today it is on `waitlist`, so the site shows "Join the waitlist" and "coming soon" badges.
+Since 14 December 2026 the website store links are switches, not code. In the phone portal, Tools tab, Switches, Launch group, paste the store address into `store_url_ios` and `store_url_android` (https only). The site updates within about a minute with no merge and no deploy. The migration `20261214000100_launch_store_link_switches.sql` must be applied first. The defaults in `src/config/launch.js` stay on the waitlist stage, so an empty switch is safe.
 
-On launch day, change `stage` to `live` and fill in the store links:
-
-```js
-export const LAUNCH = {
-  stage: 'live',
-  android: { store: 'https://play.google.com/store/apps/details?id=...' },
-  ios: { store: 'https://apps.apple.com/ie/app/...' },
-}
-```
-
-Merge that change and the whole site updates:
+While the switches are empty the site shows "Join the waitlist" and "Coming to iOS and Android on 26 December 2026". Once a store address is saved:
 * The home page button says **Download the app**.
 * The top banner and the footer link switch over.
 * The App Store and Google Play badges become real links.
-* The line under the badges says **Free to download**.
 * The waitlist boxes become download buttons, and `/waitlist` sends people to `/download`.
 
 Safe to try:
-* Android only: fill in just the Android link. iPhone keeps its "coming soon" badge until you add the App Store link.
-* A broken link cannot go live: if the stage is `live` but no `https://` store link is filled in, the site stays on the waitlist.
+* Android only: fill in just the Android address. iPhone keeps its "coming soon" badge until you add the App Store address.
+* A broken link cannot go live: a value that is not an `https://` address is ignored and the site stays on the waitlist.
+* Roll back by clearing the value.

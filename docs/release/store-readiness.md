@@ -34,7 +34,7 @@ Companion files: `friday-evening-runbook.md` (the clicks, in order), `store-list
 
 1. **Empty content.** Production had 0 Weekly Blueprint issues, 0 Explore items, 0 Marketplace listings, 0 ads on 25 November. The seed migrations exist and are not applied. See section 3 and `seed-and-reviewer.md`.
 2. **Unapplied migrations.** The Explore time capsule needs `20261124100000`. Apply it before testing. `20261121500100` and `20261124000000` too (section 5).
-3. **Proof and paperwork.** Partner and coach permissions are not stored ("To add" in `brand-permissions.md`), the Verified by UBP tick needs a stated meaning, and Legal has not signed off the privacy and terms changes. See `audit-compliance.md`, O8 to O10.
+3. **Proof and paperwork.** Partner and coach permissions are not stored ("To add" in `brand-permissions.md`), the Verified by UBP tick now has a stated meaning (a blue tick means UBP checked who the partner or coach is before they were listed, as written on the website Safety page; Legal to confirm the wording), and Legal has not signed off the privacy and terms changes. See `audit-compliance.md`, O8 to O10.
 
 ---
 
@@ -86,7 +86,7 @@ Companion files: `friday-evening-runbook.md` (the clicks, in order), `store-list
 | 40 | App Privacy answers | FOUNDER | Paste from `store-listing.md` section 7. Refreshed for calendar, camera, Live, award votes, time capsule, product interaction, financial tracking |
 | 41 | Age rating | FOUNDER | Answers in `store-listing.md` section 6. Result: 18+ |
 | 42 | DSA trader status | FOUNDER | Required for the EU storefront. Declare UniBlueprint Limited as a trader. Apple shows the address, phone and email publicly |
-| 43 | Screenshots 6.9 inch | FOUNDER | None exist in the repo. The images in `public/app-screens` are 786 x 1704 website mockups of an old design. Shot list is in `store-listing.md` section 11 |
+| 43 | Screenshots 6.9 inch | FOUNDER | None exist in the repo. The old website mockups in `public/app-screens` were deleted on 14 December 2026. Shot list is in `store-listing.md` section 11 |
 | 44 | Release setting | FOUNDER | Choose "Manually release this version" |
 | 45 | TestFlight pass on a real iPhone | FOUNDER | Not possible from here. The test list is in `release-checklist.md` section G. Add Live, Calendar, Split the bill and Awards screens to it |
 

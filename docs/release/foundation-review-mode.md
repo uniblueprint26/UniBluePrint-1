@@ -19,7 +19,7 @@ Everything below is driven by `useFoundationOrdering()` in `app/src/hooks/useApp
 
 Search, Home and Explore cards only open Foundation. They carry no price (Spotlight already hid it).
 
-Web build: while `foundation_ordering_enabled` is false it still shows "Ordering opens in January" and every builder now saves answers instead of ending on a dead end. When the flag is true it shows prices and the "Continue on uniblueprint.ie" button exactly as before.
+Web build: while `foundation_ordering_enabled` is false it shows "Ordering opens in January" (Pricing, Foundation page, FAQ) and every builder saves answers instead of ending on a dead end. When the flag is true it shows prices and the order flow. The website reads the flag and the production start date live (`src/lib/foundationOrder.js`), so a change in the Tools tab reaches the site within about a minute with no deploy. The website takes payment. The app never does.
 
 ## Where answers are stored
 
@@ -30,15 +30,21 @@ On the phone, in AsyncStorage, per account: `foundation_draft:<service>:<user id
 | Key | Default | Effect |
 | --- | --- | --- |
 | `foundation_visible` | true | Foundation shows in the app. Set false to hide it entirely on iOS and Android (Home, sidebar, search, deep links go to Home). |
-| `foundation_ordering_enabled` | false | Opens ordering on the WEB build only. Native ignores it. |
+| `foundation_ordering_enabled` | false | Opens ordering on the WEB build only. Native ignores it. The Foundation checkout function also reads it, so the server refuses an order while it is false. |
+| `foundation_production_starts_at` | set in the Tools tab | Orders paid before this time are held in a queue and released automatically when it passes. The website says "Orders paid before production starts are queued. They start on {date}." |
 
 ## Switching ordering on for 26 December and production in January
 
+All three switches are in the phone portal, Tools tab, Switches (Founder, Co-director, Admin and Operations). The `update public.app_flags` SQL still works but is no longer needed. Migration `20261213100000` must be applied first (it creates the catalogue and the held queue).
+
 1. Before store submission: leave `foundation_visible` true and `foundation_ordering_enabled` false. Nothing else to do. If you would rather the reviewer never sees Foundation, set `foundation_visible` to false (see `store-readiness.md`, item 35).
-2. 26 December, website: run `update public.app_flags set value = 'true'::jsonb, updated_at = now() where key = 'foundation_ordering_enabled';`. The web build shows prices and the order flow. The apps do not change.
-3. Do not run `select public.broadcast_foundation_open();` for the whole member base as written. Its text is "Order your CV, cover letter or interview prep now" and it would reach iOS and Android phones as a push. Email the announcement instead, or change the text first so it does not tell people to order.
-4. January, production: the handler pipeline and edge functions are unchanged and run on orders placed on the website. Orders show in the app under Outputs and on the hub envelope as "In progress" and "Delivered". Viewing them is fine on native.
-5. To roll back: set `foundation_ordering_enabled` to false. Web returns to "Ordering opens in January".
+2. Set `foundation_production_starts_at` to the first production day in January (to confirm). Orders paid before then are held and released by the database on that day.
+3. 26 December, website: switch `foundation_ordering_enabled` on in the Tools tab. The website shows prices, the queue line and the order flow. The apps do not change.
+4. Do not run `select public.broadcast_foundation_open();` for the whole member base as written. Its text is "Order your CV, cover letter or interview prep now" and it would reach iOS and Android phones as a push. Email the announcement instead, or change the text first so it does not tell people to order.
+5. January, production: the handler pipeline and edge functions are unchanged and run on orders placed on the website. Orders show in the app under Outputs and on the hub envelope as "In progress" and "Delivered". Viewing them is fine on native.
+6. To roll back: switch `foundation_ordering_enabled` off. The website returns to "Ordering opens in January".
+
+Open founder decision: the Foundation checkout function (`create-foundation-checkout-session`) charges the standard prices. The website says all services are half price during the free trial. Decide whether the half price applies to Foundation orders and, if so, what the function should charge. This stream did not change it.
 
 ## Store review doubts
 

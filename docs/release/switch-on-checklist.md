@@ -57,11 +57,11 @@ Test: with ordering on, place a test order on the website. Confirm the Switches 
 What members see:
 - Until 31 January: "Pro is free for everyone until 31 January 2027" on Pricing and the Ad Board trial card.
 - The free period ends while the app is open: the app re-checks at the moment it ends, so Pro gates close without a restart.
-- Web, 1 February onwards: Pricing buttons read "Get Pro, monthly" and "Get Pro, yearly". Before then they read "Opens 1 February" and are disabled. Plans are named Free, Pro monthly, Pro yearly. "Premium" is not a plan name any more.
+- Web, 1 February onwards: Pricing buttons read "Get Pro, monthly" and "Get Pro, yearly". Before then they read "Free until 31 January" and do nothing. The website reads the switch live. Plans are named Free, Pro monthly, Pro yearly. "Premium" is not a plan name any more.
 - iPhone and Android: never any price or buy link, before or after. After the free period a member without a paid plan sees the Pro screens as locked with a plain message and no way to buy. This is the store rule (`constants/platformPolicy.js`). It is also the biggest decision below.
 
 Must be true first:
-- **Server gap.** The Pro checkout function (`create-checkout`) does not read `pro_checkout_open_at`. The website and app do not start a checkout early, but a direct call to the function would work. Ask the website stream to make the function read the switch.
+- **Server enforcement (closed in code, deploy needed).** The Pro checkout function is `create-checkout-session`. It now reads `pro_checkout_open_at` with the service role and returns 403 before that time, with the date in the reply. If the switch row is missing it falls back to 1 February 2027. This is written but NOT deployed. Redeploy `create-checkout-session` (see `deploy-edge-functions.md`). Until it is deployed, a direct call to the old function would still work.
 - **Free period and checkout line up.** The free period ends at the end of 31 January UTC and checkout opens at 00:00 on 1 February UTC, so there is no gap. Dublin time is the same as UTC in winter.
 - Stripe prices 6.99 euro a month and 49.99 euro a year exist in live mode.
 
@@ -70,6 +70,10 @@ Test (use a test account on web): set `pro_checkout_open_at` to a time two minut
 Founder decisions:
 1. What should an iPhone or Android member who is not paying see after 31 January on a Pro screen? Today: a neutral line and nothing else. Apple and Google both allow this. Option: a plain "Manage your plan on the website" line, which Apple may not allow. To confirm with store guidance.
 2. Pro costs money from 1 February on the web only. Members who signed up on a phone only will find out from email or the website. Plan the email.
+
+## 3b. Download page store links (`store_url_ios`, `store_url_android`)
+
+Two text switches in the Launch group of the Tools tab (new migration `20261214000100_launch_store_link_switches.sql`). Empty means "not live": the website says "Coming to iOS and Android on 26 December 2026" and shows the waitlist. On launch day paste each store address (https only) into the switch. The Download page, home, footer and waitlist then show real store buttons within about a minute, with no deploy. If only one is filled, only that badge goes live. This replaces editing `src/config/launch.js`. Clear the value to roll back.
 
 ## 4. Follow on partner and coach profiles (`partner_follow_enabled`, default off)
 
@@ -140,6 +144,8 @@ Priority tickets are the one planned exception: tickets are real world events an
 | `20261124100000_time_capsule_notes` | Time capsule | Section 9 |
 | `20261127100000_partner_coach_follows` | Follow on coaches | Section 4 |
 | `20261213100000_switchboard_and_foundation_queue` | Switch catalogue, Foundation queue | Sections 2, 3 and the Switches panel |
+| `20261214000100_launch_store_link_switches` (website stream) | Catalogue rows for the two store link switches, empty by default. Inserts only. | Section 3b |
+| `20261214000200_launch_text_cleanup` (website stream) | Reworded welcome notification, featured captions, Campus Pulse prompts, campus wording in two notification functions, review account Takes set to friends only. Guarded updates, safe to run twice. Apply `20261121500100` first. | Neutral wording |
 | `20261217000100_app_switch_catalogue_more` (new, this stream) | Adds catalogue rows and starting values for `kobo_visible`, `example_tutors_visible`, `example_listings_visible`. Inserts only, never changes a value you already set, safe to run twice. Tested on a scratch Postgres. | Sections 6 and 7 |
 
 Undo for the new one: `delete from public.app_flag_defs where key in ('kobo_visible','example_tutors_visible','example_listings_visible');`
