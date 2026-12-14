@@ -6,6 +6,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { FileText, TrendingUp, Building2, Heart, Calculator } from 'lucide-react-native'
 import { fonts, spacing, radius } from '../../constants/theme'
+import { PILLARS } from '../../constants/pillars'
 import { useTheme } from '../../context/ThemeContext'
 import { useLightBackgroundStatusBar } from '../../hooks/useStatusBarStyle'
 import UBPLogo from '../../components/ui/UBPLogo'
@@ -34,22 +35,31 @@ const ALL_SLIDES = [
       : 'Book coaches in fitness, career, branding, nutrition, creative skills and more. Starting from €25.',
   },
   {
+    key: 'course',
+    icon: PILLARS.course.Icon,
+    color: '#4FA3AC',
+    eyebrow: 'COURSE CONNECT',
+    title: 'Everyone in Ireland.\nOne course of life.',
+    sub: 'Course Connect is the nationwide network. Students, apprentices and workers share what they know, ask questions and cheer each other on.',
+  },
+  {
+    key: 'campus',
     icon: Building2,
     color: '#C96A42',
-    eyebrow: 'COURSE CONNECT AND CAMPUS CONNECT',
-    title: 'Your people.\nYour community.',
-    sub: 'Meet people across Ireland on Course Connect, and people in the same situation as you on Campus Connect. Share notes, find teammates and split carpools.',
+    eyebrow: 'CAMPUS CONNECT',
+    title: 'Your own\ncommunity.',
+    sub: 'People in the same situation as you. Share notes, find rides and meet the people who are close by.',
   },
   {
     icon: Heart,
     color: '#D9596B',
     eyebrow: 'LIFESTYLE BLUEPRINT',
-    title: 'Deals built\nfor your life.',
-    sub: 'Exclusive discounts from verified partners, mental health resources, and weekly money tips. All in one place.',
+    title: 'Offers built\nfor your life.',
+    sub: 'Offers from our partners, wellbeing support and weekly money tips. All in one place.',
   },
   {
     icon: Calculator,
-    color: '#B4923A',
+    color: '#2F7D6B',
     eyebrow: 'BUDGETING TOOL',
     title: 'Know where\nyour money goes.',
     sub: 'Track your spending, set savings goals, and see every grant, wage support or scheme you could be owed. Built around what life actually costs, whether you are a student, an apprentice or working.',
@@ -127,7 +137,15 @@ export default function WelcomeScreen({ navigation }) {
       {/* Dots */}
       <View style={styles.dots}>
         {SLIDES.map((_, i) => (
-          <TouchableOpacity key={i} onPress={() => goTo(i)} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel={`Show card ${i + 1}`}>
+          <TouchableOpacity
+            key={i}
+            onPress={() => goTo(i)}
+            activeOpacity={0.7}
+            style={styles.dotHit}
+            accessibilityRole="button"
+            accessibilityLabel={`Show card ${i + 1} of ${SLIDES.length}`}
+            accessibilityState={{ selected: slide === i }}
+          >
             <View style={[styles.dot, slide === i && styles.dotActive]} />
           </TouchableOpacity>
         ))}
@@ -198,8 +216,9 @@ function __gs_styles(colors) {
 
   dots: {
     flexDirection: 'row', justifyContent: 'center',
-    gap: 8, paddingVertical: 22,
+    paddingVertical: 8,
   },
+  dotHit: { minWidth: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   dot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.border },
   dotActive: { width: 24, backgroundColor: colors.accentBg },
 

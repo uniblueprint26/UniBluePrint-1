@@ -36,7 +36,7 @@ const SAMPLE_TILES = [
   { Icon: FileText,      label: 'Submit a Service', sub: 'Start a Foundation Blueprint service' },
   { Icon: CheckCircle,   label: 'My Outputs',       sub: 'Your completed documents' },
   { Icon: Users,         label: 'Find a Coach',     sub: 'Book time with a coach' },
-  { Icon: MessageSquare, label: 'Campus Board',     sub: 'Your community board' },
+  { Icon: MessageSquare, label: 'Campus Connect',   sub: 'Your own community' },
 ]
 
 function __gs_STEPS(colors, foundationOpen) {
@@ -45,13 +45,13 @@ function __gs_STEPS(colors, foundationOpen) {
   {
     key: 'welcome', accent: colors.navy, Icon: null,
     title: 'Welcome to UniBlueprint', tagline: null,
-    body: "A quick, guided tour of everything UniBlueprint offers, using sample screens so nothing here depends on your account. It takes a couple of minutes, and shows you the whole app before you land on your real dashboard.",
+    body: 'A quick tour of what UniBlueprint offers. It uses sample screens, so nothing here depends on your account. It takes a couple of minutes.',
     mock: { kind: 'quickAccess', tiles },
   },
   {
     key: 'foundation', accent: PILLARS.foundation.color, Icon: FileText,
     title: 'Foundation Blueprint', tagline: 'Your Profile Builders',
-    body: 'Every career document you need: CV, cover letter, LinkedIn, portfolio, application answers, interview prep, personal statements. Built with you, then reviewed by a real trained Campus Handler before it ever reaches you, not AI output on its own, real human review.',
+    body: 'The career documents you need: CV, cover letter, LinkedIn, portfolio, application answers, interview prep and personal statements. We build them with you, and a trained Campus Handler checks each one before it reaches you.',
     chips: [
       'CV Optimisation', 'Portfolio Building', 'LinkedIn Optimisation', 'Cover Letter Assistance',
       'Personal Statement', 'Application Form Assistance', 'Interview Preparation', 'Job Search Support',
@@ -60,33 +60,33 @@ function __gs_STEPS(colors, foundationOpen) {
   {
     key: 'foundation-detail', accent: PILLARS.foundation.color, Icon: FileText,
     title: 'How a document gets built', tagline: 'One question at a time',
-    body: "Each service is a short, guided questionnaire, not a blank page. Answer a few focused questions and a real Campus Handler reviews and polishes the result before it reaches you. Your answers also build your Evidence Bank, a bank of stories and achievements you can draw on again for future documents.",
+    body: 'Each service is a short set of questions, not a blank page. You answer one at a time. Your answers also build your Evidence Bank, a store of stories and achievements you can use again.',
     mock: {
       kind: 'cards',
       items: [
-        { title: 'CV Optimisation', sub: 'One question at a time, then handler review', meta: 'Sample' },
-        { title: 'Evidence Bank', sub: 'Your story bank, one guided prompt at a time', meta: 'Sample' },
+        { title: 'CV Optimisation', sub: 'One question at a time', meta: 'Sample' },
+        { title: 'Evidence Bank', sub: 'Your stories, ready when you need them', meta: 'Sample' },
       ],
     },
   },
   {
     key: 'elevation', accent: PILLARS.elevation.color, Icon: TrendingUp,
     title: 'Elevation Blueprint', tagline: 'Coaches, one enquiry away',
-    body: 'Browse coaches across fitness, academics, finance and marketing. Every coach profile follows the same layout: a full bio, services, and a clear way to reach them.',
+    body: 'Browse coaches across fitness, career, finance, marketing and more. Every coach profile has the same layout: a bio, their services and a clear way to reach them.',
     chips: ['All Coaches', 'Fitness', 'Finance', 'Marketing'],
   },
   {
     key: 'elevation-detail', accent: PILLARS.elevation.color, Icon: TrendingUp,
     title: 'A coach profile, up close', tagline: 'Sample profile',
     body: NATIVE_NEUTRAL_BILLING
-      ? "Every coach page shows a full bio and their services, then a quick way to send them a message."
-      : "Every coach page shows real pricing, a full bio, and their services, then two ways to reach them: book time directly, or send a quick message. Pricing and booking happen between you and the coach, not through UniBlueprint.",
+      ? 'Every coach page shows a bio and their services, then a quick way to send them a message.'
+      : 'Every coach page shows their pricing, a bio and their services. You can book time or send a message. Pricing and booking are between you and the coach.',
     mock: {
       kind: 'profile',
       name: 'Sample Coach',
       category: 'Personal Training',
       price: NATIVE_NEUTRAL_BILLING ? null : 'From €45/session',
-      bio: "A short paragraph about the coach's training style and experience appears here, pulled from their real profile.",
+      bio: "A short note about the coach's style and experience appears here.",
       ctaPrimary: NATIVE_NEUTRAL_BILLING ? null : 'Book a Coach',
       ctaSecondary: 'Send a Quick Message',
     },
@@ -94,17 +94,17 @@ function __gs_STEPS(colors, foundationOpen) {
   {
     key: 'lifestyle', accent: PILLARS.lifestyle.color, Icon: Heart,
     title: 'Lifestyle Blueprint', tagline: 'Life, sorted',
-    body: 'Real discounts from verified local partners, browsable as a grid or on a map. Plus a categorised mental health and wellbeing directory, and the budgeting tools most people never get taught.',
+    body: 'Offers from our partners, as a grid or on a map. Plus wellbeing support and money tools most people never get taught.',
     chips: ['Health & Fitness', 'Beauty & Grooming', 'Fashion', 'Food & Drink', 'Creative & Services'],
   },
   {
     key: 'lifestyle-detail', accent: PILLARS.lifestyle.color, Icon: Heart,
     title: 'Partners near you', tagline: 'Grid or map view',
-    body: 'Filter by category, switch between a grid and a map, then tap through to a full listing with the discount details and how to claim it.',
+    body: 'Filter by category, switch between the grid and the map, then open a partner to see the offer and how to claim it.',
     mock: {
       kind: 'cards',
       items: [
-        { title: 'Sample Café', sub: '10% off with student ID', meta: 'Food & Drink' },
+        { title: 'Sample Café', sub: '10% off with your member code', meta: 'Food & Drink' },
         { title: 'Sample Studio', sub: 'First class free', meta: 'Health & Fitness' },
       ],
     },
@@ -112,31 +112,31 @@ function __gs_STEPS(colors, foundationOpen) {
   {
     key: 'campus', accent: PILLARS.campus.color, Icon: Building2,
     title: 'Campus Connect', tagline: 'Your own community, in one place',
-    body: 'Fourteen real boards for your own community, each with its own full board page: Accommodation, Campus Events, Study Groups, Lost & Found, Clubs & Societies, Carpooling, Project Collaboration and more. Browse, post, and reply right there.',
+    body: 'Campus Connect is your own community, the people in the same situation as you. For college students that is your campus. Apprentices and workers get a group of their own. Boards cover places to live, events, ride shares, lost and found, clubs and more.',
     mock: {
       kind: 'cards',
       items: [
         { title: 'Accommodation', sub: 'Rooms, sublets and housemates' },
-        { title: 'Study Groups', sub: 'Find people revising the same module' },
+        { title: 'Ride shares', sub: 'Share a lift with someone going your way' },
       ],
     },
   },
   {
     key: 'course', accent: PILLARS.course.color, Icon: PILLARS.course.Icon,
     title: 'Course Connect', tagline: 'One course of life, across Ireland',
-    body: 'Nine live tools open to everyone in Ireland, not just your own community: Course Boards, Notes Exchange, Study Groups, Module Q&A, Exam Resources, a cross-institution Resource Finder, Industry Discussions, College Reviews, and Project Collaboration.',
+    body: 'Course Connect is the nationwide network. Everyone on it is on the same course of life, working toward getting better. Share a Take, a Post, a Clip or go Live. Ask and answer questions, join groups and find notes, past papers and reviews.',
     mock: {
       kind: 'cards',
       items: [
-        { title: 'Notes Exchange', sub: 'Share and find notes by module' },
-        { title: 'Module Q&A', sub: 'Ask questions, get answers from people who have been there' },
+        { title: 'Notes', sub: 'Share and find notes' },
+        { title: 'Q and A', sub: 'Ask a question and get answers from people who have been there' },
       ],
     },
   },
   {
-    key: 'budgeting', accent: colors.goldDeep, Icon: Calculator,
+    key: 'budgeting', accent: PILLARS.elevation.color, Icon: Calculator,
     title: 'Budgeting', tagline: 'Your financial companion, not a Blueprint',
-    body: 'A standalone tool, not one of the five pillars. Track what you spend and plan your term under Budget, see every real Irish grant and scheme you might qualify for under Grants & Schemes, and read the plain investing basics under Investment.',
+    body: 'A tool of its own. Track what you spend under Budget, see the Irish grants and schemes you might qualify for under Grants & Schemes, and read the plain basics of investing under Investment.',
     mock: {
       kind: 'budget',
       tabs: ['Budget', 'Grants & Schemes', 'Investment'],
@@ -147,32 +147,32 @@ function __gs_STEPS(colors, foundationOpen) {
   },
   {
     key: 'adboard', accent: colors.navy, Icon: Tag,
-    title: 'Ad Board', tagline: 'Not one of the five pillars, four things in one place',
-    body: 'The Weekly Blueprint, a 13-section magazine you flip through, not scroll: deals, coach spotlights, campus events and student stories, new every week. A Blog, a Marketplace to buy, sell, or offer a skill, and the live Ad Board itself, where anyone can post a listing for review.',
+    title: 'Ad Board', tagline: 'Magazine, blogs and listings',
+    body: 'The Weekly Blueprint is our magazine, new every week. Under it are this week\'s blogs, then Post a listing, then the Marketplace with baskets for deals, jobs, tutors and more.',
     mock: {
       kind: 'cards',
       items: [
-        { title: 'The Weekly Blueprint', sub: 'A 13-section magazine, new every week' },
-        { title: 'Marketplace', sub: 'Buy, sell, or offer a skill' },
+        { title: 'The Weekly Blueprint', sub: 'Our magazine, new every week' },
+        { title: 'Marketplace', sub: 'Deals, jobs, tutors, and buy and sell' },
       ],
     },
   },
   {
-    key: 'messages', accent: colors.goldDeep, Icon: MessageSquare,
+    key: 'messages', accent: PILLARS.campus.color, Icon: MessageSquare,
     title: 'Messages & Directory', tagline: 'Stay connected',
-    body: "Chat with people you've connected with on Campus Connect and Course Connect boards in Messages. The Directory lets you browse other members by interest.",
+    body: 'Chat with people you have met on Campus Connect and Course Connect in Messages. The Directory lets you browse other members by interest.',
     mock: {
       kind: 'cards',
       items: [
-        { title: 'Messages', sub: 'Chat with people you’ve connected with on boards' },
+        { title: 'Messages', sub: 'Chat with people you have met' },
         { title: 'Directory', sub: 'Browse other members by interest' },
       ],
     },
   },
   {
     key: 'done', accent: colors.navy, Icon: CheckCircle,
-    title: 'You’re set', tagline: null,
-    body: 'That’s the whole map. Everything you just saw is real and ready for you, this tour just used sample content so nothing depended on your account yet. Come back to this any time from Profile, then How UniBlueprint Works.',
+    title: 'You are set', tagline: null,
+    body: 'That is the whole map. The tour used sample content, but everything you saw is in the app. Come back any time from Profile, then How UniBlueprint works.',
     mock: null,
   },
   ]
@@ -239,7 +239,7 @@ function ProfileMock({ name, category, price, bio, ctaPrimary, ctaSecondary, acc
         <View style={{ flex: 1 }}>
           <Text style={mock.profileName}>{name}</Text>
           <View style={mock.profileMetaRow}>
-            <Star size={11} color={colors.gold} fill={colors.gold} />
+            <Star size={11} color={accent} fill={accent} />
             <Text style={mock.profileCategory}>{category}</Text>
           </View>
         </View>
@@ -393,7 +393,10 @@ export default function BlueprintTourScreen({ mode = 'first-launch', onFinish })
               key={s.key}
               onPress={() => goToVisited(i)}
               disabled={i > index}
-              hitSlop={{ top: 8, bottom: 8, left: 4, right: 4 }}
+              style={styles.dotHit}
+              accessibilityRole="button"
+              accessibilityLabel={i < index ? `Go back to step ${i + 1} of ${STEPS.length}` : `Step ${i + 1} of ${STEPS.length}`}
+              accessibilityState={{ selected: i === index, disabled: i > index }}
             >
               <View style={[styles.dot, i === index && styles.dotActive, i > index && styles.dotUpcoming]} />
             </TouchableOpacity>
@@ -469,7 +472,7 @@ function __gs_styles(colors) {
     position: 'absolute', left: spacing.md, right: spacing.md, marginTop: 34,
     height: 3, borderRadius: 2, backgroundColor: 'rgba(15,23,32,0.12)', overflow: 'hidden',
   },
-  progressFillTop: { height: '100%', borderRadius: 2, backgroundColor: colors.gold },
+  progressFillTop: { height: '100%', borderRadius: 2, backgroundColor: colors.textPrimary },
 
   card: {
     backgroundColor: colors.surface,
@@ -480,6 +483,7 @@ function __gs_styles(colors) {
   },
 
   dots: { flexDirection: 'row', gap: 6, justifyContent: 'center', marginBottom: spacing.sm, flexWrap: 'wrap' },
+  dotHit: { minWidth: 20, height: 44, alignItems: 'center', justifyContent: 'center' },
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.border },
   dotActive: { width: 18, borderRadius: 3, backgroundColor: colors.accentBg },
   dotUpcoming: { opacity: 0.5 },

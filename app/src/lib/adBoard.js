@@ -423,7 +423,6 @@ export function exampleTutorItems() {
     typeLabel: e.industry,
     title: e.subject,
     meta: [e.blurb],
-    price: { main: '€?' },
     example: true,
     exampleLine: 'Example, not a real tutor',
   }))
@@ -439,7 +438,6 @@ export function exampleListingItems() {
     typeLabel: e.wanted ? 'Wanted' : 'For sale',
     title: e.title,
     meta: [e.blurb],
-    price: { main: '€?' },
     example: true,
     exampleLine: 'Example, not a real listing',
   }))

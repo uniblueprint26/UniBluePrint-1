@@ -19,7 +19,7 @@ export const BASKETS = [
   { key: 'deals',       label: 'Deals',        line: 'Lifestyle partner offers',        visual: 'deal',   noun: ['deal', 'deals'] },
   { key: 'jobs',        label: 'Jobs',         line: 'Part-time work and internships',  visual: 'job',    noun: ['job', 'jobs'] },
   { key: 'tutors',      label: 'Tutors',       line: 'Help with a subject',             visual: 'tutor',  noun: ['tutor', 'tutors'] },
-  { key: 'marketplace', label: 'Buy and sell', line: 'Items and skills from students',  visual: 'sale',   noun: ['listing', 'listings'] },
+  { key: 'marketplace', label: 'Buy and sell', line: 'Items and skills from members',  visual: 'sale',   noun: ['listing', 'listings'] },
   { key: 'ubp',         label: 'From UBP',     line: 'What to post, and where',         visual: 'ubp',    noun: ['card', 'cards'] },
 ]
 
@@ -28,8 +28,10 @@ export const BASKET_BY_KEY = Object.fromEntries(BASKETS.map(b => [b.key, b]))
 // Real prices, confirmed against src/lib/stripe-products.js and
 // src/pages/PricingPage.jsx (both in euro).
 export const TRIAL = {
-  headline: 'Everything is free during your trial',
-  sub: 'All services half price during the free trial',
+  headline: 'The trial is free.',
+  sub: 'All services are half price during the free trial.',
+  monthlyLabel: 'Pro, monthly',
+  annualLabel: 'Pro, yearly',
   monthly: '€6.99 a month',
   annual: '€49.99 a year',
 }
@@ -39,7 +41,7 @@ export const TRIAL = {
 // contact page.
 export const PLACEMENT_URL = `${SITE_URL}/contact?tab=team`
 
-export const PLACEMENTS_INTRO = 'UniBlueprint is a student-founded Irish company. Placements are unpaid, with a possible bonus at the end based on your contribution.'
+export const PLACEMENTS_INTRO = 'UniBlueprint was founded by young people in Ireland. Placements are unpaid, with a possible bonus at the end based on your contribution.'
 
 const PLACEMENT_TERMS = 'You get a named mentor from week one, a scoped project with milestones, regular feedback and real ownership.'
 
@@ -69,7 +71,7 @@ export const UBP_PLACEMENTS = [
 export const EXAMPLE_TUTOR_NOTE = 'Post your own to appear here.'
 
 // Always shown after any real tutors. Every one is an obvious example: the
-// price is "€?" and the card says it is not a real tutor. Never stored.
+// card says it is not a real tutor and shows no price. Never stored.
 export const EXAMPLE_TUTORS = [
   { id: 'example-tutor-1', industry: 'Accounting',           subject: 'Financial accounting, first and second year', blurb: 'Balance sheets, ledgers and exam practice.' },
   { id: 'example-tutor-2', industry: 'Software engineering', subject: 'Intro to programming in Python',             blurb: 'Build small projects and debug together.' },
