@@ -21,5 +21,13 @@ Disallow: /subscription-management
 Disallow: /subscription-success
 Disallow: /admin/
 Disallow: /portal/
+Disallow: /handler/
+Disallow: /foundation/
+Disallow: /contributors/dashboard
+Disallow: /contributors/upload
+Disallow: /elevation/book-coach
+Disallow: /priority/tickets
+Disallow: /priority/success
+Disallow: /500
 
 Sitemap: https://uniblueprint.ie/sitemap.xml

@@ -3,55 +3,16 @@ import react from "@vitejs/plugin-react-swc";
 import path from "path";
 import { componentTagger } from "lovable-tagger";
 import sitemap from "vite-plugin-sitemap";
+// @ts-expect-error plain JS data file
+import { POSTS } from "./src/data/blogPosts.js";
+// @ts-expect-error plain JS data file
+import { STATIC_ROUTES } from "./src/config/sitemapRoutes.js";
 
-// This list feeds vite-plugin-sitemap, which generates dist/sitemap.xml at build time and
-// overwrites the hand-maintained public/sitemap.xml with it — so every real, public,
-// indexable route needs to be here or it silently drops out of the sitemap that actually
-// ships. Keep this in sync with src/App.jsx's public routes. Excluded on purpose: anything
-// gated (admin/*, portal/*), auth-flow pages already in robots.txt's Disallow list
-// (sign-in/up already listed below only because they predate that decision — the others,
-// reset-password/subscription-management/subscription-success/verify-email, are correctly
-// left out), and /blog/:slug (dynamic, not a static path this array can enumerate).
-const ROUTES = [
-  "/",
-  "/about",
-  "/how-it-works",
-  "/behind-the-blueprint",
-  "/foundation-blueprint",
-  "/elevation-blueprint",
-  "/lifestyle-blueprint",
-  "/campus-connect",
-  "/course-connect",
-  "/course-compass",
-  "/budgeting",
-  "/ad-board",
-  "/priority",
-  "/priority/terms",
-  "/partners",
-  "/pricing",
-  "/free-trial",
-  "/for-universities",
-  "/for-businesses",
-  "/join",
-  "/join-handler",
-  "/join-coach",
-  "/ambassadors",
-  "/contributors",
-  "/faqs",
-  "/contact",
-  "/help",
-  "/download",
-  "/coming-soon",
-  "/blog",
-  "/terms",
-  "/privacy",
-  "/cookies",
-  "/refund-policy",
-  "/accessibility",
-  "/sign-up",
-  "/sign-in",
-  "/forgot-password",
-];
+// The sitemap is built here at build time by vite-plugin-sitemap (dist/sitemap.xml). The page list
+// lives in src/config/sitemapRoutes.js and is checked against src/App.jsx by a test. Blog posts are
+// added from the post list so a new post is never forgotten. public/robots.txt is hand written and
+// generateRobotsTxt is false, so the plugin cannot overwrite it.
+const ROUTES = [...STATIC_ROUTES, ...POSTS.map((p: { slug: string }) => `/blog/${p.slug}`)];
 
 // https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
@@ -65,7 +26,7 @@ export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
     mode === "development" && componentTagger(),
-    sitemap({ hostname: "https://uniblueprint.ie", dynamicRoutes: ROUTES }),
+    sitemap({ hostname: "https://uniblueprint.ie", dynamicRoutes: ROUTES.filter((r) => r !== "/"), changefreq: "weekly", priority: 0.7, generateRobotsTxt: false }),
   ].filter(Boolean),
   resolve: {
     alias: {
