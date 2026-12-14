@@ -7,7 +7,7 @@ import {
 import Image from '../../components/ui/Img'
 import { Mail, ChevronRight, GraduationCap, Briefcase } from 'lucide-react-native'
 import { ToolScreen, Card, Btn, LinkRow, openLink } from '../../components/explore/ToolBits'
-import { SCOUT } from '../../constants/partnerBrands'
+import { SCOUT, ORBITS } from '../../constants/partnerBrands'
 import { fonts } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { SUPPORT_EMAIL } from '../../constants/site'
@@ -57,6 +57,30 @@ export default function InternshipsScreen({ navigation }) {
         <View style={s.scoutCta}>
           <Text style={[s.scoutCtaText, { color: SCOUT.signal }]}>Open</Text>
           <ChevronRight size={16} color={SCOUT.signal} strokeWidth={2.4} />
+        </View>
+      </TouchableOpacity>
+
+      {/* Orbits: student jobs and placements */}
+      <TouchableOpacity
+        activeOpacity={0.9}
+        onPress={() => navigation.navigate('OrbitsPartner')}
+        accessibilityRole="button"
+        accessibilityLabel="Orbits. Jobs for students. Open"
+        style={[s.scout, { backgroundColor: ORBITS.indigo }]}
+      >
+        <View style={s.scoutTop}>
+          <View style={[s.scoutLogoTile, { backgroundColor: ORBITS.paper }]}>
+            <Image source={require('../../../assets/partners/orbits/logo.png')} style={s.scoutLogo} resizeMode="contain" />
+          </View>
+          <View style={[s.pill, { backgroundColor: ORBITS.lilac }]}>
+            <Text style={[s.pillText, { color: ORBITS.indigo }]}>Our partner</Text>
+          </View>
+        </View>
+        <Text style={[s.scoutName, { color: ORBITS.paper }]}>Orbits</Text>
+        <Text style={[s.scoutLine, { color: ORBITS.paper }]}>Looking for part time work or a placement? Orbits is a jobs app made for students.</Text>
+        <View style={s.scoutCta}>
+          <Text style={[s.scoutCtaText, { color: ORBITS.lilac }]}>Open</Text>
+          <ChevronRight size={16} color={ORBITS.lilac} strokeWidth={2.4} />
         </View>
       </TouchableOpacity>
 
