@@ -78,3 +78,27 @@ export function mapSituationToUserType(situation) {
     default:                return USER_TYPE_STUDENT
   }
 }
+
+/**
+ * communityWords — how to talk about someone's Campus Connect community without
+ * assuming they are at college. The one helper every Campus Connect screen uses.
+ *
+ *   students and gap year  : your campus
+ *   apprentices            : your apprentice group
+ *   workers                : your industry group
+ *
+ * Returns { isCollege, yours, Yours, onYours, thisOne, boardsLine }:
+ *   yours    "your campus"                lower case, mid sentence
+ *   Yours    "Your campus"                start of a sentence or a title
+ *   onYours  "on your campus"             where someone is or what they share
+ *   thisOne  "this campus"                when a short name is not known
+ */
+export function communityWords(userType) {
+  if (userType === USER_TYPE_APPRENTICE) {
+    return { isCollege: false, yours: 'your apprentice group', Yours: 'Your apprentice group', onYours: 'in your apprentice group', thisOne: 'this group', place: 'apprentice group' }
+  }
+  if (userType === USER_TYPE_WORKER) {
+    return { isCollege: false, yours: 'your industry group', Yours: 'Your industry group', onYours: 'in your industry group', thisOne: 'this group', place: 'industry group' }
+  }
+  return { isCollege: true, yours: 'your campus', Yours: 'Your campus', onYours: 'on your campus', thisOne: 'this campus', place: 'campus' }
+}

@@ -14,6 +14,8 @@ import { useBlockedIds } from '../lib/reporting'
 import { checkText, GUIDELINES_MESSAGE } from '../lib/moderation'
 import { useCampus, nextSevenDays } from '../lib/campus'
 import { fonts } from '../constants/theme'
+import { useUserType } from '../hooks/useUserType'
+import { communityWords } from '../constants/userTypes'
 
 // Study room sharer. A member who booked a study room posts the slot for their
 // own campus. Others on that campus can claim it and the poster confirms the
@@ -38,6 +40,8 @@ export default function StudyRoomsScreen({ navigation }) {
   const insets = useSafeAreaInsets()
   const { user } = useAuth()
   const campus = useCampus()
+  const { userType } = useUserType()
+  const words = communityWords(userType)
   const { openReport, openBlock } = useReport()
   const blocked = useBlockedIds(user?.id)
 
@@ -185,14 +189,14 @@ export default function StudyRoomsScreen({ navigation }) {
                 {myClaims.map(r => (
                   <SlotCard key={r.id} r={r} who>
                     <Text style={[s.meta, { color: colors.textSecondary, marginTop: 8 }]}>
-                      {r.status === 'handed_over' ? 'The hand over is confirmed. Finish it in the campus booking system.' : 'Waiting for the person who shared it to confirm.'}
+                      {r.status === 'handed_over' ? 'The hand over is confirmed. Finish it in the booking system.' : 'Waiting for the person who shared it to confirm.'}
                     </Text>
                   </SlotCard>
                 ))}
 
                 <Text style={[s.section, { color: colors.textPrimary }]}>On the board</Text>
                 {board.length === 0 ? (
-                  <EmptyNote Icon={DoorOpen} title="No slots shared yet" body="When someone on your campus shares a booked room, it shows here. Booked a room you will not use? Share it.">
+                  <EmptyNote Icon={DoorOpen} title="No slots shared yet" body={`When someone ${words.onYours} shares a booked room, it shows here. Booked a room you will not use? Share it.`}>
                     <PrimaryButton label="Share a slot" Icon={Plus} onPress={() => { setMsg(null); setShareOpen(true) }} />
                   </EmptyNote>
                 ) : board.map(r => (
@@ -208,7 +212,7 @@ export default function StudyRoomsScreen({ navigation }) {
                     </View>
                   </SlotCard>
                 ))}
-                <Text style={[s.help, { color: colors.textSecondary }]}>No payments. UBP does not book rooms. The hand over happens in the campus booking system.</Text>
+                <Text style={[s.help, { color: colors.textSecondary }]}>No payments. UBP does not book rooms. The hand over happens in the booking system.</Text>
               </>
             )}
         </View>
@@ -239,7 +243,7 @@ export default function StudyRoomsScreen({ navigation }) {
         <FieldLabel>Note (optional)</FieldLabel>
         <TextInput value={note} onChangeText={setNote} maxLength={140} placeholder="Anything useful, for example fits six" placeholderTextColor={colors.textTertiary}
           style={[s.input, { backgroundColor: colors.surface, color: colors.textPrimary, borderColor: colors.border }]} accessibilityLabel="Note" />
-        <Text style={[s.help, { color: colors.textSecondary }]}>Only people on your campus see this. There are no payments. The text is checked first.</Text>
+        <Text style={[s.help, { color: colors.textSecondary }]}>Only people in your community see this. There are no payments. The text is checked first.</Text>
         {!!msg && <Text style={[s.err, { color: colors.destructive }]}>{msg}</Text>}
         <PrimaryButton label={busy ? 'Sharing' : 'Share slot'} onPress={share} disabled={busy || room.trim().length < 2} />
       </Sheet>
@@ -261,7 +265,7 @@ const s = StyleSheet.create({
   act: { marginTop: 0, flex: 1 },
   ghost: { paddingHorizontal: 16, paddingVertical: 13 },
   ghostText: { fontFamily: fonts.sansSemiBold, fontSize: 15 },
-  iconBtn: { padding: 10 },
+  iconBtn: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   link: { fontFamily: fonts.sansSemiBold, fontSize: 14 },
   help: { fontFamily: fonts.sans, fontSize: 13, lineHeight: 19, marginTop: 14 },
   err: { fontFamily: fonts.sans, fontSize: 13, marginTop: 10 },

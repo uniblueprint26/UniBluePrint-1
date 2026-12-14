@@ -8,6 +8,8 @@ import { CAMPUS_BOARDS } from '../constants/campusBoards'
 import { useComingSoonEnabled } from '../constants/comingSoon'
 import { useBoardCounts, countLine } from '../lib/campus'
 import { fonts } from '../constants/theme'
+import { useUserType } from '../hooks/useUserType'
+import { communityWords } from '../constants/userTypes'
 
 // All boards (founder pick r3-12 A): search, then a grid of tiles, each with a
 // small real count. Boards marked coming soon only show while the remote switch
@@ -17,6 +19,8 @@ export default function CampusBoardsScreen({ navigation }) {
   const insets = useSafeAreaInsets()
   const comingOn = useComingSoonEnabled()
   const counts = useBoardCounts()
+  const { userType } = useUserType()
+  const words = communityWords(userType)
   const [q, setQ] = useState('')
 
   const boards = useMemo(() => CAMPUS_BOARDS.filter(b => comingOn || !b.coming), [comingOn])
@@ -31,7 +35,7 @@ export default function CampusBoardsScreen({ navigation }) {
     <View style={[s.screen, { backgroundColor: colors.background }]}>
       <AppHeader navigation={navigation} showBack />
       <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 40 }} keyboardShouldPersistTaps="handled">
-        <PageTitle title="Boards" subtitle={`${boards.length} boards for your campus.`} />
+        <PageTitle title="Boards" subtitle={`${boards.length} boards for ${words.yours}.`} />
         <View style={s.body}>
           <View style={[s.search, { backgroundColor: colors.surface, borderColor: colors.border }]}>
             <Search size={18} color={colors.textSecondary} strokeWidth={1.8} />

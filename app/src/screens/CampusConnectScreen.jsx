@@ -17,6 +17,9 @@ import { useCampus, useBoardCounts, countLine, useCampusMemberCount } from '../l
 import ErrorState from '../components/ui/ErrorState'
 import SlowLoad from '../components/ui/SlowLoad'
 import { useUserType } from '../hooks/useUserType'
+import { communityWords } from '../constants/userTypes'
+import { CAMPUS_BOARDS } from '../constants/campusBoards'
+import { useComingSoonEnabled } from '../constants/comingSoon'
 import { usePriorityEnabled } from '../hooks/useAppFlags'
 import { fonts } from '../constants/theme'
 import { supportFor } from '../constants/supportLinks'
@@ -64,10 +67,11 @@ export default function CampusConnectScreen({ navigation }) {
   }, [])
 
   // The wording never assumes everyone is in college.
-  const isCollege = userType === 'student' || userType === 'gap_year'
-  const communityName = isCollege
-    ? (campus.short || null)
-    : (userType === 'apprentice' ? 'Your apprentice group' : 'Your industry group')
+  // One helper (constants/userTypes.js) decides the words for every Campus Connect screen.
+  const words = communityWords(userType)
+  const communityName = words.isCollege ? (campus.short || null) : words.Yours
+  const comingOn = useComingSoonEnabled()
+  const boardCount = CAMPUS_BOARDS.filter(b => comingOn || !b.coming).length
 
   const boardTiles = HUB_BOARDS.map(b => ({ ...b, sub: countLine(counts[b.key]) }))
   const support = supportFor(userType, campus.institution, campus.short)
@@ -95,7 +99,7 @@ export default function CampusConnectScreen({ navigation }) {
               {members ? `  ·  ${members.toLocaleString('en-IE')} member${members === 1 ? '' : 's'} here` : ''}
             </Text>
           ) : (
-            <Text style={[s.communityText, { color: colors.textSecondary }]}>Add your campus in Settings to see your community.</Text>
+            <Text style={[s.communityText, { color: colors.textSecondary }]}>{words.isCollege ? 'Add your campus in Settings to see your community.' : 'Add where you train or work in Settings to see your community.'}</Text>
           )}
         </View>
 
@@ -141,7 +145,7 @@ export default function CampusConnectScreen({ navigation }) {
             ))}
           </Card>
 
-          <SectionRow title="Boards" action="All 14" onAction={() => navigation.navigate('CampusBoards')} />
+          <SectionRow title="Boards" action={`All ${boardCount}`} onAction={() => navigation.navigate('CampusBoards')} />
           <TileGrid items={boardTiles} onPress={t => navigation.navigate('BoardDetail', { boardKey: t.key })} />
 
           <TouchableOpacity
@@ -159,7 +163,7 @@ export default function CampusConnectScreen({ navigation }) {
           </TouchableOpacity>
 
           <SectionRow title="Campus toolkit" />
-          <TileGrid items={TOOLKIT} onPress={t => navigation.navigate(t.route, t.params)} />
+          <TileGrid items={words.isCollege ? TOOLKIT : TOOLKIT.filter(t => t.key !== 'ranked')} onPress={t => navigation.navigate(t.route, t.params)} />
 
           <View style={{ marginTop: 24 }}>
             <MoodPulse pulse={moodPulse} title="Campus Mood" />

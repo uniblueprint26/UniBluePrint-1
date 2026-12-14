@@ -14,6 +14,8 @@ import { useBlockedIds } from '../lib/reporting'
 import { checkText, GUIDELINES_MESSAGE } from '../lib/moderation'
 import { useCampus, timeAgo } from '../lib/campus'
 import { fonts } from '../constants/theme'
+import { useUserType } from '../hooks/useUserType'
+import { communityWords } from '../constants/userTypes'
 
 // Busy spots: a heatmap of the campus built only from member reports. A spot
 // shows Quiet, Busy or Packed from the latest report in the last 2 hours and
@@ -69,6 +71,8 @@ export default function BusySpotsScreen({ navigation }) {
   const insets = useSafeAreaInsets()
   const { user } = useAuth()
   const campus = useCampus()
+  const { userType } = useUserType()
+  const words = communityWords(userType)
   const { openReport, openBlock } = useReport()
   const blocked = useBlockedIds(user?.id)
 
@@ -152,7 +156,7 @@ export default function BusySpotsScreen({ navigation }) {
         contentContainerStyle={{ paddingBottom: insets.bottom + 120 }}
         refreshControl={<RefreshControl refreshing={false} onRefresh={load} tintColor={colors.textPrimary} />}
       >
-        <PageTitle title="Busy spots" subtitle={campus.short ? campus.short : 'Your campus'} />
+        <PageTitle title="Busy spots" subtitle={campus.short ? campus.short : words.Yours} />
         <View style={s.body}>
           {!campus.hasCampus ? (
             <CampusRequired what="Busy spots" onChosen={load} />
@@ -163,7 +167,7 @@ export default function BusySpotsScreen({ navigation }) {
               <PrimaryButton label="Try again" onPress={load} />
             </EmptyNote>
           ) : spots.length === 0 ? (
-            <EmptyNote Icon={MapPin} title={`No spots on ${campus.short || 'your campus'} yet`} body="Spots are added by members, and the UBP team adds ones they know. A spot shows Quiet, Busy or Packed only when members report it.">
+            <EmptyNote Icon={MapPin} title={`No spots ${campus.short ? `at ${campus.short}` : words.onYours} yet`} body="Spots are added by members, and the UBP team adds ones they know. A spot shows Quiet, Busy or Packed only when members report it.">
               <PrimaryButton label="Add a spot" Icon={Plus} onPress={() => setAddOpen(true)} />
             </EmptyNote>
           ) : (
@@ -283,11 +287,11 @@ export default function BusySpotsScreen({ navigation }) {
         <View style={s.kinds}>
           {KINDS.map(k => <Chip key={k.key} label={k.label} active={kind === k.key} onPress={() => setKind(k.key)} />)}
         </View>
-        <FieldLabel>Campus</FieldLabel>
+        <FieldLabel>{words.isCollege ? 'Campus' : 'Group'}</FieldLabel>
         <View style={[s.input, { backgroundColor: colors.surfaceSunk, borderColor: colors.border, justifyContent: 'center' }]}>
           <Text style={{ fontFamily: fonts.sans, fontSize: 15, color: colors.textPrimary }}>{campus.short}</Text>
         </View>
-        <Text style={[s.help, { color: colors.textSecondary, marginTop: 14 }]}>It shows to everyone on this campus straight away. The text is checked first, and the UBP team can remove a spot.</Text>
+        <Text style={[s.help, { color: colors.textSecondary, marginTop: 14 }]}>It shows to everyone in your community straight away. The text is checked first, and the UBP team can remove a spot.</Text>
         {!!msg && <Text style={[s.err, { color: colors.destructive }]}>{msg}</Text>}
         <PrimaryButton label={busy ? 'Adding' : 'Add spot'} onPress={addSpot} disabled={busy || name.trim().length < 2} />
       </Sheet>

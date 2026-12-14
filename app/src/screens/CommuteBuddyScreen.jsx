@@ -14,6 +14,8 @@ import { useBlockedIds } from '../lib/reporting'
 import { checkText, GUIDELINES_MESSAGE } from '../lib/moderation'
 import { useCampus, timeAgo } from '../lib/campus'
 import { fonts } from '../constants/theme'
+import { useUserType } from '../hooks/useUserType'
+import { communityWords } from '../constants/userTypes'
 
 // Commute buddy: find someone on your campus who travels your way. Only a
 // general area and a transit line are shared, never an address. The first
@@ -34,6 +36,8 @@ export default function CommuteBuddyScreen({ navigation }) {
   const insets = useSafeAreaInsets()
   const { user } = useAuth()
   const campus = useCampus()
+  const { userType } = useUserType()
+  const words = communityWords(userType)
   const { openReport, openBlock } = useReport()
   const blocked = useBlockedIds(user?.id)
 
@@ -97,7 +101,7 @@ export default function CommuteBuddyScreen({ navigation }) {
     <View style={[s.screen, { backgroundColor: colors.background }]}>
       <AppHeader navigation={navigation} showBack />
       <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 120 }}>
-        <PageTitle title="Commute buddy" subtitle="Travel to campus with someone going your way." />
+        <PageTitle title="Commute buddy" subtitle={words.isCollege ? 'Travel to campus with someone going your way.' : 'Travel to work or training with someone going your way.'} />
         <View style={s.body}>
           {!campus.hasCampus ? <CampusRequired what="Commute buddy" onChosen={load} />
             : loading ? <ActivityIndicator style={{ marginTop: 40 }} color={colors.textPrimary} />
@@ -114,7 +118,7 @@ export default function CommuteBuddyScreen({ navigation }) {
                 <Text style={[s.help, { color: colors.textSecondary }]}>Only a general area and a transit line are shown. No addresses, no live location.</Text>
                 {shown.length === 0 ? (
                   <View style={{ marginTop: 16 }}>
-                    <EmptyNote Icon={Footprints} title="No buddies yet" body="Post your usual commute and others on your campus can say hello.">
+                    <EmptyNote Icon={Footprints} title="No buddies yet" body={`Post your usual commute and others ${words.onYours} can say hello.`}>
                       <PrimaryButton label="Post my commute" Icon={Plus} onPress={() => { setMsg(null); setOpen(true) }} />
                     </EmptyNote>
                   </View>
@@ -204,7 +208,7 @@ const s = StyleSheet.create({
   pills: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },
   actions: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 14 },
   act: { marginTop: 0, flex: 1 },
-  iconBtn: { padding: 10 },
+  iconBtn: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   safetyBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 6 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   err: { fontFamily: fonts.sans, fontSize: 13, marginTop: 10 },
