@@ -104,7 +104,7 @@ export function budgetStyles(colors) {
   investLabel: { fontFamily: fonts.sansSemiBold, fontSize: 15, color: colors.textPrimary },
   investSub:   { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, marginTop: 2 },
   investBadge: {
-    backgroundColor: '#F0FDF4', borderRadius: radius.badge,
+    backgroundColor: colors.successBg, borderRadius: radius.badge,
     paddingHorizontal: 8, paddingVertical: 2,
   },
   investBadgeText: {
@@ -119,7 +119,7 @@ export function budgetStyles(colors) {
   // Strengthened risk disclosure, closing card of the Investment tab
   investRiskCard: {
     marginTop: spacing.xl, padding: 18,
-    backgroundColor: '#FEF2F2', borderWidth: 1, borderColor: 'rgba(220,38,38,0.18)',
+    backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.destructive,
   },
   investRiskHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
   investRiskTitle:  { fontFamily: fonts.sansSemiBold, fontSize: 14, color: colors.destructive },
@@ -204,7 +204,7 @@ export function budgetStyles(colors) {
 
   // Goal card
   goalCard:       { padding: 16 },
-  goalCardReached: { backgroundColor: '#F0FDF4', borderWidth: 1, borderColor: 'rgba(22,163,74,0.25)' },
+  goalCardReached: { backgroundColor: colors.successBg, borderWidth: 1, borderColor: colors.success },
   goalHeader:     { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 },
   goalLabel:      { fontFamily: fonts.sansSemiBold, fontSize: 14, color: colors.textPrimary, flex: 1 },
   goalDoneBadge:  { backgroundColor: colors.success, borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 3 },
@@ -218,7 +218,7 @@ export function budgetStyles(colors) {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
     backgroundColor: colors.accentBg, borderRadius: radius.button, paddingVertical: 11, marginTop: 14,
   },
-  addToGoalBtnReached: { backgroundColor: 'rgba(22,163,74,0.12)' },
+  addToGoalBtnReached: { backgroundColor: colors.successBg },
   addToGoalBtnText: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.accentFg },
 
   // Tip card
@@ -247,7 +247,7 @@ export function budgetStyles(colors) {
   susiRateRow: {
     flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
     paddingHorizontal: 14, paddingVertical: 10,
-    borderBottomWidth: 1, borderBottomColor: 'rgba(30,58,95,0.07)',
+    borderBottomWidth: 1, borderBottomColor: colors.border,
   },
   susiRateLabel:  { fontFamily: fonts.sans, fontSize: 12, color: colors.textPrimary },
   susiRateValue:  { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.textPrimary },
@@ -261,12 +261,12 @@ export function budgetStyles(colors) {
 
   // SUSI estimator
   estimatorDisclaimer: {
-    flexDirection: 'row', gap: 8, backgroundColor: '#FEF3C7',
+    flexDirection: 'row', gap: 8, backgroundColor: colors.warningBg,
     borderRadius: radius.button, padding: 12,
-    borderWidth: 1, borderColor: 'rgba(146,64,14,0.2)',
+    borderWidth: 1, borderColor: colors.warning,
     marginBottom: spacing.md,
   },
-  estimatorDisclaimerText: { fontFamily: fonts.sans, fontSize: 12, color: '#92400E', flex: 1, lineHeight: 18 },
+  estimatorDisclaimerText: { fontFamily: fonts.sans, fontSize: 12, color: colors.textPrimary, flex: 1, lineHeight: 18 },
   estimatorCard:   { padding: 18 },
   estimatorFieldLabel: { fontFamily: fonts.sansMedium, fontSize: 13, color: colors.textPrimary, marginBottom: 10 },
   estimatorInput:  {
@@ -338,13 +338,13 @@ export function budgetSheetStyles(colors) {
   label: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted, textTransform: 'uppercase', letterSpacing: 0.5, marginBottom: 8, marginTop: 4 },
   input: {
     backgroundColor: colors.surfaceAlt, borderRadius: radius.card,
-    borderWidth: 1, borderColor: 'rgba(30,58,95,0.1)',
+    borderWidth: 1, borderColor: colors.border,
     paddingHorizontal: 14, paddingVertical: 12,
     fontFamily: fonts.sans, fontSize: 14, color: colors.textPrimary,
   },
   amountInput: {
     backgroundColor: colors.surfaceAlt, borderRadius: radius.card,
-    borderWidth: 1.5, borderColor: 'rgba(30,58,95,0.12)',
+    borderWidth: 1.5, borderColor: colors.border,
     paddingHorizontal: 14, height: 56,
   },
   hint: { fontFamily: fonts.sans, fontSize: 12, color: colors.light, marginTop: 10, lineHeight: 17 },
@@ -352,7 +352,7 @@ export function budgetSheetStyles(colors) {
   iconRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   iconChip: {
     width: 42, height: 42, borderRadius: 12, alignItems: 'center', justifyContent: 'center',
-    backgroundColor: colors.surfaceAlt, borderWidth: 1.3, borderColor: 'rgba(30,58,95,0.12)',
+    backgroundColor: colors.surfaceAlt, borderWidth: 1.3, borderColor: colors.border,
   },
   iconChipActive: { backgroundColor: colors.accentBg, borderColor: colors.accentBg },
   submitBtn: {

@@ -40,12 +40,12 @@ export const EXPLORE_BUNDLES = [
   {
     key: 'campus-life',
     title: 'Campus life',
-    blurb: 'Societies, travel and support',
+    blurb: 'Clubs, travel and support',
     Icon: Building2,
     rows: [
-      { key: 'societies', name: 'Societies', hint: 'Find your people and see how to join', Icon: Users, kind: 'societies', unit: ['society', 'societies'] },
+      { key: 'societies', name: 'Clubs and groups', hint: 'Find your people and see how to join', Icon: Users, kind: 'societies', unit: ['society', 'societies'] },
       { key: 'transport', name: 'Transport', hint: 'Journey planner and official operators', Icon: Bus, route: 'Transport' },
-      { key: 'discounts', name: 'Student discounts', hint: 'Offers for students', Icon: Tag, kind: 'discounts', unit: ['offer', 'offers'] },
+      { key: 'discounts', name: 'Discounts', hint: 'Offers for members', Icon: Tag, kind: 'discounts', unit: ['offer', 'offers'] },
       { key: 'support', name: 'Support services', hint: 'People who can help', Icon: ShieldCheck, kind: 'support', unit: ['service', 'services'] },
       { key: 'volunteering', name: 'Volunteering', hint: 'Give some time', Icon: Leaf, kind: 'volunteering', unit: ['role', 'roles'] },
       { key: 'lost-found', name: 'Lost and found', hint: 'Lost something? Found something?', Icon: Search, route: 'BoardDetail', params: { boardKey: 'lost-found' } },
@@ -70,8 +70,8 @@ export const EXPLORE_BUNDLES = [
     Icon: Flag,
     rows: [
       { key: 'goal-countdown', name: 'Goal countdown', hint: 'Count down to anything you choose', Icon: Hourglass, route: 'GoalCountdown' },
-      { key: 'time-capsule', name: 'Note to your 2027 self', hint: 'Write it now, read it on 1 January', Icon: Mail, route: 'TimeCapsule' },
-      { key: 'freshers', name: 'Freshers guide', hint: 'Tick things off as you go', Icon: CheckCheck, kind: 'freshers', statusText: 'Checklist' },
+      { key: 'time-capsule', name: 'Note to your 2027 self', hint: 'Write it now, read it when it opens', Icon: Mail, route: 'TimeCapsule' },
+      { key: 'freshers', name: 'Getting started', hint: 'Tick things off as you go', Icon: CheckCheck, kind: 'freshers', statusText: 'Checklist' },
     ],
   },
 ]
@@ -93,11 +93,11 @@ export const COMING_SOON_BUNDLE = {
 
 // The list screens (ExploreList) and their page titles.
 export const EXPLORE_KINDS = {
-  discounts:    { title: 'Student discounts', subtitle: 'Offers for students', emptyTitle: 'No offers yet', empty: 'We are adding these. Know one? Suggest it below.' },
+  discounts:    { title: 'Discounts', subtitle: 'Offers for members', emptyTitle: 'No offers yet', empty: 'We are adding these. Know one? Suggest it below.' },
   support:      { title: 'Support services', subtitle: 'People who can help', emptyTitle: 'No services yet', empty: 'We are adding these. Know one? Suggest it below.' },
-  societies:    { title: 'Societies', subtitle: 'Find your people', emptyTitle: 'No societies yet', empty: 'We are adding these. Know one? Suggest it below.' },
+  societies:    { title: 'Clubs and groups', subtitle: 'Find your people', emptyTitle: 'No clubs or groups yet', empty: 'We are adding these. Know one? Suggest it below.' },
   volunteering: { title: 'Volunteering', subtitle: 'Give some time', emptyTitle: 'No roles yet', empty: 'We are adding these. Know one? Suggest it below.' },
-  freshers:     { title: 'Freshers guide', subtitle: 'Tick things off as you go', emptyTitle: 'No checklist yet', empty: 'We are writing this one. Check back soon.' },
+  freshers:     { title: 'Getting started', subtitle: 'Tick things off as you go', emptyTitle: 'No checklist yet', empty: 'We are writing this one. Check back soon.' },
 }
 
 // Partners shown on My Blueprint ("Our partners") keep this short list.

@@ -321,7 +321,7 @@ export default function BudgetTab({ navigation }) {
       {/* Empty state */}
       {!hasAnyData && (
         <Card style={styles.emptyState}>
-          <Wallet size={40} color="rgba(30,58,95,0.2)" />
+          <Wallet size={40} color={colors.muted} />
           <Text style={styles.emptyTitle}>Your financial picture starts here.</Text>
           <Text style={styles.emptySub}>
             Enter your income and expenses below. Your balance updates live as you type, no submit button needed.
@@ -403,7 +403,7 @@ export default function BudgetTab({ navigation }) {
         accessibilityLabel="Split the bill. Share a bill or subscription with friends."
         style={{ flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: spacing.xl, padding: 16, borderRadius: radius.card, backgroundColor: colors.surface, ...shadows.card }}
       >
-        <View style={{ width: 42, height: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(180,146,58,0.16)' }}>
+        <View style={{ width: 42, height: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surfaceAlt }}>
           <Receipt size={20} color={colors.textPrimary} />
         </View>
         <View style={{ flex: 1, minWidth: 0 }}>

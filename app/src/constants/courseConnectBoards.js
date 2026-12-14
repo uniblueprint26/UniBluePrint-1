@@ -31,7 +31,7 @@ export const INDUSTRY_CATEGORIES = [
 export const COURSE_BOARDS = [
   {
     key: 'course-boards',
-    title: 'Course Boards',
+    title: 'Boards',
     Icon: GraduationCap,
     color: '#EFF6FF',
     table: 'course_boards_posts',
@@ -51,13 +51,13 @@ export const COURSE_BOARDS = [
   },
   {
     key: 'notes',
-    title: 'Shared Notes',
+    title: 'Notes',
     Icon: FileText,
     color: colors.successBg,
     table: 'shared_notes',
     special: 'notes',
     captureInstitution: true,
-    tagline: 'Module summaries and revision notes, shared by students across every Irish college.',
+    tagline: 'Module summaries and revision notes, shared by members across Ireland.',
     postCta: 'Upload Notes',
     fields: [
       { key: 'title', label: 'Title', type: T.TEXT, required: true, placeholder: 'e.g. Week 7 Consumer Behaviour Summary' },
@@ -75,13 +75,13 @@ export const COURSE_BOARDS = [
   },
   {
     key: 'papers',
-    title: 'Past Papers',
+    title: 'Past papers',
     Icon: BookMarked,
     color: '#FFF7ED',
     table: 'past_papers',
     special: 'papers',
     captureInstitution: true,
-    tagline: 'Past exam papers shared across every Irish college. Browse, download and revise.',
+    tagline: 'Past exam papers shared across Ireland. Browse, download and revise.',
     postCta: 'Upload a Past Paper',
     fields: [
       { key: 'subject', label: 'Subject', type: T.TEXT, required: true, placeholder: 'e.g. Contract Law' },
@@ -99,11 +99,11 @@ export const COURSE_BOARDS = [
   },
   {
     key: 'study-groups',
-    title: 'Study Groups',
+    title: 'Study groups',
     Icon: Users,
     color: '#F0F9FF',
     table: 'course_connect_study_groups',
-    tagline: 'Find or form a study group by module. Open across every Irish college.',
+    tagline: 'Find or form a study group by subject. Open to everyone in Ireland.',
     postCta: 'Post a Study Group',
     fields: [
       { key: 'subject', label: 'Subject / module', type: T.TEXT, required: true, placeholder: 'e.g. FIN301' },
@@ -125,12 +125,12 @@ export const COURSE_BOARDS = [
   },
   {
     key: 'projects',
-    title: 'Cross-Ireland Project Collaboration',
+    title: 'Projects',
     Icon: Lightbulb,
     color: '#FDF4FF',
     table: 'cross_ireland_projects',
     special: 'projects',
-    tagline: 'Find teammates for college projects and side projects, from any Irish college.',
+    tagline: 'Find people to build a project with, anywhere in Ireland.',
     postCta: 'Post a Project',
     fields: [
       { key: 'title', label: 'Project title', type: T.TEXT, required: true },
@@ -150,7 +150,7 @@ export const COURSE_BOARDS = [
   },
   {
     key: 'industry',
-    title: 'Industry Discussions',
+    title: 'Industry talk',
     Icon: Briefcase,
     color: colors.warningBg,
     table: 'industry_discussions',
@@ -177,7 +177,7 @@ export const COURSE_BOARDS = [
     // specific college and filtered on — Campus Connect's own entry is
     // left unchanged (posted from inside a campus, so it doesn't ask).
     key: 'course-reviews',
-    title: 'Public College Reviews',
+    title: 'College reviews',
     Icon: Star,
     color: colors.successBg,
     table: 'college_reviews',

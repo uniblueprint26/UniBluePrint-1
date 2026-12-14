@@ -57,7 +57,7 @@ export default function SUSIEstimator() {
   return (
     <View>
       <View style={styles.estimatorDisclaimer}>
-        <Info size={13} color='#92400E' />
+        <Info size={13} color={colors.warning} />
         <Text style={styles.estimatorDisclaimerText}>
           Estimator only, not an official assessment. Rates are published 2026/27 figures from susi.ie. Your actual award depends on full means testing.
         </Text>

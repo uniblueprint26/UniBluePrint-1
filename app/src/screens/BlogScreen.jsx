@@ -42,7 +42,7 @@ export default function BlogScreen({ navigation }) {
               <View style={s.pill}><Text style={[s.pillText, { color: colors.chromeFg }]}>{feature.category}</Text></View>
               <Text style={[s.featureTitle, { color: colors.chromeFg }]}>{feature.title}</Text>
               <View style={s.metaRow}>
-                <Text style={s.featureMeta}>{formatDate(feature.date)}</Text>
+                <Text style={s.featureMeta}>Posted by UBP on {formatDate(feature.date)}</Text>
                 <View style={s.dot} />
                 <Clock size={14} color="rgba(245,240,232,0.7)" strokeWidth={1.8} />
                 <Text style={s.featureMeta}>{calcReadTime(feature.sections)}</Text>
@@ -63,7 +63,7 @@ export default function BlogScreen({ navigation }) {
                     <Text style={[s.cat, { color: colors.textSecondary }]}>{String(post.category).toUpperCase()}</Text>
                     <Text style={[s.title, { color: colors.textPrimary }]}>{post.title}</Text>
                     <View style={s.metaRow}>
-                      <Text style={[s.meta, { color: colors.textSecondary }]}>{formatDate(post.date)}</Text>
+                      <Text style={[s.meta, { color: colors.textSecondary }]}>Posted by UBP on {formatDate(post.date)}</Text>
                       <View style={[s.dot, { backgroundColor: colors.textTertiary }]} />
                       <Clock size={13} color={colors.textSecondary} strokeWidth={1.8} />
                       <Text style={[s.meta, { color: colors.textSecondary }]}>{calcReadTime(post.sections)}</Text>

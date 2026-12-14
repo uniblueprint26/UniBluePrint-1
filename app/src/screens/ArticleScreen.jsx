@@ -62,7 +62,7 @@ export default function ArticleScreen({ navigation, route }) {
           <View style={s.pill}><Text style={[s.pillText, { color: colors.chromeFg }]}>{post.category}</Text></View>
           <Text style={[s.title, { color: colors.chromeFg }]}>{post.title}</Text>
           <View style={s.metaRow}>
-            <Text style={s.meta}>{formatDate(post.date)}</Text>
+            <Text style={s.meta}>Posted by UBP on {formatDate(post.date)}</Text>
             <View style={s.metaDot} />
             <Clock size={14} color="rgba(245,240,232,0.72)" strokeWidth={1.8} />
             <Text style={s.meta}>{calcReadTime(post.sections)}</Text>
