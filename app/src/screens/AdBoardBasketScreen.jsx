@@ -18,7 +18,7 @@ import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import ListingCard from '../components/ads/ListingCard'
 import PinnedJobCard from '../components/ads/PinnedJobCard'
 import TrialHero from '../components/ads/TrialHero'
-import { useFoundationEnabled } from '../hooks/useAppFlags'
+import { useFoundationEnabled, useAppFlag } from '../hooks/useAppFlags'
 import { useComingSoonEnabled, COMING_SOON_COPY } from '../constants/comingSoon'
 import { NATIVE_NEUTRAL_BILLING } from '../constants/platformPolicy'
 import Notice from '../components/ads/Notice'
@@ -37,6 +37,8 @@ export default function AdBoardBasketScreen({ navigation, route, basketKey, onCl
   const insets = useSafeAreaInsets()
   useFoundationEnabled() // re-render when the flag arrives, so From UBP cards are right
   const comingSoonOn = useComingSoonEnabled()
+  const tutorsOn = useAppFlag('example_tutors_visible').value
+  const listingsOn = useAppFlag('example_listings_visible').value
   const key = basketKey || route?.params?.basket || 'deals'
   const basket = BASKET_BY_KEY[key] || BASKET_BY_KEY.deals
 
@@ -103,17 +105,20 @@ export default function AdBoardBasketScreen({ navigation, route, basketKey, onCl
       tail = <EmptyState icon={PackageOpen} title="Be the first to post here" subtitle="Part-time work, internships and volunteering from members and employers." ctaLabel="Post a job" onCtaPress={openPost} style={{ paddingTop: 16 }} />
     }
   } else if (key === 'tutors') {
-    // Real tutors first, then the examples. The examples always show.
-    afterList = (
+    // Real tutors first, then the labelled examples (switch: example_tutors_visible).
+    afterList = !tutorsOn ? (
+      real.length === 0 ? <EmptyState icon={PackageOpen} title="No tutors yet" subtitle="Be the first to offer help with a subject." ctaLabel="Post yours" onCtaPress={openPost} style={{ paddingTop: 16 }} /> : null
+    ) : (
       <View style={s.examples}>
         <Notice Icon={PackageOpen} title="Example tutors" sub={EXAMPLE_TUTOR_NOTE} ctaLabel="Post yours" onCta={openPost} />
         {exampleTutorItems().map(item => <ListingCard key={item.key} item={item} />)}
       </View>
     )
   } else if (key === 'marketplace') {
-    // Real listings first. The stamped examples always follow, so the basket is
-    // never empty and people can see how a listing looks.
-    afterList = (
+    // Real listings first, then the stamped examples (switch: example_listings_visible).
+    afterList = !listingsOn ? (
+      real.length === 0 ? <EmptyState icon={PackageOpen} title="Nothing for sale yet" subtitle="Post the first listing." ctaLabel="Post a listing" onCtaPress={openPost} style={{ paddingTop: 16 }} /> : null
+    ) : (
       <View style={s.examples}>
         <Notice Icon={PackageOpen} title="Examples" sub="These show how a listing looks. Post yours to appear here." ctaLabel="Post a listing" onCta={openPost} />
         {exampleListingItems().map(item => <ListingCard key={item.key} item={item} />)}

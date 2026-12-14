@@ -4,7 +4,8 @@ import Card from '../ui/Card'
 import { fonts, spacing, radius } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { supabase } from '../../lib/supabase'
-import { refreshAppFlags } from '../../hooks/useAppFlags'
+import { useAuth } from '../../context/AuthContext'
+import { refreshAppFlags, listSwitchStates } from '../../hooks/useAppFlags'
 
 // Founder and Operations: every remote switch, in plain words. The list comes from the
 // app_flag_defs table, so a switch added in the database shows up here with no new build.
@@ -36,10 +37,21 @@ const CONFIRM = {
     : 'Close Foundation ordering? The website goes back to "Ordering opens in January".'),
   foundation_visible: (on) => (on ? 'Show Foundation in the apps?' : 'Hide Foundation in the iPhone and Android apps?'),
   coming_soon_tiles: (on) => (on ? 'Show the coming soon tiles in the app?' : 'Hide the coming soon tiles in the app?'),
+  kobo_visible: (on) => (on ? 'Show the Kobo card on Explore? Only do this once Kobo has agreed in writing.' : 'Hide the Kobo card on Explore?'),
+  partner_follow_enabled: (on) => (on ? 'Turn on Follow on partner and coach profiles? The follow table must be live first.' : 'Turn off Follow on partner and coach profiles?'),
+  priority_enabled: (on) => (on ? 'Turn on Priority events? Payments and payouts must be tested first.' : 'Turn off Priority events?'),
+  awards_results_visible: (on) => (on ? 'Make the Awards results public?' : 'Hide the Awards results?'),
+}
+
+// Bool switches that are on when nothing is saved. Used so the toggle shows what members get.
+const DEFAULT_ON = new Set(['foundation_visible', 'example_tutors_visible', 'example_listings_visible'])
+function effective(vals, key) {
+  return typeof vals[key] === 'boolean' ? vals[key] : DEFAULT_ON.has(key)
 }
 
 export default function SwitchesPanel() {
   const { colors } = useTheme()
+  const { isFounder } = useAuth()
   const styles = makeStyles(colors)
   const [defs, setDefs] = useState(null)
   const [vals, setVals] = useState({})
@@ -47,6 +59,13 @@ export default function SwitchesPanel() {
   const [busy, setBusy] = useState('')
   const [error, setError] = useState('')
   const [summary, setSummary] = useState(null)
+  const [check, setCheck] = useState(null)
+
+  async function runSelfCheck() {
+    setCheck({ running: true })
+    await refreshAppFlags({ force: true })
+    setCheck(listSwitchStates())
+  }
 
   const load = useCallback(async () => {
     setError('')
@@ -73,7 +92,7 @@ export default function SwitchesPanel() {
     load()
   }
   function flip(def) {
-    const next = vals[def.key] !== true
+    const next = !effective(vals, def.key)
     const ask = CONFIRM[def.key]
     if (!ask) { save(def, next); return }
     Alert.alert('Change this switch?', ask(next), [
@@ -139,7 +158,7 @@ export default function SwitchesPanel() {
                 {def.kind === 'bool' ? (
                   <Switch
                     accessibilityLabel={def.label}
-                    value={vals[def.key] === true}
+                    value={effective(vals, def.key)}
                     disabled={busy === def.key}
                     onValueChange={() => flip(def)}
                   />
@@ -149,6 +168,38 @@ export default function SwitchesPanel() {
           </Card>
         </View>
       ))}
+      {isFounder ? (
+        <View style={{ marginBottom: spacing.md }}>
+          <Text style={styles.group}>SWITCHES SELF CHECK</Text>
+          <Card>
+            <View style={styles.row}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.help}>Reads every switch the way the app does and shows what members get. A switch marked default is not saved in the database, so the safe default applies.</Text>
+                <TouchableOpacity accessibilityRole="button" style={[styles.save, { alignSelf: 'flex-start', marginTop: 10 }]} onPress={runSelfCheck} disabled={check?.running}>
+                  <Text style={styles.saveText}>{check?.running ? 'Checking' : 'Run self check'}</Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+            {check && !check.running ? (
+              <View>
+                {!check.loaded ? <Text style={[styles.help, styles.divider, { padding: 14 }]}>The app could not read the switches. Every switch is showing its safe default.</Text> : null}
+                {check.rows.map((r) => (
+                  <View key={r.key} style={[styles.row, styles.divider]}>
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.label}>{r.label}</Text>
+                      <Text style={styles.help}>
+                        {r.kind === 'bool' ? (r.value ? 'On' : 'Off') : String(r.value ?? 'Not set')}
+                        {` (${r.source})`}
+                        {r.server ? ', read by the server' : ''}
+                      </Text>
+                    </View>
+                  </View>
+                ))}
+              </View>
+            ) : null}
+          </Card>
+        </View>
+      ) : null}
     </View>
   )
 }

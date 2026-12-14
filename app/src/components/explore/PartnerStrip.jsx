@@ -5,8 +5,7 @@ import { PartnerCard } from './ExploreParts'
 import { STRIP_PARTNERS, LIFESTYLE_STRIP_IDS } from '../../constants/exploreCatalog'
 import { PARTNERS as LIFESTYLE_PARTNERS } from '../../data/lifestylePartners'
 import { useTheme } from '../../context/ThemeContext'
-import { usePriorityEnabled } from '../../hooks/useAppFlags'
-import { useComingSoonEnabled } from '../../constants/comingSoon'
+import { usePriorityEnabled, useAppFlag } from '../../hooks/useAppFlags'
 import { useRoster } from '../../lib/rosterStore'
 
 // The partner strip on Explore. It swipes by itself, one card at a time, and
@@ -29,8 +28,9 @@ export default function PartnerStrip({ onOpen }) {
   const [reduceMotion, setReduceMotion] = useState(false)
 
   const priorityOn = usePriorityEnabled()
-  // Kobo is a closed beta waitlist, so it is a coming soon item. Hidden unless the flag is on.
-  const comingSoonOn = useComingSoonEnabled()
+  // Kobo moves money for people, so it has its own switch (kobo_visible) and is
+  // not brought back by coming_soon_tiles. Hidden unless that flag is on.
+  const koboOn = useAppFlag('kobo_visible').value
   const rosterVersion = useRoster()
   const items = useMemo(() => {
     const lifestyle = LIFESTYLE_STRIP_IDS
@@ -56,10 +56,10 @@ export default function PartnerStrip({ onOpen }) {
         ctaFont: 'DMSans_600SemiBold',
         action: { route: 'LifestylePartners', params: { highlightId: p.id } },
       }))
-    const base = STRIP_PARTNERS.filter(p => (priorityOn || p.key !== 'priority') && (comingSoonOn || p.key !== 'kobo'))
+    const base = STRIP_PARTNERS.filter(p => (priorityOn || p.key !== 'priority') && (koboOn || p.key !== 'kobo'))
     return [...base, ...lifestyle]
     // eslint-disable-next-line react-hooks/exhaustive-deps -- rosterVersion changes when PARTNERS is merged in place
-  }, [colors, priorityOn, comingSoonOn, rosterVersion])
+  }, [colors, priorityOn, koboOn, rosterVersion])
 
   useEffect(() => {
     let alive = true

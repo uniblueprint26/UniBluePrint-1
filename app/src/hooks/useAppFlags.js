@@ -29,8 +29,22 @@ import { IS_NATIVE } from '../constants/platformPolicy'
 //   awards_results_visible       false  Results are for founder and operations only until true.
 //   pro_free_until               date   Every signed in account counts as Pro
 //                                       up to the end of this day (YYYY-MM-DD).
+//   pro_checkout_open_at         iso    Pro checkout (web only) opens at this moment.
+//                                       Before it, the web says Pro is free and starts
+//                                       no checkout. Default 2027-02-01 00:00 UTC.
+//   kobo_visible                 false  The Kobo card on the Explore partner strip.
+//                                       Kobo moves money, so it has its own switch and
+//                                       is not turned on by coming_soon_tiles.
+//   example_tutors_visible       true   The labelled example tutors under real tutors.
+//   example_listings_visible     true   The labelled example listings in Buy and sell.
+//
+// SWITCH_CATALOGUE below lists every flag the app reads. The founder only Switches
+// self check (phone portal, SwitchesPanel footer) is built from it, so a new flag
+// must be added there too.
 
 export const PRO_FREE_UNTIL_DEFAULT = '2027-01-31'
+// Pro checkout (web) stays closed until this moment unless the flag says otherwise.
+export const PRO_CHECKOUT_OPEN_DEFAULT = '2027-02-01T00:00:00+00:00'
 
 const FLAG_DEFAULTS = {
   foundation_visible: true,
@@ -40,6 +54,50 @@ const FLAG_DEFAULTS = {
   priority_enabled: false,
   awards_results_visible: false,
   pro_free_until: PRO_FREE_UNTIL_DEFAULT,
+  pro_checkout_open_at: PRO_CHECKOUT_OPEN_DEFAULT,
+  kobo_visible: false,
+  example_tutors_visible: true,
+  example_listings_visible: true,
+}
+
+// Every remote switch the app reads, with what it controls. Used by the Switches
+// self check. `kind` matches app_flag_defs.kind. `server` marks switches that are
+// read by the database or an edge function, not by the app code.
+export const SWITCH_CATALOGUE = [
+  { key: 'foundation_visible', kind: 'bool', label: 'Foundation shows in the apps' },
+  { key: 'foundation_ordering_enabled', kind: 'bool', label: 'Foundation ordering is open (website)' },
+  { key: 'coming_soon_tiles', kind: 'bool', label: 'Coming soon tiles' },
+  { key: 'partner_follow_enabled', kind: 'bool', label: 'Follow on partner and coach profiles' },
+  { key: 'priority_enabled', kind: 'bool', label: 'Priority events' },
+  { key: 'kobo_visible', kind: 'bool', label: 'Kobo card on Explore' },
+  { key: 'example_tutors_visible', kind: 'bool', label: 'Example tutors on the Ad Board' },
+  { key: 'example_listings_visible', kind: 'bool', label: 'Example listings on the Ad Board' },
+  { key: 'awards_voting_opens', kind: 'timestamp', label: 'Awards voting opens' },
+  { key: 'awards_voting_closes', kind: 'timestamp', label: 'Awards voting closes' },
+  { key: 'awards_results_visible', kind: 'bool', label: 'Awards results are public' },
+  { key: 'pro_free_until', kind: 'date', label: 'Pro is free until' },
+  { key: 'pro_checkout_open_at', kind: 'timestamp', label: 'Pro checkout opens' },
+  { key: 'capsule_open_at', kind: 'timestamp', label: 'Time Capsule opens', server: true },
+  { key: 'foundation_production_starts_at', kind: 'timestamp', label: 'Foundation production starts', server: true },
+]
+
+// The effective value of one switch right now: what the table said, or the safe
+// default. `source` says which. Never throws.
+export function describeSwitch(def) {
+  const raw = cache.values[def.key]
+  const fallback = FLAG_DEFAULTS[def.key]
+  let value = fallback
+  let source = fallback === undefined ? 'not set' : 'default'
+  if (def.kind === 'bool') {
+    if (typeof raw === 'boolean') { value = raw; source = 'database' }
+  } else if (typeof raw === 'string' && raw) {
+    value = raw; source = 'database'
+  }
+  return { ...def, value: value === undefined ? null : value, source }
+}
+
+export function listSwitchStates() {
+  return { loaded: cache.status === 'ready', rows: SWITCH_CATALOGUE.map(describeSwitch) }
 }
 
 const TTL_MS = 10 * 60 * 1000        // a good answer is reused for 10 minutes
@@ -164,9 +222,31 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 
 // { active, until, label, labelShort } for the free Pro period. `label` reads
 // "31 January 2027". Re-renders when the flag arrives.
+// Re-renders once when a moment passes, so nothing waits for an unrelated render
+// to notice that the free period ended or that checkout opened. Timers longer
+// than about 24 days are chained so the 32 bit timer limit is never hit.
+function useTickAt(ms) {
+  const [, force] = useState(0)
+  useEffect(() => {
+    if (!ms) return undefined
+    let id
+    const arm = () => {
+      const left = ms - Date.now()
+      if (left <= -1000) return
+      id = setTimeout(() => {
+        if (Date.now() >= ms) force(n => n + 1)
+        else arm()
+      }, Math.min(Math.max(left, 0) + 1000, 2000000000))
+    }
+    arm()
+    return () => clearTimeout(id)
+  }, [ms])
+}
+
 export function useProFree() {
   useAppFlag('pro_free_until')
   const u = getProFreeUntilNow()
+  useTickAt(u.endsAt)
   const [y, m, d] = u.day.split('-').map(Number)
   return {
     active: Date.now() <= u.endsAt,
@@ -192,4 +272,37 @@ export function useAwardsWindow() {
     closes: parseIso(cache.values.awards_voting_closes),
     loading: cache.status !== 'ready',
   }
+}
+
+// When can Pro be bought (web only)? Safe default: closed until 1 February 2027.
+// iOS and Android never show a purchase path, whatever this says (see
+// constants/platformPolicy.js). `label` reads "1 February".
+function parseTimestamp(v) {
+  if (typeof v !== 'string') return null
+  const t = Date.parse(v)
+  return Number.isNaN(t) ? null : t
+}
+
+export function getProCheckoutOpensAtNow() {
+  return parseTimestamp(cache.values.pro_checkout_open_at) ?? parseTimestamp(FLAG_DEFAULTS.pro_checkout_open_at)
+}
+
+export function isProCheckoutOpenNow() {
+  return !IS_NATIVE && Date.now() >= getProCheckoutOpensAtNow()
+}
+
+export function useProCheckout() {
+  useAppFlag('pro_checkout_open_at')
+  const at = getProCheckoutOpensAtNow()
+  useTickAt(at)
+  const d = new Date(at)
+  const parts = new Intl.DateTimeFormat('en-IE', { timeZone: 'Europe/Dublin', day: 'numeric', month: 'long' }).formatToParts(d)
+  const label = `${parts.find(p => p.type === 'day')?.value} ${parts.find(p => p.type === 'month')?.value}`
+  return { open: !IS_NATIVE && Date.now() >= at, opensAt: at, label }
+}
+
+// Read a string switch (a date or timestamp) with no React.
+export function getAppFlagString(key) {
+  const v = cache.values[key]
+  return typeof v === 'string' ? v : (typeof FLAG_DEFAULTS[key] === 'string' ? FLAG_DEFAULTS[key] : null)
 }
