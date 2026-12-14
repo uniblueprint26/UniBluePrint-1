@@ -75,6 +75,7 @@ function TimeStepper({ label, valueIdx, onChange }) {
       <View style={styles.timeStepperRow}>
         <TouchableOpacity
           style={styles.timeArrowBtn}
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
           activeOpacity={0.7}
           onPress={() => step(-1)}
           accessibilityRole="button"
@@ -85,6 +86,7 @@ function TimeStepper({ label, valueIdx, onChange }) {
         <Text style={styles.timeValue}>{TIME_SLOTS[valueIdx]}</Text>
         <TouchableOpacity
           style={styles.timeArrowBtn}
+          hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
           activeOpacity={0.7}
           onPress={() => step(1)}
           accessibilityRole="button"

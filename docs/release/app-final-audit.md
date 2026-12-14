@@ -43,7 +43,7 @@ Nothing here was run on a phone or simulator. Checks that were run are listed at
 |---|---|---|---|---|
 | H5 (looks-copy) | welcome, tour, several screens | College assumptions. | Done above (S3-01, S3-02, S3-07, S3-13). Remaining screens listed in section C. | Mostly fixed |
 | M11 (looks-copy) | `PostAdModal.jsx` | Campus Connect offered as an ad place. | The Campus option was already gone. Course Connect now first. | Fixed in part, product decision on "Across Ireland" |
-| M12 | Marketplace and older headers | Different header. | Not changed. Structural. | Open |
+| M12 | Marketplace and older headers | Different header. | Not changed. Structural, needs a device to check. | Open, left on purpose |
 | L9, L10 | Welcome card colour, Explore partner pill | Device check, partner art. | Not changed. | Open |
 | G15, O10 (compliance) | Verified ticks | No stated meaning. | Sentence written (S3-14). Proof for each ticked partner is a founder task. | Open for founder |
 | A14, O13 (compliance) | `ProUpgradeGate` on native | After 31 January a non paying member on iPhone or Android sees a Pro gate with no way forward, by design (no steering). | Message is neutral. See decision 1 in the switch on checklist. | Explained, founder decision |
@@ -54,14 +54,14 @@ Nothing here was run on a phone or simulator. Checks that were run are listed at
 | Id | File | What | Why | Status |
 |---|---|---|---|---|
 | S3-X1 | `components/lifestyle/**`, `coachProfile/**`, `ElevationScreen`, `components/elevation/**`, partner data, `lib/roster*`, Weekly Blueprint files, `BlogRow`, `LoadingScreen` | Restricted by the brief. | Other streams own them. | Explained |
-| S3-X2 | `LifestyleScreen` clear button (32pt), `AvailabilityScreen` arrow buttons (24pt, staff) | Under 44pt. | First is restricted. Second is staff only. | Open |
+| S3-X2 | `LifestyleScreen` clear button (32pt), `AvailabilityScreen` arrow buttons (24pt, staff) | Under 44pt. | First is restricted. Second is staff only. | Fixed 14 Dec: search clear button is now 44pt, the staff time arrows keep their look and get a 44pt touch area (hitSlop). Not verified on device |
 | S3-X3 | `PartnerMap.jsx`, `FeedKit.jsx` `AvatarRing`, `FormControls.jsx` accent pill, `PartnerTierBadge`, `FoundingPartnerBadge`, `priorityTheme.js`, rating stars | Gold on things that are tier, rating or brand art rather than money. | Needs a design call. Dark mode contrast for navy on pin colours needs a device. Priority has its own theme on purpose. | Open |
 | S3-X4 | Budgeting `GOLD` constants in `ExploreScreen`, `MyBlueprintScreen`, `ExploreBundleScreen`, `SplitBillScreen`, `NotificationsScreen` | Gold on money rows only. | This is the allowed use. | Explained |
 | S3-X5 | `lib/walletStore.js` `SENSOR_SECRETS_ON = false` | Hidden code switch in Lifestyle. | Restricted. Needs a native permission anyway. | Explained |
 | S3-X6 | Adjacent arrow pairs (`EditHomeSheet`, `ImageStrip`, notification steppers, rating stars) | Targets next to each other, enlarging would overlap. | Left as is. | Explained |
-| S3-X7 | Splash | `navigation/index.jsx` `SplashScreen` mounts `LoadingScreen` with no `onDone`, so while the session loads after the App.jsx intro, the full animation can play a second time. | `LoadingScreen` is restricted. Needs a short mode there or a plain navy screen in `navigation/index.jsx`. Report only. | Open |
+| S3-X7 | Splash | `navigation/index.jsx` `SplashScreen` mounts `LoadingScreen` with no `onDone`, so while the session loads after the App.jsx intro, the full animation can play a second time. | `LoadingScreen` is restricted. Needs a short mode there or a plain navy screen in `navigation/index.jsx`. Report only. | Already fixed in commit a00958d: `SplashScreen` uses `LoadingScreen still`, and the intro does not replay |
 | S3-X8 | `app.config.js` (read only) | Camera permission is declared (Live). Microphone is blocked on Android and off on iPhone. Live is photo only (`mute`, `mode="picture"`), so nothing is missing. A Live that records sound would need a new build. | No change. | Explained |
-| S3-X9 | Remaining "student" wording in older screens (for example College reviews, some Explore lists, Module and Freshers in data) | Still college flavoured. | They sit in college specific tools. Not Course Connect or Campus Connect headings. | Open, low |
+| S3-X9 | Remaining "student" wording in older screens (for example College reviews, some Explore lists, Module and Freshers in data) | Still college flavoured. | They sit in college specific tools. Not Course Connect or Campus Connect headings. | Fixed 14 Dec for the national Course Connect boards: Notes tagline, study group labels (Subject or topic, Year or stage). Field keys unchanged. The rest is college only on purpose (College reviews, student rates, student counselling, Erasmus) |
 | S3-X10 | Pro checkout function `create-checkout` | Does not read `pro_checkout_open_at`. The app and website show the closed state, the server does not enforce it. | Closed in code by the website stream: `create-checkout-session` now reads `pro_checkout_open_at` and returns 403 before it. Not deployed yet. | Open until the function is deployed, see checklist |
 
 ## D. Legal sensitive lines touched

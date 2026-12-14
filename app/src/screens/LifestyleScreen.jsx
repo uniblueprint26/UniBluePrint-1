@@ -230,7 +230,7 @@ export default function LifestyleScreen({ navigation, route }) {
               accessibilityLabel="Search partners by name"
             />
             {query.length > 0 && (
-              <TouchableOpacity onPress={() => setQuery('')} hitSlop={10} accessibilityRole="button" accessibilityLabel="Clear search" style={styles.clearBtn}>
+              <TouchableOpacity onPress={() => setQuery('')} accessibilityRole="button" accessibilityLabel="Clear search" style={styles.clearBtn}>
                 <X size={16} color={colors.textSecondary} />
               </TouchableOpacity>
             )}
@@ -325,7 +325,7 @@ function __gs_styles(colors) {
     backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border,
   },
   searchInput: { flex: 1, fontFamily: fonts.sans, fontSize: 15, color: colors.textPrimary, paddingVertical: 8, outlineStyle: 'none' },
-  clearBtn: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
+  clearBtn: { width: 44, height: 44, marginRight: -10, alignItems: 'center', justifyContent: 'center' },
   mapBtn: {
     flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 46, paddingHorizontal: 14, borderRadius: 14,
     backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border,

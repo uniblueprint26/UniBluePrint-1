@@ -57,7 +57,7 @@ export const COURSE_BOARDS = [
     table: 'shared_notes',
     special: 'notes',
     captureInstitution: true,
-    tagline: 'Module summaries and revision notes, shared by members across Ireland.',
+    tagline: 'Summaries and revision notes, shared by members across Ireland.',
     postCta: 'Upload Notes',
     fields: [
       { key: 'title', label: 'Title', type: T.TEXT, required: true, placeholder: 'e.g. Week 7 Consumer Behaviour Summary' },
@@ -106,9 +106,9 @@ export const COURSE_BOARDS = [
     tagline: 'Find or form a study group by subject. Open to everyone in Ireland.',
     postCta: 'Post a Study Group',
     fields: [
-      { key: 'subject', label: 'Subject / module', type: T.TEXT, required: true, placeholder: 'e.g. FIN301' },
+      { key: 'subject', label: 'Subject or topic', type: T.TEXT, required: true, placeholder: 'e.g. Finance, or Level 5 Electrical' },
       { key: 'university', label: 'Institution / employer', type: T.TEXT, required: true, placeholder: 'e.g. UCD, or your training centre / employer' },
-      { key: 'year_of_study', label: 'Year of study', type: T.SELECT, required: true, options: ['1st year', '2nd year', '3rd year', '4th year', 'Postgrad'] },
+      { key: 'year_of_study', label: 'Year or stage', type: T.SELECT, required: true, options: ['1st year', '2nd year', '3rd year', '4th year', 'Postgrad'] },
       { key: 'format', label: 'Format', type: T.SELECT, required: true, options: ['In person', 'Online', 'Hybrid'] },
       { key: 'frequency', label: 'Frequency', type: T.TEXT, required: true, placeholder: 'e.g. Weekly, Thursdays' },
       { key: 'max_group_size', label: 'Max group size', type: T.NUMBER, required: true, min: 2, max: 50, default: 6 },
