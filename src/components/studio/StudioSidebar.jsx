@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { Menu, X, Search } from 'lucide-react'
 import { FONT_SANS } from './theme'
-import { launchState } from '../../config/launch'
+import { LAUNCH_DATE_TEXT } from '../../config/launch'
+import { useLaunch } from '../../config/useLaunch'
 
 // Studio Phase 12 -- persistent left sidebar nav, replacing the old
 // horizontal SectionJumpNav pill row (same scroll-anchor mechanism: every
@@ -189,7 +190,7 @@ export const SIDEBAR_STYLES = `
 export default function StudioSidebar({ hubKey, sections = [], title, open, onClose, onOpenPalette }) {
   const [activeId, setActiveId] = useState(sections[0]?.id)
   const grouped = groupSections(hubKey, sections)
-  const appLive = launchState().stage === 'live'
+  const appLive = useLaunch().live
 
   function go(id) {
     setActiveId(id)
@@ -244,7 +245,7 @@ export default function StudioSidebar({ hubKey, sections = [], title, open, onCl
         {/* Website and app are one account: same login, same data. */}
         <div className="studio-sidebar-app">
           <strong>The UBP app</strong>
-          <span>Your login works in the app too. {appLive ? 'Free to download.' : 'It launches on 26 December.'}</span>
+          <span>Your login works in the app too. {appLive ? 'Free to download.' : `It launches on ${LAUNCH_DATE_TEXT}.`}</span>
           {appLive && <a href="/download">Get the app</a>}
         </div>
 

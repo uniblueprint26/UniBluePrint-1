@@ -14,7 +14,8 @@ import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../lib/supabase'
 import { useStudioTheme } from '../studio/useStudioTheme'
 import { hubsAccessibleTo } from '../studio/hubRegistry'
-import { launchState } from '../../config/launch'
+import { LAUNCH_DATE_TEXT } from '../../config/launch'
+import { useLaunch } from '../../config/useLaunch'
 
 // The order teams are always listed in.
 const HUB_ORDER = ['outreach', 'marketing', 'finance', 'tech', 'legal', 'operations', 'handler', 'founder', 'co_director']
@@ -681,7 +682,7 @@ function ReportsScreen({ cfg, kpis, base, openCount }) {
 function MeScreen({ hub, cfg, user, me, roleTitle, isLead, otherHubs, isDark, toggle, navigate, flash, reload }) {
   const [roleName, setRoleName] = useState('')
   const [busy, setBusy] = useState(false)
-  const app = launchState().stage === 'live'
+  const app = useLaunch().live
   async function saveRole() {
     setBusy(true)
     try { const n = await setTeamRoleName(hub, roleName); await reload(); flash(n ? `Role name set for ${n} ${n === 1 ? 'person' : 'people'}` : 'Add people to your team first') } catch (e) { flash(e?.message || 'Could not save that.') } finally { setBusy(false) }
@@ -711,7 +712,7 @@ function MeScreen({ hub, cfg, user, me, roleTitle, isLead, otherHubs, isDark, to
         <Link to="/" className="opt" style={{ display: 'flex', alignItems: 'center', width: '100%', marginTop: 8, textDecoration: 'none', color: 'inherit' }}>Back to the website</Link>
       </Card>
       <Card title="The UBP app">
-        <p className="note" style={{ margin: 0 }}>Your login works in the app too. {app ? 'Free to download.' : 'It launches on 26 December.'}</p>
+        <p className="note" style={{ margin: 0 }}>Your login works in the app too. {app ? 'Free to download.' : `It launches on ${LAUNCH_DATE_TEXT}.`}</p>
         {app ? <Link to="/download" className="btn wide" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', textDecoration: 'none' }}>Get the app</Link> : null}
       </Card>
       <button type="button" className="btn wide" style={{ background: 'transparent', color: 'var(--ink)', border: '1px solid var(--line)' }} onClick={async () => { await supabase.auth.signOut(); navigate('/sign-in') }}><LogOut size={14} style={{ verticalAlign: '-2px', marginRight: 6 }} />Sign out</button>

@@ -122,9 +122,11 @@ footer {
 
 /* Global focus ring, replaces browser default only with custom style */
 *:focus { outline: none; }
+/* Two tone ring: navy line with a cream halo, so it shows on navy and on cream backgrounds. */
 *:focus-visible {
   outline: 2px solid #1E3A5F;
   outline-offset: 2px;
+  box-shadow: 0 0 0 5px #F5F0E8;
   border-radius: 4px;
 }
 
