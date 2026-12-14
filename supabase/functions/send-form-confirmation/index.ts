@@ -1,6 +1,6 @@
 // Sends a "we got your submission" confirmation email via Resend, right
 // after a public form (ContactPage's 3 tabs, ForUniversitiesPage,
-// ForBusinessesPage, ComingSoonPage) writes its row to Supabase.
+// ForBusinessesPage, the newlook enquiry forms) writes its row to Supabase.
 //
 // Deploy: supabase functions deploy send-form-confirmation --no-verify-jwt
 // (--no-verify-jwt because these forms are filled out by anonymous
@@ -19,6 +19,11 @@
 // Called from the client as a fire-and-forget: the form's own success
 // state is set from the table insert succeeding, not from this call, so
 // a Resend outage or missing key never blocks or errors the form.
+//
+// Safety: this is a public endpoint, so it never trusts the "to" address on its own. It only
+// sends if a row with that same email was saved in the matching table in the last 15 minutes
+// (see _shared/formSubmissions.ts). The name is cleaned, length capped and HTML escaped, and the
+// address is validated. Needs SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY, both injected by Supabase.
 
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY')
 const FROM_ADDRESS = Deno.env.get('CONFIRMATION_FROM_ADDRESS') || 'UniBlueprint <hello@uniblueprint.ie>'
@@ -28,36 +33,43 @@ const CORS_HEADERS = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 }
 
+import { cleanEmail, cleanText, escapeHtml, hasFreshSubmission, MAX_NAME } from '../_shared/formSubmissions.ts'
+
 type TemplateFn = (name: string) => { subject: string; body: string }
 
-// One line per kind on what happens next — matches the copy each page's
-// on-screen SuccessCard already promises, so the email doesn't contradict
-// the page.
+// One line per kind on what happens next, matching the copy each page's
+// on-screen success card already promises, so the email doesn't contradict
+// the page. There is no early access email: the waitlist sends none.
 const TEMPLATES: Record<string, TemplateFn> = {
   general: name => ({
-    subject: 'We got your message — UniBlueprint',
+    subject: 'We got your message',
     body: `Thanks for reaching out${name ? `, ${name}` : ''}. Our team has your message and will get back to you within 2 business days.`,
   }),
   partnership: name => ({
     subject: 'Thanks for your interest in partnering with UniBlueprint',
-    body: `Thanks for getting in touch${name ? `, ${name}` : ''} about a partnership. We'll review the details and reply within 2 business days.`,
+    body: `Thanks for getting in touch${name ? `, ${name}` : ''} about a partnership. We will review the details and reply within 2 business days.`,
   }),
   team: name => ({
-    subject: 'We got your application — UniBlueprint',
+    subject: 'We got your application',
     body: `Thanks for applying to join the team${name ? `, ${name}` : ''}. We review every application personally and will follow up within 2 business days.`,
   }),
   university: name => ({
-    subject: 'Thanks for your interest — UniBlueprint for Universities',
-    body: `Thanks for reaching out${name ? `, ${name}` : ''} about bringing UniBlueprint to your institution. Our partnerships team will follow up within 2 business days.`,
+    subject: 'Thanks for your interest in UniBlueprint for Universities',
+    body: `Thanks for reaching out${name ? `, ${name}` : ''} about bringing UniBlueprint to your institution. Our team will follow up within 2 business days.`,
   }),
   business: name => ({
-    subject: 'Thanks for your interest — UniBlueprint for Businesses',
-    body: `Thanks for reaching out${name ? `, ${name}` : ''} about the Lifestyle Blueprint. Our partnerships team will follow up within 2 business days.`,
+    subject: 'Thanks for your interest in UniBlueprint for Businesses',
+    body: `Thanks for reaching out${name ? `, ${name}` : ''} about the Lifestyle Blueprint. Our team will follow up within 2 business days.`,
   }),
-  early_access: () => ({
-    subject: "You're on the list — UniBlueprint",
-    body: `You're confirmed for early access. We'll email you the moment UniBlueprint launches — no action needed in the meantime.`,
-  }),
+}
+
+// Where each kind of form saves its row. The email must match one of these.
+const TABLES: Record<string, string[]> = {
+  general: ['general_enquiries'],
+  partnership: ['partnership_enquiries'],
+  team: ['team_applications', 'handler_applications', 'coach_applications', 'ambassador_applications'],
+  university: ['university_enquiries'],
+  business: ['business_enquiries'],
 }
 
 function renderHtml(subject: string, body: string): string {
@@ -71,7 +83,7 @@ function renderHtml(subject: string, body: string): string {
             <span style="font-family:Georgia,serif;font-size:20px;color:#F5F0E8;">UniBlueprint</span>
           </td></tr>
           <tr><td style="padding:32px;">
-            <h1 style="font-family:Georgia,serif;font-size:22px;color:#1E3A5F;margin:0 0 16px;">${subject}</h1>
+            <h1 style="font-family:Georgia,serif;font-size:22px;color:#1E3A5F;margin:0 0 16px;">${escapeHtml(subject)}</h1>
             <p style="font-size:15px;line-height:1.6;color:#374151;margin:0;">${body}</p>
           </td></tr>
           <tr><td style="padding:0 32px 32px;">
@@ -92,26 +104,34 @@ Deno.serve(async req => {
   try {
     const { kind, to, name } = await req.json()
 
-    const template = TEMPLATES[kind]
+    const template = typeof kind === 'string' && Object.prototype.hasOwnProperty.call(TEMPLATES, kind) ? TEMPLATES[kind] : undefined
     if (!template) {
-      return new Response(JSON.stringify({ error: `Unknown kind: ${kind}` }), {
+      return new Response(JSON.stringify({ error: 'Unknown kind' }), {
         status: 422, headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
       })
     }
-    if (!to || typeof to !== 'string' || !to.includes('@')) {
+    const address = cleanEmail(to)
+    if (!address) {
       return new Response(JSON.stringify({ error: 'Missing or invalid "to" address' }), {
         status: 422, headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
       })
     }
 
     if (!RESEND_API_KEY) {
-      // Not configured yet — not an error the caller should surface.
+      // Not configured yet. Not an error the caller should surface.
       return new Response(JSON.stringify({ sent: false, reason: 'RESEND_API_KEY not configured' }), {
         status: 200, headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
       })
     }
 
-    const { subject, body } = template(typeof name === 'string' ? name.trim() : '')
+    // Send only to the address that was stored with a form saved a moment ago.
+    if (!(await hasFreshSubmission(TABLES[kind], address))) {
+      return new Response(JSON.stringify({ sent: false, reason: 'No matching recent submission' }), {
+        status: 403, headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
+      })
+    }
+
+    const { subject, body } = template(escapeHtml(cleanText(name, MAX_NAME)))
 
     const resendRes = await fetch('https://api.resend.com/emails', {
       method: 'POST',
@@ -121,7 +141,7 @@ Deno.serve(async req => {
       },
       body: JSON.stringify({
         from: FROM_ADDRESS,
-        to,
+        to: address,
         subject,
         html: renderHtml(subject, body),
       }),

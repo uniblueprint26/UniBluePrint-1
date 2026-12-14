@@ -224,7 +224,7 @@ function PartnershipForm() {
       status: 'pending',
     }])
     if (dbError) { setError(parseDbError(dbError)); setLoading(false) }
-    else { sendFormConfirmation('partnership', form.email, form.contact_name); setSuccess(true) }
+    else { sendFormConfirmation('partnership', form.email, form.contact_name); notifyTeam('partnership_enquiry', form.email, form.contact_name); setSuccess(true) }
   }
 
   if (success) return <SuccessCard subtitle="We'll be in touch within 2 business days." />

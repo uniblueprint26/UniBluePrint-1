@@ -226,7 +226,7 @@ export function CollegeCallForm() {
         successTitle="Thanks, we have it." successText="We will be in touch within 2 business days to find a time."
         submit={async (v) => {
           const res = await supabase.from('partnership_enquiries').insert([{ organisation: v.organisation, contact_name: v.contact_name, email: v.email, type: 'College placements call', message: `Role: ${v.role}${v.message ? `\n\n${v.message}` : ''}`, ...utm(), status: 'pending' }])
-          if (!res.error) { sendFormConfirmation('partnership', v.email, v.contact_name); notifyTeam('university_enquiry', v.email, v.contact_name) }
+          if (!res.error) { sendFormConfirmation('partnership', v.email, v.contact_name); notifyTeam('partnership_enquiry', v.email, v.contact_name) }
           return res
         }}
       />

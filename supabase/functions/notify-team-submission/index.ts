@@ -16,6 +16,13 @@
 // Called from the client as a fire-and-forget, right after the table
 // insert succeeds, same pattern as sendFormConfirmation in
 // src/components/ui/Form.jsx.
+//
+// Safety: the email and name are cleaned, length capped and HTML escaped. A team email is only
+// sent if a row with that email was saved in the matching table in the last 15 minutes (see
+// _shared/formSubmissions.ts), so the inbox only hears about forms that really landed.
+// Needs SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY, both injected by Supabase.
+
+import { cleanEmail, cleanText, escapeHtml, hasFreshSubmission, MAX_NAME } from '../_shared/formSubmissions.ts'
 
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY')
 const FROM_ADDRESS = Deno.env.get('CONFIRMATION_FROM_ADDRESS') || 'UniBlueprint <hello@uniblueprint.ie>'
@@ -26,17 +33,21 @@ const CORS_HEADERS = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 }
 
-// One entry per table this covers. Label is what shows in the subject
-// line and email body, kept human-readable rather than the raw table name.
-const KINDS: Record<string, { label: string }> = {
-  university_enquiry:   { label: 'University enquiry' },
-  business_enquiry:     { label: 'Business enquiry' },
-  handler_application:  { label: 'Handler application' },
-  coach_application:    { label: 'Coach application' },
-  ambassador_application: { label: 'Ambassador application' },
+// One entry per kind this covers. Label is what shows in the subject line and email body,
+// kept human-readable rather than the raw table name. Table is where the row is saved.
+const KINDS: Record<string, { label: string; table: string }> = {
+  university_enquiry:     { label: 'University enquiry',     table: 'university_enquiries' },
+  business_enquiry:       { label: 'Business enquiry',       table: 'business_enquiries' },
+  handler_application:    { label: 'Handler application',    table: 'handler_applications' },
+  coach_application:      { label: 'Coach application',      table: 'coach_applications' },
+  ambassador_application: { label: 'Ambassador application', table: 'ambassador_applications' },
+  team_application:       { label: 'Team application',       table: 'team_applications' },
+  partnership_enquiry:    { label: 'Partnership enquiry',    table: 'partnership_enquiries' },
 }
 
 function renderHtml(kindLabel: string, submitterEmail: string, submitterName: string): string {
+  const name = escapeHtml(submitterName)
+  const email = escapeHtml(submitterEmail)
   return `<!doctype html>
 <html>
   <body style="margin:0;padding:0;background:#F5F0E8;font-family:'DM Sans',Arial,sans-serif;">
@@ -47,12 +58,12 @@ function renderHtml(kindLabel: string, submitterEmail: string, submitterName: st
             <span style="font-family:Georgia,serif;font-size:20px;color:#F5F0E8;">UniBlueprint</span>
           </td></tr>
           <tr><td style="padding:32px;">
-            <h1 style="font-family:Georgia,serif;font-size:22px;color:#1E3A5F;margin:0 0 16px;">New ${kindLabel}</h1>
+            <h1 style="font-family:Georgia,serif;font-size:22px;color:#1E3A5F;margin:0 0 16px;">New ${escapeHtml(kindLabel)}</h1>
             <p style="font-size:15px;line-height:1.6;color:#374151;margin:0 0 8px;">
-              ${submitterName ? `From: ${submitterName}<br/>` : ''}Email: ${submitterEmail}
+              ${name ? `From: ${name}<br/>` : ''}Email: ${email}
             </p>
             <p style="font-size:13px;line-height:1.6;color:#6B7280;margin:16px 0 0;">
-              Full details are in the Operations dashboard / Supabase table.
+              Full details are in the Operations dashboard.
             </p>
           </td></tr>
         </table>
@@ -70,9 +81,16 @@ Deno.serve(async req => {
   try {
     const { kind, submitterEmail, submitterName } = await req.json()
 
-    const entry = KINDS[kind]
+    const entry = typeof kind === 'string' ? KINDS[kind] : undefined
     if (!entry) {
-      return new Response(JSON.stringify({ error: `Unknown kind: ${kind}` }), {
+      return new Response(JSON.stringify({ error: 'Unknown kind' }), {
+        status: 422, headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
+      })
+    }
+
+    const email = cleanEmail(submitterEmail)
+    if (!email) {
+      return new Response(JSON.stringify({ error: 'Missing or invalid email' }), {
         status: 422, headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
       })
     }
@@ -83,12 +101,15 @@ Deno.serve(async req => {
       })
     }
 
-    const subject = `New ${entry.label} — UniBlueprint`
-    const html = renderHtml(
-      entry.label,
-      typeof submitterEmail === 'string' ? submitterEmail : 'not provided',
-      typeof submitterName === 'string' ? submitterName.trim() : ''
-    )
+    // Only tell the team about a form that was really saved.
+    if (!(await hasFreshSubmission([entry.table], email))) {
+      return new Response(JSON.stringify({ sent: false, reason: 'No matching recent submission' }), {
+        status: 403, headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' },
+      })
+    }
+
+    const subject = `New ${entry.label} | UniBlueprint`
+    const html = renderHtml(entry.label, email, cleanText(submitterName, MAX_NAME))
 
     const resendRes = await fetch('https://api.resend.com/emails', {
       method: 'POST',
