@@ -23,7 +23,8 @@ import { useTheme } from '../../context/ThemeContext'
  * Image only: it must be safe to render before the brand fonts have loaded (see App.jsx), so
  * there is no live Text. Pictures are in assets/splash. Core Animated with the native driver.
  *
- * Props: onShown() fires once the first frame is on screen (App.jsx hides the native splash
+ * Props: still shows only the final frame, never the run (the loading screen the navigator shows
+ * after the intro, so the intro can never play twice). onShown() fires once the first frame is on screen (App.jsx hides the native splash
  * then). onDone() fires when the run has finished (App.jsx holds the first screen until then).
  */
 const SEEN_KEY = 'ubp_splash_seen_v1'
@@ -50,11 +51,12 @@ const TOTAL = 2.7
 // The web build never plays the intro: a page load should not wait for it.
 let playedThisSession = Platform.OS === 'web' && !process.env.EXPO_PUBLIC_FORCE_SPLASH
 
-export default function LoadingScreen({ onShown, onDone }) {
+export default function LoadingScreen({ onShown, onDone, still = false }) {
   const { colors } = useTheme()
   const { width: W, height: H } = useWindowDimensions()
-  const t = useRef(new Animated.Value(playedThisSession ? 1 : 0)).current
-  const [mode, setMode] = useState(playedThisSession ? 'still' : 'pending')
+  const isStill = still || playedThisSession
+  const t = useRef(new Animated.Value(isStill ? 1 : 0)).current
+  const [mode, setMode] = useState(isStill ? 'still' : 'pending')
   const shown = useRef(false)
 
   // Decide the run once.

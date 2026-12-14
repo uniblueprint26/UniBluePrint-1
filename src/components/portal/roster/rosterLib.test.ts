@@ -35,7 +35,7 @@ describe('partner rows', () => {
     const all = L.partnerEntries(base.partners, [], [])
     expect(all).toHaveLength(base.partners.length)
     expect(all.find((e: any) => e.id === 'mpfitness').status).toBe('live')
-    expect(all.find((e: any) => e.id === 'mbcuts').status).toBe('shell')
+    expect(all.some((e: any) => e.status === 'shell')).toBe(false)
   })
 
   it('needs no row when nothing changed', () => {

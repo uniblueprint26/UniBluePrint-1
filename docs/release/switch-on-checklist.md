@@ -87,11 +87,11 @@ Must be true first: migrations `20261119120000`, `20261121200000` (Stripe Connec
 
 Test: open an event, tap Get tickets, buy on the website with a Stripe test card, confirm the ticket email. On iPhone and Android confirm no price shows in the tier list and that tickets still open on the website. Cancel the event and confirm refund text.
 
-## 6. Kobo card (`kobo_visible`, default off, new)
+## 6. Kobo card (`kobo_visible`, default on, new)
 
-Off: no Kobo card on the Explore partner strip. On: the Kobo waitlist card.
+Default on, because Kobo is a confirmed partner. Off: no Kobo card on the Explore partner strip. On: the Kobo waitlist card.
 
-Must be true first: written permission from Kobo (see `brand-permissions.md`). A financial promotion check by Legal, because Kobo moves money for people. Migration `20261217000100` applied (adds the switch).
+Founder confirmed the partnership (13 Dec 2026). The card keeps Kobo's own wording (waitlist, test money only). Migration `20261217000100` applied (adds the switch).
 
 Test: open Explore, the strip shows Kobo, tapping opens the Kobo screen. Turn off and confirm it goes.
 

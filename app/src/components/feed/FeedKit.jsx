@@ -39,9 +39,8 @@ function initialsOf(name) {
   return (parts[0]?.[0] || '').toUpperCase() + (parts[1]?.[0] || '').toUpperCase()
 }
 
-// A thin gradient "ring" behind an avatar circle — the one place gold earns
-// its keep as a genuinely special accent (an identity frame), not a
-// workhorse color. Renders the gradient as a slightly larger circle behind
+// A thin gradient "ring" behind an avatar circle — an identity frame in the UBP blue
+// (gold is only for money). Renders the gradient as a slightly larger circle behind
 // the real avatar, with a small gap so the ring actually reads as a ring
 // rather than a glow bleeding into the avatar itself.
 export function AvatarRing({ size, children }) {
@@ -49,7 +48,7 @@ export function AvatarRing({ size, children }) {
   return (
     <View style={{ width: ringSize, height: ringSize, alignItems: 'center', justifyContent: 'center' }}>
       <LinearGradient
-        colors={['#E4C77E', '#C9A24B', '#A5813B']}
+        colors={['#8DBCEB', '#3B7BC6', '#2F5F9E']}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
         style={{ position: 'absolute', width: ringSize, height: ringSize, borderRadius: ringSize / 2 }}

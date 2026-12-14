@@ -595,7 +595,7 @@ function AuthStack() {
 // in the whole app (one navy+shine screen, not two visually different
 // ones), and one less place a live custom-font Text can ever flash.
 function SplashScreen() {
-  return <LoadingScreen />
+  return <LoadingScreen still />
 }
 
 export default function RootNavigator() {

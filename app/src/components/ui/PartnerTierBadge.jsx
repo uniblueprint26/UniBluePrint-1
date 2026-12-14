@@ -18,7 +18,7 @@ const TIER_LABEL = { access: 'Access', plus: 'Plus', signature: 'Signature' }
 function getTierStyle(colors) {
   return {
     access:    { bg: 'rgba(30,58,95,0.08)',   fg: colors.textPrimary },
-    plus:      { bg: '#FEF9C3',               fg: colors.goldDeep },
+    plus:      { bg: 'rgba(59,123,198,0.14)', fg: '#2F5F9E' },
     signature: { bg: 'rgba(124,58,237,0.1)',  fg: colors.newBadge },
   }
 }

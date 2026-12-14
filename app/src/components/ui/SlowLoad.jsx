@@ -10,7 +10,7 @@ export default function SlowLoad({ loading, delayMs = 3500 }) {
   if (!loading || !slow) return null
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents="auto" accessibilityLabel="Loading">
-      <LoadingScreen />
+      <LoadingScreen still />
     </View>
   )
 }

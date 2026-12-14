@@ -32,7 +32,7 @@ import { IS_NATIVE } from '../constants/platformPolicy'
 //   pro_checkout_open_at         iso    Pro checkout (web only) opens at this moment.
 //                                       Before it, the web says Pro is free and starts
 //                                       no checkout. Default 2027-02-01 00:00 UTC.
-//   kobo_visible                 false  The Kobo card on the Explore partner strip.
+//   kobo_visible                 true   The Kobo card on the Explore partner strip.
 //                                       Kobo moves money, so it has its own switch and
 //                                       is not turned on by coming_soon_tiles.
 //   example_tutors_visible       true   The labelled example tutors under real tutors.
@@ -55,7 +55,7 @@ const FLAG_DEFAULTS = {
   awards_results_visible: false,
   pro_free_until: PRO_FREE_UNTIL_DEFAULT,
   pro_checkout_open_at: PRO_CHECKOUT_OPEN_DEFAULT,
-  kobo_visible: false,
+  kobo_visible: true,
   example_tutors_visible: true,
   example_listings_visible: true,
 }

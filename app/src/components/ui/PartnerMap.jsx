@@ -9,8 +9,11 @@ import { useRoster } from '../../lib/rosterStore'
 import { COUNTY_CENTROIDS, countyFromLocation, jitterFor, distanceKm, MUTED_MAP_STYLE } from '../../constants/mapGeo'
 
 // ─── Design tokens — same palette as the website map ─────────────────────────
+// Gold is only for money (the deal chip). Pins and badges use the UBP blue.
 const GOLD = '#C9A24B'
 const GOLD_DEEP = '#A5813B'
+const BLUE = '#3B7BC6'
+const BLUE_DEEP = '#2F5F9E'
 const NAVY = colors.navy
 
 // react-native-maps has no web renderer; this screen is reachable from the
@@ -79,7 +82,7 @@ function PinView({ kind, live }) {
       </View>
     )
   }
-  // Partners: navy fill, gold ring. Coaches: gold fill, navy ring — both
+  // Partners: navy fill, blue ring. Coaches: blue fill, navy ring — both
   // on-brand, visually distinguishable at a glance.
   const isCoach = kind === 'coach'
   return (
@@ -262,17 +265,17 @@ export default function PartnerMap({ onViewListing, navigation }) {
         </View>
       ) : (
         <View style={[styles.card, styles.cardIdle]}>
-          <Text style={styles.idleText}>Tap a pin to see who's there, gold-ringed pins are Lifestyle partners, navy-ringed pins are Elevation coaches.</Text>
+          <Text style={styles.idleText}>Tap a pin to see who's there, blue-ringed pins are Lifestyle partners, navy-ringed pins are Elevation coaches.</Text>
         </View>
       )}
 
       <View style={styles.legend}>
         <View style={styles.legendItem}>
-          <View style={[styles.legendDot, { backgroundColor: NAVY, borderColor: GOLD, borderWidth: 2 }]} />
+          <View style={[styles.legendDot, { backgroundColor: NAVY, borderColor: BLUE, borderWidth: 2 }]} />
           <Text style={styles.legendText}>Partner</Text>
         </View>
         <View style={styles.legendItem}>
-          <View style={[styles.legendDot, { backgroundColor: GOLD, borderColor: NAVY, borderWidth: 2 }]} />
+          <View style={[styles.legendDot, { backgroundColor: BLUE, borderColor: NAVY, borderWidth: 2 }]} />
           <Text style={styles.legendText}>Coach</Text>
         </View>
         <View style={styles.legendItem}>
@@ -308,9 +311,9 @@ const styles = StyleSheet.create({
 
   // Pins
   pinDot: { width: 15, height: 15, borderRadius: 8, borderWidth: 2.5 },
-  pinDotPartnerLive:  { backgroundColor: NAVY, borderColor: GOLD },
+  pinDotPartnerLive:  { backgroundColor: NAVY, borderColor: BLUE },
   pinDotPartnerSoon:  { backgroundColor: 'rgba(139,155,181,0.5)', borderColor: '#8B9BB5' },
-  pinDotCoach:        { backgroundColor: GOLD, borderColor: NAVY },
+  pinDotCoach:        { backgroundColor: BLUE, borderColor: NAVY },
   pinDotLocked:       { width: 16, height: 16, borderRadius: 8, backgroundColor: 'rgba(139,155,181,0.15)', borderWidth: 1.2, borderColor: '#8B9BB5', alignItems: 'center', justifyContent: 'center' },
   userDot: { width: 14, height: 14, borderRadius: 7, backgroundColor: '#2563EB', borderWidth: 2, borderColor: '#fff' },
 
@@ -323,9 +326,9 @@ const styles = StyleSheet.create({
 
   cardTopRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 10 },
   cardName: { fontFamily: fonts.serif, fontSize: 16, color: colors.navy, flexShrink: 1 },
-  liveBadge: { fontFamily: fonts.sansBold, fontSize: 11, color: GOLD_DEEP, letterSpacing: 0.6 },
+  liveBadge: { fontFamily: fonts.sansBold, fontSize: 11, color: BLUE_DEEP, letterSpacing: 0.6 },
   incomingBadge: { fontFamily: fonts.sansBold, fontSize: 11, color: '#8B9BB5', letterSpacing: 0.4 },
-  coachBadge: { fontFamily: fonts.sansBold, fontSize: 11, color: GOLD_DEEP, letterSpacing: 0.4 },
+  coachBadge: { fontFamily: fonts.sansBold, fontSize: 11, color: BLUE_DEEP, letterSpacing: 0.4 },
 
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   chip: {
@@ -336,7 +339,7 @@ const styles = StyleSheet.create({
 
   viewListingLink: {
     fontFamily: fonts.sansBold, fontSize: 12.5, color: colors.navy,
-    borderBottomWidth: 1.5, borderBottomColor: GOLD, alignSelf: 'flex-start', paddingBottom: 1,
+    borderBottomWidth: 1.5, borderBottomColor: BLUE, alignSelf: 'flex-start', paddingBottom: 1,
   },
   cardBody: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, lineHeight: 18 },
 
