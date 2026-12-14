@@ -119,7 +119,7 @@ export const CONTRIBUTOR_CATEGORIES = [
     group: 'notes-course',
     icon: Library,
     label: 'Course Connect Resources',
-    description: 'Websites, YouTube, books, journals, AI tools, templates or apps that helped in your course.',
+    description: 'Websites, YouTube, books, journals, AI tools, templates or apps that helped you study or work.',
     fields: [
       { key: 'university', label: 'University', type: 'select', options: UNIVERSITIES, required: true },
       { key: 'course', label: 'Course', type: 'text', required: true },

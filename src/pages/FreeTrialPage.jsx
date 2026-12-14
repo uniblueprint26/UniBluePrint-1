@@ -18,12 +18,12 @@ const FREE_FEATURES = [
   {
     icon: Landmark,
     title: 'Campus Connect',
-    body: 'Community boards for accommodation, carpooling, marketplace, events, and study groups at your college.',
+    body: 'Community boards for accommodation, carpooling, marketplace, events, and study groups in your own community.',
   },
   {
     icon: BookOpen,
     title: 'Course Connect',
-    body: 'Course-specific discussion boards, shared notes, and module Q&A. Collaborate with young people on the same course.',
+    body: 'Discussion boards, shared notes and questions, with people across Ireland on the same journey as you.',
   },
   {
     icon: HeartHandshake,
@@ -543,7 +543,7 @@ export default function FreeTrialPage() {
                 textDecoration: 'none', whiteSpace: 'nowrap',
               }}
             >
-              Download the App
+              Get the app
             </Link>
             <Link
               to="/sign-up"

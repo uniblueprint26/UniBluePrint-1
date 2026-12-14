@@ -1,6 +1,8 @@
 import { useState, useMemo } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
+import { useLaunch } from '../config/useLaunch'
+import { LAUNCH_DATE_TEXT } from '../config/launch'
 import { PiggyBank, TrendingDown, TrendingUp, AlertCircle, CheckCircle, Info } from 'lucide-react'
 
 // ─── Styles ────────────────────────────────────────────────────────────────────
@@ -569,6 +571,7 @@ function SusiChecker() {
 // ─── BudgetingPage ─────────────────────────────────────────────────────────────
 
 export default function BudgetingPage() {
+  const launch = useLaunch()
   const [activeTab, setActiveTab] = useState('calculator') // calculator | susi
 
   return (
@@ -767,7 +770,7 @@ export default function BudgetingPage() {
 
           <div style={{ marginTop: '36px' }}>
             <Link
-              to="/waitlist"
+              to={launch.cta.href}
               style={{
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                 height: '52px', padding: '0 32px',
@@ -777,7 +780,7 @@ export default function BudgetingPage() {
                 textDecoration: 'none',
               }}
             >
-              Get the app
+              {launch.live ? 'Get the app' : launch.cta.label}
             </Link>
           </div>
           <p style={{
@@ -785,7 +788,7 @@ export default function BudgetingPage() {
             fontSize: '12px', color: 'rgba(245,240,232,0.3)',
             marginTop: '12px',
           }}>
-            Free on iOS and Android. Coming soon.
+            {launch.live ? 'Free on iOS and Android.' : `Free on iOS and Android from ${LAUNCH_DATE_TEXT}.`}
           </p>
         </div>
       </section>

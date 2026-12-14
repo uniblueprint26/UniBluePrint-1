@@ -3,101 +3,112 @@ import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import {
   Search, BookOpen, CreditCard, UserCheck, Award,
-  Users, MessageCircle, Settings, ChevronRight,
+  Users, MessageCircle, Settings, ChevronDown,
 } from 'lucide-react'
 
 // ─── Help centre data ──────────────────────────────────────────────────────────
+// Real answers, written here, so nothing is a dead click. `to` is an optional link shown under the answer.
 
 const CATEGORIES = [
   {
     icon: BookOpen,
-    title: 'Foundation Blueprint',
-    description: 'CV, cover letters, LinkedIn, CAO, and more.',
-    articles: [
-      'How to submit a Foundation Blueprint request',
-      'What to expect from your Campus Handler',
-      'Standard vs Premium, which should I choose?',
-      'How to request a revision',
-      'Why is my submission taking longer than expected?',
+    title: 'Foundation',
+    description: 'CVs, cover letters, LinkedIn and more.',
+    items: [
+      { q: 'How do I get a document made?', a: 'Choose a service, fill in the guided form and pay on this website. A trained Campus Handler checks the result before it reaches you. The app never takes payment.', to: ['/foundation-blueprint', 'See Foundation'] },
+      { q: 'Standard or Premium?', a: 'Standard delivery is within 48 hours. Premium is delivered the same day.' },
+      { q: 'How do I ask for a revision?', a: 'Raise a quality issue within 48 hours of delivery. We offer a revision first. The Refund Policy has the details.', to: ['/refund-policy', 'Read the Refund Policy'] },
+      { q: 'My document is taking longer than expected.', a: 'Contact us with your email and the service you ordered. We reply within 2 business days.', to: ['/contact', 'Contact us'] },
     ],
   },
   {
     icon: Award,
-    title: 'Elevation Blueprint',
-    description: 'Career coaching, branding, and mentorship.',
-    articles: [
-      'How to book a Uni Coach session',
-      'What is the Elevation engagement model?',
-      'How mentorship matching works',
-      'Requesting a follow-up or revision',
-      'What if I need to reschedule a session?',
+    title: 'Elevation',
+    description: 'Coaching, branding and mentorship.',
+    items: [
+      { q: 'How do I book a coach?', a: 'Read a coach profile, then send an enquiry or book from their page.', to: ['/elevation-blueprint', 'See Elevation'] },
+      { q: 'Can I reschedule a session?', a: 'Cancel at least 24 hours before the session for a full refund. The Refund Policy has the rest.', to: ['/refund-policy', 'Read the Refund Policy'] },
     ],
   },
   {
     icon: CreditCard,
-    title: 'Billing & Subscription',
-    description: 'Pro plans, payments, and cancellations.',
-    articles: [
-      'How to upgrade to Pro',
-      'How to cancel your Pro subscription',
-      'Understanding the free trial pricing',
-      'What payment methods are accepted?',
-      'I was charged incorrectly, what do I do?',
+    title: 'Plans and payments',
+    description: 'Pro, payments and cancellations.',
+    items: [
+      { q: 'What does Pro cost?', a: 'Pro is 6.99 euro a month or 49.99 euro a year. It is free for everyone until 31 January 2027, and we take no payment details before then. Plans are bought on this website, not in the app.', to: ['/pricing', 'See pricing'] },
+      { q: 'How do I cancel Pro?', a: 'Cancel any time in Account Settings. Pro keeps working until the end of the period you have paid for.' },
+      { q: 'Which payment methods work?', a: 'Card, Apple Pay and Google Pay. Payments are processed by Stripe.' },
+      { q: 'I think I was charged by mistake.', a: 'Contact us within 7 days of the charge with your account email and the details.', to: ['/contact', 'Contact us'] },
     ],
   },
   {
     icon: UserCheck,
-    title: 'Account & Profile',
-    description: 'Sign in, settings, and account management.',
-    articles: [
-      'How to reset your password',
-      'How to update your email address',
-      'Deleting your account',
-      'I did not receive a verification email',
-      'How to change your profile information',
+    title: 'Account',
+    description: 'Sign in, settings and deleting your account.',
+    items: [
+      { q: 'I forgot my password.', a: 'Use Forgot password on the sign in page and we will email you a link.', to: ['/forgot-password', 'Reset your password'] },
+      { q: 'I did not get a verification email.', a: 'Check your spam folder first. If it is not there, contact us with the email you signed up with.', to: ['/contact', 'Contact us'] },
+      { q: 'How do I delete my account?', a: 'In the app go to Profile, then Privacy and Data, then Delete account. You can also use the Delete your account page on this website.', to: ['/delete-account', 'Delete your account'] },
     ],
   },
   {
     icon: Users,
     title: 'Campus Connect',
-    description: 'Community boards, groups, and features.',
-    articles: [
-      'How Campus Connect boards work',
-      'How to join a campus group',
-      'Reporting inappropriate content',
-      'How the Carpool board works',
-      'Lost & Found, how to post and search',
+    description: 'Your own community, in the same situation.',
+    items: [
+      { q: 'What is Campus Connect?', a: 'Your own community in the same situation. For college students it is their campus. Apprentices and workers get their own version, such as a trade group or an industry group.' },
+      { q: 'Where are ride shares and lost and found?', a: 'In Campus Connect, alongside events, study groups and accommodation.' },
+      { q: 'How do I report something?', a: 'Tap the flag on any post, comment, message, listing or profile. You can block the person in the same place.' },
     ],
   },
   {
     icon: MessageCircle,
     title: 'Course Connect',
-    description: 'Course boards, study groups, and resources.',
-    articles: [
-      'How to find your course board',
-      'How to share notes and resources',
-      'Creating a study group',
-      'Cross-campus study groups',
-      'How to search by module code',
+    description: 'Everyone across Ireland, on the same journey.',
+    items: [
+      { q: 'What is Course Connect?', a: 'A nationwide network. Everyone on it is working to get better, wherever they are in Ireland. It is not about one subject.' },
+      { q: 'Who sees my post?', a: 'You choose when you post. Course Connect is the default and is public across Ireland. You can pick your Campus Connect community or Friends only, which means people you follow who follow you back.' },
     ],
   },
   {
     icon: Settings,
     title: 'Technical',
-    description: 'App issues, bugs, and troubleshooting.',
-    articles: [
-      'The app is not loading, what do I do?',
-      'How to clear your cache',
-      'Supported devices and browsers',
-      'How to report a bug',
-      'Accessibility settings',
+    description: 'Devices, bugs and access.',
+    items: [
+      { q: 'Which devices work?', a: 'iPhone, Android, and the website on any modern browser.' },
+      { q: 'The app is not loading.', a: 'Close and reopen it, then check you have the latest version. If it still fails, contact us with your phone model.', to: ['/contact', 'Contact us'] },
+      { q: 'How do I report a bug?', a: 'Use the Contact page and tell us what you did and what you saw.', to: ['/contact', 'Report a bug'] },
+      { q: 'What about accessibility?', a: 'Our accessibility statement says what we support and how to ask for help.', to: ['/accessibility', 'Accessibility statement'] },
     ],
   },
 ]
 
 // ─── Sub-components ────────────────────────────────────────────────────────────
 
-function CategoryCard({ icon: Icon, title, description, articles }) {
+const linkStyle = { color: '#1E3A5F', fontWeight: 600 }
+
+function Item({ q, a, to, open }) {
+  return (
+    <details open={open || undefined} style={{ borderTop: '1px solid rgba(30,58,95,0.1)', padding: '2px 0' }}>
+      <summary style={{
+        cursor: 'pointer', listStyle: 'none', minHeight: '44px',
+        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px',
+        fontFamily: "'DM Sans', sans-serif", fontSize: '14px', fontWeight: 600, color: '#1E3A5F',
+      }}>
+        <span>{q}</span>
+        <ChevronDown size={16} color="#5B6270" aria-hidden="true" style={{ flexShrink: 0 }} />
+      </summary>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', lineHeight: 1.65, margin: '0 0 8px' }}>{a}</p>
+      {to && (
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', margin: '0 0 12px' }}>
+          <Link to={to[0]} style={linkStyle}>{to[1]}</Link>
+        </p>
+      )}
+    </details>
+  )
+}
+
+function CategoryCard({ icon: Icon, title, description, items, open }) {
   return (
     <div style={{
       background: '#FFFFFF', borderRadius: '12px',
@@ -110,61 +121,12 @@ function CategoryCard({ icon: Icon, title, description, articles }) {
         display: 'flex', alignItems: 'center', justifyContent: 'center',
         marginBottom: '12px',
       }}>
-        <Icon size={24} color="#1E3A5F" />
+        <Icon size={24} color="#1E3A5F" aria-hidden="true" />
       </div>
-      <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '18px', color: '#1E3A5F' }}>
-        {title}
-      </p>
-      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginTop: '4px' }}>
-        {description}
-      </p>
-      <ul style={{ marginTop: '16px', padding: 0, listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '8px' }}>
-        {articles.map(a => (
-          <li key={a}>
-            {/* No individual article pages exist yet, so each topic routes to
-                Contact with the topic pre-filled, a real answer instead of a
-                dead click. */}
-            <Link
-              to={`/contact?topic=${encodeURIComponent(a)}`}
-              style={{
-                display: 'flex', alignItems: 'center', gap: '6px',
-                fontFamily: "'DM Sans', sans-serif",
-                fontSize: '13px', color: '#1E3A5F',
-                textDecoration: 'none',
-              }}
-            >
-              <ChevronRight size={13} color="#5B6270" style={{ flexShrink: 0 }} />
-              {a}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '20px', color: '#1E3A5F', margin: 0 }}>{title}</h2>
+      <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', margin: '4px 0 12px' }}>{description}</p>
+      {items.map(it => <Item key={it.q} {...it} open={open} />)}
     </div>
-  )
-}
-
-function SearchResult({ category, article }) {
-  return (
-    <Link
-      to={`/contact?topic=${encodeURIComponent(article)}`}
-      style={{
-        background: '#FFFFFF', borderRadius: '10px',
-        boxShadow: '0px 2px 12px rgba(30,58,95,0.08)',
-        padding: '16px 20px',
-        display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px',
-        textDecoration: 'none',
-      }}
-    >
-      <div>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#1E3A5F', fontWeight: '500' }}>
-          {article}
-        </p>
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270', marginTop: '2px' }}>
-          {category}
-        </p>
-      </div>
-      <ChevronRight size={16} color="#5B6270" style={{ flexShrink: 0 }} />
-    </Link>
   )
 }
 
@@ -172,34 +134,23 @@ function SearchResult({ category, article }) {
 
 export default function HelpPage() {
   const [query, setQuery] = useState('')
+  const needle = query.trim().toLowerCase()
 
-  const searchResults = useMemo(() => {
-    const lower = query.toLowerCase().trim()
-    if (!lower) return []
-    return CATEGORIES.flatMap(cat =>
-      cat.articles
-        .filter(a => a.toLowerCase().includes(lower) || cat.title.toLowerCase().includes(lower))
-        .map(a => ({ category: cat.title, article: a }))
-    )
-  }, [query])
-
-  const showSearch = query.trim().length > 0
+  const shown = useMemo(() => CATEGORIES
+    .map(c => ({ ...c, items: c.items.filter(i => !needle || `${c.title} ${i.q} ${i.a}`.toLowerCase().includes(needle)) }))
+    .filter(c => c.items.length > 0), [needle])
 
   return (
     <>
       <Helmet>
         <title>Help Centre | UniBlueprint</title>
-        <meta
-          name="description"
-          content="UniBlueprint Help Centre, guides and answers for Foundation Blueprint, Elevation Blueprint, billing, accounts, and campus features."
-        />
+        <meta name="description" content="Answers about Foundation, Elevation, plans and payments, your account and the Campus Connect and Course Connect communities." />
         <meta property="og:title" content="Help Centre | UniBlueprint" />
-        <meta property="og:description" content="UniBlueprint Help Centre, guides and answers for Foundation Blueprint, Elevation Blueprint, billing, accounts, and campus features." />
+        <meta property="og:description" content="Answers about Foundation, Elevation, plans and payments, your account and the Campus Connect and Course Connect communities." />
       </Helmet>
 
-      {/* ── HERO ─────────────────────────────────────────────────────────── */}
-      <section style={{ background: '#FFFFFF', padding: '80px 24px', textAlign: 'center' }}>
-        <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '48px', color: '#1E3A5F' }}>
+      <section style={{ background: '#FFFFFF', padding: '80px 24px 48px', textAlign: 'center' }}>
+        <h1 style={{ fontFamily: "'DM Serif Display', serif", fontSize: 'clamp(34px, 6vw, 48px)', color: '#1E3A5F' }}>
           Help Centre
         </h1>
         <p style={{
@@ -209,18 +160,17 @@ export default function HelpPage() {
           How can we help you today?
         </p>
 
-        {/* Search */}
         <div style={{ maxWidth: '560px', margin: '32px auto 0', position: 'relative' }}>
           <Search
-            size={18} color="#5B6270"
+            size={18} color="#5B6270" aria-hidden="true"
             style={{ position: 'absolute', left: '16px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none' }}
           />
           <input
             type="search"
             value={query}
             onChange={e => setQuery(e.target.value)}
-            placeholder="Search help articles..."
-            aria-label="Search help articles"
+            placeholder="Search the help centre"
+            aria-label="Search the help centre"
             style={{
               width: '100%', height: '52px',
               border: '1.5px solid rgba(30,58,95,0.15)',
@@ -228,65 +178,29 @@ export default function HelpPage() {
               paddingLeft: '44px', paddingRight: '16px',
               fontFamily: "'DM Sans', sans-serif",
               fontSize: '15px', color: '#1E3A5F',
-              background: '#FFFFFF', outline: 'none',
+              background: '#FFFFFF',
               boxSizing: 'border-box',
             }}
-            onFocus={e => { e.target.style.borderColor = '#1E3A5F'; e.target.style.boxShadow = '0 0 0 3px rgba(30,58,95,0.1)' }}
-            onBlur={e => { e.target.style.borderColor = 'rgba(30,58,95,0.15)'; e.target.style.boxShadow = 'none' }}
           />
         </div>
-
-        {/* Search results dropdown */}
-        {showSearch && (
-          <div style={{ maxWidth: '560px', margin: '12px auto 0', textAlign: 'left' }}>
-            {searchResults.length > 0 ? (
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-                {searchResults.map(r => (
-                  <SearchResult key={r.article} {...r} />
-                ))}
-              </div>
-            ) : (
-              <div style={{
-                background: '#FFFFFF', borderRadius: '10px',
-                boxShadow: '0px 2px 12px rgba(30,58,95,0.08)',
-                padding: '20px 24px', textAlign: 'center',
-              }}>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270' }}>
-                  No results found.{' '}
-                  <Link to="/contact" style={{ color: '#1E3A5F', fontWeight: '600', textDecoration: 'none' }}>
-                    Contact us
-                  </Link>{' '}
-                  and we'll help directly.
-                </p>
-              </div>
-            )}
-          </div>
-        )}
       </section>
 
-      {/* ── CATEGORIES GRID ───────────────────────────────────────────────── */}
-      {!showSearch && (
-        <section style={{ background: '#F5F0E8', padding: '80px 24px' }}>
-          <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-            <h2 style={{
-              fontFamily: "'DM Serif Display', serif",
-              fontSize: '32px', color: '#1E3A5F',
-              textAlign: 'center', marginBottom: '40px',
-            }}>
-              Browse by topic
-            </h2>
+      <section style={{ background: '#F5F0E8', padding: '48px 24px 72px' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          {shown.length > 0 ? (
             <div className="services-grid">
-              {CATEGORIES.map(c => <CategoryCard key={c.title} {...c} />)}
+              {shown.map(c => <CategoryCard key={c.title} {...c} open={!!needle} />)}
             </div>
-          </div>
-        </section>
-      )}
+          ) : (
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', textAlign: 'center' }}>
+              No answers match that. <Link to="/contact" style={linkStyle}>Contact us</Link> and we will help directly.
+            </p>
+          )}
+        </div>
+      </section>
 
-      {/* ── STILL NEED HELP ───────────────────────────────────────────────── */}
-      <section style={{ background: '#FFFFFF', padding: '80px 24px', textAlign: 'center' }}>
-        <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '32px', color: '#1E3A5F' }}>
-          Still need help?
-        </h2>
+      <section style={{ background: '#FFFFFF', padding: '64px 24px', textAlign: 'center' }}>
+        <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '32px', color: '#1E3A5F' }}>Still need help?</h2>
         <p style={{
           fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#5B6270',
           margin: '12px auto 0', maxWidth: '480px', lineHeight: 1.6,
@@ -294,31 +208,19 @@ export default function HelpPage() {
           Our team reads every message and responds within 2 business days.
         </p>
         <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap', marginTop: '28px' }}>
-          <Link
-            to="/contact"
-            style={{
-              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-              height: '48px', padding: '0 28px',
-              background: '#1E3A5F', color: '#F5F0E8',
-              borderRadius: '8px',
-              fontFamily: "'DM Sans', sans-serif", fontSize: '14px', fontWeight: '600',
-              textDecoration: 'none',
-            }}
-          >
+          <Link to="/contact" style={{
+            display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+            height: '48px', padding: '0 28px', background: '#1E3A5F', color: '#F5F0E8',
+            borderRadius: '8px', fontFamily: "'DM Sans', sans-serif", fontSize: '14px', fontWeight: '600', textDecoration: 'none',
+          }}>
             Contact us
           </Link>
-          <Link
-            to="/faqs"
-            style={{
-              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-              height: '48px', padding: '0 28px',
-              background: 'none', color: '#1E3A5F',
-              border: '1.5px solid rgba(30,58,95,0.2)',
-              borderRadius: '8px',
-              fontFamily: "'DM Sans', sans-serif", fontSize: '14px', fontWeight: '600',
-              textDecoration: 'none',
-            }}
-          >
+          <Link to="/faqs" style={{
+            display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+            height: '48px', padding: '0 28px', background: 'none', color: '#1E3A5F',
+            border: '1.5px solid rgba(30,58,95,0.25)', borderRadius: '8px',
+            fontFamily: "'DM Sans', sans-serif", fontSize: '14px', fontWeight: '600', textDecoration: 'none',
+          }}>
             Browse FAQs
           </Link>
         </div>

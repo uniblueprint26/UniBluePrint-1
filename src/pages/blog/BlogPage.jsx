@@ -145,6 +145,10 @@ function PostCard({ slug, title, excerpt, category, date, sections }) {
             <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270' }}>
               {readTime}
             </span>
+            <span aria-hidden="true" style={{ color: '#D1D5DB', fontSize: '10px' }}>·</span>
+            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270' }}>
+              Posted by UBP
+            </span>
           </div>
         </div>
       </div>

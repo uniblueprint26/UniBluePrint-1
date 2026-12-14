@@ -77,7 +77,7 @@ const PILLARS = [
       ['Clip', 'Show it in a short video.'],
       ['Live', 'Share a moment with people in your community.'],
       ['Ask and answer', 'Ask something specific, get an answer from someone who has done it.'],
-      ['Your audience', 'Share with all of Ireland, your campus or just friends.'],
+      ['Your audience', 'Share with all of Ireland, your own community or just friends.'],
     ],
   },
 ]
@@ -855,7 +855,7 @@ export default function HowItWorksPage() {
                 textDecoration: 'none', whiteSpace: 'nowrap',
               }}
             >
-              Download the App
+              Get the app
             </Link>
             <Link
               to="/sign-up"

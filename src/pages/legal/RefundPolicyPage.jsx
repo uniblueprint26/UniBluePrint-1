@@ -31,7 +31,7 @@ export default function RefundPolicyPage() {
           Refund Policy
         </h1>
         <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', marginTop: '8px' }}>
-          Last updated: September 2026
+          Last updated: December 2026
         </p>
       </section>
 
@@ -53,13 +53,13 @@ export default function RefundPolicyPage() {
               <p style={P}><strong style={{ color: '#1E3A5F' }}>Important:</strong> where you have used a Foundation Blueprint or Elevation Blueprint service during the cooling-off period, you expressly request and acknowledge that we begin performing the service immediately. In that case, you may be charged pro-rata for services already delivered, in accordance with Article 16(m) of the Consumer Rights Directive. This acknowledgement is collected during the checkout flow.</p>
             </Section>
 
-            <Section title="3. Free Trial">
-              <p style={P}>Where you sign up during a free trial period, the following terms apply in addition to (and, where they conflict, in place of) the standard subscription terms:</p>
+            <Section title="3. Free Period and Free Trial">
+              <p style={P}>This section matches section 5.5 of our Terms of Service and, where they differ, the Terms apply.</p>
               <ul style={{ ...P, paddingLeft: '20px' }}>
-                <li style={LI}>You will receive a reminder notification at least 3 days before your trial converts to a paid subscription.</li>
-                <li style={LI}>To avoid being charged, you must cancel before the trial end date via Account Settings, then Subscription, then Cancel Trial.</li>
-                <li style={LI}>If you cancel during the trial period, your access continues until the trial end date and no charge is made.</li>
-                <li style={LI}>If your trial converts and you are charged, you may cancel within 14 days of the charge for a full refund under Section 2 above, provided you have not used paid services during that period.</li>
+                <li style={LI}>Until 31 January 2027, Pro is free for every account. We take no payment details for it, so there is nothing to refund and nothing converts to a paid plan on its own.</li>
+                <li style={LI}>Before that date ends we will tell you what happens next. Nothing is charged unless you choose a paid plan.</li>
+                <li style={LI}>If you choose a paid plan later, Section 2 (cooling-off period) and Section 4 (cancellation) apply from the date of that purchase.</li>
+                <li style={LI}>During the free trial, services are half price. Refunds for services are covered in Sections 5 and 6.</li>
               </ul>
             </Section>
 

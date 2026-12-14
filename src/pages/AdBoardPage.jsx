@@ -1,9 +1,11 @@
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import {
-  Megaphone, Star, GraduationCap, Award, Building2, Newspaper, MapPin,
-  Sparkles, Users, Wallet, Heart, ChevronRight, BookOpen, Briefcase, PenLine, ShoppingBag,
+  Megaphone, Star, GraduationCap, Award, Newspaper,
+  Sparkles, Users, Wallet, Heart, ChevronRight, Briefcase, Tag, BookOpen, Store,
 } from 'lucide-react'
+import { useLaunch } from '../config/useLaunch'
+import { POSTS, formatDate } from '../data/blogPosts'
 
 // ─── Styles ────────────────────────────────────────────────────────────────────
 // Card grids on this page stay at least 2-up on every screen size, phones
@@ -76,66 +78,30 @@ const PAGE_STYLES = `
   }
 `
 
-// ─── The three sections of Ad Board ─────────────────────────────────────────────
-// Ad Board is the tab and the product name, The Weekly Blueprint is one
-// section inside it, alongside the blog and the marketplace, not the whole
-// thing.
+// ─── Order of this page ─────────────────────────────────────────────────────────
+// 1. The Weekly Blueprint magazine (the headline)  2. This week's blogs  3. Post a listing
+// 4. The Marketplace as baskets. Campus Connect features are never sold on the Ad Board, and ride
+// shares and lost and found live in Campus Connect, not here.
 
-const AD_BOARD_SECTIONS = [
-  {
-    Icon: Newspaper, accent: '#1E3A5F',
-    title: 'The Weekly Blueprint',
-    desc: 'A new magazine issue every week: deals, coach spotlights, campus events, and student stories, in the same order every time.',
-  },
-  {
-    Icon: PenLine, accent: '#4C1D95',
-    title: 'Blog',
-    desc: 'Career and student-life articles, the same content as the website blog, readable without leaving the app.',
-  },
-  {
-    Icon: ShoppingBag, accent: '#7C3500',
-    title: 'Marketplace',
-    desc: 'Offer a skill or find one, buy and sell with other students, posted and browsed from inside the app.',
-  },
-]
-
-// ─── What's inside every issue of The Weekly Blueprint ─────────────────────────
-// Mirrors the real table of contents rendered by the in-app magazine
-// (app/src/screens/AdBoardScreen.jsx), every section named here is a real,
-// built part of the product, not aspirational copy.
-
+// What's inside every issue of The Weekly Blueprint. Mirrors the in-app magazine contents.
 const SECTIONS = [
-  { Icon: Star,          title: 'Deals & Discounts', desc: "This week's Lifestyle Partner offers, plus what's waiting in the Deal Room for Pro." },
-  { Icon: GraduationCap, title: 'Coach Spotlights',  desc: 'A different Uni Coach featured every week, real advice from their own field.' },
-  { Icon: Award,         title: 'Foundation Focus',  desc: 'Genuinely useful CV, LinkedIn, and interview advice, straight from the Foundation Blueprint.' },
-  { Icon: Building2,     title: 'Campus Connect',    desc: "What's happening on campuses across Ireland this week, and what's on if you're travelling." },
-  { Icon: Newspaper,     title: 'Student Spotlight', desc: 'Real student stories, with the full one always a tap away on the blog.' },
-  { Icon: MapPin,        title: 'Campus Guide',      desc: 'One useful campus guide a week, study spots, transport, hidden gems, and more.' },
-  { Icon: Sparkles,      title: 'The Lifestyle Edit', desc: 'An editorial-style edit of Lifestyle Partner fashion and student brands.' },
-  { Icon: Users,         title: 'UBP Team',          desc: 'Meet the people building UniBlueprint, and how to join them.' },
-  { Icon: Wallet,        title: 'Money Moves',       desc: 'A practical financial tip every week, from a real UniBlueprint finance coach.' },
-  { Icon: Heart,         title: 'Coach Board',       desc: 'Short, sharp tips from multiple coaches across every field, one page.' },
-  { Icon: Megaphone,     title: 'Partner Noticeboard', desc: 'Partner ads and student businesses, curated in one clean spread.' },
+  { Icon: Star,          title: 'Deals and discounts', desc: "This week's Lifestyle Partner offers, plus what is waiting in the Deal Room for Pro." },
+  { Icon: GraduationCap, title: 'Coach spotlights',    desc: 'A different Uni Coach featured every week, real advice from their own field.' },
+  { Icon: Award,         title: 'Foundation focus',    desc: 'Useful CV, LinkedIn and interview advice from Foundation.' },
+  { Icon: Newspaper,     title: 'Student spotlight',   desc: 'Real stories, with the full one always a tap away on the blog.' },
+  { Icon: Sparkles,      title: 'The Lifestyle Edit',  desc: 'An editorial-style edit of Lifestyle Partner fashion and brands.' },
+  { Icon: Users,         title: 'UBP team',            desc: 'Meet the people building UniBlueprint, and how to join them.' },
+  { Icon: Wallet,        title: 'Money moves',         desc: 'A practical money tip every week.' },
+  { Icon: Heart,         title: 'The Coach Board',     desc: 'Short, sharp tips from coaches across every field, on one page.' },
 ]
 
-// ─── Marketplace example listings ──────────────────────────────────────────────
-// Illustrative only, real listings are posted by verified users inside the
-// Marketplace section, not managed from the website.
-
-const MARKET_EXAMPLES = [
-  { Icon: BookOpen,   type: 'For Sale', title: 'Business Law textbook, 3rd Ed.', price: '€25', accent: '#2D4B8E' },
-  { Icon: Star,       type: 'Service',  title: 'Headshots for LinkedIn', price: '€40 / session', accent: '#7C3500' },
-  { Icon: Briefcase,  type: 'Paid gig', title: 'Social media help', price: '€15 / hr', accent: '#4C1D95' },
-]
-
-// ─── Blog examples ──────────────────────────────────────────────────────────────
-// Real post titles from src/data/blogPosts.js, the same content the app's
-// Blog section reads, not separately written marketing copy.
-
-const BLOG_EXAMPLES = [
-  { title: 'How to Write a CV That Gets Noticed in Ireland', category: 'CV & Career' },
-  { title: 'Building a LinkedIn Profile That Actually Gets You Noticed', category: 'CV & Career' },
-  { title: 'CAO Guide: Understanding Points, Preferences, and the Application Process', category: 'Education' },
+// The Marketplace baskets. Matches the baskets in the app.
+const BASKETS = [
+  { Icon: Tag,       title: 'Deals',        desc: 'Lifestyle partner offers.' },
+  { Icon: Briefcase, title: 'Jobs',         desc: 'Part-time work and internships.' },
+  { Icon: BookOpen,  title: 'Tutors',       desc: 'Help with a subject.' },
+  { Icon: Store,     title: 'Buy and sell', desc: 'Items and skills from members.' },
+  { Icon: Megaphone, title: 'From UBP',     desc: 'What to post, and where.' },
 ]
 
 // ─── Sub-components ────────────────────────────────────────────────────────────
@@ -146,167 +112,117 @@ function SectionLabel({ children, light }) {
       fontFamily: "'DM Sans', sans-serif",
       fontSize: '11px', fontWeight: '700', letterSpacing: '0.1em',
       textTransform: 'uppercase',
-      color: light ? 'rgba(245,240,232,0.5)' : '#5B6270',
+      color: light ? 'rgba(245,240,232,0.75)' : '#5B6270',
     }}>
       {children}
     </p>
   )
 }
 
+const H2 = { fontFamily: "'DM Serif Display', serif", fontSize: '34px', color: '#1E3A5F', marginTop: '8px' }
+const LEAD = { fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', marginTop: '10px', maxWidth: '520px', lineHeight: 1.65 }
+
+function CardGrid({ items, className = 'wb-grid' }) {
+  return (
+    <div className={className}>
+      {items.map(({ Icon, title, desc }) => (
+        <div key={title} className="wb-section-card">
+          <div style={{
+            width: '38px', height: '38px', borderRadius: '10px',
+            background: 'rgba(30,58,95,0.06)',
+            display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '14px',
+          }}>
+            <Icon size={17} color="#1E3A5F" strokeWidth={1.8} aria-hidden="true" />
+          </div>
+          <h3 className="wb-card-title" style={{ fontFamily: "'DM Serif Display', serif", fontSize: '16px', color: '#1E3A5F', lineHeight: 1.3, margin: 0, fontWeight: 400 }}>
+            {title}
+          </h3>
+          <p className="wb-card-desc" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginTop: '6px', lineHeight: 1.55 }}>
+            {desc}
+          </p>
+        </div>
+      ))}
+    </div>
+  )
+}
+
 // ─── AdBoardPage ───────────────────────────────────────────────────────────────
 
 export default function AdBoardPage() {
+  const launch = useLaunch()
+  const latest = [...POSTS].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 3)
+  const button = {
+    display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+    height: '44px', padding: '0 24px', background: '#1E3A5F', color: '#F5F0E8',
+    borderRadius: '8px', flexShrink: 0,
+    fontFamily: "'DM Sans', sans-serif", fontSize: '14px', fontWeight: '600', textDecoration: 'none',
+  }
+
   return (
     <>
       <Helmet>
         <title>Ad Board | UniBlueprint</title>
-        <meta name="description" content="The Weekly Blueprint magazine, a blog, and a marketplace, all in one tab. Deals, coach advice, campus events, student stories, and a marketplace to buy, sell, and offer your skills." />
+        <meta name="description" content="The Weekly Blueprint magazine, this week's blogs, a place to post a listing and the Marketplace, all in one tab." />
         <meta property="og:title" content="Ad Board | UniBlueprint" />
-        <meta property="og:description" content="The Weekly Blueprint magazine, a blog, and a marketplace, all in one tab. Deals, coach advice, campus events, student stories, and a marketplace to buy, sell, and offer your skills." />
+        <meta property="og:description" content="The Weekly Blueprint magazine, this week's blogs, a place to post a listing and the Marketplace, all in one tab." />
       </Helmet>
 
       <style>{PAGE_STYLES}</style>
 
-      {/* ── HERO ──────────────────────────────────────────────────────────── */}
-      <section style={{
-        background: '#1E3A5F', padding: '96px 24px 80px', textAlign: 'center',
-        position: 'relative', overflow: 'hidden',
-      }}>
-        <div aria-hidden="true" style={{
-          position: 'absolute', inset: 0, pointerEvents: 'none',
-          backgroundImage: [
-            'linear-gradient(rgba(245,240,232,0.02) 1px, transparent 1px)',
-            'linear-gradient(90deg, rgba(245,240,232,0.02) 1px, transparent 1px)',
-          ].join(', '),
-          backgroundSize: '48px 48px',
-        }} />
-        <div style={{ position: 'relative', zIndex: 1 }}>
-          <div style={{
-            display: 'inline-flex', alignItems: 'center', gap: '8px',
-            background: 'rgba(245,240,232,0.1)', border: '1px solid rgba(245,240,232,0.2)',
-            borderRadius: '20px', padding: '6px 14px', marginBottom: '18px',
-          }}>
-            <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#16A34A' }} />
-            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: '700', color: 'rgba(245,240,232,0.75)', letterSpacing: '0.06em' }}>
-              NOT ONE OF THE FIVE PILLARS
-            </span>
-          </div>
-          <SectionLabel light>Ad Board</SectionLabel>
-          <h1 style={{
-            fontFamily: "'DM Serif Display', serif",
-            fontSize: 'clamp(32px, 5vw, 52px)', color: '#F5F0E8',
-            marginTop: '10px', lineHeight: 1.1,
-          }}>
-            Magazine. Blog.{'\n'}Marketplace.
-          </h1>
-          <p style={{
-            fontFamily: "'DM Sans', sans-serif",
-            fontSize: '17px', color: 'rgba(245,240,232,0.6)',
-            marginTop: '16px', maxWidth: '520px',
-            margin: '16px auto 0', lineHeight: 1.65,
-          }}>
-            Three sections, one tab. The Weekly Blueprint magazine, a career and student-life blog,
-            and a marketplace to buy, sell, and offer your skills, all built into the app.
-          </p>
-        </div>
+      {/* ── HERO ─────────────────────────────────────────────────────────── */}
+      <section style={{ background: '#1E3A5F', padding: '96px 24px 72px', textAlign: 'center' }}>
+        <SectionLabel light>Ad Board</SectionLabel>
+        <h1 style={{
+          marginTop: '10px', lineHeight: 1.1, fontFamily: "'DM Serif Display', serif",
+          fontSize: 'clamp(34px, 5.5vw, 56px)', color: '#F5F0E8',
+        }}>
+          Magazine. Blogs. Marketplace.
+        </h1>
+        <p style={{
+          fontFamily: "'DM Sans', sans-serif", fontSize: '17px', color: 'rgba(245,240,232,0.82)',
+          margin: '16px auto 0', maxWidth: '540px', lineHeight: 1.65,
+        }}>
+          One tab in the app. The Weekly Blueprint magazine at the top, this week's blogs, a place to post a listing, and the Marketplace in baskets.
+        </p>
       </section>
 
-      {/* ── THREE SECTIONS ───────────────────────────────────────────────── */}
-      <section style={{ background: '#FFFFFF', padding: '64px 24px' }}>
+      {/* ── 1. THE WEEKLY BLUEPRINT ─────────────────────────────────────── */}
+      <section style={{ background: '#F5F0E8', padding: '72px 24px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <div className="wb-sections3">
-            {AD_BOARD_SECTIONS.map(s => (
-              <div key={s.title} className="wb-section-card" style={{ textAlign: 'center' }}>
-                <div style={{
-                  width: '44px', height: '44px', borderRadius: '12px',
-                  background: `${s.accent}14`,
-                  display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 14px',
-                }}>
-                  <s.Icon size={20} color={s.accent} strokeWidth={1.8} />
-                </div>
-                <p className="wb-card-title" style={{ fontFamily: "'DM Serif Display', serif", fontSize: '17px', color: '#1E3A5F', lineHeight: 1.3 }}>
-                  {s.title}
-                </p>
-                <p className="wb-card-desc" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#5B6270', marginTop: '6px', lineHeight: 1.55 }}>
-                  {s.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── WHAT'S INSIDE THE WEEKLY BLUEPRINT ───────────────────────────── */}
-      <section style={{ background: '#F5F0E8', padding: '80px 24px' }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <div style={{ textAlign: 'center', marginBottom: '48px' }}>
+          <div style={{ marginBottom: '32px' }}>
             <SectionLabel>The Weekly Blueprint</SectionLabel>
-            <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '36px', color: '#1E3A5F', marginTop: '10px' }}>
-              What's inside every issue
-            </h2>
-            <p style={{
-              fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#5B6270',
-              marginTop: '12px', maxWidth: '480px', margin: '12px auto 0', lineHeight: 1.65,
-            }}>
-              The magazine section of Ad Board, in the same order every week, so you always know
-              where to find what you're looking for.
-            </p>
+            <h2 style={H2}>A new magazine every week</h2>
+            <p style={LEAD}>The same order every issue, so you always know where to find what you want.</p>
           </div>
-
-          <div className="wb-grid">
-            {SECTIONS.map(s => (
-              <div key={s.title} className="wb-section-card">
-                <div style={{
-                  width: '38px', height: '38px', borderRadius: '10px',
-                  background: 'rgba(30,58,95,0.06)',
-                  display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: '14px',
-                }}>
-                  <s.Icon size={17} color="#1E3A5F" strokeWidth={1.8} />
-                </div>
-                <p className="wb-card-title" style={{ fontFamily: "'DM Serif Display', serif", fontSize: '16px', color: '#1E3A5F', lineHeight: 1.3 }}>
-                  {s.title}
-                </p>
-                <p className="wb-card-desc" style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12.5px', color: '#5B6270', marginTop: '6px', lineHeight: 1.55 }}>
-                  {s.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <p style={{
-            textAlign: 'center', marginTop: '36px',
-            fontFamily: "'DM Serif Display', serif", fontStyle: 'italic',
-            fontSize: '18px', color: '#1E3A5F',
-          }}>
-            The structure stays. The story changes.
+          <CardGrid items={SECTIONS} />
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', marginTop: '24px' }}>
+            <Link to="/weekly-blueprint" style={{ color: '#1E3A5F', fontWeight: 600 }}>See a sample issue</Link>
           </p>
         </div>
       </section>
 
-      {/* ── BLOG TEASER ──────────────────────────────────────────────────── */}
-      <section style={{ background: '#FFFFFF', padding: '80px 24px' }}>
+      {/* ── 2. THIS WEEK'S BLOGS ────────────────────────────────────────── */}
+      <section style={{ background: '#FFFFFF', padding: '72px 24px' }}>
         <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
           <div style={{ marginBottom: '28px' }}>
-            <SectionLabel>One of Three Sections</SectionLabel>
-            <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '30px', color: '#1E3A5F', marginTop: '8px' }}>
-              The Blog
-            </h2>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', marginTop: '8px', maxWidth: '440px', lineHeight: 1.6 }}>
-              Career and student-life articles, readable in the app or on the website, same content either way.
-            </p>
+            <SectionLabel>Blogs</SectionLabel>
+            <h2 style={H2}>This week's blogs</h2>
+            <p style={LEAD}>Career and life articles, readable in the app or on the website. Posted by UBP.</p>
           </div>
-
           <div className="wb-blog-grid">
-            {BLOG_EXAMPLES.map(post => (
-              <Link key={post.title} to="/blog" className="wb-blog-card" style={{ display: 'block', textDecoration: 'none', padding: '18px' }}>
+            {latest.map(post => (
+              <Link key={post.slug} to={`/blog/${post.slug}`} className="wb-blog-card" style={{ display: 'block', textDecoration: 'none', padding: '18px' }}>
                 <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '10px', fontWeight: '700', color: '#4C1D95', textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                   {post.category}
                 </span>
-                <p className="wb-card-title" style={{ fontFamily: "'DM Serif Display', serif", fontSize: '15px', color: '#1E3A5F', lineHeight: 1.35, marginTop: '8px' }}>
+                <h3 className="wb-card-title" style={{ fontFamily: "'DM Serif Display', serif", fontSize: '15px', color: '#1E3A5F', lineHeight: 1.35, margin: '8px 0 0', fontWeight: 400 }}>
                   {post.title}
+                </h3>
+                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270', margin: '8px 0 0' }}>
+                  Posted by UBP, {formatDate(post.date)}
                 </p>
                 <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', marginTop: '12px', fontFamily: "'DM Sans', sans-serif", fontSize: '12px', fontWeight: '600', color: '#1E3A5F' }}>
-                  Read more <ChevronRight size={12} />
+                  Read more <ChevronRight size={12} aria-hidden="true" />
                 </span>
               </Link>
             ))}
@@ -314,164 +230,54 @@ export default function AdBoardPage() {
         </div>
       </section>
 
-      {/* ── MARKETPLACE TEASER ───────────────────────────────────────────── */}
-      <section style={{ background: '#F5F0E8', padding: '80px 24px' }}>
-        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
-          <div style={{ marginBottom: '28px' }}>
-            <SectionLabel>One of Three Sections</SectionLabel>
-            <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '30px', color: '#1E3A5F', marginTop: '8px' }}>
-              The Marketplace
-            </h2>
-            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '15px', color: '#5B6270', marginTop: '8px', maxWidth: '440px', lineHeight: 1.6 }}>
-              Textbooks, services, gigs, and more, offered by verified UniBlueprint students, posted from inside the app.
+      {/* ── 3. POST A LISTING ───────────────────────────────────────────── */}
+      <section style={{ background: '#F5F0E8', padding: '56px 24px' }}>
+        <div style={{
+          maxWidth: '1100px', margin: '0 auto', background: '#FFFFFF', borderRadius: '14px',
+          padding: '28px 32px', display: 'flex', alignItems: 'center', gap: '24px', flexWrap: 'wrap',
+        }}>
+          <div style={{
+            width: '52px', height: '52px', borderRadius: '14px', background: '#1E3A5F', flexShrink: 0,
+            display: 'flex', alignItems: 'center', justifyContent: 'center',
+          }}>
+            <Megaphone size={22} color="#F5F0E8" aria-hidden="true" />
+          </div>
+          <div style={{ flex: 1, minWidth: '200px' }}>
+            <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '22px', color: '#1E3A5F', margin: 0, fontWeight: 400 }}>Post a listing</h2>
+            <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', marginTop: '6px', lineHeight: 1.55 }}>
+              Offer a skill, sell something or advertise a job, from inside the app.
             </p>
           </div>
-
-          <div className="wb-market-grid">
-            {MARKET_EXAMPLES.map(item => (
-              <div key={item.title} className="wb-market-card">
-                <div style={{ height: '6px', background: item.accent }} />
-                <div style={{ padding: '18px' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', marginBottom: '10px' }}>
-                    <item.Icon size={12} color={item.accent} />
-                    <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '10px', fontWeight: '700', color: item.accent, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
-                      {item.type}
-                    </span>
-                  </div>
-                  <p className="wb-card-title" style={{ fontFamily: "'DM Serif Display', serif", fontSize: '15px', color: '#1E3A5F', lineHeight: 1.3 }}>
-                    {item.title}
-                  </p>
-                  <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '15px', color: '#1E3A5F', marginTop: '10px' }}>
-                    {item.price}
-                  </p>
-                </div>
-              </div>
-            ))}
-          </div>
-          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270', marginTop: '16px' }}>
-            Illustrative examples. Real listings are posted by verified UniBlueprint users inside the app.
-          </p>
-
-          {/* Post a listing prompt */}
-          <div style={{
-            background: '#FFFFFF', borderRadius: '14px',
-            padding: '28px 32px', marginTop: '32px',
-            display: 'flex', alignItems: 'center', gap: '24px',
-            flexWrap: 'wrap',
-          }}>
-            <div style={{
-              width: '52px', height: '52px', borderRadius: '14px',
-              background: '#1E3A5F', flexShrink: 0,
-              display: 'flex', alignItems: 'center', justifyContent: 'center',
-            }}>
-              <Megaphone size={22} color="#F5F0E8" />
-            </div>
-            <div style={{ flex: 1, minWidth: '200px' }}>
-              <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '20px', color: '#1E3A5F' }}>
-                Want to post something?
-              </p>
-              <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', marginTop: '6px', lineHeight: 1.55 }}>
-                Post to the Marketplace, or the wider Ad Board, from inside the app in under a minute.
-              </p>
-            </div>
-            <Link
-              to="/waitlist"
-              style={{
-                display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                height: '44px', padding: '0 24px',
-                background: '#1E3A5F', color: '#F5F0E8',
-                borderRadius: '8px', flexShrink: 0,
-                fontFamily: "'DM Sans', sans-serif", fontSize: '14px', fontWeight: '600',
-                textDecoration: 'none',
-              }}
-            >
-              Get the app
-            </Link>
-          </div>
+          <Link to={launch.cta.href} style={button}>{launch.live ? 'Get the app' : launch.cta.label}</Link>
         </div>
       </section>
 
-      {/* ── HOW IT WORKS ─────────────────────────────────────────────────── */}
-      <section style={{ background: '#FFFFFF', padding: '80px 24px', textAlign: 'center' }}>
-        <div style={{ maxWidth: '900px', margin: '0 auto' }}>
-          <SectionLabel>How It Works</SectionLabel>
-          <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '36px', color: '#1E3A5F', marginTop: '10px' }}>
-            Open, pick a section, dive in
-          </h2>
-          <p style={{
-            fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#5B6270',
-            marginTop: '12px', maxWidth: '440px', margin: '12px auto 0', lineHeight: 1.65,
-          }}>
-            Ad Board is one tab in the app: the magazine, the blog, and the marketplace, all inside it.
-          </p>
-
-          <div className="wb-steps" style={{ display: 'grid', gap: '20px', marginTop: '48px' }}>
-            {[
-              {
-                n: '01', title: 'Open the Ad Board tab',
-                body: 'Every UniBlueprint user gets it automatically, free tier included.',
-                colour: '#1E3A5F',
-              },
-              {
-                n: '02', title: 'Pick a section',
-                body: "The Weekly Blueprint, the blog, or the marketplace, whichever you're after.",
-                colour: '#2D4B8E',
-              },
-              {
-                n: '03', title: 'Swipe or jump straight there',
-                body: 'The magazine reads like a real one. Tap the contents page to skip straight to a section.',
-                colour: '#134E4A',
-              },
-              {
-                n: '04', title: 'Want to upload something yourself?',
-                body: 'One free Ad Board post per user a month.',
-                colour: '#7C3500',
-              },
-            ].map(step => (
-              <div key={step.n} style={{
-                background: '#F5F0E8', borderRadius: '12px', padding: '28px',
-                textAlign: 'left',
-              }}>
-                <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '28px', color: step.colour, lineHeight: 1 }}>
-                  {step.n}
-                </p>
-                <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '18px', color: '#1E3A5F', marginTop: '12px' }}>
-                  {step.title}
-                </p>
-                <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270', marginTop: '8px', lineHeight: 1.6 }}>
-                  {step.body}
-                </p>
-              </div>
-            ))}
+      {/* ── 4. THE MARKETPLACE ──────────────────────────────────────────── */}
+      <section style={{ background: '#FFFFFF', padding: '72px 24px' }}>
+        <div style={{ maxWidth: '1100px', margin: '0 auto' }}>
+          <div style={{ marginBottom: '28px' }}>
+            <SectionLabel>Marketplace</SectionLabel>
+            <h2 style={H2}>The Marketplace, in baskets</h2>
+            <p style={LEAD}>Pick a basket and browse. Real listings come from members and partners.</p>
           </div>
+          <CardGrid items={BASKETS} className="wb-market-grid" />
         </div>
       </section>
 
       {/* ── CTA ──────────────────────────────────────────────────────────── */}
-      <section style={{ background: '#1E3A5F', padding: '80px 24px', textAlign: 'center' }}>
-        <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '40px', color: '#F5F0E8' }}>
+      <section style={{ background: '#1E3A5F', padding: '72px 24px', textAlign: 'center' }}>
+        <h2 style={{ fontFamily: "'DM Serif Display', serif", fontSize: '36px', color: '#F5F0E8', margin: 0, fontWeight: 400 }}>
           Free for every user
         </h2>
         <p style={{
-          fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: 'rgba(245,240,232,0.6)',
-          marginTop: '12px', maxWidth: '440px', margin: '12px auto 0', lineHeight: 1.65,
+          fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: 'rgba(245,240,232,0.82)',
+          margin: '12px auto 0', maxWidth: '440px', lineHeight: 1.65,
         }}>
-          Ad Board, magazine, blog, and marketplace alike, is included in the free tier. No
-          subscription needed to read or post.
+          The magazine, the blogs and the Marketplace are open to every member.
         </p>
-        <div style={{ marginTop: '32px' }}>
-          <Link
-            to="/waitlist"
-            style={{
-              display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-              height: '52px', padding: '0 36px',
-              background: '#F5F0E8', color: '#1E3A5F',
-              borderRadius: '8px',
-              fontFamily: "'DM Sans', sans-serif", fontSize: '15px', fontWeight: '600',
-              textDecoration: 'none',
-            }}
-          >
-            Get the app
+        <div style={{ marginTop: '28px' }}>
+          <Link to={launch.cta.href} style={{ ...button, height: '52px', padding: '0 36px', background: '#F5F0E8', color: '#1E3A5F', fontSize: '15px' }}>
+            {launch.live ? 'Get the app' : launch.cta.label}
           </Link>
         </div>
       </section>

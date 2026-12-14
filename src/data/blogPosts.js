@@ -10,6 +10,12 @@ export function formatDate(dateStr) {
   return new Date(dateStr).toLocaleDateString('en-IE', { day: 'numeric', month: 'long', year: 'numeric' })
 }
 
+// Posts that have been taken down. Each old address sends readers to the post that replaced it.
+// The 2026 entry CAO post was retired because the 2027 entry guide covers the same ground.
+export const RETIRED_POSTS = {
+  'cao-2026-whats-changing': 'cao-guide-2027',
+}
+
 export const POSTS = [
   {
     slug: 'how-to-write-a-cv',
@@ -140,9 +146,9 @@ export const POSTS = [
     category: 'Campus Life',
     date: '2026-03-12',
     sections: [
-      { type: 'paragraph', text: 'Campus Connect is the community feature built into UniBlueprint for students on your campus. It is free for all users, no Pro subscription required. Think of it as a digital campus notice board that actually works: organised by topic, moderated against community standards, and available to students at your specific university.' },
+      { type: 'paragraph', text: 'Campus Connect is the community feature built into UniBlueprint for your own community in the same situation. For college students that is their campus. Apprentices and workers get their own version, such as a trade group or an industry group. It is free for all users, no Pro subscription required. Think of it as a notice board that actually works: organised by topic and moderated against community standards.' },
       { type: 'heading', text: 'The boards' },
-      { type: 'paragraph', text: 'Each campus has a set of boards covering common student needs. There is a General board for campus news and discussions, a Housing board for rentals and accommodation questions, a Carpool board for sharing lifts, a Lost and Found board, a Marketplace for buying and selling, and a Clubs and Societies board for campus groups to post updates and recruit members.' },
+      { type: 'paragraph', text: 'Each community has a set of boards covering common needs. There is a General board for campus news and discussions, a Housing board for rentals and accommodation questions, a Carpool board for sharing lifts, a Lost and Found board, a Marketplace for buying and selling, and a Clubs and Societies board for groups to post updates and recruit members.' },
       { type: 'heading', text: 'Community standards' },
       { type: 'paragraph', text: 'Campus Connect is moderated to keep it useful and respectful. Content that violates community standards is removed without notice. Repeated violations result in account restrictions. The goal is a space where students feel comfortable asking questions and sharing information, not a free-for-all. If you see content that should not be there, use the report function.' },
       { type: 'heading', text: 'Tips for getting the most out of Campus Connect' },
@@ -165,7 +171,7 @@ export const POSTS = [
     sections: [
       { type: 'paragraph', text: 'Discounts for young people in Ireland are more extensive than most people realise, but they are not always easy to find. Some require a physical student card, others need your college email, and a few are hidden in places you would rarely think to look. Here is a practical guide to what is available and how to access it.' },
       { type: 'heading', text: 'Start with your student or Young Adult card' },
-      { type: 'paragraph', text: 'Your student ID is your first tool. Most shops, cinemas, restaurants, and transport providers will accept it for a discount. Bring it everywhere. In Dublin, the Leap Card young adult and student fares give you significantly reduced fares on buses and Luas. Most cinemas offer 20–30% off, and many museums across Ireland are free.' },
+      { type: 'paragraph', text: 'Your student ID is your first tool. Most shops, cinemas, restaurants, and transport providers will accept it for a discount. Bring it everywhere. In Dublin, the Leap Card young adult and student fares give you significantly reduced fares on buses and Luas. Most cinemas offer 20 to 30% off, and many museums across Ireland are free.' },
       { type: 'heading', text: 'Digital discounts' },
       { type: 'list', items: [
         'Spotify, Apple Music, and YouTube Premium all offer discounted plans for young people and students',
@@ -177,29 +183,6 @@ export const POSTS = [
       ]},
       { type: 'heading', text: 'Travel' },
       { type: 'paragraph', text: 'If you travel internationally, get an ISIC card, the International Student Identity Card, which is accepted for discounts in over 130 countries. For rail travel within Ireland, Irish Rail offers a Student Travelcard. Bus Éireann and Go-Ahead Ireland also offer young adult and student fares on most routes. Book early: some fares are capacity-limited.' },
-    ],
-  },
-  {
-    slug: 'cao-2026-whats-changing',
-    title: 'CAO 2026, What Is Changing and What You Need to Know',
-    excerpt: 'The CAO application process is evolving. Here is everything you need to know about changes to points, deadlines, and course offerings for 2026 entry.',
-    category: 'Irish Student Guides',
-    date: '2026-06-01',
-    sections: [
-      { type: 'paragraph', text: 'The CAO system changes something every year, usually in ways that only really matter once you are the one filling out the form. If you are applying for 2026 entry, here is what to actually pay attention to, and where to go for the exact dates, because those move year to year and you should always confirm them directly on cao.ie rather than trust a date you read somewhere else, including here.' },
-      { type: 'heading', text: 'The deadlines that actually matter' },
-      { type: 'paragraph', text: 'There are three dates worth marking properly: the initial application deadline (usually early in the year), the change-of-mind deadline in summer (your last real chance to reorder your list based on how your exams actually went), and round one offers in August. Round one is not the only round, later rounds fill remaining places, so a round one disappointment is not the end of the process. Check cao.ie directly for this year\'s exact dates as soon as you start your application.' },
-      { type: 'heading', text: 'Managing your list properly' },
-      { type: 'list', items: [
-        'Order matters, the CAO only looks at your highest-ranked course you qualify for, so put your genuine first choice first, not the "safe" one',
-        'Include a realistic spread across your predicted points range, not just aspirational choices',
-        'Revisit your list after your exams, before the change-of-mind deadline, this is where most people should actually be reordering',
-        'Points requirements shift year to year based on demand, not a fixed number, check the current year\'s figures, not last year\'s',
-      ]},
-      { type: 'heading', text: 'Beyond points, what else is changing' },
-      { type: 'paragraph', text: 'Some courses now weight things beyond Leaving Cert points alone, portfolios, interviews, or supplementary assessments for specific programmes (art and design, some health science courses, and others). If a course you are considering has additional requirements, they are listed on the course entry itself on cao.ie, and they often have earlier deadlines than the main CAO process. Do not assume every course works the same way as the last one you looked at.' },
-      { type: 'heading', text: 'If the CAO process itself feels overwhelming' },
-      { type: 'paragraph', text: 'A lot of the stress around CAO comes from writing about yourself for the first time in a formal way, particularly for courses that ask for a personal statement or supplementary application. UniBlueprint\'s Foundation Blueprint helps with exactly that, structured, reviewed support for application answers and personal statements, so you are not staring at a blank page the week before a deadline.' },
     ],
   },
   {

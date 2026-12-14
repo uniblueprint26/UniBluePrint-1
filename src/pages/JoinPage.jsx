@@ -337,7 +337,7 @@ function AmbassadorForm() {
           <FormField label="Why do you want to be an Ambassador?">
             <FormTextarea value={form.why_apply} onChange={set('why_apply')} placeholder="I want to represent UniBlueprint because..." rows={4} required />
           </FormField>
-          <FormField label="How would you promote UniBlueprint on your campus?">
+          <FormField label="How would you promote UniBlueprint where you study or work?">
             <FormTextarea value={form.how_promote} onChange={set('how_promote')} placeholder="I would promote UniBlueprint by..." rows={4} required />
           </FormField>
 
@@ -522,7 +522,7 @@ export default function JoinPage() {
             <RoleInfo
               icon={UserCheck}
               title="Campus Handler"
-              tagline="Review Foundation Blueprint submissions and provide written feedback to young people on your campus. Earn per review. Work flexibly."
+              tagline="Review Foundation Blueprint submissions and provide written feedback to people in your community. Earn per review. Work flexibly."
               doItems={[
                 'Review Foundation Blueprint submissions',
                 'Provide written feedback to each user',
@@ -574,9 +574,9 @@ export default function JoinPage() {
             <RoleInfo
               icon={Megaphone}
               title="Ambassador"
-              tagline="Be the face of UniBlueprint on your campus. Spread the word, build community, and shape how UniBlueprint launches. Coming soon."
+              tagline="Be the face of UniBlueprint where you study or work. Spread the word, build community, and shape how UniBlueprint launches. Coming soon."
               doItems={[
-                'Represent UniBlueprint on your campus',
+                'Represent UniBlueprint where you study or work',
                 'Share with your network',
                 'Host or attend events',
               ]}

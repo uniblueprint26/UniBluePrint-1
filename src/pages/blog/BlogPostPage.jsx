@@ -1,8 +1,8 @@
 import { useState, useEffect } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, Navigate, useParams } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
 import { ArrowUp, ChevronLeft } from 'lucide-react'
-import { POSTS, calcReadTime, formatDate } from '../../data/blogPosts'
+import { POSTS, RETIRED_POSTS, calcReadTime, formatDate } from '../../data/blogPosts'
 
 const SITE_URL = 'https://uniblueprint.ie'
 
@@ -158,6 +158,8 @@ function renderSection(section, index) {
 export default function BlogPostPage() {
   const { slug } = useParams()
   const post = POSTS.find(p => p.slug === slug)
+  // A post that has been retired sends readers to the one that replaced it.
+  if (!post && RETIRED_POSTS[slug]) return <Navigate to={`/blog/${RETIRED_POSTS[slug]}`} replace />
 
   if (!post) {
     return (
@@ -270,16 +272,16 @@ export default function BlogPostPage() {
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             gap: '8px', marginTop: '18px', flexWrap: 'wrap',
           }}>
-            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: 'rgba(245,240,232,0.5)' }}>
+            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: 'rgba(245,240,232,0.78)' }}>
               {formatDate(post.date)}
             </span>
             <span aria-hidden="true" style={{ color: 'rgba(245,240,232,0.25)', fontSize: '10px' }}>·</span>
-            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: 'rgba(245,240,232,0.5)' }}>
+            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: 'rgba(245,240,232,0.78)' }}>
               {readTime}
             </span>
             <span aria-hidden="true" style={{ color: 'rgba(245,240,232,0.25)', fontSize: '10px' }}>·</span>
-            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: 'rgba(245,240,232,0.5)' }}>
-              UniBlueprint Team
+            <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: 'rgba(245,240,232,0.78)' }}>
+              Posted by UBP
             </span>
           </div>
         </div>
