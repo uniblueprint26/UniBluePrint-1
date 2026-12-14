@@ -558,7 +558,7 @@ export default function HomeScreen({ navigation }) {
               style={styles.editHome}
               activeOpacity={0.7}
               onPress={() => setEditOpen(true)}
-              hitSlop={8}
+              hitSlop={14}
               accessibilityRole="button"
               accessibilityLabel="Edit Home"
             >

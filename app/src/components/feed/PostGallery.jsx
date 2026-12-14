@@ -149,7 +149,7 @@ function GalleryViewer({ images, startAt, onClose }) {
             onPress={onClose}
             accessibilityRole="button"
             accessibilityLabel="Close pictures"
-            hitSlop={10}
+            hitSlop={14}
           >
             <X size={18} color="#fff" strokeWidth={2} />
           </TouchableOpacity>
@@ -180,7 +180,7 @@ const v = StyleSheet.create({
   counter: { backgroundColor: 'rgba(255,255,255,0.16)', borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6 },
   counterText: { fontFamily: fonts.sansSemiBold, fontSize: 12.5, color: '#fff' },
   close: {
-    width: 36, height: 36, borderRadius: 18, backgroundColor: 'rgba(255,255,255,0.16)',
+    width: 44, height: 44, borderRadius: 22, backgroundColor: 'rgba(255,255,255,0.16)',
     alignItems: 'center', justifyContent: 'center',
   },
 })

@@ -84,7 +84,7 @@ export default function ScreenHeader({
           style={styles.compactSide}
           onPress={onBack}
           activeOpacity={0.7}
-          hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+          hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }}
           accessibilityRole="button"
           accessibilityLabel={`Go back${backLabel && backLabel !== 'Back' ? ` to ${backLabel}` : ''}`}
         >
@@ -116,7 +116,7 @@ export default function ScreenHeader({
             style={[styles.backBtn, logoCenter && { minWidth: 70 }]}
             onPress={onBack}
             activeOpacity={0.7}
-            hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+            hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }}
             accessibilityRole="button"
             accessibilityLabel={`Go back${backLabel && backLabel !== 'Back' ? ` to ${backLabel}` : ''}`}
           >
@@ -137,7 +137,7 @@ export default function ScreenHeader({
             style={styles.exitLink}
             activeOpacity={0.75}
             onPress={exitTo.onPress}
-            hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
+            hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }}
             accessibilityRole="button"
             accessibilityLabel={exitTo.label}
           >

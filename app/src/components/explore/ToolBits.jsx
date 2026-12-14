@@ -172,7 +172,7 @@ export function FormSheet({ visible, onClose, title, children }) {
             <View style={[s.handle, { backgroundColor: colors.border }]} />
             <View style={s.sheetHead}>
               <Text style={[s.sheetTitle, { color: colors.textPrimary }]}>{title}</Text>
-              <TouchableOpacity onPress={onClose} hitSlop={10} accessibilityRole="button" accessibilityLabel="Close">
+              <TouchableOpacity onPress={onClose} hitSlop={14} accessibilityRole="button" accessibilityLabel="Close">
                 <X size={20} color={colors.textSecondary} strokeWidth={2} />
               </TouchableOpacity>
             </View>

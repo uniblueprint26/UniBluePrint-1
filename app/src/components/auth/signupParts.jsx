@@ -9,6 +9,7 @@ export function StepDots({ current, total }) {
     <View
       style={dot.row}
       accessibilityRole="progressbar"
+      accessibilityLabel={`Step ${current} of ${total}`}
       accessibilityValue={{ min: 1, max: total, now: current }}
     >
       {Array.from({ length: total }).map((_, i) => (

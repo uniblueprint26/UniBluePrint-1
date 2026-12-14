@@ -340,7 +340,7 @@ export default function PostFormModal({
         <View style={f.sheet}>
           <View style={f.headerRow}>
             <Text style={f.title}>{titleOverride || board?.postCta || 'New post'}</Text>
-            <TouchableOpacity onPress={close} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityRole="button" accessibilityLabel="Close">
+            <TouchableOpacity onPress={close} hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }} accessibilityRole="button" accessibilityLabel="Close">
               <X size={18} color={colors.muted} />
             </TouchableOpacity>
           </View>

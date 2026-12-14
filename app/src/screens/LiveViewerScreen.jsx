@@ -100,7 +100,7 @@ export default function LiveViewerScreen({ navigation, route }) {
   return (
     <View style={s.screen}>
       <View style={[s.top, { paddingTop: insets.top + 10 }]}>
-        <TouchableOpacity style={s.round} onPress={() => navigation.goBack()} accessibilityRole="button" accessibilityLabel="Close" hitSlop={8}>
+        <TouchableOpacity style={s.round} onPress={() => navigation.goBack()} accessibilityRole="button" accessibilityLabel="Close" hitSlop={14}>
           <X size={20} color="#fff" strokeWidth={2} />
         </TouchableOpacity>
         <View style={{ flex: 1 }} />
@@ -112,7 +112,7 @@ export default function LiveViewerScreen({ navigation, route }) {
             })}
             accessibilityRole="button"
             accessibilityLabel="Report or block"
-            hitSlop={8}
+            hitSlop={14}
           >
             <Flag size={18} color="#fff" strokeWidth={1.9} />
           </TouchableOpacity>

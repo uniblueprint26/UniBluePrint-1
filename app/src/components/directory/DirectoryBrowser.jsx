@@ -130,7 +130,7 @@ export default function DirectoryBrowser({ data, follows, onOpenProfile, bottomP
           autoCapitalize="none"
         />
         {search.length > 0 && (
-          <TouchableOpacity onPress={() => setSearch('')} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }} accessibilityRole="button" accessibilityLabel="Clear search">
+          <TouchableOpacity onPress={() => setSearch('')} hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }} accessibilityRole="button" accessibilityLabel="Clear search">
             <X size={15} color={colors.textSecondary} />
           </TouchableOpacity>
         )}

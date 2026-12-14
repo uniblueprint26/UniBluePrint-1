@@ -61,7 +61,7 @@ export default function TabCoachMark({ onDismiss }) {
           <TouchableOpacity
             style={styles.closeBtn}
             onPress={onDismiss}
-            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }}
             accessibilityLabel="Dismiss"
             accessibilityRole="button"
           >

@@ -45,7 +45,7 @@ export default function AppHeader({
     <View style={[s.bar, { paddingTop: insets.top + 6, backgroundColor: colors.surface, borderBottomColor: colors.border }, style]}>
       <View style={[s.side, { width: side }]}>
         {showBack ? (
-          <IconBtn btn={btn} label="Go back" onPress={safeGoBack}><ChevronLeft size={24} color={colors.textPrimary} strokeWidth={1.8} /></IconBtn>
+          <IconBtn btn={btn} back label="Go back" onPress={safeGoBack}><ChevronLeft size={24} color={colors.textPrimary} strokeWidth={1.8} /></IconBtn>
         ) : (
           <IconBtn btn={btn} label="Search" onPress={search}><Search size={20} color={colors.textPrimary} strokeWidth={1.8} /></IconBtn>
         )}
@@ -73,12 +73,16 @@ export default function AppHeader({
   )
 }
 
-function IconBtn({ children, onPress, label, btn = 40 }) {
+// The visible button is 34 to 40 wide so the wordmark never clips on small phones.
+// The touch area is still at least 44 high, and the back button is 44 wide too.
+function IconBtn({ children, onPress, label, btn = 40, back = false }) {
+  const v = Math.max(0, Math.ceil((44 - btn) / 2))
   return (
     <TouchableOpacity
       style={[s.btn, { width: btn, height: btn }]}
       onPress={onPress}
       activeOpacity={0.7}
+      hitSlop={{ top: v, bottom: v, left: back ? v : 0, right: back ? v : 0 }}
       accessibilityRole="button"
       accessibilityLabel={label}
     >
@@ -93,7 +97,7 @@ export function PageTitle({ title, subtitle, color, right, style }) {
   return (
     <View style={[s.titleRow, style]}>
       <View style={{ flex: 1, minWidth: 0 }}>
-        <Text style={[s.title, { color: color || colors.textPrimary }]} numberOfLines={1}>{title}</Text>
+        <Text style={[s.title, { color: color || colors.textPrimary }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} accessibilityRole="header">{title}</Text>
         {!!subtitle && <Text style={[s.subtitle, { color: colors.textSecondary }]}>{subtitle}</Text>}
       </View>
       {right || null}

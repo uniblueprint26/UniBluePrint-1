@@ -11,7 +11,7 @@ export function composerStyles(colors) {
     },
     headerTitle: { fontFamily: fonts.serif, fontSize: 18, color: colors.textPrimary },
     closeBtn: {
-      width: 30, height: 30, borderRadius: 15,
+      width: 44, height: 44, borderRadius: 22,
       backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center',
     },
 

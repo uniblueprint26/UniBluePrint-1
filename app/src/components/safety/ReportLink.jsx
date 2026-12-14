@@ -16,7 +16,7 @@ export default function ReportLink({ target, label = 'Report this profile' }) {
     <TouchableOpacity
       onPress={() => openReport(target)}
       activeOpacity={0.7}
-      hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+      hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }}
       accessibilityRole="button"
       accessibilityLabel={label}
       style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 44, marginTop: 8 }}

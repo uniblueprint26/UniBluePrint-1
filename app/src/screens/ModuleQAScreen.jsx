@@ -104,7 +104,7 @@ function QuestionList({ navigation, openAsk }) {
     <View style={[s.screen, { backgroundColor: colors.background }]}>
       <AppHeader navigation={navigation} showBack />
       <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 120 }} keyboardShouldPersistTaps="handled">
-        <PageTitle title="Q&A" subtitle="Ask anyone on the course of life." />
+        <PageTitle title="Q and A" subtitle="Ask anyone on the course of life." />
         <View style={s.body}>
           <View style={s.searchRow}>
             <View style={[s.search, { backgroundColor: colors.surface, borderColor: colors.border }]}>
@@ -385,7 +385,7 @@ const s = StyleSheet.create({
   avatar: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   avatarText: { color: '#FFFFFF', fontFamily: fonts.sansBold, fontSize: 12 },
   name: { fontFamily: fonts.sansSemiBold, fontSize: 15, flexShrink: 1 },
-  iconBtn: { padding: 6 },
+  iconBtn: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   ansHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 26, marginBottom: 12 },
   ansTitle: { fontFamily: fonts.serif, fontSize: 24 },
   body2: { fontFamily: fonts.sans, fontSize: 15.5, lineHeight: 23, marginTop: 12 },

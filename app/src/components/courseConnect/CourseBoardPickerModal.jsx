@@ -1,8 +1,8 @@
 /**
  * CourseBoardPickerModal — the Course Connect "which board?" step of
  * Post to Board. Mirrors campusConnect/BoardPickerModal exactly, but reads
- * from COURSE_BOARDS and includes a Module Q&A tile that opens the bespoke
- * ask-a-question flow instead of a generic PostFormModal (Module Q&A is a
+ * from COURSE_BOARDS and includes a Q and A tile that opens the bespoke
+ * ask-a-question flow instead of a generic PostFormModal (Q and A is a
  * threaded question→answers shape, not a flat board — see ModuleQAScreen).
  * A separate instance from Campus Connect's picker, per the Phase 5 brief.
  */
@@ -12,7 +12,7 @@ import { COURSE_BOARDS } from '../../constants/courseConnectBoards'
 import { fonts, spacing, radius } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 
-const QA_TILE = { key: 'module-qa', title: 'Module Q&A', icon: '❓', color: '#FDF4FF' }
+const QA_TILE = { key: 'module-qa', title: 'Q and A', icon: '❓', color: '#FDF4FF' }
 
 export default function CourseBoardPickerModal({ visible, onClose, onPick }) {
   const { colors } = useTheme()
@@ -24,7 +24,7 @@ export default function CourseBoardPickerModal({ visible, onClose, onPick }) {
         <View style={s.sheet}>
           <View style={s.headerRow}>
             <Text style={s.title}>Post to which board?</Text>
-            <TouchableOpacity onPress={onClose} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityRole="button" accessibilityLabel="Close">
+            <TouchableOpacity onPress={onClose} hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }} accessibilityRole="button" accessibilityLabel="Close">
               <X size={18} color={colors.muted} />
             </TouchableOpacity>
           </View>

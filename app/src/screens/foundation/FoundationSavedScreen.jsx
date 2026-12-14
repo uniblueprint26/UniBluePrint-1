@@ -84,7 +84,7 @@ function getStyles(colors, isDark) {
     screen: { flex: 1, backgroundColor: colors.background },
     flex: { flex: 1 },
     top: { paddingHorizontal: spacing.md, paddingBottom: 4 },
-    closeBtn: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center', marginLeft: -8 },
+    closeBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginLeft: -8 },
     scroll: { paddingHorizontal: spacing.md, paddingTop: 36 },
     paper: {
       backgroundColor: colors.surface, borderRadius: 24, borderWidth: 1, borderColor: colors.border,

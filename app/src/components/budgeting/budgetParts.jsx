@@ -50,7 +50,7 @@ export function LineItem({ item, onChangeAmount, onRemove, tint }) {
       {onRemove && (
         <TouchableOpacity
           onPress={() => onRemove(item.id)}
-          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }}
           accessibilityRole="button"
           accessibilityLabel={`Remove ${item.label}`}
         >
@@ -88,7 +88,7 @@ export function GoalCard({ goal, onAddPress, onRemove }) {
         )}
         <TouchableOpacity
           onPress={() => onRemove(goal)}
-          hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+          hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }}
           accessibilityRole="button"
           accessibilityLabel={`Remove goal ${goal.name}`}
         >
@@ -156,7 +156,7 @@ export function AddToGoalSheet({ visible, goal, onClose, onAdded }) {
         <View style={sheet.sheet}>
           <View style={sheet.headerRow}>
             <Text style={sheet.title}>Add to {goal.name}</Text>
-            <TouchableOpacity onPress={onClose} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityRole="button" accessibilityLabel="Close">
+            <TouchableOpacity onPress={onClose} hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }} accessibilityRole="button" accessibilityLabel="Close">
               <X size={18} color={colors.muted} />
             </TouchableOpacity>
           </View>
@@ -209,7 +209,7 @@ export function AddExpenseSheet({ visible, onClose, categories, onAdd }) {
         <View style={sheet.sheet}>
           <View style={sheet.headerRow}>
             <Text style={sheet.title}>Add expense</Text>
-            <TouchableOpacity onPress={onClose} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityRole="button" accessibilityLabel="Close">
+            <TouchableOpacity onPress={onClose} hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }} accessibilityRole="button" accessibilityLabel="Close">
               <X size={18} color={colors.muted} />
             </TouchableOpacity>
           </View>
@@ -295,7 +295,7 @@ export function AddGoalSheet({ visible, onClose, onCreate }) {
         <View style={sheet.sheet}>
           <View style={sheet.headerRow}>
             <Text style={sheet.title}>New Goal</Text>
-            <TouchableOpacity onPress={onClose} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityRole="button" accessibilityLabel="Close">
+            <TouchableOpacity onPress={onClose} hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }} accessibilityRole="button" accessibilityLabel="Close">
               <X size={18} color={colors.muted} />
             </TouchableOpacity>
           </View>

@@ -24,7 +24,7 @@ export function signupStyles(colors) {
     alignItems: 'center',
   },
   headerLogo: { flex: 1, alignItems: 'center' },
-  backBtn: { width: 32, height: 32, alignItems: 'center', justifyContent: 'center' },
+  backBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   logo: { fontFamily: fonts.serif, fontSize: 20, color: colors.chromeFg },
 
   body: { paddingHorizontal: spacing.md, paddingTop: spacing.md },

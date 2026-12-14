@@ -331,7 +331,7 @@ function __gs_styles(colors) {
     paddingHorizontal: spacing.md, paddingBottom: 6,
     backgroundColor: colors.background,
   },
-  headerBtn: { width: 40, height: 40, alignItems: 'center', justifyContent: 'center', marginLeft: -8 },
+  headerBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginLeft: -8 },
   headerTitle: { flex: 1, textAlign: 'center', fontFamily: fonts.sansSemiBold, fontSize: 15, color: colors.textSecondary },
   stepCount: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.textSecondary, minWidth: 52, textAlign: 'right' },
   ribbon: { flexDirection: 'row', gap: 4, paddingHorizontal: spacing.md, paddingTop: 4, paddingBottom: 4 },

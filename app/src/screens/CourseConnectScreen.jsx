@@ -1,211 +1,68 @@
 import { useState, useEffect, useMemo } from 'react'
 import {
   ScrollView, View, Text, TouchableOpacity,
-  StyleSheet, ActivityIndicator,
+  StyleSheet,
 } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import {
-  FileText, Users, MessageSquare, BookMarked, Search, Briefcase, Star,
-  GraduationCap, Compass, Globe, Lightbulb,
-  PenLine, BookOpenCheck, CalendarDays, Clock, BookOpen,
-  ChevronRight, Plus, Heart, TrendingUp,
+  FileText, Users, BookMarked, Star, Briefcase, GraduationCap, Lightbulb,
+  Plus, Heart, HelpCircle,
 } from 'lucide-react-native'
 
 import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import IrishFlag from '../components/ui/IrishFlag'
+import ErrorState from '../components/ui/ErrorState'
+import SlowLoad from '../components/ui/SlowLoad'
 import PulseQuestions from '../components/campusConnect/PulseQuestions'
 import { Card, Pill, SectionRow, TileGrid, EmptyNote, PrimaryButton, useTone } from '../components/campusConnect/CampusKit'
-import { HelpCircle } from 'lucide-react-native'
-import ScreenHeader from '../components/ui/ScreenHeader'
-import FeatureCard from '../components/ui/FeatureCard'
-import MockContentBanner from '../components/ui/MockContentBanner'
-import SectionHeader from '../components/ui/SectionHeader'
-import UBPLogo from '../components/ui/UBPLogo'
-import Button from '../components/ui/Button'
 import CourseBoardPickerModal from '../components/courseConnect/CourseBoardPickerModal'
 import InterestsModal from '../components/profile/InterestsModal'
+import { POST_TYPES } from '../components/feed/PostTypeTiles'
 import { MoodPulse } from '../components/feed/FeedKit'
 import LiveRail from '../components/live/LiveRail'
 import { fetchMoodPulse, DEFAULT_BUZZ_WINDOW } from '../lib/feed'
-import { fonts, spacing, radius, shadows } from '../constants/theme'
-import { useTheme } from '../context/ThemeContext'
-import { useSafeGoBack } from '../hooks/useSafeGoBack'
-import { goToHome } from '../navigation/helpers'
-import { useUserType } from '../hooks/useUserType'
-import { useFoundationEnabled } from '../hooks/useAppFlags'
-import { useComingSoonEnabled } from '../constants/comingSoon'
+import { fonts } from '../constants/theme'
+import { useComingSoonEnabled, COMING_SOON_COPY, COMING_SOON_TITLE } from '../constants/comingSoon'
+import { COURSE_TOOLS_SOON, ACROSS_IRELAND_SOON } from '../constants/courseConnectSoon'
 import { useInterests } from '../hooks/useInterests'
 import { supabase } from '../lib/supabase'
-import {
-  USER_TYPE_STUDENT, USER_TYPE_APPRENTICE, USER_TYPE_GAP_YEAR, USER_TYPE_WORKER,
-} from '../constants/userTypes'
-import ErrorState from '../components/ui/ErrorState'
-import SlowLoad from '../components/ui/SlowLoad'
 
-// ─── Reframe, round 3: interests + real popularity, not stages ─────────────
-// Round 2 (the journey_stage system: 4 self-reported "stages", a Your Stage
-// banner, a stage-grouped "Journey Match" section) has been REMOVED per the
-// founder's direct correction: "its not about stages its about maybe giving
-// them an expanded version of interests to pick and even add their own but
-// course connect should just show popular content like campus [Connect]."
-// That system — the journey_stage column, useJourneyStage(), JourneyStageModal,
-// constants/journeyStages.js, and every piece of UI built on it — is gone
-// (see 20260915110000_drop_profiles_journey_stage.sql).
+// Course Connect hub. Course Connect is the nationwide network. Everyone on it is
+// on the same course of life, whether they are students, apprentices or workers,
+// so nothing here names a subject, a degree or a module.
 //
-// What replaces it, concretely:
-//  1. A real, expandable interest-tag system (data/interests.js +
-//     hooks/useInterests.js, backed by profiles.interests) — predefined tags
-//     AND self-typed custom ones, built as shared infrastructure so
-//     Directory's upcoming tag filters (Task #12) read the exact same
-//     column/hook rather than a Course-Connect-only copy.
-//  2. "Popular Right Now" below, ranked by real recent post counts from
-//     course_boards_posts — not a designed taxonomy, not fake numbers.
-// Both connect people across student/apprentice/gap-year/worker by what's
-// actually true of the data (a shared interest, a course everyone's
-// actively posting in) rather than a self-reported life-stage category.
-// PATH_CONTENT below stays: userType still legitimately changes which
-// boards/copy make sense to *show* someone, which is a different question
-// from what *connects* them to other people — see the demoted "viewing as"
-// note further down for why that distinction now matters more, not less.
-const PATH_CONTENT = {
-  [USER_TYPE_STUDENT]: {
-    banner: 'Course Connect is the course of life: a nationwide network of people on the same journey, getting better together.',
-    sub: 'Meet people across Ireland on the same journey as you. Share notes, study together, and get started with confidence.',
-    academicEyebrow: 'STUDY SUPPORT',
-    academicTitle: 'Built for studying and getting started',
-    toolsSub: 'Practical tools and shared notes to help you get started.',
-  },
-  [USER_TYPE_APPRENTICE]: {
-    banner: "As an apprentice, you're on the same course as everyone here: learning your trade and working toward a common goal.",
-    sub: 'Meet apprentices and tradespeople across Ireland learning on the job and working toward the same goal. Ask, share, and get better together.',
-    academicEyebrow: 'TRADE SUPPORT',
-    academicTitle: 'Built for learning the trade',
-    toolsSub: "Practical tools and peer advice for learning on the job, whatever stage you're at.",
-  },
-  [USER_TYPE_GAP_YEAR]: {
-    banner: 'On a gap year, Course Connect shows you where every path leads, from people already studying, training, and working.',
-    sub: 'Working out what comes next? Talk to people already on every path across Ireland, all heading toward something better.',
-    academicEyebrow: 'SUPPORT FOR YOUR NEXT STEP',
-    academicTitle: 'Built for your next step',
-    toolsSub: 'Tools and resources that work whichever way you end up going next.',
-  },
-  [USER_TYPE_WORKER]: {
-    banner: 'As a worker, Course Connect connects you with people across Ireland working to progress and get better, wherever you are.',
-    sub: 'Industry discussions, career chats, and a peer network for people in work, all moving forward together.',
-    academicEyebrow: 'WORK SUPPORT',
-    academicTitle: 'Built for working and moving up',
-    toolsSub: 'Practical tools and peer advice for getting ahead at work, whatever your industry.',
-  },
-}
+// Order: share row (Take, Post, Clip, Live), your interests, Ask and answer,
+// Groups, Learning, the weekly Course Pulse, popular things, then Course Mood.
+// Every route the old hub opened still opens from here (see GROUPS, LEARNING,
+// the Ask and answer card and openCourseFeature).
 
-// Hero stats: the sourced CAO/HE figures below are genuinely student- and
-// CAO-specific, so showing them to an Apprentice, Gap Year, or Worker user
-// would misrepresent what the hub covers for them. Rather than fabricate
-// pathway-specific figures with no real source, those three user types see
-// three honest, unsourced-figure-free stats instead (all 32 counties,
-// the live tool/board count below, free to join) — the same category of
-// claim Campus Connect's hero already uses.
-const LIVE_TOOL_COUNT = 9 // COURSE_FEATURES.length, all "Live now", see below
-
-// ─── Course feature products (9 total, all live) ────────────────────────────
-
-const COURSE_FEATURES = [
-  {
-    key: 'course_boards', label: 'COURSE BOARDS', Icon: GraduationCap, color: '#EFF6FF',
-    headline: 'Talk to everyone on your path',
-    sub: 'Discussion boards scoped to your course, programme, or workplace, not your campus. Open to everyone on it, anywhere in Ireland.',
-    count: 'Live now',
-    preview: [
-      { text: 'Computer Science, UCD · Anyone doing the optional AI module next year?', meta: 'CS' },
-      { text: 'Electrical apprenticeship, ETB · Anyone else on Phase 4 this block?', meta: 'Trade' },
-    ],
-  },
-  {
-    key: 'notes', label: 'NOTES EXCHANGE', Icon: FileText, color: '#EFF6FF',
-    headline: 'Get ahead with peer notes',
-    sub: 'Upload and access module summaries, lecture notes, and revision guides shared by students like you.',
-    count: 'Live now',
-    preview: [
-      { text: 'MG4021, Consumer Behaviour · Week 7 Summary · UL', meta: '142 views' },
-      { text: 'CS2001, Data Structures · Linked Lists & Trees · UCD', meta: '98 views' },
-    ],
-  },
-  {
-    key: 'groups', label: 'STUDY GROUPS', Icon: Users, color: '#F0FDF4',
-    headline: 'Study with people who get it',
-    sub: 'Form or join groups by module, topic, or upcoming deadline, at any Irish college or training centre.',
-    count: 'Live now',
-    preview: [
-      { text: 'CS2001 Exam Prep Group · UCD · 4 members', meta: 'Active' },
-      { text: 'MG4021 Week 7 Revision · UL · 3 members', meta: 'Active' },
-    ],
-  },
-  {
-    key: 'qa', label: 'MODULE Q&A', Icon: MessageSquare, color: '#FDF4FF',
-    headline: 'Get unstuck, fast',
-    sub: 'Ask questions about your course, module, or on-the-job training, and get answers from people who have already been there.',
-    count: 'Live now',
-    preview: [
-      { text: "What's the best way to approach Big O notation for the upcoming exam?", meta: 'CS2001' },
-      { text: 'Can anyone explain the difference between void and voidable contracts?', meta: 'LA1102' },
-    ],
-  },
-  {
-    key: 'exams', label: 'EXAM RESOURCES', Icon: BookMarked, color: '#FFF7ED',
-    headline: 'Past papers and revision guides in one place',
-    sub: 'Access a growing library of past papers, exam tips, and revision guides across all Irish universities.',
-    count: 'Live now',
-    preview: [
-      { text: 'UCD Business, 2023 Past Papers Bundle', meta: 'Past Paper' },
-      { text: 'TCD Law, Essay structure and exam technique guide', meta: 'Guide' },
-    ],
-  },
-  {
-    key: 'resources', label: 'RESOURCE FINDER', Icon: Search, color: '#F0F9FF',
-    headline: 'Find resources from any institution',
-    sub: 'Search shared notes and past papers by subject, course, or keyword, across Ireland.',
-    count: 'Live now',
-  },
-  {
-    key: 'industry', label: 'INDUSTRY DISCUSSIONS', Icon: Briefcase, color: '#FEF9C3',
-    headline: 'Talk to people already in your field',
-    sub: 'Industry-specific discussions for young people exploring careers, on any route in. Ask, listen, and connect with those ahead of you.',
-    count: 'Live now',
-  },
-  {
-    key: 'college_reviews', label: 'COLLEGE REVIEWS', Icon: Star, color: '#F0FDF4',
-    headline: 'Real reviews of Irish colleges and courses',
-    sub: 'Honest assessments from students across all institutions. Search by course, campus, or subject area.',
-    count: 'Live now',
-  },
-  {
-    key: 'cross_projects', label: 'PROJECT COLLABORATION', Icon: Lightbulb, color: '#FDF4FF',
-    headline: 'Build something real, with anyone in Ireland',
-    sub: 'Find teammates for college projects and side projects, from students at any Irish institution.',
-    count: 'Live now',
-    preview: [
-      { text: 'Cross-college Hackathon Team · UCD + TCD · 2 spots open', meta: 'Mobile Dev' },
-      { text: 'Sustainability Research Project · UCC · 1 spot open', meta: 'Research' },
-    ],
-  },
-]
-
-// Maps each Course Tools feature key to the real Supabase table backing it,
-// so tile order can be driven by genuine recent-activity counts instead of
-// the fixed order above. 'resources' has no table of its own (Resource
-// Finder searches shared_notes and past_papers together), so its count is
-// derived from 'notes' + 'exams' rather than queried separately.
-const FEATURE_ACTIVITY_TABLE = {
+// Real tables behind the activity lines. Counts are for the last 30 days.
+const ACTIVITY_TABLE = {
   course_boards: 'course_boards_posts',
-  notes: 'shared_notes',
   groups: 'course_connect_study_groups',
-  qa: 'module_questions',
-  exams: 'past_papers',
   industry: 'industry_discussions',
-  college_reviews: 'college_reviews',
   cross_projects: 'cross_ireland_projects',
+  notes: 'shared_notes',
+  exams: 'past_papers',
+  college_reviews: 'college_reviews',
 }
 const POPULARITY_WINDOW_DAYS = 30
+const POPULAR_NOTES_LIMIT = 4
+
+// Groups: places to talk with people on the same path.
+const GROUPS = [
+  { key: 'course_boards', title: 'Boards', Icon: GraduationCap, note: 'By course, trade or workplace' },
+  { key: 'groups', title: 'Study groups', Icon: Users, note: 'Learn together' },
+  { key: 'industry', title: 'Industry talk', Icon: Briefcase, note: 'Ask people in the field' },
+  { key: 'cross_projects', title: 'Projects', Icon: Lightbulb, note: 'Find teammates' },
+]
+
+// Learning is one row: notes, past papers and reviews side by side.
+const LEARNING = [
+  { key: 'notes', title: 'Notes', Icon: FileText },
+  { key: 'exams', title: 'Past papers', Icon: BookMarked },
+  { key: 'college_reviews', title: 'Reviews', Icon: Star },
+]
 
 async function countRecentRows(table, cutoffIso) {
   try {
@@ -219,7 +76,7 @@ async function countRecentRows(table, cutoffIso) {
   }
 }
 
-// Maps each Course Tools feature card to its real destination.
+// Where each hub item goes. Every key from the old hub is still handled.
 function openCourseFeature(navigation, key) {
   const boardRoute = k => navigation.navigate('BoardDetail', { boardKey: k, registry: 'course' })
   if (key === 'course_boards') return boardRoute('course-boards')
@@ -233,69 +90,11 @@ function openCourseFeature(navigation, key) {
   if (key === 'cross_projects') return boardRoute('projects')
 }
 
-// ─── Academic Support: Course Tools (shells, exact tool set TBD) ─────────────
-// NOTE: Exact tool set to be confirmed. Pattern and card structure built here.
-const ACADEMIC_TOOLS = [
-  {
-    key: 'essay',       label: 'ESSAY & WRITING',    Icon: PenLine,      color: '#EFF6FF',
-    headline: 'Write clearer, more structured essays',
-    sub: 'Guidance on essay structure, argumentation, and academic writing style across disciplines.',
-    count: 'Coming soon', coming: true,
-  },
-  {
-    key: 'referencing', label: 'REFERENCING',         Icon: BookOpenCheck, color: '#F0FDF4',
-    headline: 'Generate references in any style',
-    sub: 'APA, Harvard, Chicago, and more. Build and export your bibliography in seconds.',
-    count: 'Coming soon', coming: true,
-  },
-  {
-    key: 'timetable',   label: 'TIMETABLE PLANNER',  Icon: CalendarDays,  color: '#FDF4FF',
-    headline: 'Build your week before the week builds you',
-    sub: 'Plan lectures, study sessions, and deadlines in one clear view. Syncs with your module list.',
-    count: 'Coming soon', coming: true,
-  },
-  {
-    key: 'tracker',     label: 'MODULE TRACKER',      Icon: Clock,         color: '#FFF7ED',
-    headline: 'Stay on top of every assignment',
-    sub: 'Log assessments, track grades, and never miss a submission deadline again.',
-    count: 'Coming soon', coming: true,
-  },
-  {
-    key: 'research',    label: 'RESEARCH SKILLS',     Icon: Search,        color: '#F0F9FF',
-    headline: 'Find and evaluate academic sources',
-    sub: 'Guidance on searching databases, evaluating sources, and building strong literature reviews.',
-    count: 'Coming soon', coming: true,
-  },
-  {
-    key: 'integrity',   label: 'ACADEMIC INTEGRITY',  Icon: BookOpen,      color: '#FEF9C3',
-    headline: "Know your college's academic guidelines",
-    sub: 'Plain-language summaries of plagiarism rules, proper citation, and what counts as collaboration.',
-    count: 'Coming soon', coming: true,
-  },
-]
-
-// ─── Popular Notes ────────────────────────────────────────────────────────────
-// Was a hardcoded RECENT_NOTES array (4 fake notes with made-up view/save
-// counts) shown under a "these are examples" MockContentBanner. Replaced
-// with get_popular_notes() (20261012163000_popular_notes_rpc.sql) — the
-// real top shared_notes rows ranked by genuine download_count, the same
-// counter BoardDetailScreen.jsx/ResourceFinderScreen.jsx already bump on
-// every real download. See loadPopularNotes() in the screen component
-// below. POPULAR_NOTES_LIMIT caps how many rows the widget asks for.
-const POPULAR_NOTES_LIMIT = 4
-
-// ─── Popular Right Now ────────────────────────────────────────────────────────
-// Replaces the old "Journey Match" stage-grouped mock profile grid entirely.
-// No mock data here — see loadPopularCourses() in the screen component,
-// which groups real course_boards_posts rows by `course` (case-insensitive,
-// original casing kept for display) over the last POPULARITY_WINDOW_DAYS
-// days and ranks by count. `course` is free text a poster fills in
-// themselves — "Computer Science, UCD", "Electrical Apprenticeship, ETB",
-// "Marketing Assistant, Version 1" all live in the same column — so ranking
-// by real post volume naturally interleaves student/apprentice/gap-year/
-// worker activity instead of requiring a designed taxonomy to do it.
+// Groups the courses people posted about in the last 30 days, busiest first.
+// `course` is free text a member types ("Computer Science, UCD", "Electrical
+// apprenticeship, ETB"), so students, apprentices and workers sit side by side.
 function groupPopularCourses(rows) {
-  const counts = {} // lowercased key -> { label, count }
+  const counts = {}
   rows.forEach(row => {
     const raw = (row.course || '').trim()
     if (!raw) return
@@ -306,67 +105,12 @@ function groupPopularCourses(rows) {
   return Object.values(counts).sort((a, b) => b.count - a.count).slice(0, 8)
 }
 
-// ─── Course Discussions ───────────────────────────────────────────────────────
-
-const DISCUSSIONS = [
-  { module: 'CS2001', question: "What's the best way to approach Big O notation for the upcoming exam?", replies: 14, university: 'UCD', time: '2h ago' },
-  { module: 'MG4021', question: 'Looking for Week 6 lecture notes for Consumer Behaviour, anyone have them?', replies: 7, university: 'UL', time: '5h ago' },
-  { module: 'LA1102', question: 'Can anyone explain the difference between void and voidable contracts?', replies: 22, university: 'TCD', time: '1d ago' },
-]
-
-// ─── Cross-Ireland Features ───────────────────────────────────────────────────
-// For graduates, prospective students, apprentices, and young workers.
-const CROSS_IRELAND_FEATURES = [
-  {
-    key: 'grad_network', label: 'GRADUATE NETWORK', Icon: GraduationCap, color: 'rgba(245,240,232,0.15)',
-    headline: 'Stay connected after you graduate',
-    sub: 'A network for recent graduates across Irish institutions. Share opportunities, advice, and experience.',
-    count: 'Coming soon', coming: true,
-  },
-  {
-    key: 'cao_guide', label: 'CAO COURSE GUIDE', Icon: Compass, color: 'rgba(245,240,232,0.15)',
-    headline: 'Find your course before you apply',
-    sub: 'Course profiles, points history, and student reviews for every CAO-listed course in Ireland.',
-    count: 'Coming soon', coming: true,
-  },
-  {
-    key: 'apprenticeship', label: 'APPRENTICESHIP CONNECT', Icon: Briefcase, color: 'rgba(245,240,232,0.15)',
-    headline: 'Navigate apprenticeships and vocational routes',
-    sub: 'For young people in trade apprenticeships or vocational training. Resources, community, and support.',
-    count: 'Coming soon', coming: true,
-  },
-  {
-    key: 'industry_paths', label: 'INDUSTRY PATHWAYS', Icon: Globe, color: 'rgba(245,240,232,0.15)',
-    headline: 'Explore where your course leads',
-    sub: 'Industry-specific routes, salary benchmarks, and career insights for graduates and final-year students.',
-    count: 'Coming soon', coming: true,
-  },
-  {
-    key: 'all_reviews', label: 'COLLEGE REVIEWS (ALL-IRELAND)', Icon: Star, color: 'rgba(245,240,232,0.15)',
-    headline: 'Every Irish college, reviewed honestly',
-    sub: 'Open to current students, graduates, and prospective applicants. Search by course or institution.',
-    count: 'Live now',
-  },
-]
-
-// ─── Screen ───────────────────────────────────────────────────────────────────
-// Course Connect hub (founder pick r3-17 A): your interests first, then Course
-// Pulse, then the tools as tiles, then recent questions. Open to everyone on a
-// course of life, nationwide: students, apprentices and workers.
-
-const TOOL_TITLES = {
-  course_boards: 'Course boards', notes: 'Notes', groups: 'Study groups', qa: 'Q&A',
-  exams: 'Exam resources', resources: 'Resource finder', industry: 'Industry discussions',
-  college_reviews: 'College reviews', cross_projects: 'Project collaboration',
-}
-
 export default function CourseConnectScreen({ navigation }) {
   const { colors, accent, tint } = useTone('course')
   const comingSoonOn = useComingSoonEnabled()
   const insets = useSafeAreaInsets()
   const [pickerOpen, setPickerOpen] = useState(false)
   const [interestsModalOpen, setInterestsModalOpen] = useState(false)
-  const [allTools, setAllTools] = useState(false)
 
   const [moodPulse, setMoodPulse] = useState({ total: 0, counts: {} })
   const [pulseState, setPulseState] = useState('loading')
@@ -377,30 +121,29 @@ export default function CourseConnectScreen({ navigation }) {
   }, [pulseTries])
   const { interests } = useInterests()
 
-  // Real activity counts for the tile lines (last 30 days).
+  // Real activity counts for the group and learning lines (last 30 days).
   const [featureCounts, setFeatureCounts] = useState({})
   useEffect(() => {
     let cancelled = false
     const cutoff = new Date(Date.now() - POPULARITY_WINDOW_DAYS * 86400000).toISOString()
     ;(async () => {
-      const entries = Object.entries(FEATURE_ACTIVITY_TABLE)
+      const entries = Object.entries(ACTIVITY_TABLE)
       const results = await Promise.all(entries.map(async ([key, table]) => [key, await countRecentRows(table, cutoff)]))
-      if (cancelled) return
-      const counts = Object.fromEntries(results)
-      counts.resources = (counts.notes || 0) + (counts.exams || 0)
-      setFeatureCounts(counts)
+      if (!cancelled) setFeatureCounts(Object.fromEntries(results))
     })()
     return () => { cancelled = true }
   }, [])
 
-  // Popular right now: real post counts per course over 30 days.
+  // Busiest right now: real post counts per course over 30 days.
   const [popularCourses, setPopularCourses] = useState([])
   useEffect(() => {
     let cancelled = false
     const cutoff = new Date(Date.now() - POPULARITY_WINDOW_DAYS * 86400000).toISOString()
     ;(async () => {
-      const { data } = await supabase.from('course_boards_posts').select('course, created_at').gte('created_at', cutoff).limit(2000)
-      if (!cancelled) setPopularCourses(groupPopularCourses(data || []))
+      try {
+        const { data } = await supabase.from('course_boards_posts').select('course, created_at').gte('created_at', cutoff).limit(2000)
+        if (!cancelled) setPopularCourses(groupPopularCourses(data || []))
+      } catch { /* optional */ }
     })()
     return () => { cancelled = true }
   }, [])
@@ -410,13 +153,15 @@ export default function CourseConnectScreen({ navigation }) {
   useEffect(() => {
     let cancelled = false
     ;(async () => {
-      const { data } = await supabase.rpc('get_popular_notes', { limit_count: POPULAR_NOTES_LIMIT })
-      if (!cancelled) setPopularNotes(data || [])
+      try {
+        const { data } = await supabase.rpc('get_popular_notes', { limit_count: POPULAR_NOTES_LIMIT })
+        if (!cancelled) setPopularNotes(data || [])
+      } catch { /* optional */ }
     })()
     return () => { cancelled = true }
   }, [])
 
-  // Recent questions: the latest real Q&A, with how many answers each has.
+  // Recent questions: the latest real questions, with how many answers each has.
   const [recent, setRecent] = useState([])
   useEffect(() => {
     let cancelled = false
@@ -433,15 +178,18 @@ export default function CourseConnectScreen({ navigation }) {
     return () => { cancelled = true }
   }, [])
 
-  const tools = useMemo(() => {
-    const list = COURSE_FEATURES.map(f => ({
-      key: f.key, title: TOOL_TITLES[f.key] || f.label, Icon: f.Icon,
-      sub: featureCounts[f.key] > 0 ? `${featureCounts[f.key]} this month` : '',
-    }))
-    return allTools ? list : list.slice(0, 6)
-  }, [featureCounts, allTools])
+  const groupTiles = useMemo(() => GROUPS.map(g => ({
+    ...g,
+    sub: featureCounts[g.key] > 0 ? `${featureCounts[g.key]} new this month` : g.note,
+  })), [featureCounts])
 
-  const comingSoon = comingSoonOn ? [...ACADEMIC_TOOLS, ...CROSS_IRELAND_FEATURES.filter(f => f.coming)] : []
+  // The share row opens the Post sheet already set to Course Connect. Live opens the camera.
+  function share(type) {
+    if (type === 'live') { navigation.navigate('LiveCapture'); return }
+    navigation.navigate('Composer', { initialTab: type, initialAudience: 'course' })
+  }
+
+  const showSoon = comingSoonOn && (COURSE_TOOLS_SOON.length > 0 || ACROSS_IRELAND_SOON.length > 0)
 
   return (
     <View style={[s.screen, { backgroundColor: colors.background }]}>
@@ -455,13 +203,30 @@ export default function CourseConnectScreen({ navigation }) {
         )}
         <View style={s.sub}>
           <IrishFlag size={14} />
-          <Text style={[s.subText, { color: colors.textSecondary }]}>Everyone on the same course of life.</Text>
+          <Text style={[s.subText, { color: colors.textSecondary }]}>Everyone in Ireland, on the same course of life.</Text>
         </View>
 
         <LiveRail audience="course" navigation={navigation} />
 
         <View style={s.body}>
-          <Card onPress={() => setInterestsModalOpen(true)} accessibilityLabel="Your interests. Edit">
+          {/* Share row */}
+          <View style={s.shareRow}>
+            {POST_TYPES.map(({ type, label, Icon }) => (
+              <TouchableOpacity
+                key={type}
+                style={[s.shareBtn, { backgroundColor: colors.surface, borderColor: colors.border }]}
+                onPress={() => share(type)}
+                activeOpacity={0.85}
+                accessibilityRole="button"
+                accessibilityLabel={type === 'live' ? 'Live. Open the camera' : `${label} to Course Connect`}
+              >
+                <View style={[s.shareIcon, { backgroundColor: tint }]}><Icon size={18} color={accent} strokeWidth={1.8} /></View>
+                <Text style={[s.shareLabel, { color: colors.textPrimary }]}>{label}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+
+          <Card onPress={() => setInterestsModalOpen(true)} accessibilityLabel="Your interests. Edit" style={{ marginTop: 14 }}>
             <View style={s.interests}>
               <View style={[s.iconBox, { backgroundColor: tint }]}><Heart size={22} color={accent} strokeWidth={1.8} /></View>
               <View style={{ flex: 1 }}>
@@ -476,26 +241,52 @@ export default function CourseConnectScreen({ navigation }) {
             </View>
           </Card>
 
-          <SectionRow title="Tools" kind="course" action={allTools ? 'Show fewer' : `All ${COURSE_FEATURES.length}`} onAction={() => setAllTools(v => !v)} />
-          <TileGrid kind="course" items={tools} onPress={t => openCourseFeature(navigation, t.key)} />
+          {/* Ask and answer */}
+          <SectionRow title="Ask and answer" kind="course" action="See all" onAction={() => openCourseFeature(navigation, 'qa')} />
+          {recent.length === 0 ? (
+            <EmptyNote kind="course" Icon={HelpCircle} title="No questions yet" body="Ask the first one. Anyone on the course of life can answer.">
+              <PrimaryButton label="Ask a question" onPress={() => navigation.navigate('ModuleQA', { openAsk: true })} />
+            </EmptyNote>
+          ) : (
+            <>
+              {recent.map(q => (
+                <Card key={q.id} style={{ marginBottom: 10 }} onPress={() => navigation.navigate('ModuleQA', { openQuestionId: q.id })} accessibilityLabel={q.question_text}>
+                  <View style={s.qRow}>
+                    <Pill kind="course" tone="accent" label={q.answers ? `${q.answers} answer${q.answers === 1 ? '' : 's'}` : 'Unanswered'} />
+                    <Text style={[s.q, { color: colors.textPrimary }]} numberOfLines={3}>{q.question_text}</Text>
+                  </View>
+                </Card>
+              ))}
+              <PrimaryButton label="Ask a question" Icon={Plus} onPress={() => navigation.navigate('ModuleQA', { openAsk: true })} style={{ marginTop: 4 }} />
+            </>
+          )}
+
+          {/* Groups */}
+          <SectionRow title="Groups" kind="course" />
+          <TileGrid kind="course" items={groupTiles} onPress={t => openCourseFeature(navigation, t.key)} />
+
+          {/* Learning: notes, past papers and reviews in one row */}
+          <SectionRow title="Learning" kind="course" action="Find resources" onAction={() => openCourseFeature(navigation, 'resources')} />
+          <Card style={s.learning}>
+            {LEARNING.map((l, i) => (
+              <TouchableOpacity
+                key={l.key}
+                style={[s.learnBtn, i > 0 && { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: colors.border }]}
+                onPress={() => openCourseFeature(navigation, l.key)}
+                activeOpacity={0.8}
+                accessibilityRole="button"
+                accessibilityLabel={featureCounts[l.key] > 0 ? `${l.title}. ${featureCounts[l.key]} new this month` : l.title}
+              >
+                <View style={[s.learnIcon, { backgroundColor: tint }]}><l.Icon size={20} color={accent} strokeWidth={1.8} /></View>
+                <Text style={[s.learnLabel, { color: colors.textPrimary }]} numberOfLines={1}>{l.title}</Text>
+                {featureCounts[l.key] > 0 && <Text style={[s.learnSub, { color: colors.textSecondary }]}>{featureCounts[l.key]} new</Text>}
+              </TouchableOpacity>
+            ))}
+          </Card>
 
           <View style={{ marginTop: 24 }}>
             <PulseQuestions navigation={navigation} audience="course" />
           </View>
-
-          <SectionRow title="Recent questions" kind="course" action="See all" onAction={() => navigation.navigate('ModuleQA')} />
-          {recent.length === 0 ? (
-            <EmptyNote Icon={HelpCircle} title="No questions yet" body="Ask the first one. Anyone on the course of life can answer.">
-              <PrimaryButton label="Ask a question" onPress={() => navigation.navigate('ModuleQA', { openAsk: true })} />
-            </EmptyNote>
-          ) : recent.map(q => (
-            <Card key={q.id} style={{ marginBottom: 10 }} onPress={() => navigation.navigate('ModuleQA', { openQuestionId: q.id })} accessibilityLabel={q.question_text}>
-              <View style={s.qRow}>
-                <Pill kind="course" tone="accent" label={q.answers ? `${q.answers} answer${q.answers === 1 ? '' : 's'}` : 'Unanswered'} />
-                <Text style={[s.q, { color: colors.textPrimary }]} numberOfLines={3}>{q.question_text}</Text>
-              </View>
-            </Card>
-          ))}
 
           {popularCourses.length > 0 && (
             <>
@@ -514,10 +305,10 @@ export default function CourseConnectScreen({ navigation }) {
 
           {popularNotes.length > 0 && (
             <>
-              <SectionRow title="Popular notes" kind="course" action="Open" onAction={() => navigation.navigate('StudyResources', { scope: 'course', type: 'note' })} />
+              <SectionRow title="Popular notes" kind="course" action="Open" onAction={() => openCourseFeature(navigation, 'notes')} />
               <Card style={{ padding: 4 }}>
                 {popularNotes.map((n, i) => (
-                  <TouchableOpacity key={n.id} onPress={() => navigation.navigate('StudyResources', { scope: 'course', type: 'note' })}
+                  <TouchableOpacity key={n.id} onPress={() => openCourseFeature(navigation, 'notes')}
                     style={[s.noteRow, i > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.divider }]} accessibilityRole="button">
                     <FileText size={18} color={accent} strokeWidth={1.8} />
                     <View style={{ flex: 1 }}>
@@ -531,15 +322,26 @@ export default function CourseConnectScreen({ navigation }) {
             </>
           )}
 
-          {comingSoon.length > 0 && (
+          {/* Only while the remote switch coming_soon_tiles is on. */}
+          {showSoon && (
             <>
-              <SectionRow title="Coming soon" kind="course" />
-              <Text style={[s.small, { color: colors.textSecondary, marginBottom: 10 }]}>Stay tuned. Coming soon.</Text>
+              <SectionRow title={COMING_SOON_TITLE} kind="course" />
+              <Text style={[s.small, { color: colors.textSecondary, marginBottom: 10 }]}>{COMING_SOON_COPY}</Text>
+              <Text style={[s.soonLabel, { color: colors.textSecondary }]}>Course tools</Text>
               <View style={s.wrap}>
-                {comingSoon.map(c => (
-                  <View key={c.key} style={[s.chip, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+                {COURSE_TOOLS_SOON.map(c => (
+                  <View key={c.key} style={[s.chip, { backgroundColor: colors.surface, borderColor: colors.border }]} accessibilityLabel={`${c.label}. Coming soon`}>
                     <c.Icon size={14} color={accent} strokeWidth={1.8} />
-                    <Text style={[s.chipText, { color: colors.textPrimary }]} numberOfLines={1}>{c.label.charAt(0) + c.label.slice(1).toLowerCase()}</Text>
+                    <Text style={[s.chipText, { color: colors.textPrimary }]} numberOfLines={1}>{c.label}</Text>
+                  </View>
+                ))}
+              </View>
+              <Text style={[s.soonLabel, { color: colors.textSecondary, marginTop: 14 }]}>Across Ireland</Text>
+              <View style={s.wrap}>
+                {ACROSS_IRELAND_SOON.map(c => (
+                  <View key={c.key} style={[s.chip, { backgroundColor: colors.surface, borderColor: colors.border }]} accessibilityLabel={`${c.label}. Coming soon`}>
+                    <c.Icon size={14} color={accent} strokeWidth={1.8} />
+                    <Text style={[s.chipText, { color: colors.textPrimary }]} numberOfLines={1}>{c.label}</Text>
                   </View>
                 ))}
               </View>
@@ -561,6 +363,8 @@ export default function CourseConnectScreen({ navigation }) {
         onClose={() => setPickerOpen(false)}
         onPick={board => {
           setPickerOpen(false)
+          // Q and A is not a flat board, it has its own ask a question sheet.
+          if (board.key === 'module-qa') { navigation.navigate('ModuleQA', { openAsk: true }); return }
           navigation.navigate('BoardDetail', { boardKey: board.key, registry: 'course', openPostForm: true })
         }}
       />
@@ -572,8 +376,12 @@ export default function CourseConnectScreen({ navigation }) {
 const s = StyleSheet.create({
   screen: { flex: 1 },
   sub: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingBottom: 12 },
-  subText: { fontFamily: fonts.sans, fontSize: 14 },
+  subText: { fontFamily: fonts.sans, fontSize: 14, flexShrink: 1 },
   body: { paddingHorizontal: 16, paddingTop: 8 },
+  shareRow: { flexDirection: 'row', gap: 10 },
+  shareBtn: { flex: 1, alignItems: 'center', gap: 8, paddingVertical: 12, borderRadius: 16, borderWidth: 1, minHeight: 72 },
+  shareIcon: { width: 36, height: 36, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  shareLabel: { fontFamily: fonts.sansSemiBold, fontSize: 13 },
   interests: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   iconBox: { width: 52, height: 52, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   cardTitle: { fontFamily: fonts.sansSemiBold, fontSize: 17, lineHeight: 22 },
@@ -581,10 +389,16 @@ const s = StyleSheet.create({
   edit: { fontFamily: fonts.sansSemiBold, fontSize: 15 },
   qRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
   q: { flex: 1, fontFamily: fonts.sansMedium, fontSize: 16, lineHeight: 23 },
+  learning: { flexDirection: 'row', padding: 0, overflow: 'hidden' },
+  learnBtn: { flex: 1, alignItems: 'center', gap: 6, paddingVertical: 16, paddingHorizontal: 6, minHeight: 96 },
+  learnIcon: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
+  learnLabel: { fontFamily: fonts.sansSemiBold, fontSize: 14 },
+  learnSub: { fontFamily: fonts.sans, fontSize: 12 },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 9, maxWidth: '100%' },
   chipText: { fontFamily: fonts.sansMedium, fontSize: 14, flexShrink: 1 },
   chipCount: { fontFamily: fonts.sansBold, fontSize: 13 },
+  soonLabel: { fontFamily: fonts.sansSemiBold, fontSize: 13, marginBottom: 8 },
   noteRow: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 12 },
   fabWrap: { position: 'absolute', left: 16, right: 16, bottom: 0, alignItems: 'flex-end' },
 })

@@ -85,7 +85,7 @@ export default function ExploreScreen({ navigation }) {
             accessibilityLabel="Search Explore"
           />
           {query.length > 0 && (
-            <TouchableOpacity onPress={() => setQuery('')} hitSlop={10} accessibilityRole="button" accessibilityLabel="Clear search">
+            <TouchableOpacity onPress={() => setQuery('')} hitSlop={14} accessibilityRole="button" accessibilityLabel="Clear search">
               <X size={16} color={colors.textSecondary} strokeWidth={2} />
             </TouchableOpacity>
           )}

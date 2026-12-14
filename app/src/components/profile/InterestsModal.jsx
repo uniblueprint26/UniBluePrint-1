@@ -103,7 +103,7 @@ export default function InterestsModal({ visible, onClose }) {
                 connect you to people with the same interests, whatever course, trade, or job they're on.
               </Text>
             </View>
-            <TouchableOpacity onPress={onClose} hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }} accessibilityRole="button" accessibilityLabel="Close">
+            <TouchableOpacity onPress={onClose} hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }} accessibilityRole="button" accessibilityLabel="Close">
               <X size={18} color={colors.muted} />
             </TouchableOpacity>
           </View>

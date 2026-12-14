@@ -51,6 +51,9 @@ import { composerStyles } from '../components/composer/composerScreenStyles'
 // route.params (all optional) support the contextual share-prompt flow:
 //   initialTab   - 'thread' (Take) | 'post' | 'clip'. When set, the Post sheet
 //                  is skipped and step 2 opens directly.
+//   initialAudience - 'course' | 'campus' | 'friends'. Starts on that audience
+//                  instead of the last one used (Course Connect's share row
+//                  passes 'course').
 //   initialText  - pre-filled body text
 //   initialMood  - pre-selected mood id (Take only)
 
@@ -66,7 +69,8 @@ export default function ComposerScreen({ navigation, route }) {
   const hasInitialTab = ['thread', 'post', 'clip'].includes(initialTabParam)
   const [step, setStep] = useState(hasInitialTab ? 'compose' : 'pick')
   const [tab, setTab] = useState(hasInitialTab ? initialTabParam : 'thread')
-  const [audience, setAudience] = useState(DEFAULT_AUDIENCE)
+  const audienceParam = AUDIENCE_KEYS.includes(route?.params?.initialAudience) ? route.params.initialAudience : null
+  const [audience, setAudience] = useState(audienceParam || DEFAULT_AUDIENCE)
   const [moreMoods, setMoreMoods] = useState(false)
   const [audienceSheetOpen, setAudienceSheetOpen] = useState(false)
   const [uploadNote, setUploadNote] = useState(null)
@@ -95,7 +99,7 @@ export default function ComposerScreen({ navigation, route }) {
   // Remember the last audience per user. Reads once; a first-time user stays on
   // Course Connect.
   useEffect(() => {
-    if (!user?.id) return undefined
+    if (!user?.id || audienceParam) return undefined
     let cancelled = false
     AsyncStorage.getItem(AUDIENCE_KEY_PREFIX + user.id)
       .then(v => { if (!cancelled && AUDIENCE_KEYS.includes(v)) setAudience(v) })

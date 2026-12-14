@@ -239,9 +239,10 @@ export default function SpotlightCarousel({ slides, onSlidePress }) {
                   key={s.id}
                   onPress={() => goTo(i)}
                   activeOpacity={0.7}
-                  hitSlop={{ top: 8, bottom: 8, left: 6, right: 6 }}
+                  hitSlop={{ top: 18, bottom: 18, left: 6, right: 6 }}
                   accessibilityRole="button"
-                  accessibilityLabel={`Show slide ${i + 1}`}
+                  accessibilityLabel={`Show slide ${i + 1} of ${slides.length}`}
+                  accessibilityState={{ selected: i === activeIndex }}
                 >
                   <View style={[styles.dot, i === activeIndex && styles.dotActive]} />
                 </TouchableOpacity>

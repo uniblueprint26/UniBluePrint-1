@@ -17,7 +17,7 @@ export default function ReportButton({ target, size = 15, style, label }) {
     <TouchableOpacity
       onPress={() => openReport(target)}
       activeOpacity={0.7}
-      hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+      hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }}
       accessibilityRole="button"
       accessibilityLabel={label || `Report this ${target.noun || 'post'}`}
       style={[{ padding: 4 }, style]}

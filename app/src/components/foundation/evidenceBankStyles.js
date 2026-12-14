@@ -11,7 +11,7 @@ export function getStyles(colors) {
     paddingHorizontal: spacing.md, paddingBottom: spacing.sm,
     backgroundColor: colors.background,
   },
-  headerBtn: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
+  headerBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   headerTitle: { fontFamily: fonts.serif, fontSize: 17, color: colors.textPrimary },
 
   scroll: { paddingHorizontal: spacing.md, paddingTop: spacing.sm },

@@ -18,7 +18,7 @@ export default function Sheet({ visible, onClose, title, subtitle, children }) {
               <Text style={[s.title, { color: colors.textPrimary }]}>{title}</Text>
               {!!subtitle && <Text style={[s.sub, { color: colors.textSecondary }]}>{subtitle}</Text>}
             </View>
-            <TouchableOpacity onPress={onClose} hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }} accessibilityRole="button" accessibilityLabel="Close">
+            <TouchableOpacity onPress={onClose} hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }} accessibilityRole="button" accessibilityLabel="Close">
               <X size={22} color={colors.textSecondary} strokeWidth={1.8} />
             </TouchableOpacity>
           </View>

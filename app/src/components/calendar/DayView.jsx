@@ -167,7 +167,7 @@ const s = StyleSheet.create({
   recIcon: { width: 38, height: 38, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   recTitle: { fontFamily: fonts.sansSemiBold, fontSize: 15 },
   recLink: { fontFamily: fonts.sansSemiBold, fontSize: 13.5, textDecorationLine: 'underline', marginTop: 4 },
-  recClose: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
+  recClose: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   group: { borderRadius: 20, borderWidth: StyleSheet.hairlineWidth, paddingHorizontal: 14, marginBottom: 12 },
   div: { height: StyleSheet.hairlineWidth },
   empty: { fontFamily: fonts.sans, fontSize: 14.5, paddingHorizontal: 4, marginBottom: 12 },

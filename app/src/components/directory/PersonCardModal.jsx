@@ -95,5 +95,5 @@ const s = StyleSheet.create({
   primaryText: { fontFamily: fonts.sansSemiBold, fontSize: 16 },
   row2: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 12 },
   report: { borderRadius: 18, padding: 2 },
-  close: { position: 'absolute', top: 14, right: 14, width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
+  close: { position: 'absolute', top: 14, right: 14, width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
 })

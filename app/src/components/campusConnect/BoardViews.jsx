@@ -400,7 +400,7 @@ const s = StyleSheet.create({
   meta: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 6, marginTop: 6 },
   pills: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginTop: 12 },
   actions: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 14 },
-  iconBtn: { padding: 10 },
+  iconBtn: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   rowBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 8, paddingRight: 12 },
   chat: { marginTop: 0, flex: 1, paddingVertical: 11 },
   date: { width: 64, height: 68, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },

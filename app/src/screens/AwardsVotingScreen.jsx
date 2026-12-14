@@ -180,7 +180,7 @@ export default function AwardsVotingScreen({ navigation }) {
             <Text style={[s.votedName, { color: colors.textPrimary }]}>{nameFor(cat, picked)}</Text>
             <TouchableOpacity
               onPress={() => setEditing(e => ({ ...e, [cat.key]: true }))}
-              hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+              hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }}
               accessibilityRole="button"
               accessibilityLabel={`Change your vote for ${cat.title}`}
               style={s.changeBtn}

@@ -323,7 +323,7 @@ export default function SignUpScreen({ navigation }) {
             onPress={goBack}
             style={styles.backBtn}
             activeOpacity={0.7}
-            hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
+            hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }}
             accessibilityRole="button"
             accessibilityLabel="Go back"
           >

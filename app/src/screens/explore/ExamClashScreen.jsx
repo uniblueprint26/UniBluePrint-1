@@ -147,7 +147,7 @@ export default function ExamClashScreen({ navigation }) {
                           <Flag key={t.other.id} kind="tight" text={`${t.gap} min gap to ${t.other.module}`} />
                         ))}
                       </View>
-                      <TouchableOpacity onPress={() => remove(e.id)} hitSlop={10} accessibilityRole="button" accessibilityLabel={`Delete ${e.module}`} style={s.trash}>
+                      <TouchableOpacity onPress={() => remove(e.id)} hitSlop={14} accessibilityRole="button" accessibilityLabel={`Delete ${e.module}`} style={s.trash}>
                         <Trash2 size={18} color={colors.textTertiary} strokeWidth={1.8} />
                       </TouchableOpacity>
                     </View>

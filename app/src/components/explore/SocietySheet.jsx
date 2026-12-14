@@ -33,7 +33,7 @@ export default function SocietySheet({ item, onClose }) {
               <Text style={[s.name, { color: colors.textPrimary }]}>{item.name}</Text>
               {!!item.institution && <Text style={[s.inst, { color: colors.textSecondary }]}>{item.institution}</Text>}
             </View>
-            <TouchableOpacity onPress={onClose} hitSlop={10} accessibilityRole="button" accessibilityLabel="Close">
+            <TouchableOpacity onPress={onClose} hitSlop={14} accessibilityRole="button" accessibilityLabel="Close">
               <X size={20} color={colors.textSecondary} strokeWidth={2} />
             </TouchableOpacity>
           </View>

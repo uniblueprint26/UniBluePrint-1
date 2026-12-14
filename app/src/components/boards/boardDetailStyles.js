@@ -47,7 +47,7 @@ export function boardDetailStyles(colors) {
   actionsRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 12 },
   msgBtn: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: 'rgba(30,58,95,0.08)', borderRadius: radius.badge, paddingHorizontal: 9, paddingVertical: 6 },
   msgBtnText: { fontFamily: fonts.sansSemiBold, fontSize: 12, color: colors.textPrimary },
-  iconBtn: { padding: 4 },
+  iconBtn: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
 
   joinBtn: { backgroundColor: colors.accentBg, borderRadius: radius.button, paddingVertical: 10, alignItems: 'center', marginTop: 12 },
   joinBtnActive: { backgroundColor: colors.surfaceAlt, borderWidth: 1, borderColor: 'rgba(30,58,95,0.2)' },

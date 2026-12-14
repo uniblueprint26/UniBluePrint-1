@@ -168,7 +168,7 @@ function GoalCard({ goal, onEdit }) {
           <Eyebrow>{goal.kind}</Eyebrow>
           <Text style={[s.goalTitle, { color: colors.textPrimary }]}>{goal.title}</Text>
         </View>
-        <TouchableOpacity onPress={onEdit} hitSlop={10} accessibilityRole="button" accessibilityLabel={`Edit ${goal.title}`} style={[s.editBtn, { backgroundColor: colors.tabFill }]}>
+        <TouchableOpacity onPress={onEdit} hitSlop={14} accessibilityRole="button" accessibilityLabel={`Edit ${goal.title}`} style={[s.editBtn, { backgroundColor: colors.tabFill }]}>
           <Pencil size={16} color={colors.textPrimary} strokeWidth={1.8} />
         </TouchableOpacity>
       </View>

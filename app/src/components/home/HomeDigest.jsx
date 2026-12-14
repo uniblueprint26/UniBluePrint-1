@@ -110,7 +110,7 @@ export default function HomeDigest({ eyebrow, title, stats = [], nextUpLabel, on
           {!!onEditHome && (
             <View style={s.goalsHead}>
               <Text style={s.goalsHint}>Your goals and reminders live here too.</Text>
-              <TouchableOpacity style={s.editBtn} onPress={onEditHome} activeOpacity={0.7} hitSlop={8}
+              <TouchableOpacity style={s.editBtn} onPress={onEditHome} activeOpacity={0.7} hitSlop={14}
                 accessibilityRole="button" accessibilityLabel="Edit Home">
                 <SlidersHorizontal size={14} color={colors.textPrimary} strokeWidth={1.9} />
                 <Text style={s.editText}>Edit Home</Text>

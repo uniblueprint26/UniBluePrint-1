@@ -251,7 +251,7 @@ function getStyles(colors) {
     },
     handle: { width: 40, height: 4, borderRadius: 2, backgroundColor: colors.border, alignSelf: 'center', marginBottom: 14 },
     closeBtn: {
-      position: 'absolute', top: 14, right: 14, width: 28, height: 28, borderRadius: 14,
+      position: 'absolute', top: 8, right: 8, width: 44, height: 44, borderRadius: 22,
       backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center', zIndex: 2,
     },
     content: { paddingTop: 6, paddingBottom: 4 },

@@ -273,6 +273,6 @@ function getStyles(colors) {
   loadingScreen: { flex: 1, backgroundColor: colors.background, alignItems: 'center', justifyContent: 'center' },
   gateScreen: { flex: 1, backgroundColor: colors.background },
   gateHeader: { paddingHorizontal: spacing.md, paddingBottom: spacing.sm },
-  gateHeaderBtn: { width: 36, height: 36, alignItems: 'center', justifyContent: 'center' },
+  gateHeaderBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   })
 }

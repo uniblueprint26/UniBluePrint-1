@@ -143,6 +143,6 @@ const s = StyleSheet.create({
   quoteText: { fontFamily: fonts.sans, fontSize: 15, lineHeight: 22 },
   quoteFoot: { flexDirection: 'row', alignItems: 'center', marginTop: 4 },
   small: { fontFamily: fonts.sans, fontSize: 13, lineHeight: 18 },
-  iconBtn: { padding: 8 },
+  iconBtn: { minWidth: 44, minHeight: 44, alignItems: 'center', justifyContent: 'center' },
   link: { fontFamily: fonts.sansSemiBold, fontSize: 14 },
 })

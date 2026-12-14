@@ -212,7 +212,7 @@ export default function PartnerMap({ onViewListing, navigation }) {
       {!!locError && (
         <View style={styles.errorBanner}>
           <Text style={styles.errorBannerText}>{locError}</Text>
-          <TouchableOpacity onPress={() => setLocError(null)} hitSlop={8} accessibilityRole="button" accessibilityLabel="Dismiss">
+          <TouchableOpacity onPress={() => setLocError(null)} hitSlop={14} accessibilityRole="button" accessibilityLabel="Dismiss">
             <X size={13} color={colors.muted} />
           </TouchableOpacity>
         </View>
