@@ -1,7 +1,7 @@
 // App Store and Google Play badges. They read the launch switch in src/config/launch.js:
 // coming soon (not a link), or live (link to the store).
 // At launch, swap the icons for Apple's and Google's official badge artwork if you want it.
-import { launchState } from '../../config/launch'
+import { useLaunch } from '../../config/useLaunch'
 
 const Apple = ({ size }) => (
   <svg viewBox="0 0 24 24" width={size} height={size} fill="#fff" aria-hidden="true">
@@ -42,11 +42,16 @@ function Badge({ phone, state, big }) {
 
 export default function StoreBadges({ big = false, small = false }) {
   const cls = ['nw-stores', big && 'nw-big', small && 'nw-sm'].filter(Boolean).join(' ')
-  const s = launchState()
+  const s = useLaunch().state
   return (
     <div className={cls}>
       <Badge phone="ios" state={s.ios} big={big} />
       <Badge phone="android" state={s.android} big={big} />
     </div>
   )
+}
+
+// The small line under the store badges, for example "Coming to iOS and Android on 26 December 2026".
+export function StoreNote() {
+  return <>{useLaunch().note}</>
 }

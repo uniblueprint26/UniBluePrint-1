@@ -1,26 +1,42 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { Clock, X, AlertCircle } from 'lucide-react'
-import stripePromise, { STRIPE_STATUS } from '../../lib/stripe'
+import { AlertCircle } from 'lucide-react'
+import { STRIPE_STATUS } from '../../lib/stripe'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../context/AuthContext'
+import { useAppFlag } from '../../lib/appFlags'
+import { CHECKOUT_OPEN_DEFAULT, CLOSED_LABEL, checkoutIsClosed } from '../../lib/proFree'
+
+// Pro checkout is closed until the app_flags switch `pro_checkout_open_at` (default 1 February 2027).
+// While it is closed the button says "Free until 31 January" and does nothing. The server enforces
+// the same rule: create-checkout-session returns 403 before that moment, so editing this page does
+// not open checkout early. If the flag cannot be read, the closed default applies.
+// supabase-js gives a generic message for a non 2xx answer. The real one is in the response body.
+async function readFunctionError(fnError, data) {
+  if (data?.error) return data.error
+  try {
+    const body = await fnError?.context?.json?.()
+    if (body?.error) return body.error
+  } catch { /* fall through */ }
+  return fnError?.message || 'Could not start checkout. Please try again.'
+}
 
 // Two fallback states, shown instead of real checkout:
 //  - not signed in: send to sign-up first (a checkout session needs a real
 //    user id to attribute the subscription to, via client_reference_id)
-//  - Stripe not configured yet (no VITE_STRIPE_PUBLISHABLE_KEY set): the
-//    original "coming soon" modal, so the button is never a dead click
-//    even before Stripe keys exist
+//  - Stripe not configured on this site: a plain message, never a dead click
 export default function CheckoutButton({ tier = 'pro_monthly', label = 'Get Pro', style: extraStyle }) {
   const { user } = useAuth()
   const navigate = useNavigate()
-  const [open, setOpen] = useState(false)
+  const { value: openAt } = useAppFlag('pro_checkout_open_at', CHECKOUT_OPEN_DEFAULT)
+  const closed = checkoutIsClosed(openAt)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
 
   async function handleClick() {
+    if (closed) return
     if (STRIPE_STATUS !== 'configured') {
-      setOpen(true)
+      setError('Checkout is not available right now. Please try again soon.')
       return
     }
     if (!user) {
@@ -35,7 +51,7 @@ export default function CheckoutButton({ tier = 'pro_monthly', label = 'Get Pro'
         body: { tier },
       })
       if (fnError || !data?.url) {
-        throw new Error(fnError?.message || 'Could not start checkout. Please try again.')
+        throw new Error(await readFunctionError(fnError, data))
       }
       window.location.href = data.url
     } catch (err) {
@@ -47,8 +63,10 @@ export default function CheckoutButton({ tier = 'pro_monthly', label = 'Get Pro'
   return (
     <>
       <button
+        type="button"
         onClick={handleClick}
         disabled={loading}
+        aria-disabled={closed || loading}
         style={{
           display: 'inline-flex',
           alignItems: 'center',
@@ -62,150 +80,25 @@ export default function CheckoutButton({ tier = 'pro_monthly', label = 'Get Pro'
           fontFamily: "'DM Sans', sans-serif",
           fontSize: '15px',
           fontWeight: '600',
-          cursor: loading ? 'default' : 'pointer',
+          cursor: loading || closed ? 'default' : 'pointer',
           opacity: loading ? 0.7 : 1,
           width: '100%',
           transition: 'opacity 150ms',
           ...extraStyle,
         }}
-        onMouseEnter={e => !loading && (e.currentTarget.style.opacity = '0.85')}
-        onMouseLeave={e => !loading && (e.currentTarget.style.opacity = '1')}
+        onMouseEnter={e => !loading && !closed && (e.currentTarget.style.opacity = '0.85')}
+        onMouseLeave={e => !loading && !closed && (e.currentTarget.style.opacity = '1')}
       >
-        {loading ? 'Redirecting to checkout…' : label}
+        {closed ? CLOSED_LABEL : loading ? 'Redirecting to checkout...' : label}
       </button>
 
       {!!error && (
-        <p style={{
+        <p role="alert" style={{
           display: 'flex', alignItems: 'center', gap: '6px',
-          marginTop: '8px', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#DC2626',
+          marginTop: '8px', fontFamily: "'DM Sans', sans-serif", fontSize: '13px', color: '#B42318',
         }}>
-          <AlertCircle size={14} /> {error}
+          <AlertCircle size={14} aria-hidden="true" /> {error}
         </p>
-      )}
-
-      {/* Coming Soon modal, only shown while Stripe isn't configured */}
-      {open && (
-        <>
-          <div
-            aria-hidden="true"
-            onClick={() => setOpen(false)}
-            style={{
-              position: 'fixed',
-              inset: 0,
-              background: 'rgba(0,0,0,0.4)',
-              zIndex: 400,
-            }}
-          />
-
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="checkout-modal-title"
-            style={{
-              position: 'fixed',
-              top: '50%',
-              left: '50%',
-              transform: 'translate(-50%, -50%)',
-              zIndex: 401,
-              background: '#FFFFFF',
-              borderRadius: '12px',
-              padding: '48px 40px 40px',
-              width: '100%',
-              maxWidth: '400px',
-              textAlign: 'center',
-              boxShadow: '0px 8px 32px rgba(30,58,95,0.18)',
-            }}
-          >
-            <button
-              onClick={() => setOpen(false)}
-              aria-label="Close"
-              style={{
-                position: 'absolute',
-                top: '16px',
-                right: '16px',
-                width: '36px',
-                height: '36px',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                background: 'none',
-                border: 'none',
-                cursor: 'pointer',
-                color: '#5B6270',
-              }}
-            >
-              <X size={20} aria-hidden="true" />
-            </button>
-
-            <div style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              marginBottom: '20px',
-            }}>
-              <Clock size={48} color="#1E3A5F" aria-hidden="true" />
-            </div>
-
-            <h2
-              id="checkout-modal-title"
-              style={{
-                fontFamily: "'DM Serif Display', serif",
-                fontSize: '24px',
-                color: '#1E3A5F',
-                marginBottom: '12px',
-              }}
-            >
-              Payments Coming Soon
-            </h2>
-
-            <p style={{
-              fontFamily: "'DM Sans', sans-serif",
-              fontSize: '15px',
-              color: '#5B6270',
-              lineHeight: 1.6,
-              marginBottom: '28px',
-            }}>
-              Download the app to get started with UniBlueprint.
-            </p>
-
-            <button
-              onClick={() => { setOpen(false); navigate('/coming-soon') }}
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                width: '100%',
-                height: '52px',
-                background: '#1E3A5F',
-                color: '#F5F0E8',
-                border: 'none',
-                borderRadius: '8px',
-                fontFamily: "'DM Sans', sans-serif",
-                fontSize: '15px',
-                fontWeight: '600',
-                cursor: 'pointer',
-                marginBottom: '16px',
-              }}
-            >
-              Download the App
-            </button>
-
-            <button
-              onClick={() => setOpen(false)}
-              style={{
-                background: 'none',
-                border: 'none',
-                fontFamily: "'DM Sans', sans-serif",
-                fontSize: '14px',
-                color: '#5B6270',
-                cursor: 'pointer',
-                textDecoration: 'underline',
-              }}
-            >
-              Close
-            </button>
-          </div>
-        </>
       )}
     </>
   )

@@ -767,7 +767,7 @@ export default function BudgetingPage() {
 
           <div style={{ marginTop: '36px' }}>
             <Link
-              to="/coming-soon"
+              to="/waitlist"
               style={{
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                 height: '52px', padding: '0 32px',

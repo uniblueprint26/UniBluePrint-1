@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { supabase } from '../../lib/supabase'
 import { syncMailchimp } from '../ui/Form'
-import { launchState } from '../../config/launch'
+import { useLaunch } from '../../config/useLaunch'
 import StoreBadges from './Stores'
 
 // Saves to the existing early_access_signups table (email is unique, so a repeat is "already on the list").
@@ -54,11 +54,12 @@ const Honeypot = ({ value, onChange }) => (
 
 export function WaitlistCard({ source = 'waitlist' }) {
   const f = useJoin(source, { role: true })
-  if (launchState().stage === 'live') {
+  const launch = useLaunch()
+  if (launch.live) {
     return (
       <div className="nw-wlf">
         <h3>Get the app</h3>
-        <p>It is free to download. Free until 31 January.</p>
+        <p>It is free to download. Pro is free until 31 January.</p>
         <StoreBadges big />
       </div>
     )
@@ -99,10 +100,11 @@ export function WaitlistCard({ source = 'waitlist' }) {
 export function WaitlistBand({ source = 'landing', title = 'Be first on launch day.', text = '' }) {
   const withMagazine = /magazine/i.test(text)
   const f = useJoin(source, { magazineDefault: withMagazine })
-  if (launchState().stage === 'live') {
+  const launch = useLaunch()
+  if (launch.live) {
     return (
       <div className="nw-wlband">
-        <div className="nw-t"><h2>Get the app.</h2><p>It is free to download. Free until 31 January.</p></div>
+        <div className="nw-t"><h2>Get the app.</h2><p>It is free to download. Pro is free until 31 January.</p></div>
         <StoreBadges big />
       </div>
     )
@@ -134,7 +136,8 @@ export function WaitlistBand({ source = 'landing', title = 'Be first on launch d
 
 export function NotifyBox({ source = 'download' }) {
   const f = useJoin(source)
-  if (launchState().stage === 'live') return <StoreBadges big />
+  const launch = useLaunch()
+  if (launch.live) return <StoreBadges big />
   return (
     <div>
       {f.state === 'ok' ? <Status state="ok" /> : (

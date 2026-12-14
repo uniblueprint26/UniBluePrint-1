@@ -212,7 +212,7 @@ function PhoneMockup({ style = {} }) {
 function StoreButton({ label }) {
   return (
     <Link
-      to="/coming-soon"
+      to="/waitlist"
       style={{
         display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
         height: '48px', padding: '0 22px',

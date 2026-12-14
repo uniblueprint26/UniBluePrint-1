@@ -1,6 +1,5 @@
 import { Helmet } from 'react-helmet-async'
-import { storeNote } from '../../config/launch'
-import { CollegeCallForm, PlacementForm, StoreBadges } from '../../components/newlook'
+import { CollegeCallForm, PlacementForm, StoreBadges, StoreNote } from '../../components/newlook'
 import '../../components/newlook/newlook.css'
 
 export default function NwPlacements() {
@@ -23,7 +22,7 @@ export default function NwPlacements() {
       <span id="apply"></span>
       <section className="nw-sec"><div className="nw-inner"><p className="nw-cap">Apply</p><h2>Apply for a placement.</h2><p className="nw-sub">We reply within 2 business days. Not on a college placement? <a href="/join-team" style={{ textDecoration: "underline" }}>Join a team</a> instead.</p><PlacementForm /></div></section>
       <section className="nw-sec nw-alt"><div className="nw-inner"><p className="nw-cap">Questions</p><h2>What students and colleges ask.</h2><div className="nw-qas"><details className="nw-qa"><summary>What will I get out of it?</summary><p>Real experience on a live product, a named mentor from week one, a project of your own with milestones, and regular feedback.</p></details><details className="nw-qa"><summary>When do placements start?</summary><p>Start dates vary by team and by college. Apply, or ask your placement office to get in touch, and we will find the right fit.</p></details><details className="nw-qa"><summary>Which colleges can apply?</summary><p>{"Students from any Irish college or university. We work to your college's placement paperwork and learning outcomes."}</p></details><details className="nw-qa"><summary>Do I need experience?</summary><p>No. We match a project to your programme and your year, and your mentor supports you.</p></details><details className="nw-qa"><summary>Can I choose my team?</summary><p>Yes. Tell us which team you are interested in and we will do our best to match you.</p></details></div></div></section>
-      <section className="nw-final"><h2>Your placement starts here.</h2><p>Applications are open. We reply within 2 business days.</p><StoreBadges /><p className="nw-soon">{storeNote()}</p></section>
+      <section className="nw-final"><h2>Your placement starts here.</h2><p>Applications are open. We reply within 2 business days.</p><StoreBadges /><p className="nw-soon"><StoreNote /></p></section>
       </div>
     </>
   )

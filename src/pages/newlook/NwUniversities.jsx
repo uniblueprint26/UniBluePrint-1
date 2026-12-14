@@ -1,6 +1,5 @@
 import { Helmet } from 'react-helmet-async'
-import { storeNote } from '../../config/launch'
-import { StoreBadges, UniversityForm } from '../../components/newlook'
+import { StoreBadges, StoreNote, UniversityForm } from '../../components/newlook'
 import '../../components/newlook/newlook.css'
 
 export default function NwUniversities() {
@@ -18,7 +17,7 @@ export default function NwUniversities() {
       <section className="nw-sec nw-alt"><div className="nw-inner"><p className="nw-cap">How it works</p><h2>Three steps to launch.</h2><div className="nw-steps"><div className="nw-st"><h3>Get in touch</h3><p>We talk about fit and answer your questions.</p></div><div className="nw-st"><h3>Set up your campus</h3><p>We set up your institution on Campus Connect and the community boards.</p></div><div className="nw-st"><h3>Students join</h3><p>Students download the app or sign up on the web and join their campus board.</p></div></div></div></section>
       <span id="enquire"></span>
       <section className="nw-sec"><div className="nw-inner"><p className="nw-cap">Enquire</p><h2>Tell us about your institution.</h2><p className="nw-sub">We reply within 2 business days.</p><UniversityForm /></div></section>
-      <section className="nw-final"><h2>Better support for every student.</h2><p>Start a conversation with us.</p><StoreBadges /><p className="nw-soon">{storeNote()}</p></section>
+      <section className="nw-final"><h2>Better support for every student.</h2><p>Start a conversation with us.</p><StoreBadges /><p className="nw-soon"><StoreNote /></p></section>
       </div>
     </>
   )

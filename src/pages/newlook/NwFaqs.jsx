@@ -1,6 +1,5 @@
 import { Helmet } from 'react-helmet-async'
-import { storeNote } from '../../config/launch'
-import { StoreBadges } from '../../components/newlook'
+import { StoreBadges, StoreNote } from '../../components/newlook'
 import '../../components/newlook/newlook.css'
 
 export default function NwFaqs() {
@@ -20,7 +19,7 @@ export default function NwFaqs() {
       <section className="nw-sec nw-alt"><div className="nw-inner"><p className="nw-cap">Foundation and Elevation</p><h2>Documents and coaches.</h2><div className="nw-qas"><details className="nw-qa"><summary>What is a Campus Handler?</summary><p>A trained reviewer who checks every Foundation output before it reaches you, so you never get an unchecked result.</p></details><details className="nw-qa"><summary>How long does Foundation take?</summary><p>Standard delivery is within 48 hours. Priority delivery is the same day.</p></details><details className="nw-qa"><summary>What is a Uni Coach?</summary><p>A verified specialist who delivers Elevation services. You read their profile, then send an enquiry. Matching is free.</p></details></div></div></section>
       <section className="nw-sec"><div className="nw-inner"><p className="nw-cap">Safety and privacy</p><h2>Staying safe.</h2><div className="nw-qas"><details className="nw-qa"><summary>How old do I have to be?</summary><p>18 or over. You enter your date of birth to join, and anyone under 18 is blocked.</p></details><details className="nw-qa"><summary>How do I report something?</summary><p>Tap the flag on any post, comment, message, listing or profile. You can block the person in the same place.</p></details><details className="nw-qa"><summary>Can I delete my account?</summary><p>Yes. In the app: Profile, Privacy and Data, Delete account. Or use the Delete your account page on the website.</p></details></div></div></section>
       <section className="nw-sec nw-alt"><div className="nw-inner"><p className="nw-cap">Technical</p><h2>Help with your account.</h2><div className="nw-qas"><details className="nw-qa"><summary>What devices does it work on?</summary><p>iPhone and Android, and the website on any modern browser.</p></details><details className="nw-qa"><summary>My app does not show Pro after I subscribed.</summary><p>Sign out and back in. If it still does not show, contact us with your email and we will fix it within 24 hours.</p></details></div></div></section>
-      <section className="nw-final"><h2>Still need help?</h2><p>Our team replies within 2 business days.</p><StoreBadges /><p className="nw-soon">{storeNote()}</p></section>
+      <section className="nw-final"><h2>Still need help?</h2><p>Our team replies within 2 business days.</p><StoreBadges /><p className="nw-soon"><StoreNote /></p></section>
       </div>
     </>
   )

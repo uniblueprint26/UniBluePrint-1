@@ -1,5 +1,5 @@
 import { supabase } from './supabase'
-import { fetchAppFlags, formatFlagDate } from './appFlags'
+import { fetchAppFlags, formatFlagDate, useAppFlag } from './appFlags'
 
 // The website's Foundation payment step. A builder page calls payForFoundation()
 // right before it submits to a Campus Handler. It resolves once Stripe has really
@@ -106,4 +106,28 @@ export function payForFoundation({ table, documentId, tier, serviceLabel }) {
       }
     })()
   })
+}
+
+// For landing and pricing copy. { open, startsText, loading }.
+// open is false until the flag says true, so the safe wording shows first.
+// startsText is the date paid orders start, such as "Monday 4 January 2027", or '' if it is not set.
+export function useFoundationOrdering() {
+  const ordering = useAppFlag('foundation_ordering_enabled', false)
+  const starts = useAppFlag('foundation_production_starts_at', '')
+  return {
+    open: ordering.value === true,
+    startsText: formatFlagDate(typeof starts.value === 'string' ? starts.value : ''),
+    startsInFuture: Date.parse(typeof starts.value === 'string' ? starts.value : '') > Date.now(),
+    loading: ordering.loading || starts.loading,
+  }
+}
+
+// The honest lines about timing, used under prices. Plain words, no dashes.
+export function foundationOrderLine({ open }) {
+  return open ? 'Order on this website. The app never takes payment.' : 'Ordering opens in January.'
+}
+
+// Paid orders before production starts wait in the queue. '' when there is no future start date.
+export function foundationQueueLine({ startsText, startsInFuture }) {
+  return startsInFuture && startsText ? `Orders paid before production starts are queued. They start on ${startsText}.` : ''
 }

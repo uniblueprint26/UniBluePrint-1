@@ -1,4 +1,4 @@
-export { default as StoreBadges } from './Stores'
+export { default as StoreBadges, StoreNote } from './Stores'
 export { default as LaunchLink } from './LaunchLink'
 export { WaitlistCard, WaitlistBand, NotifyBox } from './Waitlist'
 export { PartnerForm, UniversityForm, ContactForm, PlacementForm, TeamForm, CollegeCallForm } from './Enquiry'

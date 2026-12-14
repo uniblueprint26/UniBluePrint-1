@@ -120,7 +120,7 @@ export function SwitchesCard({ flash }) {
                         onClick={() => {
                           const raw = drafts[def.key]
                           const out = def.kind === 'timestamp' ? dublinLocalToIso(raw) : raw
-                          if (!out) { setError('Check the date and time.'); return }
+                          if (!out && def.kind !== 'text') { setError('Check the date and time.'); return }
                           save(def, out).then(() => setDrafts((o) => { const n = { ...o }; delete n[def.key]; return n }))
                         }}>Save</button>
                       {def.kind === 'timestamp' ? <Pill tone="wait">Dublin time</Pill> : null}

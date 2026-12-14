@@ -1,6 +1,5 @@
 import { Helmet } from 'react-helmet-async'
-import { storeNote } from '../../config/launch'
-import { TeamForm, StoreBadges } from '../../components/newlook'
+import { TeamForm, StoreBadges, StoreNote } from '../../components/newlook'
 import '../../components/newlook/newlook.css'
 
 const TEAMS = [
@@ -43,7 +42,7 @@ export default function NwJoinTeam() {
         </div></section>
         <span id="apply"></span>
         <section className="nw-sec nw-alt"><div className="nw-inner"><p className="nw-cap">Apply</p><h2>Apply to join a team.</h2><p className="nw-sub">Doing a college placement? You can use this form too. Pick Academic placement in the list.</p><TeamForm /></div></section>
-        <section className="nw-final"><h2>Join a team behind the app.</h2><p>Applications are open. We reply within 2 business days.</p><StoreBadges /><p className="nw-soon">{storeNote()}</p></section>
+        <section className="nw-final"><h2>Join a team behind the app.</h2><p>Applications are open. We reply within 2 business days.</p><StoreBadges /><p className="nw-soon"><StoreNote /></p></section>
       </div>
     </>
   )

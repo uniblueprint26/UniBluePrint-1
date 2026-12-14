@@ -1,12 +1,13 @@
 import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { X } from 'lucide-react'
-import { launchCta, bannerText } from '../../config/launch'
+import { useLaunch } from '../../config/useLaunch'
 
 const STORAGE_KEY = 'ubp_trial_banner_dismissed'
 
 export default function TrialBanner() {
   const [visible, setVisible] = useState(false)
+  const launch = useLaunch()
 
   useEffect(() => {
     if (localStorage.getItem(STORAGE_KEY)) return
@@ -36,7 +37,7 @@ export default function TrialBanner() {
       }}
     >
       <Link
-        to={launchCta().href}
+        to={launch.cta.href}
         style={{
           fontFamily: "'DM Sans', sans-serif",
           fontSize: '13px',
@@ -47,7 +48,7 @@ export default function TrialBanner() {
           textUnderlineOffset: '2px',
         }}
       >
-        {bannerText()}
+        {launch.banner}
       </Link>
 
       <button

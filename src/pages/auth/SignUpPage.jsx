@@ -111,7 +111,7 @@ export default function SignUpPage() {
           </p>
           <p style={{ ...belowCardStyle, marginTop: '10px' }}>
             Not ready for an account?{' '}
-            <Link to="/coming-soon" style={linkStyle}>Just leave your email</Link>
+            <Link to="/waitlist" style={linkStyle}>Just leave your email</Link>
           </p>
         </>
       }

@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
-import { storeNote } from '../../config/launch'
-import { StoreBadges } from '../../components/newlook'
+import { StoreBadges, StoreNote } from '../../components/newlook'
 import '../../components/newlook/newlook.css'
 
 export default function NwPress() {
@@ -22,7 +21,7 @@ export default function NwPress() {
       <section className="nw-sec"><div className="nw-inner"><p className="nw-cap">Type</p><h2>Two fonts.</h2><div className="nw-grid3"><div className="nw-feat"><h3 style={{ fontSize: "30px" }}>DM Serif Display</h3><p>Headlines and names.</p></div><div className="nw-feat"><h3 style={{ fontFamily: "var(--sans)", fontWeight: "700" }}>DM Sans</h3><p>Body text, buttons and labels.</p></div></div></div></section>
       <section className="nw-sec"><div className="nw-inner"><p className="nw-cap">Rules</p><h2>Do and do not.</h2><div className="nw-dd"><div className="nw-do"><b>Do</b>Say UniBlueprint or UBP. Say it is free to join. Say members are 18 and over. Use the real app screens we send you.</div><div className="nw-dont"><b>Do not</b>{"Stretch or recolour the mark. Show prices for plans in app screenshots. Use a partner's or coach's name or photo without asking them."}</div></div></div></section>
       <section className="nw-sec nw-alt"><div className="nw-inner"><p className="nw-cap">Contact</p><h2>Talk to a person.</h2><p className="nw-sub">We reply within 2 business days.</p><div className="nw-band" style={{ background: "var(--navy)" }}><div><b>desmond@uniblueprint.ie</b><span>For press, partnerships and brand questions. Choose Media or press as the subject.</span></div><Link to="/contact" className="nw-btn" style={{ color: "var(--navy)" }}>Email us</Link></div></div></section>
-      <section className="nw-final"><h2>Tell the story with us.</h2><p>We are happy to help.</p><StoreBadges /><p className="nw-soon">{storeNote()}</p></section>
+      <section className="nw-final"><h2>Tell the story with us.</h2><p>We are happy to help.</p><StoreBadges /><p className="nw-soon"><StoreNote /></p></section>
       </div>
     </>
   )

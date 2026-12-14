@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
-import { storeNote } from '../../config/launch'
-import { StoreBadges } from '../../components/newlook'
+import { StoreBadges, StoreNote } from '../../components/newlook'
 import '../../components/newlook/newlook.css'
 
 export default function NwParents() {
@@ -19,7 +18,7 @@ export default function NwParents() {
       <span id="safe"></span>
       <section className="nw-sec nw-alt"><div className="nw-inner"><p className="nw-cap">How we keep it safe</p><h2>Safety is built in.</h2><div className="nw-grid3"><div className="nw-feat"><div className="nw-ic">18</div><h3>Adults only</h3><p>You must be 18 or over to join, and under 18s are blocked.</p></div><div className="nw-feat"><div className="nw-ic">⚑</div><h3>Report and block</h3><p>Every post, message and profile can be reported, and anyone can be blocked.</p></div><div className="nw-feat"><div className="nw-ic">⏱</div><h3>Reviewed by people</h3><p>Our team reviews reports. We aim to review each within 24 hours.</p></div></div></div></section>
       <section className="nw-sec"><div className="nw-inner"><p className="nw-cap">Their choice</p><h2>Your son or daughter stays in control.</h2><p className="nw-sub">Members choose what they share. They can show progress to a parent if they want to, and can delete their account at any time.</p><div className="nw-band" style={{ background: "var(--navy)" }}><div><b>Questions about safety?</b><span>Read our child safety standards, or email us. We reply within 2 business days.</span></div><Link to="/contact" className="nw-btn" style={{ color: "var(--navy)" }}>Contact us</Link></div></div></section>
-      <section className="nw-final"><h2>Peace of mind, plainly explained.</h2><p>Questions? We are happy to talk.</p><StoreBadges /><p className="nw-soon">{storeNote()}</p></section>
+      <section className="nw-final"><h2>Peace of mind, plainly explained.</h2><p>Questions? We are happy to talk.</p><StoreBadges /><p className="nw-soon"><StoreNote /></p></section>
       </div>
     </>
   )

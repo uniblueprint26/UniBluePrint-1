@@ -1020,7 +1020,7 @@ export default function FoundationBlueprintPage() {
             padding: '14px 24px',
             borderTop: '1px solid rgba(30,58,95,0.06)',
           }}>
-            * Launch trial prices apply through 26 November 2026. Standard prices resume from 27 November 2026.
+            * Launch trial prices apply during the free trial. Standard prices apply after it.
           </p>
         </div>
       </section>
@@ -1059,7 +1059,7 @@ export default function FoundationBlueprintPage() {
             Download the App
           </Link>
           <Link
-            to="/coming-soon"
+            to="/waitlist"
             style={{
               display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
               height: '52px', padding: '0 32px',

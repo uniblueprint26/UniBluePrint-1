@@ -2,7 +2,8 @@ import { Link } from 'react-router-dom'
 import { Instagram } from 'lucide-react'
 import UBPLogo from '../ui/UBPLogo'
 import { SUPPORT_EMAIL } from '../../lib/site'
-import { launchCta, launchState } from '../../config/launch'
+import { LAUNCH_DATE_TEXT } from '../../config/launch'
+import { useLaunch } from '../../config/useLaunch'
 
 // ─── TikTok SVG (not in lucide-react) ─────────────────────────────────────────
 function TikTokIcon({ size = 18 }) {
@@ -42,7 +43,7 @@ const COLUMNS = [
       { label: 'For Parents',      href: '/parents' },
       { label: 'Safety and trust', href: '/safety' },
       { label: 'Press and brand',  href: '/press' },
-      launchCta(),
+      { cta: true },
     ],
   },
   {
@@ -137,7 +138,30 @@ function SocialButton({ href, label, children }) {
   )
 }
 
-function AppButton({ label, icon }) {
+function AppButton({ label, icon, state }) {
+  const live = !!state?.href
+  const common = {
+    background: 'none',
+    border: '1px solid rgba(245,240,232,0.4)',
+    borderRadius: '8px',
+    padding: '10px 18px 10px 14px',
+    fontFamily: "'DM Sans', sans-serif",
+    fontSize: '13px',
+    color: '#F5F0E8',
+    textDecoration: 'none',
+    whiteSpace: 'nowrap',
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: '8px',
+  }
+  if (live) {
+    return (
+      <a href={state.href} target="_blank" rel="noopener noreferrer" aria-label={`${label}, opens the store`} style={common}>
+        {icon}
+        {label}
+      </a>
+    )
+  }
   return (
     <Link
       to="/download"
@@ -172,6 +196,7 @@ const PlayIcon = (
 
 // ─── Footer ───────────────────────────────────────────────────────────────────
 export default function Footer() {
+  const launch = useLaunch()
   return (
     <footer style={{ background: '#1E3A5F', paddingTop: '64px' }}>
       <div style={{ maxWidth: '1200px', margin: '0 auto', padding: '0 32px' }}>
@@ -194,7 +219,7 @@ export default function Footer() {
         {/* 4-column grid */}
         <div className="footer-grid">
           {COLUMNS.map(col => (
-            <FooterColumn key={col.title} title={col.title} links={col.links} />
+            <FooterColumn key={col.title} title={col.title} links={col.links.map(l => (l.cta ? launch.cta : l))} />
           ))}
         </div>
 
@@ -238,10 +263,10 @@ export default function Footer() {
             fontSize: '13px',
             color: 'rgba(245,240,232,0.6)',
           }}>
-            {launchState().stage === 'live' ? 'Download the app' : 'Download the app on 26 December'}
+            {launch.live ? 'Download the app' : `Download the app on ${LAUNCH_DATE_TEXT}`}
           </span>
-          <AppButton label="App Store" icon={AppleIcon} />
-          <AppButton label="Google Play" icon={PlayIcon} />
+          <AppButton label="App Store" icon={AppleIcon} state={launch.state.ios} />
+          <AppButton label="Google Play" icon={PlayIcon} state={launch.state.android} />
         </div>
 
         {/* Bottom bar */}

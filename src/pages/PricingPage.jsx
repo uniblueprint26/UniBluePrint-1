@@ -4,6 +4,11 @@ import { Helmet } from 'react-helmet-async'
 import { Check, ChevronDown } from 'lucide-react'
 import CheckoutButton from '../components/pricing/CheckoutButton'
 import { isProFreeNow, PRO_FREE_LINE } from '../lib/proFree'
+import { useFoundationOrdering, foundationOrderLine, foundationQueueLine } from '../lib/foundationOrder'
+import { useAppFlag, formatFlagDate } from '../lib/appFlags'
+import { PRICING_ROWS } from '../data/servicePrices'
+import { checkoutIsClosed, CHECKOUT_OPEN_DEFAULT } from '../lib/proFree'
+import { useLaunch } from '../config/useLaunch'
 
 // ─── Data ──────────────────────────────────────────────────────────────────────
 
@@ -18,51 +23,19 @@ const FREE_FEATURES = [
 
 const PRO_FEATURES = [
   'Everything in Free',
-  'Discount + priority queue on Foundation services',
+  'Discount and priority queue on Foundation services',
   'Elevation Blueprint (all services)',
   'Lifestyle Blueprint deals access',
   'Priority Handler and Coach assignment',
   'Discount on service bundles',
 ]
 
-// `href`, where present, is that service's actual Foundation Blueprint
-// builder page (see src/pages/foundation/ and its routes in App.jsx) — a
-// signed-out visitor still lands on /sign-in first (ProtectedRoute), then
-// continues straight to the builder they clicked, rather than a bare
-// /sign-up with no memory of which service they wanted. Rows with no
-// dedicated builder page (no clean 1:1 route) omit `href` and fall back to
-// the general Foundation/Elevation Blueprint page at render time — there is
-// no per-service builder under Elevation Blueprint at all yet, so every
-// elevation row falls back.
-const PRICING_ROWS = {
-  foundation: [
-    { name: 'CV Optimisation',             std: '€20',      trial: '€10',      href: '/foundation/cv-builder' },
-    { name: 'LinkedIn Optimisation',        std: '€20',      trial: '€10',      href: '/foundation/linkedin-optimisation' },
-    { name: 'Cover Letter Assistance',      std: '€20',      trial: '€10',      href: '/foundation/cover-letter' },
-    { name: 'Application Form Assistance',  std: 'From €20', trial: 'From €10', href: '/foundation/application-form-assistance' },
-    { name: 'Interview Preparation',        std: 'From €20', trial: 'From €10', href: '/foundation/interview-preparation' },
-    { name: 'Job Search Support',           std: '€15',      trial: '€8',       href: '/foundation/job-search-support' },
-    { name: 'CAO Personal Statement',       std: '€20',      trial: '€10',      href: '/foundation/personal-statement' },
-    { name: 'College Interview Prep',       std: '€20',      trial: '€10' },
-    { name: 'Scholarship and Grants',       std: '€20',      trial: '€10' },
-    { name: 'Course Selection Guidance',    std: '€15',      trial: '€8'  },
-  ],
-  elevation: [
-    { name: 'Personal Branding Support',        std: '€40', trial: '€20' },
-    { name: 'Network Assistance',               std: '€30', trial: '€15' },
-    { name: 'Portfolio Building',               std: '€30', trial: '€15' },
-    { name: 'Mentorship Matching',              std: '€20', trial: '€10' },
-    { name: 'Pitch and Presentation Coaching',  std: '€25', trial: '€13' },
-    { name: 'Personal Statement and Postgrad',  std: '€30', trial: '€15' },
-  ],
-}
-
 const FALLBACK_SERVICE_LINK = { foundation: '/foundation-blueprint', elevation: '/elevation-blueprint' }
 
 const FAQS = [
   {
     q: 'What does the Free plan actually include?',
-    a: 'Campus Connect, Course Connect, all Mental Health and Wellbeing resources, and a basic profile are free for every user. Foundation Blueprint services are available to purchase on the free tier at listed prices.',
+    a: 'Campus Connect, Course Connect, all Mental Health and Wellbeing resources, and a basic profile are free for every user. Foundation Blueprint services are paid for on this website at the listed prices.',
   },
   {
     q: 'What is the free trial price?',
@@ -70,7 +43,7 @@ const FAQS = [
   },
   {
     q: 'Can I cancel UniBlueprint Pro at any time?',
-    a: 'Yes, cancel any time. Monthly subscribers retain Pro access until the end of the current billing period. Annual subscribers are entitled to a refund within 14 days of purchase if they have not used the service.',
+    a: 'Yes, cancel any time. Pro, monthly keeps working until the end of the period you have paid for. Pro is free until 31 January 2027 and no payment details are taken before then.',
   },
   {
     q: 'What payment methods are accepted?',
@@ -78,9 +51,13 @@ const FAQS = [
   },
   {
     q: 'Is there a refund policy?',
-    a: 'Yes, see our Refund Policy for full details. Annual Premium subscribers are entitled to a refund within 14 days of purchase if they have not used the service.',
+    a: 'Yes. Our Refund Policy has the full details, including how refunds work for Pro and for Foundation services.',
   },
 ]
+
+// Gold is only for money, so it appears on prices and nowhere else on this page.
+const GOLD_ON_LIGHT = '#8F6A0A'
+const GOLD_ON_NAVY = '#E6C46A'
 
 // ─── Page styles ───────────────────────────────────────────────────────────────
 
@@ -180,6 +157,10 @@ function AccordionGroup({ children }) {
 export default function PricingPage() {
   const [mode, setMode] = useState('standard')    // 'trial' | 'standard'
   const [tab,  setTab]  = useState('foundation')  // 'foundation' | 'elevation'
+  const ordering = useFoundationOrdering()
+  const launch = useLaunch()
+  const checkoutOpenAt = useAppFlag('pro_checkout_open_at', CHECKOUT_OPEN_DEFAULT).value
+  const proClosed = checkoutIsClosed(checkoutOpenAt)
 
   const isTrial = mode === 'trial'
 
@@ -250,7 +231,7 @@ export default function PricingPage() {
               fontFamily: "'DM Sans', sans-serif",
               fontSize: '13px', fontWeight: '700', letterSpacing: '0.01em',
             }}>
-              🎓 Free Trial: 50% off all services
+              Free trial: 50% off all services
             </span>
           </div>
         </div>
@@ -351,36 +332,36 @@ export default function PricingPage() {
           {/* Pro Monthly */}
           <div style={{
             background: '#FFFFFF', borderRadius: '16px',
-            border: '2px solid #B8860B',
+            border: '3px solid #1E3A5F',
             padding: '32px 28px',
             display: 'flex', flexDirection: 'column',
             position: 'relative',
-            boxShadow: '0 8px 40px rgba(184,134,11,0.10)',
+            boxShadow: '0 8px 40px rgba(30,58,95,0.14)',
           }}>
             <span style={{
               position: 'absolute', top: '-13px', left: '50%', transform: 'translateX(-50%)',
-              background: '#B8860B', color: '#FFFFFF',
+              background: '#1E3A5F', color: '#F5F0E8',
               borderRadius: '100px', padding: '4px 16px',
               fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: '700',
               whiteSpace: 'nowrap',
             }}>
-              Most Popular
+              Most popular
             </span>
 
             <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '26px', color: '#1E3A5F' }}>
-              UniBlueprint Pro
+              Pro, monthly
             </p>
 
             <div style={{ marginTop: '16px' }}>
               {isTrial ? (
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px', flexWrap: 'wrap' }}>
                   <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: '#5B6270', textDecoration: 'line-through' }}>€6.99</span>
-                  <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '44px', fontWeight: '700', color: '#1E3A5F', lineHeight: 1 }}>€3.50</span>
+                  <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '44px', fontWeight: '700', color: GOLD_ON_LIGHT, lineHeight: 1 }}>€3.50</span>
                   <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270' }}>/month</span>
                 </div>
               ) : (
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px' }}>
-                  <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '44px', fontWeight: '700', color: '#1E3A5F', lineHeight: 1 }}>€6.99</span>
+                  <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '44px', fontWeight: '700', color: GOLD_ON_LIGHT, lineHeight: 1 }}>€6.99</span>
                   <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#5B6270' }}>/month</span>
                 </div>
               )}
@@ -407,7 +388,7 @@ export default function PricingPage() {
 
             <CheckoutButton
               tier="pro_monthly"
-              label="Get Pro"
+              label="Get Pro, monthly"
               style={{ height: '46px', marginTop: '24px', fontSize: '14px' }}
             />
           </div>
@@ -430,23 +411,23 @@ export default function PricingPage() {
               fontFamily: "'DM Sans', sans-serif", fontSize: '11px', fontWeight: '700',
               whiteSpace: 'nowrap',
             }}>
-              Best Value
+              Best value
             </span>
 
             <p style={{ fontFamily: "'DM Serif Display', serif", fontSize: '26px', color: '#F5F0E8' }}>
-              UniBlueprint Premium
+              Pro, yearly
             </p>
 
             <div style={{ marginTop: '16px' }}>
               {isTrial ? (
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '6px', flexWrap: 'wrap' }}>
                   <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '16px', color: 'rgba(245,240,232,0.4)', textDecoration: 'line-through' }}>€49.99</span>
-                  <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '44px', fontWeight: '700', color: '#F5F0E8', lineHeight: 1 }}>€24.99</span>
+                  <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '44px', fontWeight: '700', color: GOLD_ON_NAVY, lineHeight: 1 }}>€24.99</span>
                   <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: 'rgba(245,240,232,0.55)' }}>/year</span>
                 </div>
               ) : (
                 <div style={{ display: 'flex', alignItems: 'baseline', gap: '4px' }}>
-                  <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '44px', fontWeight: '700', color: '#F5F0E8', lineHeight: 1 }}>€49.99</span>
+                  <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '44px', fontWeight: '700', color: GOLD_ON_NAVY, lineHeight: 1 }}>€49.99</span>
                   <span style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: 'rgba(245,240,232,0.55)' }}>/year</span>
                 </div>
               )}
@@ -471,14 +452,20 @@ export default function PricingPage() {
 
             <CheckoutButton
               tier="pro_annual"
-              label="Get Premium"
+              label="Get Pro, yearly"
               style={{ height: '46px', marginTop: '24px', fontSize: '14px', background: '#F5F0E8', color: '#1E3A5F' }}
             />
           </div>
 
         </div>
 
-        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: '#5B6270', textAlign: 'center', marginTop: '20px' }}>
+        {proClosed && (
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#1E3A5F', textAlign: 'center', marginTop: '24px', fontWeight: '600' }}>
+            Pro is free for everyone until 31 January 2027.
+            {formatFlagDate(checkoutOpenAt) ? ` Checkout opens on ${formatFlagDate(checkoutOpenAt)}.` : ''}
+          </p>
+        )}
+        <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '11px', color: '#5B6270', textAlign: 'center', marginTop: '12px' }}>
           UniBlueprint Limited is not currently VAT-registered, so VAT is not charged on the prices shown.
         </p>
       </section>
@@ -500,6 +487,12 @@ export default function PricingPage() {
               : 'Standard pricing. Switch to Free Trial above to see 50% off prices.'}
           </p>
         </div>
+
+        {tab === 'foundation' && (
+          <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '14px', color: '#1E3A5F', textAlign: 'center', marginTop: '14px', fontWeight: '600' }}>
+            {foundationOrderLine(ordering)}{foundationQueueLine(ordering) ? ` ${foundationQueueLine(ordering)}` : ''}
+          </p>
+        )}
 
         {/* Blueprint tab switcher */}
         <div style={{ display: 'flex', justifyContent: 'center', marginTop: '32px' }}>
@@ -601,26 +594,38 @@ export default function PricingPage() {
                   }}>
                     {row.trial}
                   </span>
-                  <Link
-                    to={row.href || FALLBACK_SERVICE_LINK[tab]}
-                    style={{
-                      display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
-                      padding: '6px 12px',
-                      background: '#1E3A5F', color: '#F5F0E8',
-                      borderRadius: '6px',
-                      fontFamily: "'DM Sans', sans-serif", fontSize: '12px', fontWeight: '600',
-                      textDecoration: 'none', whiteSpace: 'nowrap',
-                    }}
-                  >
-                    Get started
-                  </Link>
+                  {tab === 'foundation' && row.href && !ordering.open ? (
+                    <span
+                      style={{
+                        display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                        padding: '6px 8px', color: '#5B6270', textAlign: 'center',
+                        fontFamily: "'DM Sans', sans-serif", fontSize: '12px', fontWeight: '600',
+                      }}
+                    >
+                      Opens in January
+                    </span>
+                  ) : (
+                    <Link
+                      to={row.href || FALLBACK_SERVICE_LINK[tab]}
+                      style={{
+                        display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
+                        padding: '6px 12px',
+                        background: '#1E3A5F', color: '#F5F0E8',
+                        borderRadius: '6px',
+                        fontFamily: "'DM Sans', sans-serif", fontSize: '12px', fontWeight: '600',
+                        textDecoration: 'none', whiteSpace: 'nowrap',
+                      }}
+                    >
+                      {tab === 'foundation' ? (row.href ? 'Order' : 'Learn more') : 'Get started'}
+                    </Link>
+                  )}
                 </div>
               ))}
 
               {/* Premium note */}
               <div style={{ padding: '12px 24px', background: 'rgba(30,58,95,0.03)', borderTop: '1px solid rgba(30,58,95,0.06)' }}>
                 <p style={{ fontFamily: "'DM Sans', sans-serif", fontSize: '12px', color: '#5B6270', lineHeight: 1.55 }}>
-                  <strong style={{ color: '#5B6270' }}>Priority delivery (same-day)</strong> is available in the app at Standard +50%.
+                  <strong style={{ color: '#5B6270' }}>Premium is same day delivery.</strong> You choose it when you order on this website.
                   {isTrial ? ' Free trial pricing applies to Premium too.' : ''}
                 </p>
               </div>
@@ -676,7 +681,7 @@ export default function PricingPage() {
         </p>
         <div style={{ display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap', marginTop: '32px' }}>
           <Link
-            to="/coming-soon"
+            to={launch.cta.href}
             style={{
               display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
               height: '52px', padding: '0 32px',
@@ -686,7 +691,7 @@ export default function PricingPage() {
               textDecoration: 'none', whiteSpace: 'nowrap',
             }}
           >
-            Download the App
+            {launch.cta.label}
           </Link>
           <Link
             to="/sign-up"

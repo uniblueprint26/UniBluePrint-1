@@ -1,6 +1,5 @@
 import { Helmet } from 'react-helmet-async'
-import { storeNote } from '../../config/launch'
-import { PartnerForm, StoreBadges } from '../../components/newlook'
+import { PartnerForm, StoreBadges, StoreNote } from '../../components/newlook'
 import '../../components/newlook/newlook.css'
 
 export default function NwPartners() {
@@ -22,7 +21,7 @@ export default function NwPartners() {
       <span id="apply"></span>
       <section className="nw-sec"><div className="nw-inner"><p className="nw-cap">Apply</p><h2>Become a UniBlueprint partner.</h2><p className="nw-sub">Tell us about your business and the offer you have in mind. We reply within 2 business days.</p><PartnerForm /></div></section>
       <section className="nw-sec nw-alt"><div className="nw-inner"><p className="nw-cap">Partner questions</p><h2>What businesses ask us.</h2><div className="nw-qas"><details className="nw-qa"><summary>Do members pay through the app?</summary><p>No. The app never takes payments. Members show their code at your business and you give them the offer.</p></details><details className="nw-qa"><summary>Can I change my offer?</summary><p>Yes. Tell us and we update your card. Offers can have an end date.</p></details><details className="nw-qa"><summary>How do you check a business?</summary><p>We check who you are and that you run the business before your card goes live.</p></details><details className="nw-qa"><summary>What if I want to leave?</summary><p>Tell us and we remove your card and logo in the next update.</p></details></div></div></section>
-      <section className="nw-final"><h2>Your card. Their savings. Your customers.</h2><p>Apply in a few minutes. We reply within 2 business days.</p><StoreBadges /><p className="nw-soon">{storeNote()}</p></section>
+      <section className="nw-final"><h2>Your card. Their savings. Your customers.</h2><p>Apply in a few minutes. We reply within 2 business days.</p><StoreBadges /><p className="nw-soon"><StoreNote /></p></section>
       </div>
     </>
   )

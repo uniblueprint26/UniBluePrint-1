@@ -33,7 +33,6 @@ const MyDocumentsPage = lazy(() => import('./pages/foundation/MyDocumentsPage'))
 const CareerProfilePage = lazy(() => import('./pages/foundation/CareerProfilePage'))
 const HandlerQueuePage = lazy(() => import('./pages/handler/HandlerQueuePage'))
 const HelpPage = lazy(() => import('./pages/HelpPage'))
-const ComingSoonPage = lazy(() => import('./pages/ComingSoonPage'))
 const SubscriptionSuccessPage = lazy(() => import('./pages/SubscriptionSuccessPage'))
 const FoundationPaymentSuccessPage = lazy(() => import('./pages/FoundationPaymentSuccessPage'))
 const SubscriptionManagementPage = lazy(() => import('./pages/SubscriptionManagementPage'))
@@ -298,7 +297,7 @@ function AppRoutes() {
         <Route path="/contact" element={<NwContact />} />
         <Route path="/help" element={<HelpPage />} />
         <Route path="/download" element={<NwDownload />} />
-        <Route path="/coming-soon" element={<ComingSoonPage />} />
+        <Route path="/coming-soon" element={<Navigate to="/waitlist" replace />} />
         <Route path="/blog" element={<BlogPage />} />
         <Route path="/blog/:slug" element={<BlogPostPage />} />
         <Route path="/terms" element={<TermsPage />} />

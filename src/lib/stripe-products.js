@@ -7,14 +7,12 @@
 export const STRIPE_PRODUCTS = {
   pro_monthly: {
     tier: 'pro_monthly',
-    amount: 699,       // €6.99 in cents, standard price
-    trialAmount: 350,  // €3.50 in cents, 50% off during the free trial
+    amount: 699,       // 6.99 euro in cents. Pro is free until 31 January 2027 and checkout opens at pro_checkout_open_at.
     interval: 'month',
   },
   pro_annual: {
     tier: 'pro_annual',
-    amount: 4999,      // €49.99 in cents, standard price
-    trialAmount: 2499, // €24.99 in cents, 50% off during the free trial
+    amount: 4999,      // 49.99 euro in cents
     interval: 'year',
   },
 }

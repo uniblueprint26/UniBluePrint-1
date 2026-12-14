@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
-import { storeNote } from '../../config/launch'
-import { StoreBadges, WaitlistBand, LaunchLink } from '../../components/newlook'
+import { StoreBadges, StoreNote, WaitlistBand, LaunchLink } from '../../components/newlook'
 import '../../components/newlook/newlook.css'
 
 export default function NwHome() {
@@ -21,7 +20,7 @@ export default function NwHome() {
       <section className="nw-sec nw-alt"><div className="nw-inner"> <p className="nw-cap">How it works</p> <h2>Up and running in a minute.</h2> <p className="nw-sub">No card, no catch. Join, pick what you need, and use it.</p> <div className="nw-steps"> <div className="nw-st"><h3>Join free</h3><p>Make an account in a minute. Pro is free for everyone until 31 January.</p></div> <div className="nw-st"><h3>Pick your places</h3><p>Start with Lifestyle for savings, Foundation for your CV, or jump into your campus.</p></div> <div className="nw-st"><h3>Use it every day</h3><p>Show your code at the till, message a coach, ask your course a question.</p></div> </div> </div></section>
       <section className="nw-sec nw-alt"><div className="nw-inner"> <p className="nw-cap">More inside</p> <h2>The little things that make a big difference.</h2> <div className="nw-grid3" style={{ marginTop: "20px" }}> <div className="nw-feat"><div className="nw-ic">▦</div><h3>Calendar</h3><p>Your week in one place. Add events, goal dates and your phone calendar.</p></div> <div className="nw-feat"><div className="nw-ic">÷</div><h3>Split the bill</h3><p>Track who paid and who owes. It never moves money.</p></div> <div className="nw-feat"><div className="nw-ic">◔</div><h3>Busy spots</h3><p>See how busy the library and canteen are before you go.</p></div> <div className="nw-feat"><div className="nw-ic">⌂</div><h3>Study rooms</h3><p>Share a booked room with someone who needs one.</p></div> <div className="nw-feat"><div className="nw-ic">✉</div><h3>Time capsule</h3><p>Write a note to your future self. It opens when you choose.</p></div> <div className="nw-feat"><div className="nw-ic">★</div><h3>UBP Awards</h3><p>Vote for your favourites across Ireland.</p></div> <div className="nw-feat"><div className="nw-ic">▤</div><h3>The Weekly Blueprint</h3><p>A weekly magazine for students, apprentices and workers.</p></div> <div className="nw-feat"><div className="nw-ic">●</div><h3>Live</h3><p>Share a moment with people in your community.</p></div> </div> </div></section>
       <section className="nw-sec"><div className="nw-inner"> <div className="nw-band"><div><b>Need to talk? Samaritans 116 123</b><span>Free, 24 hours a day. Wellbeing support is free for everyone, signed in or not.</span></div><Link to="/safety" className="nw-btn">More support</Link></div> </div></section>
-      <section className="nw-final"> <h2>Ready when you are.</h2> <p>Join free and see what is inside. {storeNote()}.</p> <StoreBadges /> </section>
+      <section className="nw-final"> <h2>Ready when you are.</h2> <p>Join free and see what is inside. <StoreNote />.</p> <StoreBadges /> </section>
       </div>
     </>
   )

@@ -8,6 +8,11 @@
 // it quietly stays on the waitlist. A phone with no link yet (iPhone before Apple enrolment, say)
 // keeps its "coming soon" badge while the other one links to its store.
 //
+// The store links can also come from the database, so the team can paste them into the Tools tab
+// on launch day with no deploy. The switches are app_flags `store_url_ios` and `store_url_android`
+// (text). When either holds an https link the site goes live for that phone. Empty means the
+// "coming soon" look. The values below are only a fallback.
+//
 // Early access is private. There is no early access page or wording on the site. Invited people get
 // a private link by email, see docs/release/early-access.md.
 
@@ -21,9 +26,41 @@ export const LAUNCH = {
   },
 }
 
+// The launch date, written once. Every page that says when the apps arrive reads it from here.
+export const LAUNCH_DATE_TEXT = '26 December 2026'
+
 const has = (v) => typeof v === 'string' && /^https:\/\//.test(v.trim())
 
-export function launchState(cfg = LAUNCH) {
+// Store links read from app_flags. Set by applyStoreFlags() once the flags have loaded.
+let flagLinks = { ios: '', android: '' }
+let version = 0
+const listeners = new Set()
+
+export function applyStoreFlags(flags = {}) {
+  const pick = (v) => (typeof v === 'string' && has(v) ? v.trim() : '')
+  const next = { ios: pick(flags.store_url_ios), android: pick(flags.store_url_android) }
+  if (next.ios === flagLinks.ios && next.android === flagLinks.android) return
+  flagLinks = next
+  version += 1
+  listeners.forEach((fn) => fn())
+}
+export const subscribeLaunch = (fn) => { listeners.add(fn); return () => listeners.delete(fn) }
+export const launchVersion = () => version
+
+// The config the site uses right now: links from the database win over the file above.
+export function currentConfig() {
+  const ios = flagLinks.ios || LAUNCH.ios.store
+  const android = flagLinks.android || LAUNCH.android.store
+  const anyLink = has(ios) || has(android)
+  return {
+    stage: flagLinks.ios || flagLinks.android ? 'live' : LAUNCH.stage,
+    android: { store: android },
+    ios: { store: ios },
+    anyLink,
+  }
+}
+
+export function launchState(cfg = currentConfig()) {
   const a = cfg.android || {}
   const i = cfg.ios || {}
   const live = cfg.stage === 'live' && (has(a.store) || has(i.store))
@@ -32,19 +69,19 @@ export function launchState(cfg = LAUNCH) {
 }
 
 // The main call to action, for the home page, banner and footer.
-export function launchCta(cfg = LAUNCH) {
+export function launchCta(cfg = currentConfig()) {
   return launchState(cfg).stage === 'live'
     ? { label: 'Download the app', href: '/download' }
     : { label: 'Join the waitlist', href: '/waitlist' }
 }
 
-export function bannerText(cfg = LAUNCH) {
+export function bannerText(cfg = currentConfig()) {
   return launchState(cfg).stage === 'live'
     ? 'Free until 31 January. Download the app and try everything.'
-    : 'Free until 31 January. Join now and try everything. Join the waitlist.'
+    : `Launching ${LAUNCH_DATE_TEXT}. Pro is free until 31 January. Join the waitlist.`
 }
 
 // The small line under the store badges.
-export function storeNote(cfg = LAUNCH) {
-  return launchState(cfg).stage === 'live' ? 'Free to download' : 'Coming to iOS and Android'
+export function storeNote(cfg = currentConfig()) {
+  return launchState(cfg).stage === 'live' ? 'Free to download' : `Coming to iOS and Android on ${LAUNCH_DATE_TEXT}`
 }

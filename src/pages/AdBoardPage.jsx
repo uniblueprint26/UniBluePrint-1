@@ -375,7 +375,7 @@ export default function AdBoardPage() {
               </p>
             </div>
             <Link
-              to="/coming-soon"
+              to="/waitlist"
               style={{
                 display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
                 height: '44px', padding: '0 24px',
@@ -461,7 +461,7 @@ export default function AdBoardPage() {
         </p>
         <div style={{ marginTop: '32px' }}>
           <Link
-            to="/coming-soon"
+            to="/waitlist"
             style={{
               display: 'inline-flex', alignItems: 'center', justifyContent: 'center',
               height: '52px', padding: '0 36px',

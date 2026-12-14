@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
-import { storeNote } from '../../config/launch'
-import { StoreBadges } from '../../components/newlook'
+import { StoreBadges, StoreNote } from '../../components/newlook'
 import '../../components/newlook/newlook.css'
 
 export default function NwSafety() {
@@ -22,7 +21,7 @@ export default function NwSafety() {
       <span id="report"></span>
       <section className="nw-sec"><div className="nw-inner"><p className="nw-cap">Report a concern</p><h2>Three ways to tell us.</h2><div className="nw-grid3"><div className="nw-feat"><div className="nw-ic">⚑</div><h3>In the app</h3><p>Tap the flag on any post, comment, message, listing or profile. Pick a reason and send it.</p></div><div className="nw-feat"><div className="nw-ic">✉</div><h3>By email</h3><p>Write to desmond@uniblueprint.ie. This is our child safety contact.</p></div><div className="nw-feat"><div className="nw-ic">☎</div><h3>In an emergency</h3><p>Call 999 or 112. For someone to talk to, call Samaritans free on 116 123.</p></div></div></div></section>
       <section className="nw-sec nw-alt"><div className="nw-inner"><div className="nw-band"><div><b>Need to talk? Samaritans 116 123</b><span>Free, 24 hours a day. Not medical advice. In an emergency call 999 or 112.</span></div><Link to="/safety" className="nw-btn">See all support</Link></div><p className="nw-sub" style={{ marginTop: "20px" }}>Read more: Child safety standards, Privacy policy, Terms of service, Delete your account.</p></div></section>
-      <section className="nw-final" style={{ background: "linear-gradient(160deg,#143F37,#0C211D)" }}><h2>A community that looks out for each other.</h2><p>Join free. {storeNote()}.</p><StoreBadges /><p className="nw-soon">{storeNote()}</p></section>
+      <section className="nw-final" style={{ background: "linear-gradient(160deg,#143F37,#0C211D)" }}><h2>A community that looks out for each other.</h2><p>Join free. <StoreNote />.</p><StoreBadges /><p className="nw-soon"><StoreNote /></p></section>
       </div>
     </>
   )
