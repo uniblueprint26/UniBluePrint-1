@@ -11,6 +11,7 @@ import { fonts, radius } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
 import { useUserType } from '../hooks/useUserType'
+import { useFoundationEnabled } from '../hooks/useAppFlags'
 import { useNotificationPrefs } from '../lib/notificationPrefs'
 import { requestDeviceCalendar } from '../lib/calendar/device'
 import { supabase } from '../lib/supabase'
@@ -31,8 +32,9 @@ const FOCUS = [
   { key: 'next', label: 'Figuring out what is next', Icon: TrendingUp },
 ]
 
+// The Foundation words only show while Foundation is switched on (see pillarsSub).
 const TUNE = [
-  { key: 'pillar_alerts', label: 'The pillars', sub: 'Foundation, Elevation, Lifestyle, Campus and Course Connect', Icon: Layers },
+  { key: 'pillar_alerts', label: 'The pillars', sub: 'Elevation, Lifestyle, Campus Connect and Course Connect', foundationSub: 'Foundation, Elevation, Lifestyle, Campus Connect and Course Connect', Icon: Layers },
   { key: 'interest_alerts', label: 'Your interests', sub: 'New things that match what you picked', Icon: Heart },
   { key: 'trending_alerts', label: 'Trending', sub: 'What people across Ireland are talking about', Icon: TrendingUp },
   { key: 'following_alerts', label: 'People you follow', sub: 'Coaches and partners you follow', Icon: UserPlus },
@@ -51,6 +53,7 @@ export default function OnboardingScreen({ onFinish }) {
   const { colors } = useTheme()
   const { user } = useAuth()
   const { label: userTypeLabel } = useUserType()
+  const { enabled: foundationOn } = useFoundationEnabled()
   const { prefs, save } = useNotificationPrefs(user?.id)
   const [i, setI] = useState(0)
   const [focus, setFocus] = useState('')
@@ -61,7 +64,10 @@ export default function OnboardingScreen({ onFinish }) {
   const fg = colors.chromeFg
   const soft = 'rgba(245,240,232,0.7)'
   const card = 'rgba(255,255,255,0.08)'
-  const titles = ['One more thing', 'Notifications', 'Tune what you hear', 'Your calendar', 'The five places', 'You are set']
+  // Foundation can be switched off remotely. Then onboarding shows four places, not five.
+  const places = PILLAR_LINES.filter(([key]) => foundationOn || key !== 'foundation')
+  const placesWord = places.length === 5 ? 'five' : places.length === 4 ? 'four' : String(places.length)
+  const titles = ['One more thing', 'Notifications', 'Tune what you hear', 'Your calendar', `The ${placesWord} places`, 'You are set']
   const last = i === titles.length - 1
 
   async function saveFocus(next) {
@@ -165,7 +171,7 @@ export default function OnboardingScreen({ onFinish }) {
                   <t.Icon size={22} color={fg} strokeWidth={1.8} />
                   <View style={{ flex: 1 }}>
                     <Text style={[s.infoTitle, { color: fg }]}>{t.label}</Text>
-                    <Text style={[s.infoBody, { color: soft }]}>{t.sub}</Text>
+                    <Text style={[s.infoBody, { color: soft }]}>{foundationOn && t.foundationSub ? t.foundationSub : t.sub}</Text>
                   </View>
                   <Switch
                     value={!!prefs[t.key]}
@@ -209,7 +215,7 @@ export default function OnboardingScreen({ onFinish }) {
             <Text style={[s.h1, { color: fg }]}>Where things live</Text>
             <Text style={[s.sub, { color: soft }]}>Tap the menu any time. Or use the search at the top to find anything.</Text>
             <View style={s.list}>
-              {PILLAR_LINES.map(([key, line]) => {
+              {places.map(([key, line]) => {
                 const p = PILLARS[key]
                 return (
                   <View key={key} style={[s.info, { backgroundColor: card }]}>

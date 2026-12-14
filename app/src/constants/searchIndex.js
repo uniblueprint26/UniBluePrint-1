@@ -1,4 +1,5 @@
 import { EXPLORE_BUNDLES } from './exploreCatalog'
+import { isFoundationEnabledNow } from '../hooks/useAppFlags'
 
 // The map of the app, used by global search and the side menu search.
 //
@@ -72,6 +73,10 @@ const BASE = [
   { path: ['Ad Board', 'Marketplace', 'Jobs'], words: 'jobs work part time', nav: { tab: 'AdBoard', screen: 'AdBoardBasket', params: { basket: 'jobs' } }, about: 'Jobs on the Ad Board' },
   { path: ['Ad Board', 'Marketplace', 'Tutors'], words: 'tutors grinds lessons', nav: { tab: 'AdBoard', screen: 'AdBoardBasket', params: { basket: 'tutors' } }, about: 'Find a tutor' },
   { path: ['Ad Board', 'Marketplace', 'Deals'], words: 'deals offers discounts', nav: { tab: 'AdBoard', screen: 'AdBoardBasket', params: { basket: 'deals' } }, about: 'Deals for members' },
+  { path: ['Ad Board', 'Marketplace', 'Buy and sell'], words: 'buy sell second hand items skills swap for sale wanted', nav: { tab: 'AdBoard', screen: 'AdBoardBasket', params: { basket: 'marketplace' } }, about: 'Items and skills from members' },
+  { path: ['Ad Board', 'Marketplace', 'From UBP'], words: 'ubp starter cards what to post where examples', nav: { tab: 'AdBoard', screen: 'AdBoardBasket', params: { basket: 'ubp' } }, about: 'What to post, and where' },
+  { path: ['Ad Board', 'Marketplace', 'Skills Marketplace'], words: 'skills offer looking design photography freelance', nav: { tab: 'AdBoard', screen: 'BoardDetail', params: { boardKey: 'skills', registry: 'marketplace' } }, about: 'Offer a skill or find one' },
+  { path: ['Ad Board', 'Post a listing'], words: 'post listing advert ad sell list', nav: { tab: 'AdBoard', screen: 'AdBoardMain' }, about: 'Put your own listing on the Ad Board' },
 
   // Everyday places
   { path: ['Home', 'Calendar'], words: 'calendar events exams timetable import', nav: H('Calendar'), about: 'Your week and your exams' },
@@ -126,7 +131,10 @@ export function searchApp(query, limit = 12) {
   if (!q) return []
   const terms = q.split(' ')
   const scored = []
+  // Foundation results only show while Foundation is switched on.
+  const foundationOn = isFoundationEnabledNow()
   for (const e of SEARCH_INDEX) {
+    if (e.pillar === 'foundation' && !foundationOn) continue
     const title = norm(e.title)
     const trail = norm(e.trail.join(' '))
     const words = norm(e.words)

@@ -99,7 +99,7 @@ export default function SidebarDrawer({ state, navigation }) {
   const mainTabsRoute = state.routes.find(r => r.name === 'MainTabs')
   const activeRouteName = getActiveRouteName(mainTabsRoute?.state)
   const activeKey = ROUTE_TO_KEY[activeRouteName] ?? null
-  const results = useMemo(() => searchApp(q, 10), [q])
+  const results = useMemo(() => searchApp(q, 10), [q, foundationOpen])
 
   function handlePress(item) {
     navigation.navigate('MainTabs', { screen: item.tab, params: { screen: item.screen } })
@@ -131,7 +131,7 @@ export default function SidebarDrawer({ state, navigation }) {
           accessibilityLabel="Search UniBlueprint"
         />
         {!!q && (
-          <TouchableOpacity onPress={() => setQ('')} hitSlop={10} accessibilityRole="button" accessibilityLabel="Clear search">
+          <TouchableOpacity onPress={() => setQ('')} hitSlop={14} accessibilityRole="button" accessibilityLabel="Clear search">
             <X size={18} color={colors.textSecondary} strokeWidth={1.9} />
           </TouchableOpacity>
         )}

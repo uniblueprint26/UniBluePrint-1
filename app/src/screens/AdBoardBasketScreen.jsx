@@ -13,7 +13,7 @@
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, RefreshControl } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { Plus, WifiOff, Sparkles, PackageOpen, Pin, Tag } from 'lucide-react-native'
+import { Plus, Sparkles, PackageOpen, Pin, Tag } from 'lucide-react-native'
 import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import ListingCard from '../components/ads/ListingCard'
 import PinnedJobCard from '../components/ads/PinnedJobCard'
@@ -22,6 +22,9 @@ import { useFoundationEnabled } from '../hooks/useAppFlags'
 import { useComingSoonEnabled, COMING_SOON_COPY } from '../constants/comingSoon'
 import { NATIVE_NEUTRAL_BILLING } from '../constants/platformPolicy'
 import Notice from '../components/ads/Notice'
+import EmptyState from '../components/ui/EmptyState'
+import ErrorState from '../components/ui/ErrorState'
+import { openInHomeStack } from '../navigation/helpers'
 import useListingActions from '../components/ads/useListingActions'
 import { useAdTokens } from '../components/ads/adTheme'
 import { fetchListings, ubpItems, pinnedJobItems, exampleTutorItems, exampleListingItems } from '../lib/adBoard'
@@ -78,7 +81,7 @@ export default function AdBoardBasketScreen({ navigation, route, basketKey, onCl
     // The trial banner shows Pro prices, so it is web only (neutral billing on iOS and Android).
     lead = NATIVE_NEUTRAL_BILLING ? null : <TrialHero />
     tail = real.length === 0
-      ? <Notice Icon={Tag} title="No live deals yet" sub="Real offers from our Lifestyle partners appear here as soon as they are live." ctaLabel="See Lifestyle partners" onCta={() => navigation?.navigate?.('LifestylePartners')} />
+      ? <EmptyState icon={Tag} title="No live deals yet" subtitle="Real offers from our Lifestyle partners appear here as soon as they are live." ctaLabel="See Lifestyle partners" onCtaPress={() => openInHomeStack(navigation, 'LifestylePartners')} style={{ paddingTop: 16 }} />
       : comingSoonOn
       ? <Notice Icon={Sparkles} title={COMING_SOON_COPY} sub="More Lifestyle partner offers will appear here." />
       : null
@@ -97,7 +100,7 @@ export default function AdBoardBasketScreen({ navigation, route, basketKey, onCl
       </View>
     )
     if (real.length === 0) {
-      tail = <Notice Icon={PackageOpen} title="Be the first to post here" sub="Part-time work, internships and volunteering from students and employers." ctaLabel="Post a job" onCta={openPost} />
+      tail = <EmptyState icon={PackageOpen} title="Be the first to post here" subtitle="Part-time work, internships and volunteering from members and employers." ctaLabel="Post a job" onCtaPress={openPost} style={{ paddingTop: 16 }} />
     }
   } else if (key === 'tutors') {
     // Real tutors first, then the examples. The examples always show.
@@ -154,13 +157,11 @@ export default function AdBoardBasketScreen({ navigation, route, basketKey, onCl
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load({ silent: true }) }} tintColor={t.accent} colors={[t.accent]} />}
       >
         {showFailed && (
-          <Notice
-            Icon={WifiOff}
-            title="Can't load the latest right now"
-            sub="Check your connection. Here is what you can do in the meantime."
-            ctaLabel="Try again"
-            onCta={() => load()}
-            dashed={false}
+          <ErrorState
+            title="Could not load the latest"
+            body="Check your connection and try again. Your starter cards are below."
+            onRetry={() => load()}
+            style={{ paddingVertical: 8 }}
           />
         )}
         {lead}

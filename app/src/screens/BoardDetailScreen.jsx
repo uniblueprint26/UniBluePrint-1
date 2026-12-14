@@ -34,6 +34,8 @@ import Image from '../components/ui/Img'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { AlertCircle, CheckCircle2, Download, ExternalLink, FileText, Flag, Image as ImageIcon, MapPin, MessageSquare, Plus, RotateCcw, Search, Send, ThumbsUp, Trash2, Users, X } from 'lucide-react-native'
 import Card from '../components/ui/Card'
+import EmptyState from '../components/ui/EmptyState'
+import ErrorState from '../components/ui/ErrorState'
 import ScreenHeader from '../components/ui/ScreenHeader'
 import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import { AccommodationView, EventsView, LostFoundView, RidesView } from '../components/campusConnect/BoardViews'
@@ -98,6 +100,7 @@ function BoardDetailInner({ navigation, route }) {
 
   const [rows, setRows] = useState([])
   const [loading, setLoading] = useState(true)
+  const [loadFailed, setLoadFailed] = useState(false)
   // presetFilter — lets a caller (e.g. Course Connect's "Popular Right Now",
   // which ranks real courses by post count) deep-link straight into a
   // filtered view instead of just naming the board. Same filterValues shape
@@ -139,38 +142,47 @@ function BoardDetailInner({ navigation, route }) {
   const load = useCallback(async () => {
     if (!board) return
     setLoading(true)
-    if (board.key === 'clubs') {
-      const [{ data: clubs }, { data: members }] = await Promise.all([
-        supabase.from('clubs_societies').select('*').eq('status', 'active').order('created_at', { ascending: false }),
-        supabase.from('society_members').select('society_id,user_id'),
-      ])
-      const counts = {}
-      const mine = new Set()
-      ;(members || []).forEach(m => {
-        counts[m.society_id] = (counts[m.society_id] || 0) + 1
-        if (m.user_id === user?.id) mine.add(m.society_id)
-      })
-      setClubCounts(counts)
-      setClubMine(mine)
-      setRows(clubs || [])
-    } else if (board.key === 'suggestions') {
-      const [{ data: suggestions }, { data: votes }] = await Promise.all([
-        readBoardRows(supabase, 'campus_suggestions'),
-        supabase.from('suggestion_votes').select('suggestion_id,user_id'),
-      ])
-      const counts = {}
-      const mine = new Set()
-      ;(votes || []).forEach(v => {
-        counts[v.suggestion_id] = (counts[v.suggestion_id] || 0) + 1
-        if (v.user_id === user?.id) mine.add(v.suggestion_id)
-      })
-      const withCounts = (suggestions || []).map(s => ({ ...s, _upvotes: counts[s.id] || 0 }))
-      withCounts.sort((a, b) => (b._upvotes - a._upvotes) || (new Date(b.created_at) - new Date(a.created_at)))
-      setMySuggestionVotes(mine)
-      setRows(withCounts)
-    } else {
-      const { data } = await readBoardRows(supabase, board.table)
-      setRows(data || [])
+    setLoadFailed(false)
+    try {
+      if (board.key === 'clubs') {
+        const [{ data: clubs, error: clubsError }, { data: members }] = await Promise.all([
+          supabase.from('clubs_societies').select('*').eq('status', 'active').order('created_at', { ascending: false }),
+          supabase.from('society_members').select('society_id,user_id'),
+        ])
+        if (clubsError) throw clubsError
+        const counts = {}
+        const mine = new Set()
+        ;(members || []).forEach(m => {
+          counts[m.society_id] = (counts[m.society_id] || 0) + 1
+          if (m.user_id === user?.id) mine.add(m.society_id)
+        })
+        setClubCounts(counts)
+        setClubMine(mine)
+        setRows(clubs || [])
+      } else if (board.key === 'suggestions') {
+        const [{ data: suggestions, error: suggestionsError }, { data: votes }] = await Promise.all([
+          readBoardRows(supabase, 'campus_suggestions'),
+          supabase.from('suggestion_votes').select('suggestion_id,user_id'),
+        ])
+        if (suggestionsError) throw suggestionsError
+        const counts = {}
+        const mine = new Set()
+        ;(votes || []).forEach(v => {
+          counts[v.suggestion_id] = (counts[v.suggestion_id] || 0) + 1
+          if (v.user_id === user?.id) mine.add(v.suggestion_id)
+        })
+        const withCounts = (suggestions || []).map(s => ({ ...s, _upvotes: counts[s.id] || 0 }))
+        withCounts.sort((a, b) => (b._upvotes - a._upvotes) || (new Date(b.created_at) - new Date(a.created_at)))
+        setMySuggestionVotes(mine)
+        setRows(withCounts)
+      } else {
+        const { data, error } = await readBoardRows(supabase, board.table)
+        if (error) throw error
+        setRows(data || [])
+      }
+    } catch {
+      // Keep any rows already on screen and show the shared failed state with a retry.
+      setLoadFailed(true)
     }
     setLoading(false)
   }, [board, user?.id])
@@ -979,7 +991,9 @@ function BoardDetailInner({ navigation, route }) {
         <View style={styles.content}>
           {customView && (loading
             ? <ActivityIndicator size="small" color={colors.textPrimary} style={{ marginTop: spacing.xl }} />
-            : renderCustomView())}
+            : loadFailed && rows.length === 0
+              ? <ErrorState title="Could not load this board" body="Check your connection and try again." onRetry={load} />
+              : renderCustomView())}
           {!customView && board.special === 'accommodation' && renderRoomyPanel()}
           {!customView && board.special === 'carpool' && (
             <View style={styles.safetyBanner}>
@@ -1003,8 +1017,15 @@ function BoardDetailInner({ navigation, route }) {
 
           {customView ? null : loading ? (
             <ActivityIndicator size="small" color={colors.textPrimary} style={{ marginTop: spacing.xl }} />
+          ) : loadFailed && rows.length === 0 ? (
+            <ErrorState title="Could not load this board" body="Check your connection and try again." onRetry={load} />
           ) : filteredRows.length === 0 ? (
-            <Text style={styles.emptyText}>Nothing here yet, be the first to post.</Text>
+            <EmptyState
+              icon={board.Icon || MessageSquare}
+              title="Nothing here yet"
+              subtitle={rows.length > 0 ? 'Nothing matches those filters. Try changing them.' : 'Be the first to post.'}
+              style={{ paddingTop: 24 }}
+            />
           ) : (
             <View style={{ gap: 10, marginTop: spacing.md }}>
               {filteredRows.map(renderCard)}
@@ -1051,7 +1072,7 @@ function BoardDetailInner({ navigation, route }) {
               <TouchableOpacity
                 onPress={() => setCarpoolTermsOpen(false)}
                 activeOpacity={0.7}
-                hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
+                hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }}
                 accessibilityRole="button"
                 accessibilityLabel="Close"
               >
