@@ -8,14 +8,23 @@ import { fonts, spacing, radius } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
 import { WEBSITE_LINKS } from '../constants/site'
 import { useSafeGoBack } from '../hooks/useSafeGoBack'
-import { useFoundationEnabled } from '../hooks/useAppFlags'
+import { useFoundationEnabled, useProFree } from '../hooks/useAppFlags'
+import { VERIFIED_MEANING } from '../components/ui/VerifiedTick'
 import { IS_NATIVE } from '../constants/platformPolicy'
 import { SUPPORT_EMAIL } from '../constants/site'
 
 const FAQS = [
   {
     q: 'Is UniBlueprint free to use?',
-    a: 'Yes. UniBlueprint is free to join. Core features including CV submission, campus boards, course connect, and lifestyle deals are available to all members. Premium features unlock priority coach access and advanced document services.',
+    a: 'Yes. UniBlueprint is free to join. Course Connect, Campus Connect, the Ad Board and Lifestyle deals are open to every member.',
+  },
+  {
+    q: 'What is Course Connect?',
+    a: 'Course Connect is the network across Ireland. Everyone on it is on the same course, a course of life, working to get better and reach a common goal. You might be a student, an apprentice or a worker. It is the default place for a post.',
+  },
+  {
+    q: 'What is Campus Connect?',
+    a: 'Campus Connect is your own community in the same situation. If you are at college, it is your campus. If you are an apprentice, it is your apprentice group. If you work, it is your industry group. You pick yours when you sign up.',
   },
   {
     q: 'How do Foundation Blueprint services work?',
@@ -31,7 +40,11 @@ const FAQS = [
   },
   {
     q: 'How do partner deals work?',
-    a: 'Partner deals are exclusive arrangements between UniBlueprint and verified Irish businesses. Tap any partner in the Lifestyle section to see the offer and how to claim it. Most deals require you to mention UniBlueprint when booking.',
+    a: 'Partner deals are offers from Irish businesses that work with UniBlueprint. Tap any partner in the Lifestyle section to see the offer and how to claim it. Most deals ask you to mention UniBlueprint when booking.',
+  },
+  {
+    q: 'What does Verified by UBP mean?',
+    a: VERIFIED_MEANING,
   },
   {
     q: 'Is my data safe with UniBlueprint?',
@@ -44,11 +57,11 @@ const FAQS = [
   },
   {
     q: 'Can I become a Campus Handler or Coach?',
-    a: 'Yes. We are always looking for motivated students and professionals to join our team. Tap "Become a Coach" in the Profile section to apply. For Campus Handler applications, contact us directly at ' + SUPPORT_EMAIL + '.',
+    a: 'Yes. We are always looking for motivated people to join our team. Tap "Become a Coach" in the Profile section to apply. For Campus Handler applications, contact us directly at ' + SUPPORT_EMAIL + '.',
   },
   {
-    q: 'Which universities does UniBlueprint cover?',
-    a: 'UniBlueprint is open to students from all universities and colleges across Ireland, including UCD, TCD, UCC, DCU, University of Galway, UL, Maynooth, TU Dublin, RCSI, ATU, TUS, and SETU. If your institution is not listed, select "Other" when signing up.',
+    q: 'Who can join UniBlueprint?',
+    a: 'UniBlueprint is open to students, apprentices and workers across Ireland. When you sign up, you tell us which one you are. Students also pick their college, and if yours is not listed you can select "Other".',
   },
 ]
 
@@ -56,17 +69,23 @@ const FAQS = [
 // is closed on iOS and Android.
 const FOUNDATION_FAQS = new Set(['How do Foundation Blueprint services work?', 'What is a Campus Handler?'])
 const FOUNDATION_FAQ_NATIVE = 'You answer a short set of questions, one at a time. Your answers are saved to your Blueprint, so you can come back to read them and change them whenever you like. Foundation also has an example library and industry guides.'
-const FIRST_FAQ_WITHOUT_FOUNDATION =
-  'Yes. UniBlueprint is free to join. Campus boards, Course Connect and Lifestyle deals are available to all members.'
+// Pro, said plainly. The date comes from the pro_free_until switch. Prices only on the web.
+function freeFaq(proFree, native) {
+  const base = 'Yes. UniBlueprint is free to join. Course Connect, Campus Connect, the Ad Board and Lifestyle deals are open to every member.'
+  if (!proFree.active) return base
+  const free = ` Pro is free until ${proFree.label}.`
+  return native ? base + free : `${base}${free} After that Pro is 6.99 euro a month or 49.99 euro a year. All services are half price during the free trial, and the trial is free.`
+}
 
 export default function FAQsScreen({ navigation }) {
   const { colors } = useTheme()
   const { enabled: foundationOpen } = useFoundationEnabled()
+  const proFree = useProFree()
+  const firstAnswer = freeFaq(proFree, IS_NATIVE)
   // iOS and Android never mention delivery tiers or timings: no ordering in the app.
-  const baseFaqs = IS_NATIVE ? FAQS.map(f => (f.q === 'How do Foundation Blueprint services work?' ? { ...f, a: FOUNDATION_FAQ_NATIVE } : f.q === 'Is UniBlueprint free to use?' ? { ...f, a: FIRST_FAQ_WITHOUT_FOUNDATION } : f)) : FAQS
-  const faqs = foundationOpen
-    ? baseFaqs
-    : FAQS.filter(f => !FOUNDATION_FAQS.has(f.q)).map((f, i) => (i === 0 ? { ...f, a: FIRST_FAQ_WITHOUT_FOUNDATION } : f))
+  const baseFaqs = (IS_NATIVE ? FAQS.map(f => (f.q === 'How do Foundation Blueprint services work?' ? { ...f, a: FOUNDATION_FAQ_NATIVE } : f)) : FAQS)
+    .map(f => (f.q === 'Is UniBlueprint free to use?' ? { ...f, a: firstAnswer } : f))
+  const faqs = foundationOpen ? baseFaqs : baseFaqs.filter(f => !FOUNDATION_FAQS.has(f.q))
   const styles = getStyles(colors)
   const [open, setOpen] = useState(null)
   const insets = useSafeAreaInsets()
@@ -83,7 +102,7 @@ export default function FAQsScreen({ navigation }) {
         onBack={safeGoBack}
         eyebrow="SUPPORT"
         title="FAQs"
-        subtitle="Common questions about UniBlueprint, answered."
+        subtitle="Common questions, answered."
         style={styles.hero}
         titleStyle={styles.heroTitle}
       />
@@ -95,6 +114,9 @@ export default function FAQsScreen({ navigation }) {
               key={i}
               activeOpacity={0.85}
               onPress={() => setOpen(open === i ? null : i)}
+              accessibilityRole="button"
+              accessibilityState={{ expanded: open === i }}
+              accessibilityLabel={q}
             >
               <Card style={[styles.faqCard, open === i && styles.faqCardOpen]}>
                 <View style={styles.faqTop}>
@@ -113,7 +135,7 @@ export default function FAQsScreen({ navigation }) {
                         style={styles.faqLink}
                         onPress={() => Linking.openURL(link.url)}
                       >
-                        {link.label} →
+                        {link.label}
                       </Text>
                     )}
                   </>
@@ -126,7 +148,7 @@ export default function FAQsScreen({ navigation }) {
         <Card style={styles.contactCard}>
           <Text style={styles.contactTitle}>Still have questions?</Text>
           <Text style={styles.contactSub}>
-            We're happy to help. Reach out at{' '}
+            We are happy to help. Reach out at{' '}
             <Text
               style={styles.contactEmail}
               onPress={() => Linking.openURL('mailto:' + SUPPORT_EMAIL)}

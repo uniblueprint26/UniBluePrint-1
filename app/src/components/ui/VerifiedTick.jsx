@@ -8,6 +8,8 @@ import { fonts } from '../../constants/theme'
 // The blue is a brand colour, so it is the same in light and dark.
 export const VERIFIED_BLUE = '#4FC3F7'
 export const VERIFIED_LABEL = 'Verified by UBP'
+// What the tick means, in one sentence. Same wording as the website safety page. Legal to confirm.
+export const VERIFIED_MEANING = 'We check the person or business is who they say they are and that they run the service they list.'
 
 export function TickIcon({ size = 16 }) {
   return (
@@ -34,6 +36,7 @@ export default function VerifiedTick({ size = 16, style, forceTip = false }) {
         hitSlop={14}
         accessibilityRole="button"
         accessibilityLabel={VERIFIED_LABEL}
+        accessibilityHint={VERIFIED_MEANING}
         style={{ width: size, height: size }}
       >
         <TickIcon size={size} />

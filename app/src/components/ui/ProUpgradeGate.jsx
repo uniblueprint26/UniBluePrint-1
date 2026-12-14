@@ -4,6 +4,7 @@ import { fonts, spacing, radius, shadows } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { WEBSITE_LINKS } from '../../constants/site'
 import { NATIVE_NEUTRAL_BILLING } from '../../constants/platformPolicy'
+import { useProCheckout } from '../../hooks/useAppFlags'
 import Button from './Button'
 
 // iOS and Android (neutral billing, see constants/platformPolicy.js): no
@@ -48,20 +49,26 @@ export default function ProUpgradeGate({
 }) {
   const { colors } = useTheme()
   const styles = getStyles(colors)
+  // Web only: checkout is closed until the Pro checkout date. Until then the button says when it opens.
+  const checkout = useProCheckout()
   return (
     <View style={[styles.card, variant === 'screen' && styles.cardScreen, style]}>
       <View style={styles.iconBox}>
-        <Crown size={30} color={colors.gold} strokeWidth={1.5} />
+        <Crown size={30} color={colors.textPrimary} strokeWidth={1.5} />
       </View>
       <Text style={styles.title}>{title}</Text>
       <Text style={styles.message}>{NEUTRAL ? neutralMessage(message) : message}</Text>
       {!NEUTRAL ? (
-        <Button
-          label={ctaLabel}
-          onPress={() => Linking.openURL(WEBSITE_LINKS.pricing)}
-          variant="primary"
-          style={styles.cta}
-        />
+        checkout.open ? (
+          <Button
+            label={ctaLabel}
+            onPress={() => Linking.openURL(WEBSITE_LINKS.pricing)}
+            variant="primary"
+            style={styles.cta}
+          />
+        ) : (
+          <Text style={styles.message}>{`Pro opens for purchase on ${checkout.label}.`}</Text>
+        )
       ) : null}
     </View>
   )
@@ -77,7 +84,7 @@ function getStyles(colors) {
     paddingVertical: spacing.xl,
     marginHorizontal: spacing.md,
     borderWidth: 1,
-    borderColor: 'rgba(201,162,75,0.25)',
+    borderColor: colors.border,
     ...shadows.card,
   },
   cardScreen: {
@@ -88,7 +95,7 @@ function getStyles(colors) {
   },
   iconBox: {
     width: 64, height: 64, borderRadius: 32,
-    backgroundColor: 'rgba(201,162,75,0.10)',
+    backgroundColor: colors.tabFill,
     alignItems: 'center', justifyContent: 'center',
     marginBottom: 18,
   },

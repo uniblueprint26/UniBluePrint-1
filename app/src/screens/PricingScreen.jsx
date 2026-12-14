@@ -1,9 +1,9 @@
 /**
- * PricingScreen — in-app mirror of the website's pricing page (three plans,
+ * PricingScreen — in-app mirror of the website's pricing page (Free, Pro monthly and Pro yearly,
  * same feature lists and badge placement as src/pages/PricingPage.jsx),
  * reachable from Profile → Explore.
  *
- * "Get Pro" / "Get Premium" open uniblueprint.ie/pricing in the device's
+ * "Get Pro, monthly" / "Get Pro, yearly" open uniblueprint.ie/pricing in the device's
  * default browser — a confirmed decision, not an in-app WebView, matching
  * how every other money/legal destination in this app already links out
  * (see constants/site.js). The user's real current plan (read from
@@ -33,7 +33,7 @@ import { useAuth } from '../context/AuthContext'
 import { useSafeGoBack } from '../hooks/useSafeGoBack'
 import { WEBSITE_LINKS } from '../constants/site'
 import { NATIVE_NEUTRAL_BILLING } from '../constants/platformPolicy'
-import { useFoundationEnabled, useProFree } from '../hooks/useAppFlags'
+import { useFoundationEnabled, useProFree, useProCheckout } from '../hooks/useAppFlags'
 import ProFreeNotice from '../components/ui/ProFreeNotice'
 
 const { width: SCREEN_W } = Dimensions.get('window')
@@ -108,8 +108,10 @@ export default function PricingScreen({ navigation }) {
     !subscription.current_period_end || new Date(subscription.current_period_end) > new Date()
   )
   // While Pro is free for everyone, an account with no paid plan is on Pro.
-  const { active: proFreeActive } = useProFree()
-  const currentPlan = !isActiveSub ? (proFreeActive ? 'pro' : 'free') : subscription.tier === 'pro_annual' ? 'premium' : 'pro'
+  const { active: proFreeActive, labelShort: freeUntilShort } = useProFree()
+  // Web only. Until checkout opens the buttons say when it does. iPhone and Android never show a button.
+  const checkout = useProCheckout()
+  const currentPlan = !isActiveSub ? (proFreeActive ? 'pro' : 'free') : subscription.tier === 'pro_annual' ? 'yearly' : 'pro'
 
   function openWebsitePricing() {
     Linking.openURL(WEBSITE_LINKS.pricing)
@@ -172,13 +174,13 @@ export default function PricingScreen({ navigation }) {
           </View>
 
           {/* Pro (monthly) */}
-          <View style={[styles.card, { width: CARD_W }, styles.cardGoldBorder, currentPlan === 'pro' && styles.cardHighlightNavy]}>
+          <View style={[styles.card, { width: CARD_W }, styles.cardAccentBorder, currentPlan === 'pro' && styles.cardHighlightNavy]}>
             {!IS_IOS && (
               <View style={styles.badge}>
                 <Text style={styles.badgeText}>Most Popular</Text>
               </View>
             )}
-            <Text style={styles.planName}>UniBlueprint Pro</Text>
+            <Text style={styles.planName}>Pro, monthly</Text>
             {!IS_IOS && (
               <>
                 <View style={styles.priceRow}>
@@ -196,20 +198,27 @@ export default function PricingScreen({ navigation }) {
             {currentPlan === 'pro' ? (
               <CurrentPlanPill />
             ) : IS_IOS ? null : (
-              <TouchableOpacity style={styles.ctaBtn} activeOpacity={0.85} onPress={openWebsitePricing}>
-                <Text style={styles.ctaBtnText}>Get Pro</Text>
+              <TouchableOpacity
+                style={[styles.ctaBtn, !checkout.open && styles.ctaOff]}
+                activeOpacity={0.85}
+                disabled={!checkout.open}
+                accessibilityRole="button"
+                accessibilityState={{ disabled: !checkout.open }}
+                onPress={openWebsitePricing}
+              >
+                <Text style={styles.ctaBtnText}>{checkout.open ? 'Get Pro, monthly' : `Opens ${checkout.label}`}</Text>
               </TouchableOpacity>
             )}
           </View>
 
-          {/* Premium (annual) */}
-          <View style={[styles.card, styles.cardNavy, { width: CARD_W }, currentPlan === 'premium' && styles.cardHighlightGold]}>
+          {/* Pro, yearly */}
+          <View style={[styles.card, styles.cardNavy, { width: CARD_W }, currentPlan === 'yearly' && styles.cardHighlightLight]}>
             {!IS_IOS && (
               <View style={styles.badgeLight}>
                 <Text style={styles.badgeLightText}>Best Value</Text>
               </View>
             )}
-            <Text style={styles.planNameLight}>UniBlueprint Premium</Text>
+            <Text style={styles.planNameLight}>Pro, yearly</Text>
             {!IS_IOS && (
               <>
                 <View style={styles.priceRow}>
@@ -224,11 +233,18 @@ export default function PricingScreen({ navigation }) {
               {proFeatures.map(f => <FeatureRow key={f} text={f} dim />)}
             </View>
 
-            {currentPlan === 'premium' ? (
+            {currentPlan === 'yearly' ? (
               <CurrentPlanPill light />
             ) : IS_IOS ? null : (
-              <TouchableOpacity style={styles.ctaBtnLight} activeOpacity={0.85} onPress={openWebsitePricing}>
-                <Text style={styles.ctaBtnLightText}>Get Premium</Text>
+              <TouchableOpacity
+                style={[styles.ctaBtnLight, !checkout.open && styles.ctaOff]}
+                activeOpacity={0.85}
+                disabled={!checkout.open}
+                accessibilityRole="button"
+                accessibilityState={{ disabled: !checkout.open }}
+                onPress={openWebsitePricing}
+              >
+                <Text style={styles.ctaBtnLightText}>{checkout.open ? 'Get Pro, yearly' : `Opens ${checkout.label}`}</Text>
               </TouchableOpacity>
             )}
           </View>
@@ -237,7 +253,14 @@ export default function PricingScreen({ navigation }) {
         {/* Page dots */}
         <View style={styles.dotsRow}>
           {[0, 1, 2].map(i => (
-            <TouchableOpacity key={i} onPress={() => jumpTo(i)} hitSlop={{ top: 10, bottom: 10, left: 8, right: 8 }}>
+            <TouchableOpacity
+              key={i}
+              onPress={() => jumpTo(i)}
+              hitSlop={{ top: 18, bottom: 18, left: 14, right: 14 }}
+              accessibilityRole="button"
+              accessibilityLabel={`Show ${['Free', 'Pro, monthly', 'Pro, yearly'][i]} plan`}
+              accessibilityState={{ selected: pageIndex === i }}
+            >
               <View style={[styles.dot, pageIndex === i && styles.dotActive]} />
             </TouchableOpacity>
           ))}
@@ -246,7 +269,7 @@ export default function PricingScreen({ navigation }) {
         {/* iOS and Android: no steering to the website, so no footnote (store payment rules). */}
         {!IS_IOS && (
           <Text style={styles.footNote}>
-            UniBlueprint is not currently VAT-registered, so VAT is not charged. Pro and Premium purchases are completed on uniblueprint.ie.
+            {proFreeActive ? `Pro is free until ${freeUntilShort}. Then it is 6.99 euro a month or 49.99 euro a year. All services are half price during the free trial. ` : ''}UniBlueprint is not currently VAT-registered, so VAT is not charged. Pro is bought on uniblueprint.ie.
           </Text>
         )}
       </ScrollView>
@@ -266,16 +289,16 @@ function getStyles(colors) {
     borderWidth: 2, borderColor: colors.border,
     padding: 22, ...shadows.card,
   },
-  cardGoldBorder: { borderColor: colors.gold },
+  cardAccentBorder: { borderColor: colors.accentBg },
   cardNavy: { backgroundColor: colors.chromeBg, borderColor: colors.chromeBg },
   cardHighlightNavy: { borderColor: colors.accentBg, borderWidth: 1.5 },
-  cardHighlightGold: { borderColor: colors.gold, borderWidth: 1.5 },
+  cardHighlightLight: { borderColor: colors.chromeFg, borderWidth: 1.5 },
 
   badge: {
     position: 'absolute', top: -12, alignSelf: 'center',
-    backgroundColor: colors.gold, borderRadius: radius.pill, paddingHorizontal: 14, paddingVertical: 5,
+    backgroundColor: colors.accentBg, borderRadius: radius.pill, paddingHorizontal: 14, paddingVertical: 5,
   },
-  badgeText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.white },
+  badgeText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.accentFg },
   badgeLight: {
     position: 'absolute', top: -12, alignSelf: 'center',
     backgroundColor: colors.surfaceAlt, borderRadius: radius.pill, paddingHorizontal: 14, paddingVertical: 5,
@@ -297,6 +320,7 @@ function getStyles(colors) {
   featureText: { fontFamily: fonts.sans, fontSize: 13.5, color: colors.textPrimary, flex: 1, lineHeight: 19 },
 
   ctaBtn: { backgroundColor: colors.accentBg, borderRadius: radius.button, height: 48, alignItems: 'center', justifyContent: 'center', marginTop: 22 },
+  ctaOff: { opacity: 0.55 },
   ctaBtnText: { fontFamily: fonts.sansSemiBold, fontSize: 14.5, color: colors.accentFg },
   ctaBtnLight: { backgroundColor: colors.surfaceAlt, borderRadius: radius.button, height: 48, alignItems: 'center', justifyContent: 'center', marginTop: 22 },
   ctaBtnLightText: { fontFamily: fonts.sansSemiBold, fontSize: 14.5, color: colors.textPrimary },
