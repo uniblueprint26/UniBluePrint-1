@@ -2,6 +2,13 @@
 
 > Update, 1 December 2026: every "coming soon" label in this list is behind the app flag `coming_soon_tiles` (see `app/src/constants/comingSoon.js`). The flag is OFF in the live database, so none of these show to members or to store reviewers. Turn it on only when you want them back.
 
+> Status update, S3 polish stream (December 2026). Several rows above are out of date. Current state:
+> - Rows 1 to 4 (Course Tools, cross Ireland cards, Course Connect "Exact tool set being confirmed", `FeatureCard`): the Course Connect screen was rebuilt. The cards now live in `app/src/constants/courseConnectSoon.js` and show only with `coming_soon_tiles` on. `FeatureCard.jsx` and `MockContentBanner.jsx` (row 23) were deleted. The hard coded sample discussions are gone.
+> - Rows 6 to 11 (Live): Live is real. `LiveCapture`, `LiveCompose`, `LiveViewer` and `LiveArchive` are registered. `LiveWindowPopup` and `useLiveWindow` no longer exist. The My Blueprint "Live archive" row is now a real row.
+> - Row 15 (Lifestyle shells): with the switch on, the 27 locked cards now show the real brand name, not question marks. Get brand permission first (see `switch-on-checklist.md`).
+> - Kobo is no longer under `coming_soon_tiles`. It has its own switch, `kobo_visible`.
+> - Explore rows were renamed: Clubs and groups, Discounts, Getting started.
+
 Every place in `app/src` that still tells the user something is "coming soon", "soon" or a placeholder. This file lists them only. Nothing here was changed. The Explore catalogue and the Kobo partner card were cleaned up separately and are not listed.
 
 Line numbers are for the tree at the time of writing. Stores reject placeholder features, so each row needs a founder decision: remove it, build it, or hide it for launch.
