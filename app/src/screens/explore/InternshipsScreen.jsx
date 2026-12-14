@@ -72,7 +72,7 @@ export default function InternshipsScreen({ navigation }) {
           <View style={[s.scoutLogoTile, { backgroundColor: ORBITS.paper }]}>
             <Image source={require('../../../assets/partners/orbits/logo.png')} style={s.scoutLogo} resizeMode="contain" />
           </View>
-          <View style={[s.pill, { backgroundColor: ORBITS.lilac }]}>
+          <View style={[s.pill, { backgroundColor: ORBITS.sky }]}>
             <Text style={[s.pillText, { color: ORBITS.indigo }]}>Our partner</Text>
           </View>
         </View>

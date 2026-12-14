@@ -33,17 +33,18 @@ export const COURSE_COMPASS = {
   },
 }
 
-// Kobo (kobopayments.com). The site says "Closed beta, test money only", so UBP
-// only ever shows it as a waitlist partner, never as a live money service.
-// Palette read from the live site. Outfit for headings and body.
+// Kobo (kobopayments.com). The site says "Closed beta, test money only", so UBP shows it as a
+// waitlist partner, never as a live money service. Colours re-read from the live site on
+// 14 December 2026: near black green #021413, panel #04211F, mint #5EE6A8, cream #F3EEE3.
+// Their site type is Bricolage Grotesque and Inter; the app does not load those, so Outfit
+// (a close geometric sans) stands in.
 export const KOBO = {
   name: 'Kobo',
-  teal: '#073F3C',
+  teal: '#04211F',
   tealDeep: '#021413',
-  tealMid: '#12645D',
-  mint: '#A8E6CF',
-  amber: '#F4B942',
-  cream: '#FAF7F0',
+  tealMid: '#0B3B37',
+  mint: '#5EE6A8',
+  cream: '#F3EEE3',
   waitlistUrl: 'https://kobopayments.com/waitlist',
   siteUrl: 'https://kobopayments.com',
   fonts: { heading: 'Outfit_600SemiBold', body: 'Outfit_400Regular', bodyMedium: 'Outfit_500Medium' },
@@ -64,15 +65,18 @@ export const SCOUT = {
   fonts: { heading: 'DMSerifDisplay_400Regular', body: 'DMSans_400Regular', bodyMedium: 'DMSans_500Medium', bodySemi: 'DMSans_600SemiBold' },
 }
 
-// Orbits (orbitsjobs.com), the student jobs app. Palette read from the Orbits logo (indigo
-// #232654, DM Sans stands in for their wordmark type). Tagline "Find your orbit." is theirs.
+// Orbits (orbitsjobs.com), the jobs app for students. Colours read from their logo and their App
+// Store pictures: wordmark navy #232654, sky blue #339BF0 (the blue of their store pictures, light at
+// the top #7EABCC), off white #F0EFED behind the logo. DM Sans stands in for their wordmark type.
+// Tagline "Find your orbit." is theirs.
 export const ORBITS = {
   name: 'Orbits',
   indigo: '#232654',
   indigoDeep: '#161838',
   indigoMid: '#2F3470',
-  lilac: '#B9C0FF',
-  paper: '#F4F5FB',
+  sky: '#339BF0',
+  lilac: '#7EC0F8',
+  paper: '#F0EFED',
   siteUrl: 'https://www.orbitsjobs.com',
   aboutUrl: 'https://www.orbitsjobs.com/about',
   iosUrl: 'https://apps.apple.com/ie/app/orbits-jobs-for-students/id6791163865',

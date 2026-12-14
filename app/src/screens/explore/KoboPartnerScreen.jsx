@@ -8,7 +8,7 @@ export default function KoboPartnerScreen({ navigation }) {
   return (
     <PartnerPage
       navigation={navigation}
-      brand={{ bg: KOBO.teal, fg: KOBO.cream, accent: KOBO.mint, button: KOBO.amber, buttonText: KOBO.tealDeep, heading: KOBO.fonts.heading, body: KOBO.fonts.body, bodySemi: KOBO.fonts.heading }}
+      brand={{ bg: KOBO.teal, fg: KOBO.cream, accent: KOBO.mint, button: KOBO.mint, buttonText: KOBO.tealDeep, heading: KOBO.fonts.heading, body: KOBO.fonts.body, bodySemi: KOBO.fonts.heading }}
       logo={require('../../../assets/partners/kobo/logo-light.png')}
       tag="In beta"
       eyebrow="Our partner"

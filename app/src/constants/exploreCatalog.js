@@ -134,9 +134,9 @@ export const STRIP_PARTNERS = [
   {
     key: 'kobo', name: 'Kobo', blurb: 'Join the waitlist. Not a bank. Test money only.',
     mark: 'image', logo: require('../../assets/partners/kobo/icon-light.png'), action: { route: 'KoboPartner' }, cta: 'Waitlist', tag: 'In beta',
-    bg: KOBO.teal, fg: KOBO.cream, accent: KOBO.mint, markBg: 'rgba(168,230,207,0.14)',
-    gradient: [KOBO.teal, KOBO.tealMid], darkGradient: [KOBO.tealDeep, KOBO.teal], darkRing: 'rgba(168,230,207,0.35)',
-    ctaBg: KOBO.amber, ctaFg: KOBO.tealDeep,
+    bg: KOBO.teal, fg: KOBO.cream, accent: KOBO.mint, markBg: 'rgba(94,230,168,0.14)',
+    gradient: [KOBO.teal, KOBO.tealMid], darkGradient: [KOBO.tealDeep, KOBO.teal], darkRing: 'rgba(94,230,168,0.35)',
+    ctaBg: KOBO.mint, ctaFg: KOBO.tealDeep,
     nameFont: KOBO.fonts.heading, bodyFont: KOBO.fonts.body, ctaFont: KOBO.fonts.heading,
   },
   {
@@ -150,9 +150,9 @@ export const STRIP_PARTNERS = [
   {
     key: 'orbits', name: 'Orbits', blurb: 'Jobs for students. Find your orbit.',
     mark: 'image', logo: require('../../assets/partners/orbits/logo.png'), action: { route: 'OrbitsPartner' }, cta: 'Open', logoTile: ORBITS.paper,
-    bg: ORBITS.indigo, fg: ORBITS.paper, accent: ORBITS.lilac, markBg: 'rgba(185,192,255,0.14)',
-    gradient: [ORBITS.indigo, ORBITS.indigoMid], darkGradient: [ORBITS.indigoDeep, ORBITS.indigo], darkRing: 'rgba(185,192,255,0.35)',
-    ctaBg: '#FFFFFF', ctaFg: ORBITS.indigo,
+    bg: ORBITS.indigo, fg: ORBITS.paper, accent: ORBITS.lilac, markBg: 'rgba(126,192,248,0.16)',
+    gradient: [ORBITS.indigo, ORBITS.indigoMid], darkGradient: [ORBITS.indigoDeep, ORBITS.indigo], darkRing: 'rgba(126,192,248,0.4)',
+    ctaBg: ORBITS.sky, ctaFg: ORBITS.indigo,
     nameFont: ORBITS.fonts.heading, bodyFont: ORBITS.fonts.body, ctaFont: ORBITS.fonts.bodySemi,
   },
   {
