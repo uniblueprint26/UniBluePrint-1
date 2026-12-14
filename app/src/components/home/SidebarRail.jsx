@@ -79,7 +79,7 @@ export default function SidebarRail({ items, activeKey, onNavigate }) {
                 <View style={[styles.iconCircle, isActive && styles.iconCircleActive]}>
                   <item.Icon
                     size={ICON_SIZE}
-                    color={isActive ? colors.goldLight : 'rgba(245,240,232,0.55)'}
+                    color={isActive ? colors.cream : 'rgba(245,240,232,0.55)'}
                     strokeWidth={isActive ? 2.1 : 1.7}
                   />
                 </View>
@@ -144,7 +144,7 @@ function __gs_styles(colors) {
     right: -13,
     width: 26, height: 28,
     borderRadius: radius.circle,
-    backgroundColor: colors.goldLight,
+    backgroundColor: colors.cream,
     borderWidth: 1.5, borderColor: colors.chromeFg,
     alignItems: 'center', justifyContent: 'center',
     ...shadows.elevated,

@@ -129,17 +129,12 @@ export default function MyBlueprintScreen({ navigation }) {
               gold
               onPress={() => navigation.navigate('Budgeting')}
             />
-            {comingSoonOn ? (
-              <>
-                <RowDivider />
-                <ToolRow
-                  label="Live archive"
-                  Icon={Play}
-                  soon
-                  onPress={() => setSheet({ name: 'Live archive', soonText: COMING_SOON_COPY })}
-                />
-              </>
-            ) : null}
+            <RowDivider />
+            <ToolRow
+              label="Live archive"
+              Icon={Play}
+              onPress={() => openInHomeStack(navigation, 'LiveArchive')}
+            />
           </GroupCard>
         </View>
 

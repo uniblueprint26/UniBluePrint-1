@@ -1109,7 +1109,7 @@ function BoardDetailInner({ navigation, route }) {
       <Modal visible={exampleSheetOpen} transparent animationType="fade" onRequestClose={() => setExampleSheetOpen(false)}>
         <View style={styles.exampleBackdrop}>
           <View style={styles.exampleSheet}>
-            <AlertCircle size={22} color={colors.gold} />
+            <AlertCircle size={22} color={colors.textPrimary} />
             <Text style={styles.exampleTitle}>This is an example project</Text>
             <Text style={styles.exampleBody}>
               It's shown to illustrate what Project Collaboration looks like. There's no real team to join yet, real

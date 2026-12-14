@@ -45,13 +45,13 @@ export function homeStyles(colors) {
     borderWidth: 1,
     borderColor: 'rgba(255,255,255,0.1)',
   },
-  // A gold accent bar on the active item's leading edge — brand-matching,
+  // A cream accent bar on the active item's leading edge — brand-matching,
   // richer than the translucent box alone.
   navAccentBar: {
     position: 'absolute',
     top: 10, bottom: 10, left: 0,
     width: 3, borderRadius: 2,
-    backgroundColor: '#C9A24B',
+    backgroundColor: '#F5F0E8',
   },
   navLabel: {
     fontFamily: fonts.sans,

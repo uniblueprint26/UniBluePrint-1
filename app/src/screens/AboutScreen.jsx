@@ -135,7 +135,7 @@ export default function AboutScreen({ navigation }) {
           {TIMELINE.map((t, i) => (
             <View key={i} style={styles.timelineRow}>
               <View style={styles.timelineMarkerCol}>
-                <View style={[styles.timelineDot, { backgroundColor: colors.gold }]} />
+                <View style={[styles.timelineDot, { backgroundColor: colors.accentBg }]} />
                 {i < TIMELINE.length - 1 && <View style={[styles.timelineLine, { backgroundColor: colors.border }]} />}
               </View>
               <View style={styles.timelineContent}>
@@ -185,7 +185,7 @@ export default function AboutScreen({ navigation }) {
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={[styles.teamName, { color: colors.textPrimary }]}>{t.name}</Text>
-                <Text style={[styles.teamRole, { color: colors.goldDeep }]}>{t.role.toUpperCase()}</Text>
+                <Text style={[styles.teamRole, { color: colors.textSecondary }]}>{t.role.toUpperCase()}</Text>
                 <Text style={[styles.teamNickname, { color: colors.textTertiary }]}>{t.nickname}</Text>
                 <Text style={[styles.teamDesc, { color: colors.textSecondary }]}>{t.desc}</Text>
               </View>

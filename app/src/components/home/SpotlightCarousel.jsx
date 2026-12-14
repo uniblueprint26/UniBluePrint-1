@@ -154,7 +154,7 @@ function Slide({ slide, width, onPress }) {
 
           <View style={styles.ctaRow}>
             <Text style={styles.ctaText}>{slide.ctaLabel}</Text>
-            <ChevronRight size={14} color={colors.gold} strokeWidth={2.4} />
+            <ChevronRight size={14} color={colors.cream} strokeWidth={2.4} />
           </View>
         </LinearGradient>
       </View>
@@ -293,7 +293,7 @@ function __gs_styles(colors) {
   },
   kicker: {
     fontFamily: fonts.sansSemiBold, fontSize: 11, letterSpacing: 1.2,
-    color: colors.gold,
+    color: 'rgba(245,240,232,0.8)',
   },
   slideTitle: {
     fontFamily: fonts.serif, fontSize: 24, color: colors.cream,
@@ -304,17 +304,17 @@ function __gs_styles(colors) {
     marginTop: 5, lineHeight: 18,
   },
   slideMeta: {
-    fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.goldLight,
+    fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.cream,
     marginTop: 7,
   },
   brandBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, minHeight: 48 },
   brandKicker: { fontFamily: fonts.sansSemiBold, fontSize: 11, letterSpacing: 1.2, color: 'rgba(245,240,232,0.75)' },
   brandCta: { fontFamily: fonts.sansSemiBold, fontSize: 13.5, color: colors.cream },
   ctaRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 13 },
-  ctaText: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.gold },
+  ctaText: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.cream },
 
   dots: { flexDirection: 'row', justifyContent: 'center', gap: 6, marginTop: 12 },
-  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(30,58,95,0.18)' },
-  dotActive: { backgroundColor: colors.gold, width: 16 },
+  dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.border },
+  dotActive: { backgroundColor: colors.accentBg, width: 16 },
   })
 }

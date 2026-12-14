@@ -29,7 +29,7 @@ const DOT = {
   coach_available: '#1E3A5F', // navy
   campus_post: '#2E6DB4', // blue
   study_group_joined: '#7C3AED', // purple
-  partner_deal: '#C9A24B', // gold
+  partner_deal: '#0EA5E9', // sky
   weekly_issue: '#0D9488', // teal
   ad_listing: '#F97316', // orange
   marketplace_listing: '#DB2777', // pink
