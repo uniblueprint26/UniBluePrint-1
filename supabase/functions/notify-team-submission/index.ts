@@ -43,6 +43,7 @@ const KINDS: Record<string, { label: string; table: string }> = {
   ambassador_application: { label: 'Ambassador application', table: 'ambassador_applications' },
   team_application:       { label: 'Team application',       table: 'team_applications' },
   partnership_enquiry:    { label: 'Partnership enquiry',    table: 'partnership_enquiries' },
+  general_enquiry:        { label: 'General question',       table: 'general_enquiries' },
 }
 
 function renderHtml(kindLabel: string, submitterEmail: string, submitterName: string): string {

@@ -129,7 +129,7 @@ export function ContactForm() {
       successTitle="Thanks, we have it." successText="We reply within 2 business days."
       submit={async (v) => {
         const res = await supabase.from('general_enquiries').insert([{ ...v, ...utm(), status: 'pending' }])
-        if (!res.error) sendFormConfirmation('general', v.email, v.name)
+        if (!res.error) { sendFormConfirmation('general', v.email, v.name); notifyTeam('general_enquiry', v.email, v.name) }
         return res
       }}
     />

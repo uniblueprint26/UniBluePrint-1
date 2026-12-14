@@ -170,7 +170,7 @@ function GeneralForm({ initialSubject = '', initialMessage = '' }) {
       status: 'pending',
     }])
     if (dbError) { setError(parseDbError(dbError)); setLoading(false) }
-    else { sendFormConfirmation('general', form.email, form.name); setSuccess(true) }
+    else { sendFormConfirmation('general', form.email, form.name); notifyTeam('general_enquiry', form.email, form.name); setSuccess(true) }
   }
 
   if (success) return <SuccessCard subtitle="We'll be in touch within 2 business days." />
