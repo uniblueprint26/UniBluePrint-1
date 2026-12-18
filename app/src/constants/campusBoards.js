@@ -62,7 +62,7 @@ export const CAMPUS_BOARDS = [
     color: '#EFF6FF',
     table: 'accommodation_posts',
     special: 'accommodation',
-    tagline: 'Rooms, houseshares, and flats to share near your campus.',
+    tagline: 'Rooms, houseshares, and flats to share near you.',
     postCta: 'Post to Accommodation',
     fields: [
       { key: 'post_type', label: 'Post type', type: T.SELECT, required: true, options: ['Looking for room', 'Room available', 'Flat to share'] },
@@ -123,7 +123,7 @@ export const CAMPUS_BOARDS = [
     Icon: PartyPopper,
     color: '#FDF4FF',
     table: 'campus_events',
-    tagline: 'Society nights, careers fairs, open days, and student-run events.',
+    tagline: 'Meet-ups, talks, careers fairs, open days, and community events.',
     postCta: 'Post an event',
     fields: [
       { key: 'event_name', label: 'Event name', type: T.TEXT, required: true },
@@ -194,7 +194,7 @@ export const CAMPUS_BOARDS = [
     Icon: MessageCircle,
     color: '#FDF4FF',
     table: 'campus_conversations',
-    tagline: 'Open discussion, whatever your campus wants to talk about.',
+    tagline: 'Open discussion, whatever your community wants to talk about.',
     postCta: 'Start a Conversation',
     fields: [
       { key: 'title', label: 'Title (optional)', type: T.TEXT },
@@ -213,7 +213,7 @@ export const CAMPUS_BOARDS = [
     color: colors.successBg,
     table: 'clubs_societies',
     special: 'clubs',
-    tagline: 'Find and join clubs and societies at your campus.',
+    tagline: 'Find and join clubs, societies, and groups near you.',
     postCta: 'Request a New Society',
     // Fields used only for the "request a new society" flow — a request
     // inserts into the same table with status = 'requested'.
@@ -234,7 +234,7 @@ export const CAMPUS_BOARDS = [
     color: '#FDF4FF',
     table: 'project_collaborations',
     special: 'projects',
-    tagline: 'Find teammates for college projects and side projects.',
+    tagline: 'Find teammates for projects and side projects.',
     postCta: 'Post a Project',
     fields: [
       { key: 'project_type', label: 'Project type', type: T.SELECT, required: true, options: ['Academic / Coursework', 'Personal / Side Project', 'Startup', 'Competition / Hackathon', 'Research'] },
@@ -259,7 +259,7 @@ export const CAMPUS_BOARDS = [
     color: colors.warningBg,
     table: 'problems_posts',
     special: 'problems',
-    tagline: 'Ask for help, and share solutions with your campus community.',
+    tagline: 'Ask for help, and share solutions with your community.',
     postCta: 'Post a Problem',
     fields: [
       { key: 'description', label: 'Describe the problem', type: T.TEXTAREA, required: true },
@@ -315,12 +315,12 @@ export const CAMPUS_BOARDS = [
   },
   {
     key: 'suggestions',
-    title: 'Campus Suggestions',
+    title: 'Suggestions',
     Icon: MessageSquare,
     color: '#FDF4FF',
     table: 'campus_suggestions',
     special: 'suggestions',
-    tagline: 'Suggest improvements and ideas for your campus.',
+    tagline: 'Suggest improvements and ideas for your community.',
     postCta: 'Post a Suggestion',
     fields: [
       { key: 'title', label: 'Title', type: T.TEXT, required: true },
@@ -336,13 +336,13 @@ export const CAMPUS_BOARDS = [
   },
   {
     key: 'ads',
-    title: 'Student Ads',
+    title: 'Community Ads',
     Icon: Megaphone,
     color: '#F5F0E8',
     table: 'student_ads',
     special: 'ads',
-    tagline: 'Buy, sell, offer a service, or advertise to your campus.',
-    postCta: 'Post a Student Ad',
+    tagline: 'Buy, sell, offer a service, or advertise to your community.',
+    postCta: 'Post a Community Ad',
     fields: [
       { key: 'ad_type', label: 'Ad type', type: T.SELECT, required: true, options: ['Service offered', 'Item for sale', 'Item wanted', 'Tutoring', 'Other'] },
       { key: 'title', label: 'Title', type: T.TEXT, required: true },

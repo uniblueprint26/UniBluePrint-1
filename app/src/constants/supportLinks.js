@@ -4,9 +4,11 @@
 // Apprentice: the National Apprenticeship Office, your training provider, Wellbeing.
 // Worker: employment rights, the Workplace Relations Commission, money advice, Wellbeing.
 //
-// Every web link is an official site. Your own college or training provider has no single
-// fixed page we can trust, so for those the link opens a search for that name. A search
-// never goes out of date. Plain copy, no prices, no promises.
+// Every web link is an official site. For a college we have checked, the link goes straight
+// to its own page (data/institutionLinks.js). For any other college or training provider it
+// opens a search for that name, which never goes out of date. Plain copy, no prices, no promises.
+
+import { officialLinkFor } from '../data/institutionLinks'
 
 const search = (name, words) => `https://www.google.com/search?q=${encodeURIComponent(`${name} ${words}`)}`
 
@@ -19,6 +21,19 @@ export const WELLBEING_ROW = {
 
 // userType is the profile's user_type. institution is the member's campus,
 // training provider or industry, if they set one. short is its display name.
+function collegeRow(institution, name) {
+  const link = officialLinkFor(institution, name)
+  if (link?.kind === 'services') return { key: 'college', label: `Student services at ${name}`, hint: 'Opens their page', url: link.url }
+  if (link) return { key: 'college', label: `${name} website`, hint: 'Opens their website', url: link.url }
+  return { key: 'college', label: `Student services at ${name}`, hint: 'Opens a search for their page', url: search(name, 'student services') }
+}
+
+function providerRow(institution, name) {
+  const link = officialLinkFor(institution, name)
+  if (link) return { key: 'provider', label: `Support at ${name}`, hint: 'Opens their page', url: link.url }
+  return { key: 'provider', label: `Support at ${name}`, hint: 'Opens a search for their page', url: search(name, 'student support') }
+}
+
 export function supportFor(userType, institution, short) {
   const name = (short || institution || '').trim()
 
@@ -28,7 +43,7 @@ export function supportFor(userType, institution, short) {
       rows: [
         { key: 'nao', label: 'Apprenticeship support', hint: 'apprenticeship.ie', url: 'https://www.apprenticeship.ie' },
         name
-          ? { key: 'provider', label: `Support at ${name}`, hint: 'Opens a search for their page', url: search(name, 'student support') }
+          ? providerRow(institution, name)
           : { key: 'etb', label: 'Your training provider', hint: 'etbi.ie', url: 'https://www.etbi.ie' },
         WELLBEING_ROW,
       ],
@@ -63,7 +78,7 @@ export function supportFor(userType, institution, short) {
     sub: name ? `Help at ${name}, and national supports.` : 'Help at your college, and national supports.',
     rows: [
       name
-        ? { key: 'college', label: `Student services at ${name}`, hint: 'Opens a search for their page', url: search(name, 'student services') }
+        ? collegeRow(institution, name)
         : { key: 'college', label: 'Find your college student services', hint: 'Add your college in Settings', url: search('Irish college', 'student services') },
       { key: 'susi', label: 'Student grants (SUSI)', hint: 'susi.ie', url: 'https://www.susi.ie' },
       WELLBEING_ROW,
