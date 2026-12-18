@@ -47,7 +47,18 @@ export function supportFor(userType, institution, short) {
     }
   }
 
-  // Students and gap year members.
+  if (userType === 'gap_year') {
+    return {
+      sub: 'Ideas for your year, and national supports.',
+      rows: [
+        { key: 'careers', label: 'Careers and courses', hint: 'careersportal.ie', url: 'https://www.careersportal.ie' },
+        { key: 'info', label: 'Citizens Information', hint: 'citizensinformation.ie', url: 'https://www.citizensinformation.ie' },
+        WELLBEING_ROW,
+      ],
+    }
+  }
+
+  // Students.
   return {
     sub: name ? `Help at ${name}, and national supports.` : 'Help at your college, and national supports.',
     rows: [
@@ -58,4 +69,14 @@ export function supportFor(userType, institution, short) {
       WELLBEING_ROW,
     ],
   }
+}
+
+// The one link pinned at the top of Campus Connect, under the title. It is the
+// first row of the support list that fits the member: their college's student
+// services, their training provider, or the national page for workers and a gap year.
+// Returns { label, url } or null.
+export function topSupportLink(userType, institution, short) {
+  const rows = supportFor(userType, institution, short).rows
+  const row = rows.find(r => r.url && (r.key === 'college' || r.key === 'provider')) || rows.find(r => r.url)
+  return row ? { label: row.label, url: row.url } : null
 }

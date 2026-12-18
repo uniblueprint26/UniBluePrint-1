@@ -83,9 +83,10 @@ export function mapSituationToUserType(situation) {
  * communityWords — how to talk about someone's Campus Connect community without
  * assuming they are at college. The one helper every Campus Connect screen uses.
  *
- *   students and gap year  : your campus
+ *   students               : your campus
  *   apprentices            : your apprentice group
  *   workers                : your industry group
+ *   gap year               : your area
  *
  * Returns { isCollege, yours, Yours, onYours, thisOne, boardsLine }:
  *   yours    "your campus"                lower case, mid sentence
@@ -99,6 +100,10 @@ export function communityWords(userType) {
   }
   if (userType === USER_TYPE_WORKER) {
     return { isCollege: false, yours: 'your industry group', Yours: 'Your industry group', onYours: 'in your industry group', thisOne: 'this group', place: 'industry group' }
+  }
+  if (userType === USER_TYPE_GAP_YEAR) {
+    // A gap year has no campus, so the community is the area they live in.
+    return { isCollege: false, yours: 'your area', Yours: 'Your area', onYours: 'in your area', thisOne: 'this area', place: 'area' }
   }
   return { isCollege: true, yours: 'your campus', Yours: 'Your campus', onYours: 'on your campus', thisOne: 'this campus', place: 'campus' }
 }

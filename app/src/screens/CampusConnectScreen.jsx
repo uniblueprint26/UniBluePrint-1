@@ -3,7 +3,7 @@ import { ScrollView, View, Text, TouchableOpacity, StyleSheet } from 'react-nati
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import {
   Armchair, Car, CalendarDays, GraduationCap, Search, Users, Plus, Ticket, ChevronRight,
-  Building2, MapPin, DoorOpen, Footprints, CloudSun, Bus, Trophy, MessageCircle, FileText, ShieldCheck, ExternalLink,
+  Building2, MapPin, DoorOpen, Footprints, CloudSun, Bus, Trophy, MessageCircle, FileText, ShieldCheck, ExternalLink, LifeBuoy, Briefcase,
 } from 'lucide-react-native'
 
 import AppHeader, { PageTitle } from '../components/ui/AppHeader'
@@ -22,7 +22,7 @@ import { CAMPUS_BOARDS } from '../constants/campusBoards'
 import { useComingSoonEnabled } from '../constants/comingSoon'
 import { usePriorityEnabled } from '../hooks/useAppFlags'
 import { fonts } from '../constants/theme'
-import { supportFor } from '../constants/supportLinks'
+import { supportFor, topSupportLink } from '../constants/supportLinks'
 import { openLink } from '../components/explore/ToolBits'
 import { priorityColors, priorityFonts } from '../constants/priorityTheme'
 
@@ -34,14 +34,31 @@ import { priorityColors, priorityFonts } from '../constants/priorityTheme'
 const PRIORITY_GOLD = priorityColors.gold
 const PRIORITY_BG = priorityColors.bg
 
-const HUB_BOARDS = [
-  { key: 'accommodation', title: 'Accommodation', Icon: Armchair },
-  { key: 'carpool', title: 'Ride shares', Icon: Car },
-  { key: 'events', title: 'Events', Icon: CalendarDays },
-  { key: 'study-groups', title: 'Study groups', Icon: GraduationCap },
-  { key: 'lost-found', title: 'Lost and found', Icon: Search },
-  { key: 'clubs', title: 'Clubs and societies', Icon: Users },
-]
+// The boards on the hub, by kind of member. Every key is a real board in
+// constants/campusBoards.js. Nothing here assumes college for people who are not.
+const BOARD_TILE = {
+  accommodation: { title: 'Accommodation', Icon: Armchair },
+  carpool: { title: 'Ride shares', Icon: Car },
+  events: { title: 'Events', Icon: CalendarDays },
+  'study-groups': { title: 'Study groups', Icon: GraduationCap },
+  'lost-found': { title: 'Lost and found', Icon: Search },
+  clubs: { title: 'Clubs and societies', Icon: Users },
+  problems: { title: 'Problems and solutions', Icon: LifeBuoy },
+  opportunities: { title: 'Opportunities', Icon: Briefcase },
+  conversations: { title: 'Conversations', Icon: MessageCircle },
+}
+
+const HUB_KEYS_BY_TYPE = {
+  student: ['accommodation', 'carpool', 'events', 'study-groups', 'lost-found', 'clubs'],
+  apprentice: ['carpool', 'events', 'problems', 'opportunities', 'conversations', 'lost-found'],
+  worker: ['carpool', 'events', 'opportunities', 'problems', 'conversations', 'lost-found'],
+  gap_year: ['events', 'opportunities', 'conversations', 'carpool', 'problems', 'lost-found'],
+}
+
+function hubBoardsFor(userType) {
+  const keys = HUB_KEYS_BY_TYPE[userType] || HUB_KEYS_BY_TYPE.student
+  return keys.map(key => ({ key, ...BOARD_TILE[key] }))
+}
 
 const TOOLKIT = [
   { key: 'busy', title: 'Busy spots', sub: 'Where is quiet right now', Icon: MapPin, route: 'BusySpots' },
@@ -73,8 +90,13 @@ export default function CampusConnectScreen({ navigation }) {
   const comingOn = useComingSoonEnabled()
   const boardCount = CAMPUS_BOARDS.filter(b => comingOn || !b.coming).length
 
-  const boardTiles = HUB_BOARDS.map(b => ({ ...b, sub: countLine(counts[b.key]) }))
+  const boardTiles = [
+    ...hubBoardsFor(userType).map(b => ({ ...b, sub: countLine(counts[b.key]) })),
+    // The last tile asks for ideas, so the boards grow with what people want.
+    { key: 'suggest', title: 'Give your own suggestions', sub: 'Tell us what board to add', Icon: Plus },
+  ]
   const support = supportFor(userType, campus.institution, campus.short)
+  const topLink = topSupportLink(userType, campus.institution, campus.short)
 
   return (
     <View style={[s.screen, { backgroundColor: colors.background }]}>
@@ -91,7 +113,14 @@ export default function CampusConnectScreen({ navigation }) {
           <ErrorState title="Could not load Campus Connect" body="Board counts may be missing. Check your connection and try again." onRetry={counts.__reload} style={{ paddingVertical: 8 }} />
         )}
 
-        <View style={s.community}>
+        <TouchableOpacity
+          style={s.community}
+          activeOpacity={topLink ? 0.8 : 1}
+          disabled={!topLink}
+          onPress={() => topLink && openLink(topLink.url)}
+          accessibilityRole={topLink ? 'link' : 'text'}
+          accessibilityLabel={topLink ? `${communityName || words.Yours}. ${topLink.label}. Opens in your browser.` : (communityName || words.Yours)}
+        >
           <Building2 size={16} color={colors.textSecondary} strokeWidth={1.8} />
           {communityName ? (
             <Text style={[s.communityText, { color: colors.textSecondary }]}>
@@ -99,9 +128,17 @@ export default function CampusConnectScreen({ navigation }) {
               {members ? `  ·  ${members.toLocaleString('en-IE')} member${members === 1 ? '' : 's'} here` : ''}
             </Text>
           ) : (
-            <Text style={[s.communityText, { color: colors.textSecondary }]}>{words.isCollege ? 'Add your campus in Settings to see your community.' : 'Add where you train or work in Settings to see your community.'}</Text>
+            <Text style={[s.communityText, { color: colors.textSecondary }]}>
+              {words.place === 'campus' ? 'Add your campus in Settings to see your community.' : words.place === 'area' ? 'Your area' : 'Add where you train or work in Settings to see your community.'}
+            </Text>
           )}
-        </View>
+          {topLink && (
+            <View style={s.communityLink}>
+              <Text style={[s.communityLinkText, { color: accent }]} numberOfLines={1}>{topLink.label}</Text>
+              <ExternalLink size={14} color={accent} strokeWidth={1.8} />
+            </View>
+          )}
+        </TouchableOpacity>
 
         <LiveRail audience="campus" navigation={navigation} />
 
@@ -146,7 +183,7 @@ export default function CampusConnectScreen({ navigation }) {
           </Card>
 
           <SectionRow title="Boards" action={`All ${boardCount}`} onAction={() => navigation.navigate('CampusBoards')} />
-          <TileGrid items={boardTiles} onPress={t => navigation.navigate('BoardDetail', { boardKey: t.key })} />
+          <TileGrid items={boardTiles} onPress={t => (t.key === 'suggest' ? navigation.navigate('BoardDetail', { boardKey: 'suggestions', openPostForm: true }) : navigation.navigate('BoardDetail', { boardKey: t.key }))} />
 
           <TouchableOpacity
             style={[s.postBar, { backgroundColor: colors.surface, borderColor: colors.border }]}
@@ -214,8 +251,10 @@ const s = StyleSheet.create({
   supportHead: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingBottom: 12 },
   supportRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12, borderTopWidth: StyleSheet.hairlineWidth },
   supportLabel: { fontFamily: fonts.sansSemiBold, fontSize: 15, lineHeight: 21 },
-  community: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingTop: 6, paddingBottom: 12 },
+  community: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingTop: 6, paddingBottom: 6, minHeight: 44 },
   communityText: { fontFamily: fonts.sans, fontSize: 14, flexShrink: 1 },
+  communityLink: { flexDirection: 'row', alignItems: 'center', gap: 4, marginLeft: 'auto', flexShrink: 1, minHeight: 44, paddingLeft: 8 },
+  communityLinkText: { fontFamily: fonts.sansSemiBold, fontSize: 13, flexShrink: 1 },
   body: { paddingHorizontal: 16 },
   postBar: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 14, borderRadius: 999, borderWidth: 1, paddingVertical: 10, paddingLeft: 10, paddingRight: 18 },
   postAvatar: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center' },
