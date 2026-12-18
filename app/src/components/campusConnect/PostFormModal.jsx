@@ -166,6 +166,8 @@ function TogglePicker({ value, onChange, onLabel, offLabel }) {
 export default function PostFormModal({
   visible, onClose, board, fields, tableOverride, titleOverride,
   extraValues, onPosted, userIdField = 'user_id', includePosterName = true,
+  // initialValues: field values the form starts with (a goal space starts on its title).
+  initialValues,
   // paymentGate — optional override for boards with a real per-listing
   // charge (currently just the Skills Marketplace's "Offering a skill"
   // case, pricing doc §1.7; see boardListingPricing.js and
@@ -203,6 +205,7 @@ export default function PostFormModal({
     else if (field.type === 'stars') initial[field.key] = 0
     else if (field.default != null) initial[field.key] = field.default
     else initial[field.key] = ''
+    if (initialValues && initialValues[field.key] != null) initial[field.key] = initialValues[field.key]
   })
 
   const [values, setValues] = useState(initial)

@@ -1004,6 +1004,13 @@ function BoardDetailInner({ navigation, route }) {
             </View>
           )}
 
+          {!!route.params?.note && (
+            <View style={styles.safetyBanner} accessibilityRole="text">
+              <AlertCircle size={15} color="#92400E" />
+              <Text style={styles.safetyBannerText}>{route.params.note}</Text>
+            </View>
+          )}
+
           {!customView && renderFilterBar()}
 
           {!customView && (
@@ -1045,6 +1052,7 @@ function BoardDetailInner({ navigation, route }) {
         onClose={() => setPostOpen(false)}
         board={board}
         onPosted={handlePosted}
+        initialValues={route.params?.presetValues}
         extraValues={board.captureInstitution ? { institution: user?.user_metadata?.institution_short || user?.user_metadata?.institution || null } : undefined}
       />
 

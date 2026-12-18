@@ -25,14 +25,17 @@ import { fonts } from '../constants/theme'
 import { useComingSoonEnabled, COMING_SOON_COPY, COMING_SOON_TITLE } from '../constants/comingSoon'
 import { COURSE_TOOLS_SOON, ACROSS_IRELAND_SOON } from '../constants/courseConnectSoon'
 import { useInterests } from '../hooks/useInterests'
+import { useUserType } from '../hooks/useUserType'
+import { GOAL_SPACES, rightNowFor, goalSpaceParams } from '../constants/goalSpaces'
 import { supabase } from '../lib/supabase'
 
 // Course Connect hub. Course Connect is the nationwide network. Everyone on it is
 // on the same course of life, whether they are students, apprentices or workers,
 // so nothing here names a subject, a degree or a module.
 //
-// Order: share row (Take, Post, Clip, Live), your interests, Ask and answer,
-// Groups, Learning, the weekly Course Pulse, popular things, then Course Mood.
+// Order: share row (Take, Post, Clip, Live), your interests, what is right now for
+// you, goal spaces, Ask and answer, Groups, Resources across Ireland, the weekly
+// Course Pulse, popular things, then Course Mood.
 // Every route the old hub opened still opens from here (see GROUPS, LEARNING,
 // the Ask and answer card and openCourseFeature).
 
@@ -51,13 +54,13 @@ const POPULAR_NOTES_LIMIT = 4
 
 // Groups: places to talk with people on the same path.
 const GROUPS = [
-  { key: 'course_boards', title: 'Boards', Icon: GraduationCap, note: 'By course, trade or workplace' },
+  { key: 'course_boards', title: 'Boards', Icon: GraduationCap, note: 'By goal, trade or workplace' },
   { key: 'groups', title: 'Study groups', Icon: Users, note: 'Learn together' },
-  { key: 'industry', title: 'Industry talk', Icon: Briefcase, note: 'Ask people in the field' },
+  { key: 'industry', title: 'Ask someone ahead', Icon: Briefcase, note: 'Industry talk, with people in the field' },
   { key: 'cross_projects', title: 'Projects', Icon: Lightbulb, note: 'Find teammates' },
 ]
 
-// Learning is one row: notes, past papers and reviews side by side.
+// The national library is one row: notes, past papers and reviews side by side.
 const LEARNING = [
   { key: 'notes', title: 'Notes', Icon: FileText },
   { key: 'exams', title: 'Past papers', Icon: BookMarked },
@@ -120,6 +123,8 @@ export default function CourseConnectScreen({ navigation }) {
     fetchMoodPulse(DEFAULT_BUZZ_WINDOW).then(v => { setMoodPulse(v); setPulseState('ok') }).catch(() => setPulseState('failed'))
   }, [pulseTries])
   const { interests } = useInterests()
+  const { userType } = useUserType()
+  const rightNow = useMemo(() => rightNowFor(userType), [userType])
 
   // Real activity counts for the group and learning lines (last 30 days).
   const [featureCounts, setFeatureCounts] = useState({})
@@ -241,6 +246,30 @@ export default function CourseConnectScreen({ navigation }) {
             </View>
           </Card>
 
+          {/* Right now: the goal spaces that fit where you are */}
+          <SectionRow title="For you right now" kind="course" />
+          <View style={s.wrap}>
+            {rightNow.map(g => (
+              <TouchableOpacity
+                key={g.key}
+                onPress={() => navigation.navigate('BoardDetail', goalSpaceParams(g))}
+                style={[s.chip, { backgroundColor: colors.surface, borderColor: colors.border, minHeight: 44 }]}
+                accessibilityRole="button"
+                accessibilityLabel={`${g.title}. ${g.sub}`}
+              >
+                <g.Icon size={14} color={accent} strokeWidth={1.8} />
+                <Text style={[s.chipText, { color: colors.textPrimary }]} numberOfLines={1}>{g.title}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+
+          {/* Goal spaces */}
+          <SectionRow title="Goal spaces" kind="course" />
+          <Text style={[s.small, { color: colors.textSecondary, marginBottom: 10 }]}>
+            Pick a goal. Meet people anywhere in Ireland who are working on the same thing.
+          </Text>
+          <TileGrid kind="course" items={GOAL_SPACES} onPress={g => navigation.navigate('BoardDetail', goalSpaceParams(g))} />
+
           {/* Ask and answer */}
           <SectionRow title="Ask and answer" kind="course" action="See all" onAction={() => openCourseFeature(navigation, 'qa')} />
           {recent.length === 0 ? (
@@ -265,8 +294,11 @@ export default function CourseConnectScreen({ navigation }) {
           <SectionRow title="Groups" kind="course" />
           <TileGrid kind="course" items={groupTiles} onPress={t => openCourseFeature(navigation, t.key)} />
 
-          {/* Learning: notes, past papers and reviews in one row */}
-          <SectionRow title="Learning" kind="course" action="Find resources" onAction={() => openCourseFeature(navigation, 'resources')} />
+          {/* National library: notes, past papers and reviews in one row */}
+          <SectionRow title="Resources across Ireland" kind="course" action="Find resources" onAction={() => openCourseFeature(navigation, 'resources')} />
+          <Text style={[s.small, { color: colors.textSecondary, marginBottom: 10 }]}>
+            Notes, past papers, guides and links that members chose to share with everyone in Ireland. What you share only with your own community stays there.
+          </Text>
           <Card style={s.learning}>
             {LEARNING.map((l, i) => (
               <TouchableOpacity
