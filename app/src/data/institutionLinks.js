@@ -93,6 +93,7 @@ export const INSTITUTION_LINKS = {
   csn: { site: 'https://tramoreroadcampus.ie/' },
   monaghan_cfe: { site: 'https://monaghaninstitute.ie/' },
   dungarvan_cfe: { site: 'https://www.dungarvancollege.ie/' },
+  wicklow_cfe: { site: 'https://www.wicklowfetc.ie/' },
   stillorgan_cfe: { services: 'https://stillorgancollege.ie/Student-Support/Index.html' },
 }
 
