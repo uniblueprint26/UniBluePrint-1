@@ -37,7 +37,7 @@ export function Chip({ label, Icon, dot, on, onPress, style, soft }) {
       onPress={onPress}
       activeOpacity={0.8}
       accessibilityRole="button"
-      accessibilityState={{ selected: !!on }}
+     
       style={[s.chip, soft
         ? { borderColor: colors.border, backgroundColor: on ? colors.tabFill : 'transparent', opacity: on ? 1 : 0.5 }
         : { borderColor: on ? colors.accentBg : colors.border, backgroundColor: on ? colors.accentBg : 'transparent' }, style]}

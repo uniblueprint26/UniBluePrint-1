@@ -57,7 +57,7 @@ export function Chip({ label, active, onPress, kind = 'campus' }) {
       onPress={onPress}
       activeOpacity={0.8}
       accessibilityRole="button"
-      accessibilityState={{ selected: !!active }}
+     
       style={[
         k.chip,
         active

@@ -92,7 +92,7 @@ export function Chip({ label, active, onPress, style }) {
       activeOpacity={0.8}
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityState={{ selected: !!active }}
+     
       accessibilityLabel={label}
       style={[
         s.chip,

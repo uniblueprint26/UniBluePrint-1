@@ -7,7 +7,7 @@ export default function SectionHeader({ eyebrow, title, style }) {
   return (
     <View style={[styles.wrap, style]}>
       {eyebrow ? <Text style={[styles.eyebrow, { color: colors.textSecondary }]}>{eyebrow}</Text> : null}
-      <Text style={[styles.title, { color: colors.textPrimary }]}>{title}</Text>
+      <Text accessibilityRole="header" style={[styles.title, { color: colors.textPrimary }]}>{title}</Text>
     </View>
   )
 }

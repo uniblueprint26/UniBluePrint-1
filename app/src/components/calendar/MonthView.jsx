@@ -65,7 +65,7 @@ export default function MonthView({ month, selected, events = [], customCalendar
                 onPress={() => onSelect(d)}
                 activeOpacity={0.7}
                 accessibilityRole="button"
-                accessibilityState={{ selected: !!isSel }}
+               
                 accessibilityLabel={`${d.getDate()} ${fmtMonth(d)}${isToday ? ', today' : ''}${list.length ? `, ${list.length} ${list.length === 1 ? 'event' : 'events'}` : ''}`}
               >
                 <View style={[

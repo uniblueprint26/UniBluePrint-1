@@ -262,7 +262,7 @@ function EngagementRow({ post, myMood, onReact, commentCount, saved, onComment, 
           activeOpacity={0.7}
           accessibilityRole="button"
           accessibilityLabel={saved ? 'Remove from Saved Posts' : 'Save post'}
-          accessibilityState={{ selected: !!saved }}
+         
         >
           <Bookmark
             size={19}

@@ -28,7 +28,7 @@ export default function ErrorState({ kind = 'error', title, body, onRetry, retry
       <View style={[styles.box, { backgroundColor: colors.surface }, isDark ? { borderWidth: 1, borderColor: colors.border } : shadows.card]}>
         <Icon size={34} color={colors.textPrimary} strokeWidth={1.4} />
       </View>
-      <Text style={[styles.title, { color: colors.textPrimary }]}>{title || c.title}</Text>
+      <Text accessibilityRole="header" style={[styles.title, { color: colors.textPrimary }]}>{title || c.title}</Text>
       <Text style={[styles.body, { color: colors.textSecondary }]}>{body || c.body}</Text>
       {!!onRetry && key !== 'notfound' && key !== 'denied' && (
         <View style={styles.cta}><Button label={retryLabel} onPress={onRetry} variant="primary" /></View>

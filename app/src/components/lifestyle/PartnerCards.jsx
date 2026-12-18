@@ -222,7 +222,7 @@ function FollowButton({ partnerId, style }) {
       onPress={toggle}
       disabled={loading}
       activeOpacity={0.8}
-      accessibilityRole="button"
+      accessibilityRole="button" accessibilityState={{ selected: !!following }}
       accessibilityLabel={following ? 'Unfollow partner' : 'Follow partner'}
     >
       <Heart

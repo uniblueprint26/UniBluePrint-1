@@ -490,7 +490,7 @@ function BoardDetailInner({ navigation, route }) {
               {filter.options.map(opt => {
                 const active = filterValues[filter.key] === opt
                 return (
-                  <TouchableOpacity accessibilityRole="button"
+                  <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: !!active }}
                     key={opt}
                     style={[styles.filterChip, active && styles.filterChipActive]}
                     onPress={() => setFilterValues(prev => ({ ...prev, [filter.key]: opt }))}
@@ -566,7 +566,7 @@ function BoardDetailInner({ navigation, route }) {
         <Text style={styles.cardBody} numberOfLines={4}>{club.description}</Text>
         {!!club.contact && <Text style={styles.posterLine}>Contact: {club.contact}</Text>}
         <View style={styles.actionsRow}>
-          <TouchableOpacity accessibilityRole="button"
+          <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: !!joined }}
             style={[styles.joinBtn, joined && styles.joinBtnActive, { flex: 1 }]}
             activeOpacity={0.85}
             onPress={() => joined ? leaveClub(club) : joinClub(club)}
@@ -713,7 +713,7 @@ function BoardDetailInner({ navigation, route }) {
     const own = isOwn(item)
     return (
       <Card key={item.id} style={[styles.card, { flexDirection: 'row', gap: 12 }]}>
-        <TouchableOpacity accessibilityRole="button" style={[styles.voteCol, voted && styles.voteColActive]} activeOpacity={0.8} onPress={() => toggleSuggestionVote(item)}>
+        <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: !!voted }} style={[styles.voteCol, voted && styles.voteColActive]} activeOpacity={0.8} onPress={() => toggleSuggestionVote(item)}>
           <ThumbsUp size={16} color={voted ? colors.accentFg : colors.textPrimary} fill={voted ? colors.accentFg : 'transparent'} />
           <Text style={[styles.voteCount, voted && { color: colors.accentFg }]}>{item._upvotes}</Text>
         </TouchableOpacity>
@@ -1171,7 +1171,7 @@ function BoardDetailInner({ navigation, route }) {
                   const ownSolution = sol.user_id === user?.id
                   return (
                     <Card key={sol.id} style={[styles.card, { flexDirection: 'row', gap: 12, padding: 14 }]}>
-                      <TouchableOpacity accessibilityRole="button" style={[styles.voteCol, voted && styles.voteColActive]} activeOpacity={0.8} onPress={() => toggleSolutionVote(sol)}>
+                      <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: !!voted }} style={[styles.voteCol, voted && styles.voteColActive]} activeOpacity={0.8} onPress={() => toggleSolutionVote(sol)}>
                         <ThumbsUp size={14} color={voted ? colors.accentFg : colors.textPrimary} fill={voted ? colors.accentFg : 'transparent'} />
                         <Text style={[styles.voteCount, voted && { color: colors.accentFg }]}>{solutionVoteCounts[sol.id] || 0}</Text>
                       </TouchableOpacity>

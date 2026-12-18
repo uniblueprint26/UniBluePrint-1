@@ -12,7 +12,7 @@ export default function FollowButton({ following, onPress, compact = false, name
       onPress={onPress}
       activeOpacity={0.8}
       accessibilityRole="button"
-      accessibilityState={{ selected: !!following }}
+     
       accessibilityLabel={`${following ? 'Unfollow' : 'Follow'}${name ? ` ${name}` : ''}`}
       style={[
         s.btn,

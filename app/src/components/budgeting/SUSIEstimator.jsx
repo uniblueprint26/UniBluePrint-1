@@ -80,7 +80,7 @@ export default function SUSIEstimator() {
         <Text style={[styles.estimatorFieldLabel, { marginTop: 16 }]}>Number of dependants in household</Text>
         <View style={styles.depRow}>
           {depOpts.map(opt => (
-            <TouchableOpacity accessibilityRole="button"
+            <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: dependants === opt }}
               key={opt}
               style={[styles.depChip, dependants === opt && styles.depChipActive]}
               onPress={() => { setDependants(opt); setResult(null) }}
@@ -100,7 +100,7 @@ export default function SUSIEstimator() {
           >
             <Text style={[styles.depChipText, !adjacent && styles.depChipTextActive]}>Non-Adjacent (30km+)</Text>
           </TouchableOpacity>
-          <TouchableOpacity accessibilityRole="button"
+          <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: !!adjacent }}
             style={[styles.depChip, { flex: 1 }, adjacent && styles.depChipActive]}
             onPress={() => { setAdjacent(true); setResult(null) }}
             activeOpacity={0.8}

@@ -266,7 +266,7 @@ export default function BudgetTab({ navigation }) {
       {/* Period selector */}
       <View style={[styles.segmentRow, { marginTop: spacing.md }]}>
         {[['week','This Week'], ['month','This Month'], ['term','This Term']].map(([k, label]) => (
-          <TouchableOpacity accessibilityRole="button"
+          <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: period === k }}
             key={k}
             style={[styles.segChip, period === k && styles.segChipActive]}
             onPress={() => setPeriod(k)}
@@ -280,7 +280,7 @@ export default function BudgetTab({ navigation }) {
       {/* Mode filter */}
       <View style={[styles.segmentRow, { marginTop: 8 }]}>
         {[['both','Both'], ['saving','Saving'], ['spending','Spending']].map(([k, label]) => (
-          <TouchableOpacity accessibilityRole="button"
+          <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: mode === k }}
             key={k}
             style={[styles.modeChip, mode === k && styles.modeChipActive]}
             onPress={() => setMode(k)}

@@ -323,7 +323,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
             <Text style={styles.fieldLabel}>Tier</Text>
             <View style={styles.pillWrap}>
               {TIER_OPTIONS.map(opt => (
-                <TouchableOpacity accessibilityRole="button"
+                <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: entity.tier === opt.value }}
                   key={opt.value}
                   style={[styles.pill, entity.tier === opt.value && styles.pillActive]}
                   activeOpacity={0.75}
@@ -349,7 +349,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
             <Text style={styles.fieldLabel}>Payment option</Text>
             <View style={styles.pillWrap}>
               {PAYMENT_OPTIONS.map(opt => (
-                <TouchableOpacity accessibilityRole="button"
+                <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: entity.payment_option === opt.value }}
                   key={opt.value}
                   style={[styles.pill, entity.payment_option === opt.value && styles.pillActive]}
                   activeOpacity={0.75}
@@ -376,7 +376,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
             <Text style={styles.fieldHint}>
               Timing only: live before public launch, regardless of tier or payment option.
             </Text>
-            <TouchableOpacity accessibilityRole="button"
+            <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: !!entity.founding_badge }}
               style={[styles.pill, entity.founding_badge && styles.pillActive, { alignSelf: 'flex-start' }]}
               activeOpacity={0.75}
               disabled={savingBadge}

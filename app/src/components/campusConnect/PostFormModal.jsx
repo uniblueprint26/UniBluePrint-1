@@ -108,7 +108,7 @@ function SelectPicker({ options, value, onChange }) {
       {options.map(opt => {
         const active = value === opt
         return (
-          <TouchableOpacity accessibilityRole="button"
+          <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: !!active }}
             key={opt}
             style={[f.chip, active && f.chipActive]}
             onPress={() => onChange(opt)}
@@ -136,7 +136,7 @@ function MultiSelectPicker({ options, value, onChange }) {
       {options.map(opt => {
         const active = value.includes(opt)
         return (
-          <TouchableOpacity accessibilityRole="button"
+          <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: !!active }}
             key={opt}
             style={[f.chip, active && f.chipActive]}
             onPress={() => toggle(opt)}
@@ -154,7 +154,7 @@ function TogglePicker({ value, onChange, onLabel, offLabel }) {
   const { colors } = useTheme()
   const f = getStyles(colors)
   return (
-    <TouchableOpacity accessibilityRole="button" style={f.toggleRow} onPress={() => onChange(!value)} activeOpacity={0.8}>
+    <TouchableOpacity accessibilityRole="switch" accessibilityState={{ checked: !!value }} accessibilityLabel={value ? (onLabel || "On") : (offLabel || "Off")} style={f.toggleRow} onPress={() => onChange(!value)} activeOpacity={0.8}>
       <View style={[f.toggleTrack, value && f.toggleTrackOn]}>
         <View style={[f.toggleThumb, value && f.toggleThumbOn]} />
       </View>

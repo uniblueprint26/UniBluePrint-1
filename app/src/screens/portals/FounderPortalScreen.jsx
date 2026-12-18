@@ -403,7 +403,7 @@ export default function FounderPortalScreen({ navigation }) {
               <Text style={styles.addLabel}>Type</Text>
               <View style={styles.pillWrap}>
                 {FEATURED_TYPES.map(t => (
-                  <TouchableOpacity accessibilityRole="button"
+                  <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: addType === t.type }}
                     key={t.type}
                     style={[styles.typePill, addType === t.type && styles.typePillActive]}
                     activeOpacity={0.75}
@@ -417,7 +417,7 @@ export default function FounderPortalScreen({ navigation }) {
               <Text style={styles.addLabel}>Item</Text>
               <View style={styles.pillWrap}>
                 {FEATURED_TYPES.find(t => t.type === addType)?.options.map(o => (
-                  <TouchableOpacity accessibilityRole="button"
+                  <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: addRefId === o.refId }}
                     key={o.refId}
                     style={[styles.typePill, addRefId === o.refId && styles.typePillActive]}
                     activeOpacity={0.75}

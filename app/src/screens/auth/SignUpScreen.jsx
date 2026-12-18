@@ -635,7 +635,7 @@ export default function SignUpScreen({ navigation }) {
                     {showInstList && instResults.length > 0 && (
                       <View style={styles.instDropdown}>
                         {instResults.map((inst, i) => (
-                          <TouchableOpacity accessibilityRole="button"
+                          <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: selectedInstitution?.id === inst.id }}
                             key={inst.id}
                             style={[
                               styles.instItem,
@@ -733,7 +733,7 @@ export default function SignUpScreen({ navigation }) {
                     {showInstList && instResults.length > 0 && (
                       <View style={styles.instDropdown}>
                         {instResults.map((inst, i) => (
-                          <TouchableOpacity accessibilityRole="button"
+                          <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: selectedInstitution?.id === inst.id }}
                             key={inst.id}
                             style={[
                               styles.instItem,
@@ -836,7 +836,7 @@ export default function SignUpScreen({ navigation }) {
                     {showTradeList && tradeResults.length > 0 && (
                       <View style={styles.instDropdown}>
                         {tradeResults.map((t, i) => (
-                          <TouchableOpacity accessibilityRole="button"
+                          <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: selectedTrade?.id === t.id }}
                             key={t.id}
                             style={[
                               styles.instItem,
@@ -905,7 +905,7 @@ export default function SignUpScreen({ navigation }) {
                     {showProviderList && providerResults.length > 0 && (
                       <View style={styles.instDropdown}>
                         {providerResults.map((p, i) => (
-                          <TouchableOpacity accessibilityRole="button"
+                          <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: selectedProvider?.id === p.id }}
                             key={p.id}
                             style={[
                               styles.instItem,
@@ -1027,7 +1027,7 @@ export default function SignUpScreen({ navigation }) {
                   const isSelected = selectedInterests.has(interest.id)
                   const atMax = (selectedInterests.size + customInterests.length) >= MAX_INTERESTS && !isSelected
                   return (
-                    <TouchableOpacity accessibilityRole="button"
+                    <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: !!isSelected }}
                       key={interest.id}
                       style={[styles.chip, isSelected && styles.chipActive, atMax && styles.chipDisabled]}
                       onPress={() => toggleInterest(interest.id)}
@@ -1094,7 +1094,7 @@ export default function SignUpScreen({ navigation }) {
                 {STATUS_OPTIONS.map(opt => {
                   const isSelected = selectedStatuses.has(opt.key)
                   return (
-                    <TouchableOpacity accessibilityRole="button"
+                    <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: !!isSelected }}
                       key={opt.key}
                       style={[styles.statusOption, isSelected && styles.statusOptionActive]}
                       onPress={() => toggleStatus(opt.key)}

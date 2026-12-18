@@ -25,7 +25,7 @@ export default function EmptyState({ icon: Icon, title, subtitle, ctaLabel, onCt
           <Icon size={34} color={colors.textPrimary} strokeWidth={1.4} />
         </View>
       )}
-      <Text style={[styles.title, { color: colors.textPrimary }]}>{title}</Text>
+      <Text accessibilityRole="header" style={[styles.title, { color: colors.textPrimary }]}>{title}</Text>
       {!!subtitle && <Text style={[styles.subtitle, { color: colors.textSecondary }]}>{subtitle}</Text>}
       {!!ctaLabel && (
         <Button label={ctaLabel} onPress={onCtaPress} style={styles.cta} />
