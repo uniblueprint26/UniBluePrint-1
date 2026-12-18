@@ -37,6 +37,11 @@ import { IS_NATIVE } from '../constants/platformPolicy'
 //                                       is not turned on by coming_soon_tiles.
 //   example_tutors_visible       true   The labelled example tutors under real tutors.
 //   example_listings_visible     true   The labelled example listings in Buy and sell.
+//   library_filters_enabled      false  Trade or sector and county on shared resources: the filters in the
+//                                       library and the county choice when sharing. Turn on after the
+//                                       library filters migration has been applied.
+//   community_boards_enabled     false  The boards made for apprentices, workers and a gap year in Campus
+//                                       Connect. Turn on after the community boards migration has been applied.
 //
 // SWITCH_CATALOGUE below lists every flag the app reads. The founder only Switches
 // self check (phone portal, SwitchesPanel footer) is built from it, so a new flag
@@ -58,6 +63,8 @@ const FLAG_DEFAULTS = {
   kobo_visible: true,
   example_tutors_visible: true,
   example_listings_visible: true,
+  library_filters_enabled: false,
+  community_boards_enabled: false,
 }
 
 // Every remote switch the app reads, with what it controls. Used by the Switches
@@ -72,6 +79,8 @@ export const SWITCH_CATALOGUE = [
   { key: 'kobo_visible', kind: 'bool', label: 'Kobo card on Explore' },
   { key: 'example_tutors_visible', kind: 'bool', label: 'Example tutors on the Ad Board' },
   { key: 'example_listings_visible', kind: 'bool', label: 'Example listings on the Ad Board' },
+  { key: 'library_filters_enabled', kind: 'bool', label: 'Trade, sector and county on shared resources' },
+  { key: 'community_boards_enabled', kind: 'bool', label: 'Boards for apprentices, workers and gap year' },
   { key: 'awards_voting_opens', kind: 'timestamp', label: 'Awards voting opens' },
   { key: 'awards_voting_closes', kind: 'timestamp', label: 'Awards voting closes' },
   { key: 'awards_results_visible', kind: 'bool', label: 'Awards results are public' },

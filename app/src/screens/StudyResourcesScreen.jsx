@@ -21,6 +21,7 @@ import { Card, Chip, Pill, EmptyNote, PrimaryButton, useTone } from '../componen
 import { useReport } from '../components/safety/ReportProvider'
 import { useAuth } from '../context/AuthContext'
 import { useCampus } from '../lib/campus'
+import { useAppFlag } from '../hooks/useAppFlags'
 import { useBlockedIds } from '../lib/reporting'
 import { fonts } from '../constants/theme'
 import {
@@ -66,6 +67,9 @@ export default function StudyResourcesScreen({ navigation, route }) {
   const [fSubject, setFSubject] = useState(null)
   const [fYear, setFYear] = useState(null)
   const [fCourse, setFCourse] = useState(null)
+  const [fSector, setFSector] = useState(null)
+  const [fCounty, setFCounty] = useState(null)
+  const filtersOn = useAppFlag('library_filters_enabled').value
   const [showFilters, setShowFilters] = useState(false)
   const [loading, setLoading] = useState(true)
   const [failed, setFailed] = useState(false)
@@ -85,7 +89,7 @@ export default function StudyResourcesScreen({ navigation, route }) {
     fetchMyState(user?.id, res.items).then(setMine).catch(() => {})
   }, [scope, user?.id])
   useEffect(() => { load() }, [load])
-  useEffect(() => { setFInst(null); setFSubject(null); setFYear(null); setFCourse(null) }, [scope])
+  useEffect(() => { setFInst(null); setFSubject(null); setFYear(null); setFCourse(null); setFSector(null); setFCounty(null) }, [scope])
   useEffect(() => { if (params.suggest) { setAddMode({ suggest: true }); setAddOpen(true) } }, [params.suggest])
 
   const visible = useMemo(() => items.filter(i => !blocked.has(i.user_id)), [items, blocked])
@@ -94,6 +98,8 @@ export default function StudyResourcesScreen({ navigation, route }) {
   const subjects = useMemo(() => uniq(i => i.subject), [visible])
   const courses = useMemo(() => uniq(i => i.course), [visible])
   const years = useMemo(() => uniq(i => i.year), [visible])
+  const sectors = useMemo(() => uniq(i => i.sector), [visible])
+  const counties = useMemo(() => uniq(i => i.county), [visible])
 
   const list = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -104,6 +110,8 @@ export default function StudyResourcesScreen({ navigation, route }) {
       .filter(i => !fSubject || (i.subject || '').trim() === fSubject)
       .filter(i => !fCourse || (i.course || '').trim() === fCourse)
       .filter(i => !fYear || (i.year || '').trim() === fYear)
+      .filter(i => !fSector || (i.sector || '').trim() === fSector)
+      .filter(i => !fCounty || (i.county || '').trim() === fCounty)
       .filter(i => !q || [i._title, i.subject, i.course, i.module, i.institution, i.description, i.year, sourceDomain(i.link_url)]
         .some(v => (v || '').toLowerCase().includes(q)))
       .sort((a, b) => {
@@ -111,9 +119,9 @@ export default function StudyResourcesScreen({ navigation, route }) {
         if (sort === 'rated') return score(b) - score(a) || (b.download_count || 0) - (a.download_count || 0)
         return (b.download_count || 0) - (a.download_count || 0) || new Date(b.created_at) - new Date(a.created_at)
       })
-  }, [visible, kind, query, sort, fInst, fSubject, fCourse, fYear, mine])
+  }, [visible, kind, query, sort, fInst, fSubject, fCourse, fYear, fSector, fCounty, mine])
 
-  const activeFilters = [fInst, fSubject, fCourse, fYear].filter(Boolean).length
+  const activeFilters = [fInst, fSubject, fCourse, fYear, fSector, fCounty].filter(Boolean).length
 
   async function open(item) {
     const k = keyOf(item)
@@ -215,12 +223,14 @@ export default function StudyResourcesScreen({ navigation, route }) {
 
           {showFilters && (
             <View style={s.filters}>
+              {filtersOn && <FilterRow label="Trade or sector" values={sectors} value={fSector} onChange={setFSector} scope={scope} colors={colors} />}
+              {filtersOn && <FilterRow label="County" values={counties} value={fCounty} onChange={setFCounty} scope={scope} colors={colors} />}
               <FilterRow label="College" values={institutions} value={fInst} onChange={setFInst} scope={scope} colors={colors} />
               <FilterRow label="Subject" values={subjects} value={fSubject} onChange={setFSubject} scope={scope} colors={colors} />
               <FilterRow label="Course" values={courses} value={fCourse} onChange={setFCourse} scope={scope} colors={colors} />
               <FilterRow label="Year" values={years} value={fYear} onChange={setFYear} scope={scope} colors={colors} />
               {activeFilters > 0 && (
-                <TouchableOpacity onPress={() => { setFInst(null); setFSubject(null); setFCourse(null); setFYear(null) }} accessibilityRole="button">
+                <TouchableOpacity onPress={() => { setFInst(null); setFSubject(null); setFCourse(null); setFYear(null); setFSector(null); setFCounty(null) }} accessibilityRole="button">
                   <Text style={[s.link, { color: accent, marginTop: 4 }]}>Clear filters</Text>
                 </TouchableOpacity>
               )}

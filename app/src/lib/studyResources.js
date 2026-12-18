@@ -1,6 +1,7 @@
 import { Platform, Linking } from 'react-native'
 import { supabase } from './supabase'
 import { checkText, GUIDELINES_MESSAGE, moderationMessage } from './moderation'
+import { getAppFlag } from '../hooks/useAppFlags'
 
 // Shared resources (notes, past papers and links) for Campus Connect and
 // Course Connect. One place for the rules, so the browse screen, the add sheet
@@ -22,6 +23,14 @@ export const FILE_MIME_TYPES = [
 ]
 export const FILE_EXTENSIONS = ['pdf', 'doc', 'docx', 'ppt', 'pptx', 'txt', 'jpg', 'jpeg', 'png', 'webp']
 export const FILE_HELP = 'PDF, Word, PowerPoint, text or image. Up to 15 MB.'
+
+// Counties of the island, for the optional county on a shared resource.
+export const COUNTIES = [
+  'Carlow', 'Cavan', 'Clare', 'Cork', 'Donegal', 'Dublin', 'Galway', 'Kerry', 'Kildare', 'Kilkenny',
+  'Laois', 'Leitrim', 'Limerick', 'Longford', 'Louth', 'Mayo', 'Meath', 'Monaghan', 'Offaly',
+  'Roscommon', 'Sligo', 'Tipperary', 'Waterford', 'Westmeath', 'Wexford', 'Wicklow',
+  'Antrim', 'Armagh', 'Down', 'Fermanagh', 'Derry', 'Tyrone',
+]
 
 export const YEARS = ['1st year', '2nd year', '3rd year', '4th year', 'Postgrad']
 export const SESSIONS = ['Semester 1', 'Semester 2', 'Summer', 'Autumn/Repeat']
@@ -215,7 +224,8 @@ export function textProblem(...texts) {
 export { moderationMessage }
 
 // Saves one resource. `draft`: { type, scope, title, subject, course, module, year,
-// examSession, description, link, file, suggest, userId, posterName, institution }.
+// examSession, description, link, file, suggest, userId, posterName, institution,
+// sector, county }. sector and county are optional.
 // Returns the inserted row. Throws a plain Error with a friendly message.
 export async function createResource(draft) {
   const t = TYPES[draft.type]
@@ -234,6 +244,12 @@ export async function createResource(draft) {
     file_url: draft.file?.url || null,
     file_mime: draft.file?.mime || null,
     file_name: draft.file?.name || null,
+  }
+  // Trade or sector and county only go in once the switch is on. Before the library filters
+  // migration is applied those columns do not exist, and the insert would fail.
+  if (getAppFlag('library_filters_enabled')) {
+    if (draft.sector) base.sector = draft.sector
+    if (draft.county) base.county = draft.county
   }
   const row = draft.type === 'note'
     ? { ...base, title: draft.title.trim() }

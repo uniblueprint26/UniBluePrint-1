@@ -147,6 +147,7 @@ Priority tickets are the one planned exception: tickets are real world events an
 | `20261214000100_launch_store_link_switches` (website stream) | Catalogue rows for the two store link switches, empty by default. Inserts only. | Section 3b |
 | `20261214000200_launch_text_cleanup` (website stream) | Reworded welcome notification, featured captions, Campus Pulse prompts, campus wording in two notification functions, review account Takes set to friends only. Guarded updates, safe to run twice. Apply `20261121500100` first. | Neutral wording |
 | `20261217000100_app_switch_catalogue_more` (new, this stream) | Adds catalogue rows and starting values for `kobo_visible`, `example_tutors_visible`, `example_listings_visible`. Inserts only, never changes a value you already set, safe to run twice. Tested on a scratch Postgres. | Sections 6 and 7 |
+| `20261218000200_library_filters` (new, held) | Adds optional `sector` and `county` columns to `shared_notes` and `past_papers`, plus the switch `library_filters_enabled` (starts off). Additive only. Apply after Apple approves, then turn the switch on in the phone portal. | Library filters |
 
 Undo for the new one: `delete from public.app_flag_defs where key in ('kobo_visible','example_tutors_visible','example_listings_visible');`
 

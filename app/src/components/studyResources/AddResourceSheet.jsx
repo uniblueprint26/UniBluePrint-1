@@ -1,14 +1,15 @@
 import { useState, useEffect } from 'react'
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator } from 'react-native'
+import { View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator, ScrollView } from 'react-native'
 import * as DocumentPicker from 'expo-document-picker'
 import { Upload, X, Check, FileText, Link2 } from 'lucide-react-native'
 import Sheet, { FieldLabel } from '../campusConnect/Sheet'
 import { Chip, PrimaryButton, useTone } from '../campusConnect/CampusKit'
 import { useAuth } from '../../context/AuthContext'
 import { useCampus } from '../../lib/campus'
+import { useAppFlag } from '../../hooks/useAppFlags'
 import { fonts } from '../../constants/theme'
 import {
-  YEARS, SESSIONS, FILE_MIME_TYPES, FILE_HELP, validateLink, fileProblem, uploadFile, textProblem, createResource,
+  YEARS, SESSIONS, COUNTIES, FILE_MIME_TYPES, FILE_HELP, validateLink, fileProblem, uploadFile, textProblem, createResource,
 } from '../../lib/studyResources'
 
 // Add a file or a link to the shared resources. Works for both scopes: the
@@ -21,6 +22,10 @@ export default function AddResourceSheet({ visible, onClose, scope = 'course', s
   const { colors, accent } = useTone(scope === 'campus' ? 'campus' : 'course')
   const hasCampus = !!(profile?.campus_community || campus.institution)
 
+  const filtersOn = useAppFlag('library_filters_enabled').value
+  const [county, setCounty] = useState('')
+  // Trade or sector comes from the member's profile, so they never type it.
+  const sector = (profile?.trade || profile?.industry || '').trim() || null
   const [type, setType] = useState(initialType)
   const [format, setFormat] = useState(suggest ? 'link' : 'file')
   const [audience, setAudience] = useState(scope)
@@ -40,7 +45,7 @@ export default function AddResourceSheet({ visible, onClose, scope = 'course', s
     if (!visible) return
     setType(initialType); setFormat(suggest ? 'link' : 'file'); setAudience(scope)
     setTitle(''); setSubject(''); setCourse(''); setModule(''); setYear(''); setSession('')
-    setDescription(''); setLink(''); setAsset(null); setBusy(false); setError(null)
+    setDescription(''); setLink(''); setAsset(null); setBusy(false); setError(null); setCounty('')
   }, [visible, scope, suggest, initialType])
 
   async function pick() {
@@ -85,6 +90,7 @@ export default function AddResourceSheet({ visible, onClose, scope = 'course', s
       const row = await createResource({
         type, scope: audience, title, subject, course, module, year: year.trim(), examSession: session,
         description, link: linkUrl, file, suggest: suggest && format === 'link',
+        sector, county: county || null,
         userId: user.id,
         posterName: user?.user_metadata?.full_name || user?.email?.split('@')[0] || 'A member',
         institution: profile?.institution || user?.user_metadata?.institution || null,
@@ -142,6 +148,18 @@ export default function AddResourceSheet({ visible, onClose, scope = 'course', s
       <TextInput value={subject} onChangeText={setSubject} placeholder="For example, Consumer Behaviour" placeholderTextColor={ph} style={input} maxLength={80} accessibilityLabel="Subject" />
       <FieldLabel>Course or programme</FieldLabel>
       <TextInput value={course} onChangeText={setCourse} placeholder="For example, Business and Marketing" placeholderTextColor={ph} style={input} maxLength={80} accessibilityLabel="Course or programme" />
+      {filtersOn && (
+        <>
+          <FieldLabel>County (optional)</FieldLabel>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8 }}>
+            {COUNTIES.map(c => <Chip key={c} kind={scope} label={c} active={county === c} onPress={() => setCounty(county === c ? '' : c)} />)}
+          </ScrollView>
+          <Text style={[s.help, { color: colors.textSecondary }]}>
+            Helps people find resources near them. Only the county is shown.
+            {sector ? ` Your ${profile?.trade ? 'trade' : 'sector'}, ${sector}, is added so others can filter by it.` : ''}
+          </Text>
+        </>
+      )}
       <FieldLabel>Module (optional)</FieldLabel>
       <TextInput value={module} onChangeText={setModule} placeholder="For example, MG4021" placeholderTextColor={ph} style={input} maxLength={60} accessibilityLabel="Module" />
 
