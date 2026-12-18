@@ -89,7 +89,7 @@ function TagsInput({ value, onChange, placeholder }) {
       {value.length > 0 && (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
           {value.map(tag => (
-            <TouchableOpacity key={tag} style={f.tagChip} onPress={() => onChange(value.filter(t => t !== tag))} activeOpacity={0.7}>
+            <TouchableOpacity accessibilityRole="button" key={tag} style={f.tagChip} onPress={() => onChange(value.filter(t => t !== tag))} activeOpacity={0.7}>
               <Text style={f.tagChipText}>{tag}</Text>
               <X size={11} color={colors.textPrimary} strokeWidth={2.2} />
             </TouchableOpacity>
@@ -108,7 +108,7 @@ function SelectPicker({ options, value, onChange }) {
       {options.map(opt => {
         const active = value === opt
         return (
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             key={opt}
             style={[f.chip, active && f.chipActive]}
             onPress={() => onChange(opt)}
@@ -136,7 +136,7 @@ function MultiSelectPicker({ options, value, onChange }) {
       {options.map(opt => {
         const active = value.includes(opt)
         return (
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             key={opt}
             style={[f.chip, active && f.chipActive]}
             onPress={() => toggle(opt)}
@@ -154,7 +154,7 @@ function TogglePicker({ value, onChange, onLabel, offLabel }) {
   const { colors } = useTheme()
   const f = getStyles(colors)
   return (
-    <TouchableOpacity style={f.toggleRow} onPress={() => onChange(!value)} activeOpacity={0.8}>
+    <TouchableOpacity accessibilityRole="button" style={f.toggleRow} onPress={() => onChange(!value)} activeOpacity={0.8}>
       <View style={[f.toggleTrack, value && f.toggleTrackOn]}>
         <View style={[f.toggleThumb, value && f.toggleThumbOn]} />
       </View>
@@ -440,7 +440,7 @@ export default function PostFormModal({
 
             {!!errorMsg && <Text style={f.error}>{errorMsg}</Text>}
 
-            <TouchableOpacity style={[f.submitBtn, saving && { opacity: 0.7 }]} activeOpacity={0.85} onPress={submit} disabled={saving}>
+            <TouchableOpacity accessibilityRole="button" style={[f.submitBtn, saving && { opacity: 0.7 }]} activeOpacity={0.85} onPress={submit} disabled={saving}>
               {saving ? <ActivityIndicator color={colors.accentFg} /> : <Check size={15} color={colors.accentFg} strokeWidth={2.4} />}
               <Text style={f.submitBtnText}>{saving ? 'Posting…' : 'Post'}</Text>
             </TouchableOpacity>

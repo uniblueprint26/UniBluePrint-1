@@ -102,7 +102,7 @@ export default function ForgotPasswordScreen({ navigation }) {
                 </View>
               </View>
 
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 style={[styles.primaryBtn, loading && { opacity: 0.7 }]}
                 activeOpacity={0.85}
                 onPress={handleReset}
@@ -113,7 +113,7 @@ export default function ForgotPasswordScreen({ navigation }) {
             </>
           )}
 
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={styles.textBackBtn}
             activeOpacity={0.7}
             onPress={() => navigation.navigate('SignIn')}

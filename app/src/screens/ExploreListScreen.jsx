@@ -419,8 +419,8 @@ function SuggestSheet({ visible, kind, userId, onClose }) {
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <Pressable style={[s.backdrop, { backgroundColor: colors.overlay }]} onPress={onClose}>
-          <Pressable style={[s.sheet, { backgroundColor: colors.surface }]} onPress={e => e.stopPropagation?.()}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Close" style={[s.backdrop, { backgroundColor: colors.overlay }]} onPress={onClose}>
+          <Pressable accessible={false} style={[s.sheet, { backgroundColor: colors.surface }]} onPress={e => e.stopPropagation?.()}>
             <TouchableOpacity onPress={onClose} style={[s.close, { backgroundColor: colors.background }]} accessibilityRole="button" accessibilityLabel="Close">
               <X size={16} color={colors.textSecondary} />
             </TouchableOpacity>
@@ -428,7 +428,7 @@ function SuggestSheet({ visible, kind, userId, onClose }) {
               <View style={s.doneWrap}>
                 <Text style={[s.sheetTitle, { color: colors.textPrimary }]}>Thanks, we'll review it</Text>
                 <Text style={[s.sheetSub, { color: colors.textSecondary }]}>If it fits, it will show up here soon.</Text>
-                <TouchableOpacity onPress={onClose} style={[s.primary, { backgroundColor: colors.accentBg }]} activeOpacity={0.85}>
+                <TouchableOpacity accessibilityRole="button" onPress={onClose} style={[s.primary, { backgroundColor: colors.accentBg }]} activeOpacity={0.85}>
                   <Text style={[s.primaryText, { color: colors.accentFg }]}>Done</Text>
                 </TouchableOpacity>
               </View>

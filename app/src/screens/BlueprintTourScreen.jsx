@@ -434,13 +434,13 @@ export default function BlueprintTourScreen({ mode = 'first-launch', onFinish })
 
         <View style={[styles.footer, { paddingBottom: insets.bottom > 0 ? insets.bottom : spacing.md }]}>
           {isLast ? (
-            <TouchableOpacity style={styles.ctaBtn} activeOpacity={0.85} onPress={finish}>
+            <TouchableOpacity accessibilityRole="button" style={styles.ctaBtn} activeOpacity={0.85} onPress={finish}>
               <Text style={styles.ctaBtnText}>
                 {mode === 'replay' ? 'Done' : 'Start exploring'}
               </Text>
             </TouchableOpacity>
           ) : (
-            <TouchableOpacity style={styles.ctaBtn} activeOpacity={0.85} onPress={next}>
+            <TouchableOpacity accessibilityRole="button" style={styles.ctaBtn} activeOpacity={0.85} onPress={next}>
               <Text style={styles.ctaBtnText}>Next</Text>
             </TouchableOpacity>
           )}

@@ -25,7 +25,7 @@ export function ToolCard({ tool }) {
       <Text style={s.toolSub}>{tool.sub}</Text>
 
       {/* CTA */}
-      <TouchableOpacity style={s.toolCta} onPress={open} activeOpacity={0.8}>
+      <TouchableOpacity accessibilityRole="button" style={s.toolCta} onPress={open} activeOpacity={0.8}>
         <ExternalLink size={13} color={colors.accentFg} strokeWidth={2} />
         <Text style={s.toolCtaText}>Open on CourseCompass</Text>
         <ChevronRight size={13} color={colors.accentFg} />
@@ -42,7 +42,7 @@ export function FreeToolRow({ tool }) {
   function open() { Linking.openURL(tool.url) }
 
   return (
-    <TouchableOpacity style={s.freeRow} onPress={open} activeOpacity={0.75}>
+    <TouchableOpacity accessibilityRole="button" style={s.freeRow} onPress={open} activeOpacity={0.75}>
       <View style={s.freeIconBox}>
         <tool.Icon size={18} color={colors.textPrimary} strokeWidth={1.8} />
       </View>

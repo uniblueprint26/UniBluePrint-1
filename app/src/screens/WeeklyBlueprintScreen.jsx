@@ -324,7 +324,7 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
         >
           <Menu size={19} color={colors.chromeFg} />
         </TouchableOpacity>
-        <TouchableOpacity style={styles.postBtn} activeOpacity={0.8} onPress={() => setModalVisible(true)}>
+        <TouchableOpacity accessibilityRole="button" style={styles.postBtn} activeOpacity={0.8} onPress={() => setModalVisible(true)}>
           <Plus size={14} color={colors.chromeBg} strokeWidth={2.5} />
           <Text style={styles.postBtnText}>Post a listing</Text>
         </TouchableOpacity>

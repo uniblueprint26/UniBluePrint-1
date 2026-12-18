@@ -94,7 +94,7 @@ export default function SignInScreen({ navigation }) {
           <View style={styles.field}>
             <View style={styles.labelRow}>
               <Text style={styles.label}>Password</Text>
-              <TouchableOpacity activeOpacity={0.7} onPress={() => navigation.navigate('ForgotPassword')}>
+              <TouchableOpacity accessibilityRole="button" activeOpacity={0.7} onPress={() => navigation.navigate('ForgotPassword')}>
                 <Text style={styles.forgotLink}>Forgot password?</Text>
               </TouchableOpacity>
             </View>
@@ -123,7 +123,7 @@ export default function SignInScreen({ navigation }) {
             </View>
           </View>
 
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={[styles.primaryBtn, loading && { opacity: 0.7 }]}
             activeOpacity={0.85}
             onPress={handleSignIn}
@@ -138,7 +138,7 @@ export default function SignInScreen({ navigation }) {
             <View style={styles.dividerLine} />
           </View>
 
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={styles.secondaryBtn}
             activeOpacity={0.8}
             onPress={() => navigation.navigate('SignUp')}
@@ -146,7 +146,7 @@ export default function SignInScreen({ navigation }) {
             <Text style={styles.secondaryBtnText}>Create an Account</Text>
           </TouchableOpacity>
 
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={styles.textBackBtn}
             activeOpacity={0.7}
             onPress={() => navigation.navigate('Welcome')}

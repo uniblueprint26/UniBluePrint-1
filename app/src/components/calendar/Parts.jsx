@@ -55,8 +55,8 @@ export function Sheet({ visible, onClose, title, children, footer, bodyRef }) {
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
-        <Pressable style={[s.backdrop, { backgroundColor: colors.overlay }]} onPress={onClose}>
-          <Pressable style={[s.sheet, { backgroundColor: colors.surface }]} onPress={e => e.stopPropagation?.()}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Close" style={[s.backdrop, { backgroundColor: colors.overlay }]} onPress={onClose}>
+          <Pressable accessible={false} style={[s.sheet, { backgroundColor: colors.surface }]} onPress={e => e.stopPropagation?.()}>
             <View style={[s.handle, { backgroundColor: colors.border }]} />
             <View style={s.sheetHead}>
               <Text style={[s.sheetTitle, { color: colors.textPrimary }]} numberOfLines={1}>{title}</Text>

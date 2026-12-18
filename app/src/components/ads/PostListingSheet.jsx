@@ -28,8 +28,8 @@ export default function PostListingSheet({ visible, onClose, onPick, onCampusCon
   const { colors } = t
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable style={[s.backdrop, { backgroundColor: colors.overlay }]} onPress={onClose}>
-        <Pressable style={[s.sheet, { backgroundColor: colors.surface }, t.isDark ? t.cardBorder : shadows.elevated]} onPress={e => e.stopPropagation?.()}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Close" style={[s.backdrop, { backgroundColor: colors.overlay }]} onPress={onClose}>
+        <Pressable accessible={false} style={[s.sheet, { backgroundColor: colors.surface }, t.isDark ? t.cardBorder : shadows.elevated]} onPress={e => e.stopPropagation?.()}>
           <View style={[s.grabber, { backgroundColor: colors.border }]} />
           <View style={s.head}>
             <View style={{ flex: 1 }}>

@@ -88,7 +88,7 @@ export default function VerifyEmailScreen({ route, navigation }) {
         )}
 
         {!!email && (
-        <TouchableOpacity
+        <TouchableOpacity accessibilityRole="button"
           style={[styles.resendBtn, resending && { opacity: 0.7 }]}
           activeOpacity={0.8}
           onPress={handleResend}
@@ -100,7 +100,7 @@ export default function VerifyEmailScreen({ route, navigation }) {
         </TouchableOpacity>
         )}
 
-        <TouchableOpacity
+        <TouchableOpacity accessibilityRole="button"
           style={styles.signInBtn}
           activeOpacity={0.8}
           onPress={() => navigation.navigate('SignIn')}

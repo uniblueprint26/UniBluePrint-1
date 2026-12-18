@@ -313,7 +313,7 @@ export default function WeeklyIssueEditorScreen({ navigation }) {
   return (
     <View style={s.screen}>
       <View style={[s.header, { paddingTop: insets.top + 12 }]}>
-        <TouchableOpacity
+        <TouchableOpacity accessibilityRole="button"
           style={s.backBtn}
           onPress={() => activeIssue ? closeIssue() : safeGoBack()}
           activeOpacity={0.7}
@@ -333,14 +333,14 @@ export default function WeeklyIssueEditorScreen({ navigation }) {
         <ActivityIndicator size="small" color={colors.textPrimary} style={{ marginTop: 40 }} />
       ) : !activeIssue ? (
         <ScrollView style={s.scrollView} contentContainerStyle={[s.scroll, { paddingBottom: insets.bottom + 40 }]} showsVerticalScrollIndicator={false}>
-          <TouchableOpacity style={s.newIssueBtn} activeOpacity={0.85} onPress={createIssue}>
+          <TouchableOpacity accessibilityRole="button" style={s.newIssueBtn} activeOpacity={0.85} onPress={createIssue}>
             <Plus size={16} color={colors.accentFg} strokeWidth={2.5} />
             <Text style={s.newIssueBtnText}>New Issue</Text>
           </TouchableOpacity>
           {issues.length === 0 ? (
             <EmptyState icon={Newspaper} title="No issues yet" subtitle="Create the first one above." />
           ) : issues.map(issue => (
-            <TouchableOpacity key={issue.id} activeOpacity={0.8} onPress={() => openIssue(issue)}>
+            <TouchableOpacity accessibilityRole="button" key={issue.id} activeOpacity={0.8} onPress={() => openIssue(issue)}>
               <Card style={s.issueCard}>
                 <View style={{ flex: 1 }}>
                   <Text style={s.issueTitle}>Issue {issue.issue_number}{issue.theme ? `, ${issue.theme}` : ''}</Text>
@@ -402,7 +402,7 @@ export default function WeeklyIssueEditorScreen({ navigation }) {
                   />
                 </View>
               ))}
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 style={[s.saveBtn, saving === pageKey && { opacity: 0.7 }]}
                 activeOpacity={0.85}
                 onPress={() => savePage(pageKey)}
@@ -435,7 +435,7 @@ export default function WeeklyIssueEditorScreen({ navigation }) {
               accessibilityLabel="Wrapped pages JSON"
             />
             {!!wrappedError && <Text style={s.errorText} accessibilityLiveRegion="polite">{wrappedError}</Text>}
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               style={[s.saveBtn, saving === 'wrapped' && { opacity: 0.7 }]}
               activeOpacity={0.85}
               onPress={saveWrapped}

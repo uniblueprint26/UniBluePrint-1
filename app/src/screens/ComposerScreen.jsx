@@ -497,13 +497,13 @@ export default function ComposerScreen({ navigation, route }) {
                     </View>
                     <Text style={s.clipPreviewText}>Clip selected</Text>
                   </View>
-                  <TouchableOpacity style={s.changePhotoBtn} onPress={pickVideo} activeOpacity={0.85}>
+                  <TouchableOpacity accessibilityRole="button" style={s.changePhotoBtn} onPress={pickVideo} activeOpacity={0.85}>
                     <RefreshCw size={12} color={colors.textPrimary} strokeWidth={2} />
                     <Text style={s.changePhotoBtnText}>Change clip</Text>
                   </TouchableOpacity>
                 </View>
               ) : (
-                <TouchableOpacity style={s.dropzone} onPress={pickVideo} activeOpacity={0.8}>
+                <TouchableOpacity accessibilityRole="button" style={s.dropzone} onPress={pickVideo} activeOpacity={0.8}>
                   <Video size={26} color={colors.textTertiary} strokeWidth={1.6} />
                   <Text style={s.dropzoneTitle}>Add a clip</Text>
                   <Text style={s.dropzoneSub}>Up to {MAX_CLIP_SECONDS}s, 50MB</Text>
@@ -528,7 +528,7 @@ export default function ComposerScreen({ navigation, route }) {
         {!!errorMsg && <Text style={s.errorText}>{errorMsg}</Text>}
 
         <View style={{ marginHorizontal: spacing.md, marginTop: spacing.md }}>
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={[s.postBtn, !canPost && s.postBtnDisabled]}
             onPress={submit}
             disabled={!canPost || posting}
@@ -547,8 +547,8 @@ export default function ComposerScreen({ navigation, route }) {
       </ScrollView>
 
       <Modal visible={audienceSheetOpen} transparent animationType="fade" onRequestClose={() => setAudienceSheetOpen(false)}>
-        <Pressable style={s.backdrop} onPress={() => setAudienceSheetOpen(false)}>
-          <Pressable style={[s.audienceSheet, { paddingBottom: insets.bottom + 24 }]} onPress={e => e.stopPropagation?.()}>
+        <Pressable accessibilityRole="button" accessibilityLabel="Close" style={s.backdrop} onPress={() => setAudienceSheetOpen(false)}>
+          <Pressable accessible={false} style={[s.audienceSheet, { paddingBottom: insets.bottom + 24 }]} onPress={e => e.stopPropagation?.()}>
             <View style={s.sheetHandleInline} />
             <Text style={s.audienceSheetTitle}>Post to</Text>
             <AudiencePicker

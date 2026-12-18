@@ -486,7 +486,7 @@ export default function SignUpScreen({ navigation }) {
                 </Text>
               </View>
 
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 style={styles.termsRow}
                 activeOpacity={0.75}
                 onPress={() => setAgreedToTerms(v => !v)}
@@ -506,7 +506,7 @@ export default function SignUpScreen({ navigation }) {
                 </Text>
               </TouchableOpacity>
 
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 style={styles.primaryBtn}
                 activeOpacity={0.85}
                 onPress={handleStep1Continue}
@@ -514,7 +514,7 @@ export default function SignUpScreen({ navigation }) {
                 <Text style={styles.primaryBtnText}>Continue</Text>
               </TouchableOpacity>
 
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 style={styles.secondaryBtn}
                 activeOpacity={0.7}
                 onPress={() => navigation.navigate('SignIn')}
@@ -568,7 +568,7 @@ export default function SignUpScreen({ navigation }) {
                 </View>
               ))}
 
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 style={[styles.primaryBtn, { marginTop: spacing.xl }]}
                 activeOpacity={0.85}
                 onPress={handleStep2Continue}
@@ -635,7 +635,7 @@ export default function SignUpScreen({ navigation }) {
                     {showInstList && instResults.length > 0 && (
                       <View style={styles.instDropdown}>
                         {instResults.map((inst, i) => (
-                          <TouchableOpacity
+                          <TouchableOpacity accessibilityRole="button"
                             key={inst.id}
                             style={[
                               styles.instItem,
@@ -733,7 +733,7 @@ export default function SignUpScreen({ navigation }) {
                     {showInstList && instResults.length > 0 && (
                       <View style={styles.instDropdown}>
                         {instResults.map((inst, i) => (
-                          <TouchableOpacity
+                          <TouchableOpacity accessibilityRole="button"
                             key={inst.id}
                             style={[
                               styles.instItem,
@@ -836,7 +836,7 @@ export default function SignUpScreen({ navigation }) {
                     {showTradeList && tradeResults.length > 0 && (
                       <View style={styles.instDropdown}>
                         {tradeResults.map((t, i) => (
-                          <TouchableOpacity
+                          <TouchableOpacity accessibilityRole="button"
                             key={t.id}
                             style={[
                               styles.instItem,
@@ -905,7 +905,7 @@ export default function SignUpScreen({ navigation }) {
                     {showProviderList && providerResults.length > 0 && (
                       <View style={styles.instDropdown}>
                         {providerResults.map((p, i) => (
-                          <TouchableOpacity
+                          <TouchableOpacity accessibilityRole="button"
                             key={p.id}
                             style={[
                               styles.instItem,
@@ -1027,7 +1027,7 @@ export default function SignUpScreen({ navigation }) {
                   const isSelected = selectedInterests.has(interest.id)
                   const atMax = (selectedInterests.size + customInterests.length) >= MAX_INTERESTS && !isSelected
                   return (
-                    <TouchableOpacity
+                    <TouchableOpacity accessibilityRole="button"
                       key={interest.id}
                       style={[styles.chip, isSelected && styles.chipActive, atMax && styles.chipDisabled]}
                       onPress={() => toggleInterest(interest.id)}
@@ -1070,7 +1070,7 @@ export default function SignUpScreen({ navigation }) {
               {customInterests.length > 0 && (
                 <View style={styles.chipGrid}>
                   {customInterests.map(label => (
-                    <TouchableOpacity
+                    <TouchableOpacity accessibilityRole="button"
                       key={label}
                       style={[styles.chip, styles.chipActive]}
                       onPress={() => removeCustomInterest(label)}
@@ -1094,7 +1094,7 @@ export default function SignUpScreen({ navigation }) {
                 {STATUS_OPTIONS.map(opt => {
                   const isSelected = selectedStatuses.has(opt.key)
                   return (
-                    <TouchableOpacity
+                    <TouchableOpacity accessibilityRole="button"
                       key={opt.key}
                       style={[styles.statusOption, isSelected && styles.statusOptionActive]}
                       onPress={() => toggleStatus(opt.key)}
@@ -1114,7 +1114,7 @@ export default function SignUpScreen({ navigation }) {
                 })}
               </View>
 
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 style={[styles.primaryBtn, { marginTop: spacing.xl }, loading && { opacity: 0.7 }]}
                 activeOpacity={0.85}
                 onPress={doSignUp}
@@ -1123,7 +1123,7 @@ export default function SignUpScreen({ navigation }) {
                 <Text style={styles.primaryBtnText}>{loading ? 'Creating account…' : 'Create Account'}</Text>
               </TouchableOpacity>
 
-              <TouchableOpacity style={styles.skipBtn} activeOpacity={0.7} onPress={doSignUp} disabled={loading}>
+              <TouchableOpacity accessibilityRole="button" style={styles.skipBtn} activeOpacity={0.7} onPress={doSignUp} disabled={loading}>
                 <Text style={styles.skipBtnText}>Skip for now</Text>
               </TouchableOpacity>
             </>

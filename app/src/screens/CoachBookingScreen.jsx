@@ -291,7 +291,7 @@ export default function CoachBookingScreen({ route, navigation }) {
             {days.map(d => {
               const active = selectedDay && isoDate(selectedDay) === isoDate(d)
               return (
-                <TouchableOpacity
+                <TouchableOpacity accessibilityRole="button"
                   key={isoDate(d)}
                   style={[styles.dayChip, active && styles.dayChipActive]}
                   activeOpacity={0.85}
@@ -323,7 +323,7 @@ export default function CoachBookingScreen({ route, navigation }) {
                 {TIME_SLOTS.map(t => {
                   const active = selectedTime === t
                   return (
-                    <TouchableOpacity
+                    <TouchableOpacity accessibilityRole="button"
                       key={t}
                       style={[styles.timeChip, active && styles.timeChipActive]}
                       activeOpacity={0.85}
@@ -423,7 +423,7 @@ export default function CoachBookingScreen({ route, navigation }) {
 
             {!!errorMsg && <Text style={styles.error}>{errorMsg}</Text>}
 
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               style={[styles.confirmCta, (!ready || sending) && { opacity: 0.5 }]}
               activeOpacity={0.85}
               onPress={confirm}

@@ -175,7 +175,7 @@ export default function LifestyleFeaturedDealsScreen({ navigation }) {
             <View style={styles.content}>
               {/* Hero product spot */}
               {HERO.partner ? (
-              <TouchableOpacity activeOpacity={0.9} onPress={() => setExpandPartnerId(HERO.id)}>
+              <TouchableOpacity accessibilityRole="button" activeOpacity={0.9} onPress={() => setExpandPartnerId(HERO.id)}>
                 <View style={collectionStyles.heroCard}>
                   <ProductPlaceholder partner={HERO.partner} hero />
                   <View style={collectionStyles.heroCaption}>
@@ -218,7 +218,7 @@ export default function LifestyleFeaturedDealsScreen({ navigation }) {
                 and how to book, the same detail sheet you'd see on Explore. Nothing is purchased in-app.
               </Text>
             </View>
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               style={styles.exploreMoreBtn}
               activeOpacity={0.75}
               onPress={() => navigation.navigate('LifestylePartners')}

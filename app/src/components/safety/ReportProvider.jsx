@@ -225,8 +225,8 @@ function ReportSheet({ target, mode, userId, onClose }) {
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable style={s.backdrop} onPress={onClose} accessibilityLabel="Close">
-        <Pressable style={s.sheet} onPress={e => e.stopPropagation?.()}>
+      <Pressable accessibilityRole="button" style={s.backdrop} onPress={onClose} accessibilityLabel="Close">
+        <Pressable accessible={false} style={s.sheet} onPress={e => e.stopPropagation?.()}>
           <View style={s.handle} />
           <TouchableOpacity style={s.closeBtn} onPress={onClose} accessibilityRole="button" accessibilityLabel="Close">
             <X size={16} color={colors.textSecondary} />

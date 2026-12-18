@@ -168,7 +168,7 @@ export default function CampusPulseCard({ navigation }) {
       />
       <View style={styles.inputFooterRow}>
         <Text style={styles.charCount}>{draft.length}/{MAX_LENGTH}</Text>
-        <TouchableOpacity
+        <TouchableOpacity accessibilityRole="button"
           style={[styles.submitBtn, (!draft.trim() || saving) && { opacity: 0.6 }]}
           activeOpacity={0.85}
           disabled={!draft.trim() || saving}

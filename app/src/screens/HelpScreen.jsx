@@ -100,7 +100,7 @@ export default function HelpScreen({ navigation }) {
             <Text style={styles.contactTitle}>Email us directly</Text>
             <Text style={styles.contactSub}>We aim to respond within 24 hours on business days.</Text>
           </View>
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={styles.contactBtn}
             activeOpacity={0.8}
             onPress={() => Linking.openURL('mailto:' + SUPPORT_EMAIL)}
@@ -124,7 +124,7 @@ export default function HelpScreen({ navigation }) {
                 const isOpen = openKey === key
                 return (
                   <View key={key} style={[styles.topicRow, i < items.length - 1 && styles.topicRowBorder]}>
-                    <TouchableOpacity
+                    <TouchableOpacity accessibilityRole="button"
                       style={styles.topicRowTop}
                       activeOpacity={0.7}
                       onPress={() => setOpenKey(isOpen ? null : key)}

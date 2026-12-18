@@ -59,7 +59,7 @@ function SupportLineRow({ line, accent, last }) {
   const { colors } = useTheme()
   const styles = __gs_styles(colors)
   return (
-    <TouchableOpacity
+    <TouchableOpacity accessibilityRole="button"
       activeOpacity={line.link ? 0.75 : 1}
       onPress={() => line.link && Linking.openURL(line.link)}
       style={[styles.lineRow, !last && styles.lineRowBorder]}
@@ -88,7 +88,7 @@ function CategoryTile({ category, onPress }) {
   const styles = __gs_styles(colors)
   const meta = CAT_META[category.key] || { Icon: Heart, accent: colors.navy }
   return (
-    <TouchableOpacity style={styles.catTile} activeOpacity={0.85} onPress={onPress}>
+    <TouchableOpacity accessibilityRole="button" style={styles.catTile} activeOpacity={0.85} onPress={onPress}>
       <View style={[styles.catTileIcon, { backgroundColor: `${meta.accent}16` }]}>
         <meta.Icon size={20} color={meta.accent} strokeWidth={2} />
       </View>
@@ -111,10 +111,10 @@ function CategorySheet({ category, visible, onClose }) {
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable style={styles.sheetBackdrop} onPress={onClose}>
-        <Pressable style={styles.sheet} onPress={e => e.stopPropagation?.()}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Close" style={styles.sheetBackdrop} onPress={onClose}>
+        <Pressable accessible={false} style={styles.sheet} onPress={e => e.stopPropagation?.()}>
           <View style={styles.sheetHandle} />
-          <TouchableOpacity style={styles.sheetCloseBtn} onPress={onClose} activeOpacity={0.75} accessibilityLabel="Close">
+          <TouchableOpacity accessibilityRole="button" style={styles.sheetCloseBtn} onPress={onClose} activeOpacity={0.75} accessibilityLabel="Close">
             <X size={16} color={colors.muted} />
           </TouchableOpacity>
 
@@ -187,7 +187,7 @@ export default function LifestyleWellbeingScreen({ navigation }) {
           <SectionHeader eyebrow="Resources" title="Wellbeing Reads" style={{ marginTop: spacing.xl }} />
           <View style={styles.readsGrid}>
             {WELLBEING_RESOURCES.map((r, i) => (
-              <TouchableOpacity key={i} activeOpacity={0.85} onPress={() => Linking.openURL('https://spunout.ie')} style={styles.readTile}>
+              <TouchableOpacity accessibilityRole="button" key={i} activeOpacity={0.85} onPress={() => Linking.openURL('https://spunout.ie')} style={styles.readTile}>
                 <View style={[styles.readIconWrap, { backgroundColor: `${r.accent}16` }]}>
                   <r.Icon size={16} color={r.accent} strokeWidth={2} />
                 </View>

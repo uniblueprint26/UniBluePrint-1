@@ -42,7 +42,7 @@ export default function DestinationPickerModal({ visible, options, slotsLeft, on
 
           <ScrollView style={{ maxHeight: 420 }} showsVerticalScrollIndicator={false}>
             {options.map(item => (
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 key={item.key}
                 style={s.row}
                 onPress={() => onPick(item.key)}

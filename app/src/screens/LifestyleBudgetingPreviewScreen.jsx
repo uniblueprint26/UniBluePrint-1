@@ -126,7 +126,7 @@ export default function LifestyleBudgetingPreviewScreen({ navigation }) {
                 Add your income and expenses in the full Budgeting tool, then come back here for a
                 quick snapshot any time.
               </Text>
-              <TouchableOpacity style={styles.primaryBtn} activeOpacity={0.85} onPress={() => openTool({ tab: 'budget' })}>
+              <TouchableOpacity accessibilityRole="button" style={styles.primaryBtn} activeOpacity={0.85} onPress={() => openTool({ tab: 'budget' })}>
                 <Text style={styles.primaryBtnText}>Start Budgeting</Text>
                 <ArrowRight size={15} color={colors.accentFg} />
               </TouchableOpacity>
@@ -174,7 +174,7 @@ export default function LifestyleBudgetingPreviewScreen({ navigation }) {
                 </Card>
               )}
 
-              <TouchableOpacity style={styles.primaryBtn} activeOpacity={0.85} onPress={() => openTool({ tab: 'budget' })}>
+              <TouchableOpacity accessibilityRole="button" style={styles.primaryBtn} activeOpacity={0.85} onPress={() => openTool({ tab: 'budget' })}>
                 <Text style={styles.primaryBtnText}>Open Full Budgeting Tool</Text>
                 <ArrowRight size={15} color={colors.accentFg} />
               </TouchableOpacity>
@@ -185,7 +185,7 @@ export default function LifestyleBudgetingPreviewScreen({ navigation }) {
           <SectionHeader eyebrow="Money & Finance" title="Quick Links" style={{ marginTop: spacing.xl }} />
           <View style={{ gap: 10 }}>
             {SHORTCUTS.map(({ title, sub, Icon, params }) => (
-              <TouchableOpacity key={title} activeOpacity={0.8} onPress={() => openTool(params)}>
+              <TouchableOpacity accessibilityRole="button" key={title} activeOpacity={0.8} onPress={() => openTool(params)}>
                 <Card style={styles.shortcutCard}>
                   <View style={styles.shortcutIconWrap}>
                     <Icon size={20} color={colors.textPrimary} />
@@ -198,7 +198,7 @@ export default function LifestyleBudgetingPreviewScreen({ navigation }) {
                 </Card>
               </TouchableOpacity>
             ))}
-            <TouchableOpacity activeOpacity={0.8} onPress={() => navigation.getParent()?.navigate('AdBoard', { screen: 'AdBoardMain' })}>
+            <TouchableOpacity accessibilityRole="button" activeOpacity={0.8} onPress={() => navigation.getParent()?.navigate('AdBoard', { screen: 'AdBoardMain' })}>
               <Card style={styles.shortcutCard}>
                 <View style={styles.shortcutIconWrap}>
                   <ShoppingBag size={20} color={colors.textPrimary} />

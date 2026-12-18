@@ -22,8 +22,8 @@ export default function ListingDetailModal({ item, visible, isOwn, onClose, onMe
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable style={[s.backdrop, { backgroundColor: colors.overlay }]} onPress={onClose}>
-        <Pressable style={[s.sheet, { backgroundColor: colors.surface }, t.isDark ? t.cardBorder : shadows.elevated]} onPress={e => e.stopPropagation?.()}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Close" style={[s.backdrop, { backgroundColor: colors.overlay }]} onPress={onClose}>
+        <Pressable accessible={false} style={[s.sheet, { backgroundColor: colors.surface }, t.isDark ? t.cardBorder : shadows.elevated]} onPress={e => e.stopPropagation?.()}>
           <View style={[s.grabber, { backgroundColor: colors.border }]} />
           <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 6 }}>
             <View style={s.head}>
@@ -69,13 +69,13 @@ export default function ListingDetailModal({ item, visible, isOwn, onClose, onMe
 
             <View style={s.actions}>
               {!!item.link && (
-                <TouchableOpacity style={[s.btn, primary]} activeOpacity={0.85} onPress={() => onOpenLink(item.link)}>
+                <TouchableOpacity accessibilityRole="button" style={[s.btn, primary]} activeOpacity={0.85} onPress={() => onOpenLink(item.link)}>
                   <ExternalLink size={16} color={t.accentInk} strokeWidth={2} />
                   <Text style={[s.btnText, primaryText]}>Open the link</Text>
                 </TouchableOpacity>
               )}
               {!isOwn && item.source !== 'ads' && (
-                <TouchableOpacity
+                <TouchableOpacity accessibilityRole="button"
                   style={[s.btn, item.link ? s.btnOutline : primary, item.link && { borderColor: colors.border }]}
                   activeOpacity={0.85}
                   onPress={() => onMessage(item)}
@@ -85,7 +85,7 @@ export default function ListingDetailModal({ item, visible, isOwn, onClose, onMe
                 </TouchableOpacity>
               )}
               {!!item.board && !item.board.noLink && (
-                <TouchableOpacity style={s.linkRow} activeOpacity={0.8} onPress={() => onOpenBoard(item)}>
+                <TouchableOpacity accessibilityRole="button" style={s.linkRow} activeOpacity={0.8} onPress={() => onOpenBoard(item)}>
                   <Text style={[s.linkText, { color: colors.textPrimary }]}>See all on {item.board.title}</Text>
                   <ChevronRight size={16} color={colors.textSecondary} />
                 </TouchableOpacity>

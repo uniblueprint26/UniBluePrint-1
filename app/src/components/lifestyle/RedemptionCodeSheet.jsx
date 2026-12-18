@@ -136,8 +136,8 @@ export default function RedemptionCodeSheet({ partner, visible, onClose }) {
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable style={styles.backdrop} onPress={onClose}>
-        <Pressable
+      <Pressable accessibilityRole="button" accessibilityLabel="Close" style={styles.backdrop} onPress={onClose}>
+        <Pressable accessible={false}
           style={[styles.sheet, { paddingBottom: insets.bottom + 20 }]}
           onPress={e => e.stopPropagation?.()}
         >
@@ -173,7 +173,7 @@ export default function RedemptionCodeSheet({ partner, visible, onClose }) {
           {!state.loading && state.error && !state.requiresPro && (
             <View style={styles.errorBlock}>
               <Text style={styles.errorText}>Couldn't generate a code. Please try again.</Text>
-              <TouchableOpacity style={styles.regenBtn} onPress={fetchCode} activeOpacity={0.8}>
+              <TouchableOpacity accessibilityRole="button" style={styles.regenBtn} onPress={fetchCode} activeOpacity={0.8}>
                 <RotateCcw size={14} color={colors.accentFg} />
                 <Text style={styles.regenBtnText}>Try again</Text>
               </TouchableOpacity>
@@ -216,7 +216,7 @@ export default function RedemptionCodeSheet({ partner, visible, onClose }) {
                 </Text>
               </View>
 
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 style={[styles.regenBtn, expired && styles.regenBtnUrgent]}
                 onPress={fetchCode}
                 activeOpacity={0.8}

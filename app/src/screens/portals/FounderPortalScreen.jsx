@@ -292,7 +292,7 @@ export default function FounderPortalScreen({ navigation }) {
           <Newspaper size={14} color={colors.textPrimary} />
           <Text style={styles.sectionEyebrow}>THE WEEKLY BLUEPRINT</Text>
         </View>
-        <TouchableOpacity activeOpacity={0.8} onPress={() => navigation.navigate('WeeklyIssueEditor')}>
+        <TouchableOpacity accessibilityRole="button" activeOpacity={0.8} onPress={() => navigation.navigate('WeeklyIssueEditor')}>
           <Card style={styles.weeklyLinkCard}>
             <View style={{ flex: 1 }}>
               <Text style={styles.weeklyLinkTitle}>Manage this week's issue</Text>
@@ -334,7 +334,7 @@ export default function FounderPortalScreen({ navigation }) {
           </Card>
         ))}
 
-        <TouchableOpacity style={styles.addFeaturedBtn} activeOpacity={0.8} onPress={openAdd}>
+        <TouchableOpacity accessibilityRole="button" style={styles.addFeaturedBtn} activeOpacity={0.8} onPress={openAdd}>
           <Plus size={15} color={colors.textPrimary} strokeWidth={2.2} />
           <Text style={styles.addFeaturedBtnText}>Add to Spotlight</Text>
         </TouchableOpacity>
@@ -351,7 +351,7 @@ export default function FounderPortalScreen({ navigation }) {
         <Text style={styles.photoGroupLabel}>Coaches</Text>
         <View style={styles.pillWrap}>
           {LIVE_COACHES.map(c => (
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               key={c.id}
               style={styles.photoPill}
               activeOpacity={0.75}
@@ -365,7 +365,7 @@ export default function FounderPortalScreen({ navigation }) {
         <Text style={styles.photoGroupLabel}>Lifestyle Partners</Text>
         <View style={styles.pillWrap}>
           {LIVE_PARTNERS.map(p => (
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               key={p.id}
               style={styles.photoPill}
               activeOpacity={0.75}
@@ -403,7 +403,7 @@ export default function FounderPortalScreen({ navigation }) {
               <Text style={styles.addLabel}>Type</Text>
               <View style={styles.pillWrap}>
                 {FEATURED_TYPES.map(t => (
-                  <TouchableOpacity
+                  <TouchableOpacity accessibilityRole="button"
                     key={t.type}
                     style={[styles.typePill, addType === t.type && styles.typePillActive]}
                     activeOpacity={0.75}
@@ -417,7 +417,7 @@ export default function FounderPortalScreen({ navigation }) {
               <Text style={styles.addLabel}>Item</Text>
               <View style={styles.pillWrap}>
                 {FEATURED_TYPES.find(t => t.type === addType)?.options.map(o => (
-                  <TouchableOpacity
+                  <TouchableOpacity accessibilityRole="button"
                     key={o.refId}
                     style={[styles.typePill, addRefId === o.refId && styles.typePillActive]}
                     activeOpacity={0.75}
@@ -438,7 +438,7 @@ export default function FounderPortalScreen({ navigation }) {
                 maxLength={80}
               />
 
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 style={[styles.confirmAddBtn, !addRefId && { opacity: 0.4 }]}
                 activeOpacity={0.85}
                 disabled={!addRefId || saving}

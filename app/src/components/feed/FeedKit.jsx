@@ -168,14 +168,14 @@ export function MoodPickerSheet({ visible, currentMood, onPick, onClose }) {
   const k = getStyles(colors, isDark)
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <TouchableOpacity style={k.sheetBackdrop} activeOpacity={1} onPress={onClose}>
-        <TouchableOpacity activeOpacity={1} style={k.sheet} onPress={e => e.stopPropagation?.()}>
+      <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close" style={k.sheetBackdrop} activeOpacity={1} onPress={onClose}>
+        <TouchableOpacity accessible={false} activeOpacity={1} style={k.sheet} onPress={e => e.stopPropagation?.()}>
           <Text style={k.sheetTitle}>React with a mood</Text>
           <View style={k.sheetGrid}>
             {MOODS.map(m => {
               const selected = m.id === currentMood
               return (
-                <TouchableOpacity
+                <TouchableOpacity accessibilityRole="button"
                   key={m.id}
                   style={[
                     k.sheetChip,
@@ -564,7 +564,7 @@ export function AdCard({ placement }) {
         <Image source={{ uri: placement.image_url }} style={k.adImage} resizeMode="cover" />
       )}
       {hasCta && (
-        <TouchableOpacity style={k.adCtaBtn} onPress={() => Linking.openURL(placement.cta_url)} activeOpacity={0.85}>
+        <TouchableOpacity accessibilityRole="button" style={k.adCtaBtn} onPress={() => Linking.openURL(placement.cta_url)} activeOpacity={0.85}>
           <Text style={k.adCtaText}>{placement.cta_label}</Text>
           <ExternalLink size={13} color={colors.accentFg} strokeWidth={2} />
         </TouchableOpacity>
@@ -594,7 +594,7 @@ export function SuggestedProfilesCard({ profiles, connectingId, onConnect, onVie
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={k.suggestedRow}>
         {profiles.map(p => (
           <View key={p.id} style={k.suggestedChip}>
-            <TouchableOpacity activeOpacity={0.75} onPress={() => onViewProfile?.(p)}>
+            <TouchableOpacity accessibilityRole="button" activeOpacity={0.75} onPress={() => onViewProfile?.(p)}>
               <AvatarRing size={44}>
                 <View style={[k.suggestedAvatar, { backgroundColor: avatarColorFor(p.id) }]}>
                   <Text style={k.suggestedAvatarText}>{initialsFor(p.full_name)}</Text>
@@ -603,7 +603,7 @@ export function SuggestedProfilesCard({ profiles, connectingId, onConnect, onVie
               <Text style={k.suggestedName} numberOfLines={1}>{p.full_name || 'UniBlueprint member'}</Text>
               {!!p.course && <Text style={k.suggestedMeta} numberOfLines={1}>{p.course}</Text>}
             </TouchableOpacity>
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               style={k.suggestedConnectBtn}
               activeOpacity={0.85}
               disabled={connectingId === p.id}

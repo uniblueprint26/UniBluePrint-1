@@ -122,7 +122,7 @@ export function EditProfileSection({ userId }) {
               placeholderTextColor={colors.light}
               maxLength={200}
             />
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               style={[styles.editSaveBtn, saving && { opacity: 0.7 }]}
               activeOpacity={0.85}
               onPress={save}
@@ -393,7 +393,7 @@ export function IntroCallOfferSection({ userId }) {
 
             {!!saveError && <Text style={styles.introCallError}>{saveError}</Text>}
 
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               style={[styles.editSaveBtn, saving && { opacity: 0.7 }]}
               activeOpacity={0.85}
               onPress={save}
@@ -560,7 +560,7 @@ export function PayoutAccountSection({ userId }) {
             </Text>
             {!!startError && <Text style={styles.introCallError}>{startError}</Text>}
             {!verified && (
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 style={[styles.editSaveBtn, starting && { opacity: 0.7 }]}
                 activeOpacity={0.85}
                 onPress={startOnboarding}

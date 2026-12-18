@@ -164,8 +164,8 @@ export function FormSheet({ visible, onClose, title, children }) {
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
-        <Pressable style={[s.backdrop, { backgroundColor: colors.overlay }]} onPress={onClose}>
-          <Pressable
+        <Pressable accessibilityRole="button" accessibilityLabel="Close" style={[s.backdrop, { backgroundColor: colors.overlay }]} onPress={onClose}>
+          <Pressable accessible={false}
             style={[s.sheet, { backgroundColor: colors.surface, paddingBottom: insets.bottom + 20 }]}
             onPress={e => e.stopPropagation?.()}
           >

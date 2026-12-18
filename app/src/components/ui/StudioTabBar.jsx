@@ -52,7 +52,7 @@ export default function StudioTabBar({ navigation, active }) {
         {TABS.map(tab => {
           const isActive = tab.key === active
           return (
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="tab" accessibilityState={{ selected: isActive }}
               key={tab.key}
               style={[styles.pill, isActive && styles.pillActive]}
               activeOpacity={0.75}
@@ -64,7 +64,7 @@ export default function StudioTabBar({ navigation, active }) {
         })}
       </ScrollView>
 
-      <TouchableOpacity style={styles.backLink} activeOpacity={0.75} onPress={backToMyBlueprint}>
+      <TouchableOpacity accessibilityRole="button" style={styles.backLink} activeOpacity={0.75} onPress={backToMyBlueprint}>
         <ArrowLeftRight size={12} color="rgba(245,240,232,0.6)" strokeWidth={2} />
         <Text style={styles.backLinkText}>My Blueprint</Text>
       </TouchableOpacity>

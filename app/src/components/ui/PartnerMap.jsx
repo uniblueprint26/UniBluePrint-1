@@ -257,7 +257,7 @@ export default function PartnerMap({ onViewListing, navigation }) {
         <View style={styles.card}>
           <Text style={styles.nearTitle}>Closest to you</Text>
           {nearbySorted.slice(0, 4).map(p => (
-            <TouchableOpacity key={p.id} style={styles.nearRow} activeOpacity={0.75} onPress={() => select(p)}>
+            <TouchableOpacity accessibilityRole="button" key={p.id} style={styles.nearRow} activeOpacity={0.75} onPress={() => select(p)}>
               <Text style={styles.nearName} numberOfLines={1}>{p.name}</Text>
               <Text style={styles.nearKm}>{p.km < 1 ? '<1 km' : `${Math.round(p.km)} km`}</Text>
             </TouchableOpacity>

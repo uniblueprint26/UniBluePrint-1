@@ -62,7 +62,7 @@ function TicketCard({ ticket, navigation }) {
   const urgency = ticketUrgency(ticket.turnaround_deadline, ticket.tier)
   const displayName = getTicketDisplayName(ticket)
   return (
-    <TouchableOpacity
+    <TouchableOpacity accessibilityRole="button"
       activeOpacity={0.85}
       onPress={() => navigation.navigate('TicketDetail', { ticketId: ticket.id })}
     >
@@ -126,7 +126,7 @@ export default function StudioQueueScreen({ navigation }) {
       >
         <View style={styles.headerRow}>
           <StatusChip online={clockedIn} />
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={[styles.clockBtn, busy && { opacity: 0.7 }]}
             activeOpacity={0.8}
             onPress={handleClockToggle}

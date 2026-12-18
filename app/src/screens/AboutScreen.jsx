@@ -122,7 +122,7 @@ export default function AboutScreen({ navigation }) {
           <Text style={styles.quoteByline}>DESMOND, FOUNDER</Text>
         </Card>
 
-        <TouchableOpacity activeOpacity={0.7} onPress={() => Linking.openURL('https://vsco.co/uniblueprint')} style={styles.vscoLink}>
+        <TouchableOpacity accessibilityRole="button" activeOpacity={0.7} onPress={() => Linking.openURL('https://vsco.co/uniblueprint')} style={styles.vscoLink}>
           <Text style={[styles.vscoLinkText, { color: colors.textSecondary }]}>Follow the journey on VSCO</Text>
           <ArrowRight size={13} color={colors.textSecondary} />
         </TouchableOpacity>
@@ -198,7 +198,7 @@ export default function AboutScreen({ navigation }) {
           <Text style={styles.joinBody}>
             We are building the founding team across every function, tech, marketing, outreach, finance, legal, and partnerships. If you care about what we are building, we want to hear from you.
           </Text>
-          <TouchableOpacity style={[styles.joinBtn, { backgroundColor: colors.chromeFg }]} activeOpacity={0.85} onPress={() => Linking.openURL(`${WEBSITE_LINKS.contact}`)}>
+          <TouchableOpacity accessibilityRole="button" style={[styles.joinBtn, { backgroundColor: colors.chromeFg }]} activeOpacity={0.85} onPress={() => Linking.openURL(`${WEBSITE_LINKS.contact}`)}>
             <Text style={styles.joinBtnText}>Join the Team</Text>
           </TouchableOpacity>
         </Card>

@@ -131,7 +131,7 @@ export default function PrivacyDataScreen({ navigation }) {
 
       <ScrollView style={styles.scrollView} contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 40 }]} showsVerticalScrollIndicator={false}>
 
-        <TouchableOpacity
+        <TouchableOpacity accessibilityRole="button"
           style={styles.policyLink}
           activeOpacity={0.75}
           onPress={() => Linking.openURL(WEBSITE_LINKS.privacy)}
@@ -163,7 +163,7 @@ export default function PrivacyDataScreen({ navigation }) {
             <Text style={styles.actionTitle}>Get a copy of your data</Text>
             <Text style={styles.actionSub}>Export everything UniBlueprint holds about you, right away.</Text>
           </View>
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={styles.actionBtn}
             activeOpacity={0.85}
             onPress={handleExport}
@@ -183,7 +183,7 @@ export default function PrivacyDataScreen({ navigation }) {
             <Text style={styles.actionTitle}>Delete your account</Text>
             <Text style={styles.actionSub}>Immediately and permanently remove your account and personal data.</Text>
           </View>
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={[styles.actionBtn, styles.actionBtnDanger]}
             activeOpacity={0.85}
             onPress={confirmDeletion}

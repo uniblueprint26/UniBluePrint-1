@@ -108,8 +108,8 @@ export default function PartnerContactModal({ ad, visible, onClose }) {
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable style={styles.backdrop} onPress={onClose}>
-        <Pressable style={styles.card} onPress={e => e.stopPropagation?.()}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Close" style={styles.backdrop} onPress={onClose}>
+        <Pressable accessible={false} style={styles.card} onPress={e => e.stopPropagation?.()}>
           <TouchableOpacity
             style={styles.closeBtn}
             onPress={onClose}
@@ -150,7 +150,7 @@ export default function PartnerContactModal({ ad, visible, onClose }) {
               <Text style={styles.sectionLabel}>GET IN TOUCH</Text>
               <View style={styles.methodList}>
                 {methods.map(m => (
-                  <TouchableOpacity
+                  <TouchableOpacity accessibilityRole="button"
                     key={m.key}
                     style={styles.methodRow}
                     activeOpacity={0.75}
@@ -179,7 +179,7 @@ export default function PartnerContactModal({ ad, visible, onClose }) {
                   ? `${name} hasn't added a direct contact yet. Message the UniBlueprint team and we'll connect you.`
                   : `Message the UniBlueprint team and we'll connect you with ${name}.`}
               </Text>
-              <TouchableOpacity style={styles.teamBtn} activeOpacity={0.85} onPress={messageTeam}>
+              <TouchableOpacity accessibilityRole="button" style={styles.teamBtn} activeOpacity={0.85} onPress={messageTeam}>
                 <Mail size={14} color={colors.accentFg} strokeWidth={2} />
                 <Text style={styles.teamBtnText}>Message the UniBlueprint team</Text>
               </TouchableOpacity>

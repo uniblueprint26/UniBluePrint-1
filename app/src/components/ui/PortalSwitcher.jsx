@@ -19,7 +19,7 @@ export default function PortalSwitcher({ active, onSwitch, studioLabel = 'The St
   const styles = __gs_styles(colors)
   return (
     <View style={styles.track}>
-      <TouchableOpacity
+      <TouchableOpacity accessibilityRole="tab" accessibilityState={{ selected: active === 'personal' }}
         style={[styles.segment, active === 'personal' && styles.segmentActive]}
         activeOpacity={0.8}
         onPress={() => onSwitch?.('personal')}
@@ -31,7 +31,7 @@ export default function PortalSwitcher({ active, onSwitch, studioLabel = 'The St
           My Blueprint
         </Text>
       </TouchableOpacity>
-      <TouchableOpacity
+      <TouchableOpacity accessibilityRole="tab" accessibilityState={{ selected: active === 'studio' }}
         style={[styles.segment, active === 'studio' && styles.segmentActive]}
         activeOpacity={0.8}
         onPress={() => onSwitch?.('studio')}

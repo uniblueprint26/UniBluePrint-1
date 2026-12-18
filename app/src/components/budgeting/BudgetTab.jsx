@@ -254,7 +254,7 @@ export default function BudgetTab({ navigation }) {
       {/* Account type — the income categories below are tailored to this.
           Changed in Settings (Profile > Account Type), not here, so it
           stays the same single, reusable concept every screen reads. */}
-      <TouchableOpacity style={[styles.userTypeRow, { marginTop: spacing.xl }]} activeOpacity={0.8} onPress={goToAccountType}>
+      <TouchableOpacity accessibilityRole="button" style={[styles.userTypeRow, { marginTop: spacing.xl }]} activeOpacity={0.8} onPress={goToAccountType}>
         <View style={{ flex: 1 }}>
           <Text style={styles.userTypeLabel}>Your account type</Text>
           <Text style={styles.userTypeValue}>{userTypeLabel}</Text>
@@ -266,7 +266,7 @@ export default function BudgetTab({ navigation }) {
       {/* Period selector */}
       <View style={[styles.segmentRow, { marginTop: spacing.md }]}>
         {[['week','This Week'], ['month','This Month'], ['term','This Term']].map(([k, label]) => (
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             key={k}
             style={[styles.segChip, period === k && styles.segChipActive]}
             onPress={() => setPeriod(k)}
@@ -280,7 +280,7 @@ export default function BudgetTab({ navigation }) {
       {/* Mode filter */}
       <View style={[styles.segmentRow, { marginTop: 8 }]}>
         {[['both','Both'], ['saving','Saving'], ['spending','Spending']].map(([k, label]) => (
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             key={k}
             style={[styles.modeChip, mode === k && styles.modeChipActive]}
             onPress={() => setMode(k)}
@@ -350,7 +350,7 @@ export default function BudgetTab({ navigation }) {
               </View>
             ))}
           </Card>
-          <TouchableOpacity style={styles.addRowBtn} onPress={addIncome} activeOpacity={0.8}>
+          <TouchableOpacity accessibilityRole="button" style={styles.addRowBtn} onPress={addIncome} activeOpacity={0.8}>
             <Plus size={14} color={colors.textPrimary} />
             <Text style={styles.addRowBtnText}>Add Income Source</Text>
           </TouchableOpacity>
@@ -378,7 +378,7 @@ export default function BudgetTab({ navigation }) {
               </View>
             ))}
           </Card>
-          <TouchableOpacity style={styles.addRowBtn} onPress={addExpense} activeOpacity={0.8}>
+          <TouchableOpacity accessibilityRole="button" style={styles.addRowBtn} onPress={addExpense} activeOpacity={0.8}>
             <Plus size={14} color={colors.textPrimary} />
             <Text style={styles.addRowBtnText}>Add Expense</Text>
           </TouchableOpacity>
@@ -424,7 +424,7 @@ export default function BudgetTab({ navigation }) {
           ))}
         </View>
       )}
-      <TouchableOpacity style={styles.addRowBtn} onPress={() => setAddGoalOpen(true)} activeOpacity={0.8}>
+      <TouchableOpacity accessibilityRole="button" style={styles.addRowBtn} onPress={() => setAddGoalOpen(true)} activeOpacity={0.8}>
         <Plus size={14} color={colors.textPrimary} />
         <Text style={styles.addRowBtnText}>Add Goal</Text>
       </TouchableOpacity>

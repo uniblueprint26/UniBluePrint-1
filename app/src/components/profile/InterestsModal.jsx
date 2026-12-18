@@ -115,7 +115,7 @@ export default function InterestsModal({ visible, onClose }) {
           {selected.length > 0 && (
             <View style={s.selectedRow}>
               {selected.map(label => (
-                <TouchableOpacity key={label} style={s.selectedPill} activeOpacity={0.8} onPress={() => toggle(label)}>
+                <TouchableOpacity accessibilityRole="button" key={label} style={s.selectedPill} activeOpacity={0.8} onPress={() => toggle(label)}>
                   <Text style={s.selectedPillText}>{label}</Text>
                   <X size={11} color={colors.accentFg} strokeWidth={2.5} />
                 </TouchableOpacity>
@@ -176,7 +176,7 @@ export default function InterestsModal({ visible, onClose }) {
             ))}
           </ScrollView>
 
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={[s.saveBtn, saving && { opacity: 0.6 }]}
             onPress={handleSave}
             disabled={saving}

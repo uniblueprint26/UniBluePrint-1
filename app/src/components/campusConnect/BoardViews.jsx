@@ -266,7 +266,7 @@ export function LostFoundView({ rows, user, onPost, onReport, onBlock, onRemove,
       style={[s.tile, { width: cardW, backgroundColor: colors.surface, borderColor: colors.border }]}
     >
       <View style={[s.photo, { backgroundColor: tint }]}>
-        {r.photo_url ? <Image source={{ uri: r.photo_url }} style={StyleSheet.absoluteFill} resizeMode="cover" /> : <ImageIcon size={28} color={accent} strokeWidth={1.5} />}
+        {r.photo_url ? <Image accessibilityLabel="Photo with this post" source={{ uri: r.photo_url }} style={StyleSheet.absoluteFill} resizeMode="cover" /> : <ImageIcon size={28} color={accent} strokeWidth={1.5} />}
         <View style={[s.tag, { backgroundColor: r.status === 'Found' ? (isDark ? '#14532D' : '#DCFCE7') : (isDark ? '#7C2D12' : '#FFEDD5') }]}>
           <Text style={[s.tagText, { color: r.status === 'Found' ? (isDark ? '#86EFAC' : '#15803D') : (isDark ? '#FDBA74' : '#C2410C') }]}>{r.status}</Text>
         </View>
@@ -299,7 +299,7 @@ export function LostFoundView({ rows, user, onPost, onReport, onBlock, onRemove,
       <Sheet visible={!!sel} onClose={() => setOpen(null)} title={sel?.item_description || ''} subtitle={sel ? `${sel.status}, ${sel.location}` : ''}>
         {sel && (
           <View>
-            {!!sel.photo_url && <Image source={{ uri: sel.photo_url }} style={s.big} resizeMode="cover" />}
+            {!!sel.photo_url && <Image accessibilityLabel="Photo with this post" source={{ uri: sel.photo_url }} style={s.big} resizeMode="cover" />}
             <View style={s.pills}>
               <Pill label={sel.status} tone="accent" />
               {isExample ? <Stamp label="Example" style={{ transform: [{ rotate: '0deg' }] }} /> : !!sel.date_occurred && <Pill label={sel.date_occurred} />}
@@ -363,7 +363,7 @@ export function AccommodationView({ rows, user, onPost, onReport, onBlock, onRem
         const own = ownerOf(r) === user?.id
         return (
           <Card key={r.id} style={s.card}>
-            {!!r.photo_url && <Image source={{ uri: r.photo_url }} style={s.listing} resizeMode="cover" accessibilityLabel={r.title} />}
+            {!!r.photo_url && <Image accessibilityLabel="Photo with this post" source={{ uri: r.photo_url }} style={s.listing} resizeMode="cover" accessibilityLabel={r.title} />}
             <View style={[s.pills, { marginTop: r.photo_url ? 12 : 0 }]}>
               <Pill label={r.post_type} tone="accent" />
               {r.rent_per_month != null && <Pill label={`${r.rent_per_month} euro a month`} />}

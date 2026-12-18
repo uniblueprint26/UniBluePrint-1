@@ -111,7 +111,7 @@ export default function EnvelopeSheet({
     <Modal visible transparent animationType="none" onRequestClose={requestClose} statusBarTranslucent>
       <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: colors.overlay, opacity: fade }]} />
       {/* Tapping the dim area closes. A sibling, not a parent, so buttons are never nested. */}
-      <Pressable style={StyleSheet.absoluteFill} onPress={requestClose} accessibilityLabel="Dismiss" />
+      <Pressable accessibilityRole="button" style={StyleSheet.absoluteFill} onPress={requestClose} accessibilityLabel="Dismiss" />
       <View style={[s.fill, { paddingBottom: 56 + insets.bottom }]} pointerEvents="box-none">
         <Animated.View style={{ transform: [{ translateY: stageY }] }} pointerEvents="box-none">
           <View style={{ width: W, height: stageH, overflow: 'hidden' }} pointerEvents="box-none">

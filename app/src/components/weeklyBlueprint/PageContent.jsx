@@ -135,7 +135,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
           <View style={styles.tocSheet}>
             <ScrollView showsVerticalScrollIndicator={false}>
               {(Array.isArray(page.entries) ? page.entries : NO_LIST).map((e, n) => (
-                <TouchableOpacity key={`${n}:${e.label}`} style={[styles.tocRow, n > 0 && styles.tocRowBorder]} activeOpacity={0.7} onPress={() => onJump(e.page)}>
+                <TouchableOpacity accessibilityRole="button" key={`${n}:${e.label}`} style={[styles.tocRow, n > 0 && styles.tocRowBorder]} activeOpacity={0.7} onPress={() => onJump(e.page)}>
                   <Text style={styles.tocNum}>{String(n + 1).padStart(2, '0')}</Text>
                   {!!e.accent && <View style={[styles.tocDot, { backgroundColor: e.accent }]} />}
                   <Text style={styles.tocLabel} numberOfLines={1}>{e.label}</Text>
@@ -214,7 +214,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
           </Text>
           {/* iOS and Android: no purchase CTA in the app, status only (neutral billing). */}
           {!isPro && !NATIVE_NEUTRAL_BILLING && (
-            <TouchableOpacity style={styles.postPageCta} activeOpacity={0.85} onPress={() => Linking.openURL(WEBSITE_LINKS.pricing)}>
+            <TouchableOpacity accessibilityRole="button" style={styles.postPageCta} activeOpacity={0.85} onPress={() => Linking.openURL(WEBSITE_LINKS.pricing)}>
               <Text style={styles.postPageCtaText}>Upgrade to Pro</Text>
             </TouchableOpacity>
           )}
@@ -237,7 +237,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
           <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ marginTop: 12 }}>
             <Text style={styles.coachBio}>{coach.bio}</Text>
           </ScrollView>
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={styles.adRightCta}
             activeOpacity={0.85}
             onPress={() => navigation.getParent()?.navigate('Home', { screen: 'CoachProfile', params: { coach } })}
@@ -260,7 +260,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
           <Text style={styles.bodyText}>{topic.tip}</Text>
           <View style={{ flex: 1 }} />
           <Text style={styles.needHelpLabel}>Need help with yours?</Text>
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={styles.adRightCta}
             activeOpacity={0.85}
             onPress={() => navigation.getParent()?.navigate('Home', { screen: 'Foundation' })}
@@ -385,7 +385,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
               <Text style={styles.storyByline}>{s.featuredName}</Text>
               <View style={{ flex: 1 }} />
               <Text style={styles.needHelpLabel}>Want to read the rest?</Text>
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 style={styles.adRightCta}
                 activeOpacity={0.85}
                 onPress={() => Linking.openURL(s.featuredSlug ? `${WEBSITE_LINKS.blog}/${s.featuredSlug}` : WEBSITE_LINKS.blog)}
@@ -412,7 +412,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
               <Text style={styles.pageHeading}>{g.title}</Text>
               <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}><Text style={styles.bodyText}>{g.body}</Text></ScrollView>
               <Text style={styles.needHelpLabel}>There's more to this guide…</Text>
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 style={styles.adRightCta}
                 activeOpacity={0.85}
                 onPress={() => navigation.getParent()?.navigate('Home', { screen: 'CampusConnect' })}
@@ -436,7 +436,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
             {lifestylePartners.length === 0 ? (
               <EmptyNote>No Lifestyle fashion partners are live this week.</EmptyNote>
             ) : lifestylePartners.map(p => (
-              <TouchableOpacity key={p.id} style={styles.dealRow} activeOpacity={0.8} onPress={() => navigation.getParent()?.navigate('Home', { screen: 'Lifestyle' })}>
+              <TouchableOpacity accessibilityRole="button" key={p.id} style={styles.dealRow} activeOpacity={0.8} onPress={() => navigation.getParent()?.navigate('Home', { screen: 'Lifestyle' })}>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.dealBrand}>{p.brand}</Text>
                   <Text style={styles.dealTitle}>{p.tagline || p.category}</Text>
@@ -472,7 +472,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
               </View>
             ))}
           </ScrollView>
-          <TouchableOpacity style={styles.secondaryCta} activeOpacity={0.85} onPress={() => navigation.navigate('Marketplace')}>
+          <TouchableOpacity accessibilityRole="button" style={styles.secondaryCta} activeOpacity={0.85} onPress={() => navigation.navigate('Marketplace')}>
             <ShoppingBag size={14} color={colors.textPrimary} strokeWidth={2.5} />
             <Text style={styles.secondaryCtaText}>Open the Marketplace</Text>
           </TouchableOpacity>
@@ -487,7 +487,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
           <Text style={styles.pageHeading}>Real Irish education news</Text>
           <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false} contentContainerStyle={{ marginTop: 14 }}>
             {getPosts().slice(0, 6).map(post => (
-              <TouchableOpacity key={post.slug} activeOpacity={0.8} onPress={() => navigation.navigate('Article', { slug: post.slug })}>
+              <TouchableOpacity accessibilityRole="button" key={post.slug} activeOpacity={0.8} onPress={() => navigation.navigate('Article', { slug: post.slug })}>
                 <View style={styles.blogCard}>
                   <View style={styles.categoryPill}><Text style={styles.categoryPillText}>{post.category}</Text></View>
                   <Text style={styles.blogTitle} numberOfLines={2}>{post.title}</Text>
@@ -501,7 +501,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
               </TouchableOpacity>
             ))}
           </ScrollView>
-          <TouchableOpacity style={styles.secondaryCta} activeOpacity={0.85} onPress={() => navigation.navigate('Blog')}>
+          <TouchableOpacity accessibilityRole="button" style={styles.secondaryCta} activeOpacity={0.85} onPress={() => navigation.navigate('Blog')}>
             <BookOpen size={14} color={colors.textPrimary} strokeWidth={2.5} />
             <Text style={styles.secondaryCtaText}>Read the Full Blog</Text>
           </TouchableOpacity>
@@ -526,7 +526,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
           )}
           <View style={{ flex: 1 }} />
           <Text style={styles.needHelpLabel}>Think you could contribute to UBP?</Text>
-          <TouchableOpacity style={styles.adRightCta} activeOpacity={0.85} onPress={() => Linking.openURL('mailto:' + SUPPORT_EMAIL + '?subject=' + encodeURIComponent('Join the UniBlueprint Team'))}>
+          <TouchableOpacity accessibilityRole="button" style={styles.adRightCta} activeOpacity={0.85} onPress={() => Linking.openURL('mailto:' + SUPPORT_EMAIL + '?subject=' + encodeURIComponent('Join the UniBlueprint Team'))}>
             <Text style={styles.adRightCtaText}>Join the Team</Text>
             <ChevronRight size={14} color={colors.accentFg} />
           </TouchableOpacity>
@@ -550,7 +550,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
             </>
           )}
           <View style={{ flex: 1 }} />
-          <TouchableOpacity style={styles.secondaryCta} activeOpacity={0.85} onPress={() => navigation.getParent()?.navigate('Home', { screen: 'Budgeting' })}>
+          <TouchableOpacity accessibilityRole="button" style={styles.secondaryCta} activeOpacity={0.85} onPress={() => navigation.getParent()?.navigate('Home', { screen: 'Budgeting' })}>
             <Wallet size={14} color={colors.textPrimary} strokeWidth={2} />
             <Text style={styles.secondaryCtaText}>Open the Budgeting Tool</Text>
           </TouchableOpacity>
@@ -633,7 +633,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
             ) : [...curatedAds, ...liveBoardAds].map(ad => {
               const cat = ad.category ? CATEGORY[ad.category] : null
               return (
-                <TouchableOpacity
+                <TouchableOpacity accessibilityRole="button"
                   key={ad.id}
                   style={styles.adBoardRow}
                   activeOpacity={0.8}
@@ -658,7 +658,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
               )
             })}
           </ScrollView>
-          <TouchableOpacity style={styles.secondaryCta} activeOpacity={0.85} onPress={onOpenPost}>
+          <TouchableOpacity accessibilityRole="button" style={styles.secondaryCta} activeOpacity={0.85} onPress={onOpenPost}>
             <Plus size={14} color={colors.textPrimary} strokeWidth={2.5} />
             <Text style={styles.secondaryCtaText}>Advertise With Us</Text>
           </TouchableOpacity>

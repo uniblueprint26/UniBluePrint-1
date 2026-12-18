@@ -183,7 +183,7 @@ export default function OperationsPortalScreen({ navigation }) {
               <View style={{ flex: 1 }}>
                 <Text style={styles.gdprErrorText}>{queueError}</Text>
               </View>
-              <TouchableOpacity style={styles.retryBtn} activeOpacity={0.8} onPress={loadQueue}>
+              <TouchableOpacity accessibilityRole="button" style={styles.retryBtn} activeOpacity={0.8} onPress={loadQueue}>
                 <RotateCcw size={13} color={colors.textPrimary} strokeWidth={2} />
                 <Text style={styles.retryBtnText}>Retry</Text>
               </TouchableOpacity>
@@ -262,7 +262,7 @@ export default function OperationsPortalScreen({ navigation }) {
               <View style={{ flex: 1 }}>
                 <Text style={styles.gdprErrorText}>Couldn't load GDPR requests. This may be hiding a real backlog, please retry.</Text>
               </View>
-              <TouchableOpacity style={styles.retryBtn} activeOpacity={0.8} onPress={loadGdpr}>
+              <TouchableOpacity accessibilityRole="button" style={styles.retryBtn} activeOpacity={0.8} onPress={loadGdpr}>
                 <RotateCcw size={13} color={colors.textPrimary} strokeWidth={2} />
                 <Text style={styles.retryBtnText}>Retry</Text>
               </TouchableOpacity>
@@ -282,7 +282,7 @@ export default function OperationsPortalScreen({ navigation }) {
                     {overdue ? 'Overdue: was due' : 'Due'} {new Date(r.due_at).toLocaleDateString()}
                   </Text>
                 </View>
-                <TouchableOpacity style={styles.markDoneBtn} activeOpacity={0.8} onPress={() => openMarkDone(r)}>
+                <TouchableOpacity accessibilityRole="button" style={styles.markDoneBtn} activeOpacity={0.8} onPress={() => openMarkDone(r)}>
                   <Check size={13} color={colors.textPrimary} />
                   <Text style={styles.markDoneBtnText}>Mark Done</Text>
                 </TouchableOpacity>
@@ -306,7 +306,7 @@ export default function OperationsPortalScreen({ navigation }) {
               <View style={{ flex: 1 }}>
                 <Text style={styles.gdprErrorText}>{enquiriesError}</Text>
               </View>
-              <TouchableOpacity style={styles.retryBtn} activeOpacity={0.8} onPress={loadEnquiries}>
+              <TouchableOpacity accessibilityRole="button" style={styles.retryBtn} activeOpacity={0.8} onPress={loadEnquiries}>
                 <RotateCcw size={13} color={colors.textPrimary} strokeWidth={2} />
                 <Text style={styles.retryBtnText}>Retry</Text>
               </TouchableOpacity>
@@ -359,7 +359,7 @@ export default function OperationsPortalScreen({ navigation }) {
               numberOfLines={3}
               textAlignVertical="top"
             />
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               style={[styles.modalSaveBtn, savingDone && { opacity: 0.7 }]}
               activeOpacity={0.85}
               onPress={confirmMarkDone}

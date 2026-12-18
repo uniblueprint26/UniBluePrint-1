@@ -244,7 +244,7 @@ export function EditProfileModal({ visible, onClose, userId, currentName, curren
                 {showInstList && instResults.length > 0 && (
                   <View style={[ep.dropdown, { backgroundColor: colors.surface, borderColor: colors.border }]}>
                     {instResults.map((inst, i) => (
-                      <TouchableOpacity
+                      <TouchableOpacity accessibilityRole="button"
                         key={inst.id}
                         style={[ep.dropdownItem, i < instResults.length - 1 && { borderBottomWidth: 1, borderBottomColor: colors.border }]}
                         onPress={() => { setSelectedInstitution(inst); setInstitutionQuery(inst.name); setShowInstList(false) }}
@@ -292,7 +292,7 @@ export function EditProfileModal({ visible, onClose, userId, currentName, curren
                 {showTradeList && tradeResults.length > 0 && (
                   <View style={[ep.dropdown, { backgroundColor: colors.surface, borderColor: colors.border }]}>
                     {tradeResults.map((t, i) => (
-                      <TouchableOpacity
+                      <TouchableOpacity accessibilityRole="button"
                         key={t.id}
                         style={[ep.dropdownItem, i < tradeResults.length - 1 && { borderBottomWidth: 1, borderBottomColor: colors.border }]}
                         onPress={() => { setSelectedTrade(t); setTradeQuery(t.name); setShowTradeList(false) }}
@@ -326,7 +326,7 @@ export function EditProfileModal({ visible, onClose, userId, currentName, curren
                 {showProviderList && providerResults.length > 0 && (
                   <View style={[ep.dropdown, { backgroundColor: colors.surface, borderColor: colors.border }]}>
                     {providerResults.map((p, i) => (
-                      <TouchableOpacity
+                      <TouchableOpacity accessibilityRole="button"
                         key={p.id}
                         style={[ep.dropdownItem, i < providerResults.length - 1 && { borderBottomWidth: 1, borderBottomColor: colors.border }]}
                         onPress={() => { setSelectedProvider(p); setProviderQuery(p.name); setShowProviderList(false) }}

@@ -195,7 +195,7 @@ function ContactChip({ type, value, partner }) {
     handlers[type]()
   }
   return (
-    <TouchableOpacity style={styles.contactChip} onPress={onPress} activeOpacity={0.8}>
+    <TouchableOpacity accessibilityRole="button" style={styles.contactChip} onPress={onPress} activeOpacity={0.8}>
       {icons[type]}
       <Text style={styles.contactChipText}>{labels[type]}</Text>
     </TouchableOpacity>
@@ -267,7 +267,7 @@ export function ComingSoonGridCard({ partner, onPress }) {
   const { colors } = useTheme()
   const styles = getPartnerStyles(colors)
   return (
-    <TouchableOpacity style={styles.soonCard} activeOpacity={0.8} onPress={onPress}>
+    <TouchableOpacity accessibilityRole="button" style={styles.soonCard} activeOpacity={0.8} onPress={onPress}>
       <View style={styles.soonIconWrap}>
         <HelpCircle size={18} color="#FFFFFF" strokeWidth={2.4} />
       </View>
@@ -294,7 +294,7 @@ export function PartnerGridCard({ partner, onPress, highlighted }) {
   const verified = useVerifiedPartner(partner.id)
 
   return (
-    <TouchableOpacity
+    <TouchableOpacity accessibilityRole="button"
       style={[styles.gridCard, highlighted && styles.gridCardHighlighted]}
       activeOpacity={0.8}
       onPress={onPress}
@@ -328,7 +328,7 @@ export function PartnerListRow({ partner, onPress, highlighted }) {
   const { colors } = useTheme()
   const styles = getPartnerStyles(colors)
   return (
-    <TouchableOpacity
+    <TouchableOpacity accessibilityRole="button"
       style={[styles.listRow, highlighted && styles.listRowHighlighted]}
       activeOpacity={0.75}
       onPress={onPress}
@@ -421,8 +421,8 @@ export function PartnerExpandCard({ partner, visible, onClose, onViewFull }) {
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable style={styles.detailBackdrop} onPress={onClose}>
-        <Pressable
+      <Pressable accessibilityRole="button" accessibilityLabel="Close" style={styles.detailBackdrop} onPress={onClose}>
+        <Pressable accessible={false}
           style={[styles.expandSheet, { paddingBottom: insets.bottom + 20 }]}
           onPress={e => e.stopPropagation?.()}
         >
@@ -448,7 +448,7 @@ export function PartnerExpandCard({ partner, visible, onClose, onViewFull }) {
           <Text style={styles.expandBrandName}>{partner.brand}</Text>
 
           {social && (
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               style={styles.expandSocialRow}
               activeOpacity={0.75}
               onPress={() => Linking.openURL(
@@ -463,7 +463,7 @@ export function PartnerExpandCard({ partner, visible, onClose, onViewFull }) {
           )}
 
           {onViewFull && (
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               style={styles.expandViewFullBtn}
               activeOpacity={0.8}
               onPress={() => { onClose(); onViewFull(partner.id) }}
@@ -551,8 +551,8 @@ export function PartnerDetailSheet({ partner, visible, onClose, navigation, onSh
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable style={styles.detailBackdrop} onPress={onClose}>
-        <Pressable
+      <Pressable accessibilityRole="button" accessibilityLabel="Close" style={styles.detailBackdrop} onPress={onClose}>
+        <Pressable accessible={false}
           style={[styles.detailSheet, { height: Math.round(winHeight * 0.92), paddingBottom: insets.bottom + 12 }]}
           onPress={e => e.stopPropagation?.()}
         >
@@ -691,7 +691,7 @@ export function PartnerDetailSheet({ partner, visible, onClose, navigation, onSh
               )}
 
               {partner.crossLink && (
-                <TouchableOpacity
+                <TouchableOpacity accessibilityRole="button"
                   style={styles.crossLinkCard}
                   activeOpacity={0.75}
                   onPress={() => {

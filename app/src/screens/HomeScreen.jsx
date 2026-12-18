@@ -651,7 +651,7 @@ export default function HomeScreen({ navigation }) {
                   {group.items.map(item => {
                     const isActive = item.key === activeNavKey
                     return (
-                      <TouchableOpacity
+                      <TouchableOpacity accessibilityRole="button"
                         key={item.key}
                         style={styles.navItemOuter}
                         activeOpacity={0.65}

@@ -35,10 +35,10 @@ export default function SharePrompt({
       <View style={{ flex: 1 }}>
         <Text style={[s.text, { color: colors.textPrimary }]}>{copy}</Text>
         <View style={s.actions}>
-          <TouchableOpacity style={[s.shareBtn, { backgroundColor: colors.accentBg }]} activeOpacity={0.85} onPress={() => onShare(prefill)}>
+          <TouchableOpacity accessibilityRole="button" style={[s.shareBtn, { backgroundColor: colors.accentBg }]} activeOpacity={0.85} onPress={() => onShare(prefill)}>
             <Text style={[s.shareBtnText, { color: colors.accentFg }]}>Share it</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={s.dismissBtn} activeOpacity={0.7} onPress={onDismiss}>
+          <TouchableOpacity accessibilityRole="button" style={s.dismissBtn} activeOpacity={0.7} onPress={onDismiss}>
             <Text style={[s.dismissBtnText, { color: colors.textSecondary }]}>Not now</Text>
           </TouchableOpacity>
         </View>

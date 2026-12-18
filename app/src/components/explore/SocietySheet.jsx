@@ -25,8 +25,8 @@ export default function SocietySheet({ item, onClose }) {
 
   return (
     <Modal visible transparent animationType="slide" onRequestClose={onClose}>
-      <Pressable style={[s.backdrop, { backgroundColor: colors.overlay }]} onPress={onClose}>
-        <Pressable style={[s.sheet, { backgroundColor: colors.surface, paddingBottom: insets.bottom + 20 }]} onPress={e => e.stopPropagation?.()}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Close" style={[s.backdrop, { backgroundColor: colors.overlay }]} onPress={onClose}>
+        <Pressable accessible={false} style={[s.sheet, { backgroundColor: colors.surface, paddingBottom: insets.bottom + 20 }]} onPress={e => e.stopPropagation?.()}>
           <View style={[s.handle, { backgroundColor: colors.border }]} />
           <View style={s.head}>
             <View style={{ flex: 1, minWidth: 0 }}>

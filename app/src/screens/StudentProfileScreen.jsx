@@ -341,7 +341,7 @@ export default function StudentProfileScreen({ route, navigation }) {
               {SOCIAL_LINK_FIELDS.filter(f => !!socialLinks[f.key]).map((f, i, arr) => {
                 const Icon = SOCIAL_ICON[f.key] || Link2
                 return (
-                  <TouchableOpacity
+                  <TouchableOpacity accessibilityRole="button"
                     key={f.key}
                     style={[styles.contactRow, i < arr.length - 1 && styles.contactDivider]}
                     onPress={() => openSocialLink(f.key, socialLinks[f.key])}
@@ -406,7 +406,7 @@ export default function StudentProfileScreen({ route, navigation }) {
           )}
 
           {canEndorse && !endorsementsLoading && (
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               style={styles.addEndorseBtn}
               activeOpacity={0.75}
               onPress={() => setAddOpen(true)}

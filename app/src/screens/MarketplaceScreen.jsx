@@ -46,7 +46,7 @@ export default function MarketplaceScreen({ navigation }) {
         {MARKETPLACE_BOARDS.map(board => {
           const Icon = ICONS[board.key] || ShoppingBag
           return (
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               key={board.key}
               activeOpacity={0.85}
               onPress={() => navigation.navigate('BoardDetail', { boardKey: board.key, registry: 'marketplace' })}

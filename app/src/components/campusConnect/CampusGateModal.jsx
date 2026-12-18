@@ -128,7 +128,7 @@ export default function CampusGateModal({ visible, onClose, onSelected }) {
             ) : (
               <>
                 {results.map(item => (
-                  <TouchableOpacity key={item.id || item.name} style={s.row} activeOpacity={0.7} onPress={() => choose(item)}>
+                  <TouchableOpacity accessibilityRole="button" key={item.id || item.name} style={s.row} activeOpacity={0.7} onPress={() => choose(item)}>
                     <MapPin size={14} color={colors.textPrimary} />
                     <View style={{ flex: 1 }}>
                       <Text style={s.rowName}>{item.name}</Text>

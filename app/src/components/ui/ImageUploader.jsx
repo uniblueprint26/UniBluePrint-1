@@ -233,11 +233,11 @@ export default function ImageUploader({
       {/* Confirm row — shown after picking, before upload */}
       {localUri && !uploading && (
         <View style={s.row}>
-          <TouchableOpacity style={s.uploadBtn} onPress={uploadImage} activeOpacity={0.8}>
+          <TouchableOpacity accessibilityRole="button" style={s.uploadBtn} onPress={uploadImage} activeOpacity={0.8}>
             <Upload size={13} color={colors.accentFg} strokeWidth={2} />
             <Text style={s.uploadBtnText}>Upload</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={s.cancelBtn} onPress={cancelPick} activeOpacity={0.8}>
+          <TouchableOpacity accessibilityRole="button" style={s.cancelBtn} onPress={cancelPick} activeOpacity={0.8}>
             <X size={13} color={colors.muted} strokeWidth={2} />
             <Text style={s.cancelBtnText}>Cancel</Text>
           </TouchableOpacity>
@@ -256,7 +256,7 @@ export default function ImageUploader({
       {!!errorMsg && !uploading && (
         <View style={s.errorWrap}>
           <Text style={s.errorText}>{errorMsg}</Text>
-          <TouchableOpacity onPress={uploadImage} activeOpacity={0.8}>
+          <TouchableOpacity accessibilityRole="button" onPress={uploadImage} activeOpacity={0.8}>
             <Text style={s.retryText}>Retry</Text>
           </TouchableOpacity>
         </View>
@@ -264,7 +264,7 @@ export default function ImageUploader({
 
       {/* Pick / change button — shown when idle (no local pick in progress) */}
       {!localUri && !uploading && (
-        <TouchableOpacity style={s.changeBtn} onPress={pickImage} activeOpacity={0.8}>
+        <TouchableOpacity accessibilityRole="button" style={s.changeBtn} onPress={pickImage} activeOpacity={0.8}>
           <RefreshCw size={12} color={colors.textPrimary} strokeWidth={2} />
           <Text style={s.changeBtnText}>
             {currentUrl || uploaded ? 'Change photo' : 'Choose photo'}

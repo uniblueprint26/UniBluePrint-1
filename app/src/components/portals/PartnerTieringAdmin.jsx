@@ -323,7 +323,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
             <Text style={styles.fieldLabel}>Tier</Text>
             <View style={styles.pillWrap}>
               {TIER_OPTIONS.map(opt => (
-                <TouchableOpacity
+                <TouchableOpacity accessibilityRole="button"
                   key={opt.value}
                   style={[styles.pill, entity.tier === opt.value && styles.pillActive]}
                   activeOpacity={0.75}
@@ -334,7 +334,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
                 </TouchableOpacity>
               ))}
               {!!entity.tier && (
-                <TouchableOpacity
+                <TouchableOpacity accessibilityRole="button"
                   style={styles.pillClear}
                   activeOpacity={0.75}
                   disabled={savingTier}
@@ -349,7 +349,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
             <Text style={styles.fieldLabel}>Payment option</Text>
             <View style={styles.pillWrap}>
               {PAYMENT_OPTIONS.map(opt => (
-                <TouchableOpacity
+                <TouchableOpacity accessibilityRole="button"
                   key={opt.value}
                   style={[styles.pill, entity.payment_option === opt.value && styles.pillActive]}
                   activeOpacity={0.75}
@@ -360,7 +360,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
                 </TouchableOpacity>
               ))}
               {!!entity.payment_option && (
-                <TouchableOpacity
+                <TouchableOpacity accessibilityRole="button"
                   style={styles.pillClear}
                   activeOpacity={0.75}
                   disabled={savingPayment}
@@ -376,7 +376,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
             <Text style={styles.fieldHint}>
               Timing only: live before public launch, regardless of tier or payment option.
             </Text>
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               style={[styles.pill, entity.founding_badge && styles.pillActive, { alignSelf: 'flex-start' }]}
               activeOpacity={0.75}
               disabled={savingBadge}
@@ -396,7 +396,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
                 matching get_tier_change_log()'s own visibility: these three
                 fields are already shown to Operations on the roster itself,
                 unlike the negotiated rate below. */}
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               style={styles.historyLinkRow}
               activeOpacity={0.75}
               onPress={() => onViewChangeLog(entity)}
@@ -446,7 +446,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
                 />
                 {!!rateError && <Text style={styles.rateErrorText}>{rateError}</Text>}
                 {rateSaved && <Text style={styles.rateSavedText}>Recorded.</Text>}
-                <TouchableOpacity
+                <TouchableOpacity accessibilityRole="button"
                   style={[styles.recordBtn, recordingRate && { opacity: 0.7 }]}
                   activeOpacity={0.85}
                   disabled={recordingRate}
@@ -455,7 +455,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
                   <Text style={styles.recordBtnText}>{recordingRate ? 'Recording…' : 'Record negotiated rate'}</Text>
                 </TouchableOpacity>
 
-                <TouchableOpacity
+                <TouchableOpacity accessibilityRole="button"
                   style={styles.historyLinkRow}
                   activeOpacity={0.75}
                   onPress={() => onViewHistory(entity)}

@@ -45,8 +45,8 @@ export default function NotificationPrefsSheet({ visible, onClose, userId, prefs
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable style={s.backdrop} onPress={onClose}>
-        <Pressable style={s.sheet} onPress={e => e.stopPropagation?.()}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Close" style={s.backdrop} onPress={onClose}>
+        <Pressable accessible={false} style={s.sheet} onPress={e => e.stopPropagation?.()}>
           <View style={s.grabber} />
           <Text style={s.title}>Notification choices</Text>
           <Text style={s.hint}>You choose what reaches you. Change it any time.</Text>

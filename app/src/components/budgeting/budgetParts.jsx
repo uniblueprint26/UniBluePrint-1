@@ -16,7 +16,7 @@ export function SchemeCard({ item }) {
       <Text style={styles.schemeName}>{item.name}</Text>
       <Text style={styles.schemeForWho}>{item.forWho}</Text>
       <Text style={styles.schemeDesc}>{item.description}</Text>
-      <TouchableOpacity
+      <TouchableOpacity accessibilityRole="button"
         style={styles.schemeLinkRow}
         activeOpacity={0.7}
         onPress={() => Linking.openURL(`https://${item.link}`)}
@@ -109,7 +109,7 @@ export function GoalCard({ goal, onAddPress, onRemove }) {
       </View>
       {!!goal.deadline && <Text style={styles.goalDeadline}>By {new Date(goal.deadline).toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' })}</Text>}
 
-      <TouchableOpacity
+      <TouchableOpacity accessibilityRole="button"
         style={[styles.addToGoalBtn, reached && styles.addToGoalBtnReached]}
         activeOpacity={0.85}
         onPress={() => onAddPress(goal)}
@@ -175,7 +175,7 @@ export function AddToGoalSheet({ visible, goal, onClose, onAdded }) {
           </View>
           <Text style={sheet.hint}>This is added to your goal and taken off your available balance above.</Text>
           {!!error && <Text style={sheet.error}>{error}</Text>}
-          <TouchableOpacity style={[sheet.submitBtn, saving && { opacity: 0.7 }]} activeOpacity={0.85} onPress={submit} disabled={saving}>
+          <TouchableOpacity accessibilityRole="button" style={[sheet.submitBtn, saving && { opacity: 0.7 }]} activeOpacity={0.85} onPress={submit} disabled={saving}>
             {saving ? <ActivityIndicator color={colors.accentFg} /> : <Text style={sheet.submitBtnText}>Add to Goal</Text>}
           </TouchableOpacity>
         </View>
@@ -341,7 +341,7 @@ export function AddGoalSheet({ visible, onClose, onCreate }) {
             </View>
 
             {!!error && <Text style={sheet.error}>{error}</Text>}
-            <TouchableOpacity style={[sheet.submitBtn, saving && { opacity: 0.7 }]} activeOpacity={0.85} onPress={submit} disabled={saving}>
+            <TouchableOpacity accessibilityRole="button" style={[sheet.submitBtn, saving && { opacity: 0.7 }]} activeOpacity={0.85} onPress={submit} disabled={saving}>
               {saving ? <ActivityIndicator color={colors.accentFg} /> : <Text style={sheet.submitBtnText}>Create Goal</Text>}
             </TouchableOpacity>
           </ScrollView>
@@ -357,7 +357,7 @@ export function SUSITerm({ item }) {
   const styles = budgetStyles(colors)
   const [open, setOpen] = useState(false)
   return (
-    <TouchableOpacity activeOpacity={0.8} onPress={() => setOpen(v => !v)}>
+    <TouchableOpacity accessibilityRole="button" activeOpacity={0.8} onPress={() => setOpen(v => !v)}>
       <Card style={styles.termCard}>
         <View style={styles.termHeader}>
           <Text style={styles.termName}>{item.term}</Text>

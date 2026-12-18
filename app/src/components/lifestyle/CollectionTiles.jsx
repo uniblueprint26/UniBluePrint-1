@@ -168,7 +168,7 @@ export function DealTile({ item, revealed, onPress }) {
 
   return (
     <Animated.View style={[styles.tileWrap, { opacity, transform: [{ scale }] }]}>
-      <TouchableOpacity activeOpacity={0.85} onPress={onPress}>
+      <TouchableOpacity accessibilityRole="button" activeOpacity={0.85} onPress={onPress}>
         <ProductPlaceholder partner={item.partner} />
         <View style={styles.tileCaption}>
           <Text style={styles.tileBrand} numberOfLines={1}>{item.partner.brand}</Text>
@@ -190,7 +190,7 @@ export function CollectionHeroCard({ item, onPress }) {
   const { colors } = useTheme()
   const styles = getCollectionStyles(colors)
   return (
-    <TouchableOpacity activeOpacity={0.9} onPress={onPress}>
+    <TouchableOpacity accessibilityRole="button" activeOpacity={0.9} onPress={onPress}>
       <View style={styles.heroCard}>
         <ProductPlaceholder partner={item.partner} hero />
         <View style={styles.heroCaption}>

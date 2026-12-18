@@ -188,7 +188,7 @@ export default function PostAdModal({ visible, onClose }) {
               })}
             </View>
 
-            <TouchableOpacity style={[m.submitBtn, (!canSubmit || submitting) && m.submitBtnDisabled]} onPress={handleSubmit} disabled={!canSubmit || submitting} activeOpacity={0.8}>
+            <TouchableOpacity accessibilityRole="button" style={[m.submitBtn, (!canSubmit || submitting) && m.submitBtnDisabled]} onPress={handleSubmit} disabled={!canSubmit || submitting} activeOpacity={0.8}>
               <Text style={m.submitBtnText}>{submitting ? 'Submitting…' : 'Submit Ad for Review'}</Text>
             </TouchableOpacity>
             <Text style={m.submitNote}>Ads are reviewed by the UniBlueprint team before going live. We'll be in touch within 24 hours.</Text>

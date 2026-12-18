@@ -103,7 +103,7 @@ export default function CompassScreen({ navigation, route }) {
 
               <View style={{ gap: 14, marginBottom: spacing.sm }}>
                 {[BUNDLE, BUNDLE_TWO].map(bundle => (
-                  <TouchableOpacity
+                  <TouchableOpacity accessibilityRole="button"
                     key={bundle.name}
                     activeOpacity={0.88}
                     style={s.bundleCard}
@@ -129,7 +129,7 @@ export default function CompassScreen({ navigation, route }) {
                 ))}
               </View>
 
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 activeOpacity={0.7}
                 style={s.sampleLink}
                 onPress={() => Linking.openURL('https://coursecompass.ie/sample-results/overview')}

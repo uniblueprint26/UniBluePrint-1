@@ -129,7 +129,7 @@ export default function ProfileScreen({ navigation }) {
           <View style={[styles.avatarRing, { borderColor: colors.border }]}>
             <View style={[styles.avatar, { backgroundColor: colors.accentBg }]}>
               {profileAvatar ? (
-                <Image source={{ uri: profileAvatar }} style={styles.avatarImg} resizeMode="cover" />
+                <Image accessibilityLabel="Your profile photo" source={{ uri: profileAvatar }} style={styles.avatarImg} resizeMode="cover" />
               ) : (
                 <Text style={[styles.initials, { color: colors.accentFg }]}>{initials}</Text>
               )}

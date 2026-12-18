@@ -13,8 +13,8 @@ export default function ComingSoonSheet({ visible, onClose, title = 'Coming soon
   const styles = __gs_styles(colors)
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable style={styles.backdrop} onPress={onClose}>
-        <Pressable style={styles.sheet} onPress={e => e.stopPropagation?.()}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Close" style={styles.backdrop} onPress={onClose}>
+        <Pressable accessible={false} style={styles.sheet} onPress={e => e.stopPropagation?.()}>
           <View style={styles.handle} />
           <TouchableOpacity
             style={styles.closeBtn}
@@ -27,7 +27,7 @@ export default function ComingSoonSheet({ visible, onClose, title = 'Coming soon
           </TouchableOpacity>
           <Text style={styles.title}>{title}</Text>
           <Text style={styles.body}>{message}</Text>
-          <TouchableOpacity style={styles.doneBtn} onPress={onClose} activeOpacity={0.85}>
+          <TouchableOpacity accessibilityRole="button" style={styles.doneBtn} onPress={onClose} activeOpacity={0.85}>
             <Text style={styles.doneBtnText}>Got it</Text>
           </TouchableOpacity>
         </Pressable>

@@ -17,11 +17,14 @@ export default function Avatar({ person, size = 48, style }) {
         source={{ uri: person.avatar_url }}
         style={[{ width: size, height: size, borderRadius: radius }, style]}
         accessibilityIgnoresInvertColors
+        accessibilityLabel={name ? `${name}, profile photo` : 'Profile photo'}
       />
     )
   }
   return (
     <View
+      accessible
+      accessibilityLabel={name ? `${name}, profile photo` : 'Profile photo'}
       style={[
         { width: size, height: size, borderRadius: radius, backgroundColor: avatarColorFor(person?.id), alignItems: 'center', justifyContent: 'center' },
         style,

@@ -64,7 +64,7 @@ export default function NewMessageSheet({ visible, onClose, onOpenChat }) {
             contacts.map(c => {
               const name = c.peer_display_name || 'Member'
               return (
-                <TouchableOpacity
+                <TouchableOpacity accessibilityRole="button"
                   key={c.peer_user_id}
                   style={[s.row, { borderBottomColor: colors.divider }]}
                   activeOpacity={0.72}
@@ -89,7 +89,7 @@ export default function NewMessageSheet({ visible, onClose, onOpenChat }) {
           )}
         </ScrollView>
 
-        <TouchableOpacity style={[s.cancel, { backgroundColor: colors.tabFill }]} onPress={onClose} activeOpacity={0.8}>
+        <TouchableOpacity accessibilityRole="button" style={[s.cancel, { backgroundColor: colors.tabFill }]} onPress={onClose} activeOpacity={0.8}>
           <Text style={[s.cancelText, { color: colors.textPrimary }]}>Cancel</Text>
         </TouchableOpacity>
       </View>

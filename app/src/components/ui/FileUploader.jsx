@@ -100,7 +100,7 @@ export default function FileUploader({ bucket, storagePath, onUpload, label = 'F
         <View style={s.doneRow}>
           <CheckCircle2 size={16} color={colors.success} />
           <Text style={s.doneText} numberOfLines={1}>{uploadedName}</Text>
-          <TouchableOpacity onPress={pick} activeOpacity={0.8}>
+          <TouchableOpacity accessibilityRole="button" onPress={pick} activeOpacity={0.8}>
             <Text style={s.changeText}>Change</Text>
           </TouchableOpacity>
         </View>
@@ -117,11 +117,11 @@ export default function FileUploader({ bucket, storagePath, onUpload, label = 'F
             </View>
           ) : (
             <View style={s.row}>
-              <TouchableOpacity style={s.uploadBtn} onPress={upload} activeOpacity={0.8}>
+              <TouchableOpacity accessibilityRole="button" style={s.uploadBtn} onPress={upload} activeOpacity={0.8}>
                 <Upload size={13} color={colors.accentFg} strokeWidth={2} />
                 <Text style={s.uploadBtnText}>Upload</Text>
               </TouchableOpacity>
-              <TouchableOpacity style={s.cancelBtn} onPress={cancelPick} activeOpacity={0.8}>
+              <TouchableOpacity accessibilityRole="button" style={s.cancelBtn} onPress={cancelPick} activeOpacity={0.8}>
                 <X size={13} color={colors.muted} strokeWidth={2} />
                 <Text style={s.cancelBtnText}>Cancel</Text>
               </TouchableOpacity>
@@ -129,7 +129,7 @@ export default function FileUploader({ bucket, storagePath, onUpload, label = 'F
           )}
         </View>
       ) : (
-        <TouchableOpacity style={s.pickBtn} onPress={pick} activeOpacity={0.8}>
+        <TouchableOpacity accessibilityRole="button" style={s.pickBtn} onPress={pick} activeOpacity={0.8}>
           <Upload size={14} color={colors.textPrimary} strokeWidth={2} />
           <Text style={s.pickBtnText}>Choose PDF or image</Text>
         </TouchableOpacity>

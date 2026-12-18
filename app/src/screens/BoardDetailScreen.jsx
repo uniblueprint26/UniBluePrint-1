@@ -481,7 +481,7 @@ function BoardDetailInner({ navigation, route }) {
         ) : (
           <ScrollView key={filter.key} horizontal showsHorizontalScrollIndicator={false} style={{ marginBottom: 8 }}>
             <View style={{ flexDirection: 'row', gap: 6 }}>
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 style={[styles.filterChip, !filterValues[filter.key] && styles.filterChipActive]}
                 onPress={() => setFilterValues(prev => ({ ...prev, [filter.key]: null }))}
               >
@@ -490,7 +490,7 @@ function BoardDetailInner({ navigation, route }) {
               {filter.options.map(opt => {
                 const active = filterValues[filter.key] === opt
                 return (
-                  <TouchableOpacity
+                  <TouchableOpacity accessibilityRole="button"
                     key={opt}
                     style={[styles.filterChip, active && styles.filterChipActive]}
                     onPress={() => setFilterValues(prev => ({ ...prev, [filter.key]: opt }))}
@@ -512,7 +512,7 @@ function BoardDetailInner({ navigation, route }) {
       <View style={styles.actionsRow}>
         {extra}
         {!own && (
-          <TouchableOpacity style={styles.msgBtn} activeOpacity={0.8} onPress={() => openChat(item, board.cardTitle ? (board.cardTitle(item) || board.title) : board.title, board.title)}>
+          <TouchableOpacity accessibilityRole="button" style={styles.msgBtn} activeOpacity={0.8} onPress={() => openChat(item, board.cardTitle ? (board.cardTitle(item) || board.title) : board.title, board.title)}>
             <MessageSquare size={12} color={colors.textPrimary} strokeWidth={2} />
             <Text style={styles.msgBtnText}>Message</Text>
           </TouchableOpacity>
@@ -523,7 +523,7 @@ function BoardDetailInner({ navigation, route }) {
           </TouchableOpacity>
         )}
         {own && (
-          <TouchableOpacity style={styles.msgBtn} activeOpacity={0.8} onPress={() => confirmRemove(item)}>
+          <TouchableOpacity accessibilityRole="button" style={styles.msgBtn} activeOpacity={0.8} onPress={() => confirmRemove(item)}>
             <Trash2 size={12} color={colors.textPrimary} strokeWidth={2} />
             <Text style={styles.msgBtnText}>Remove</Text>
           </TouchableOpacity>
@@ -545,7 +545,7 @@ function BoardDetailInner({ navigation, route }) {
           </View>
         )}
         {!!body && <Text style={styles.cardBody} numberOfLines={4}>{body}</Text>}
-        {!!item.photo_url && <Image source={{ uri: item.photo_url }} style={styles.cardPhoto} resizeMode="cover" />}
+        {!!item.photo_url && <Image accessibilityLabel="Photo with this post" source={{ uri: item.photo_url }} style={styles.cardPhoto} resizeMode="cover" />}
         <Text style={styles.posterLine}>{posterLine(item)}</Text>
         {renderGenericActions(item)}
       </Card>
@@ -566,7 +566,7 @@ function BoardDetailInner({ navigation, route }) {
         <Text style={styles.cardBody} numberOfLines={4}>{club.description}</Text>
         {!!club.contact && <Text style={styles.posterLine}>Contact: {club.contact}</Text>}
         <View style={styles.actionsRow}>
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={[styles.joinBtn, joined && styles.joinBtnActive, { flex: 1 }]}
             activeOpacity={0.85}
             onPress={() => joined ? leaveClub(club) : joinClub(club)}
@@ -605,7 +605,7 @@ function BoardDetailInner({ navigation, route }) {
           {!p.is_example && ` · ${posterLine(p)}`}
         </Text>
         <View style={styles.actionsRow}>
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={[styles.joinBtn, { flex: 1 }]}
             activeOpacity={0.85}
             onPress={() => p.is_example ? setExampleSheetOpen(true) : openChat(p, p.title, 'Project Collaboration')}
@@ -650,13 +650,13 @@ function BoardDetailInner({ navigation, route }) {
             </Text>
           </View>
           {own ? (
-            <TouchableOpacity style={styles.msgBtn} activeOpacity={0.8} onPress={() => confirmRemove(route)}>
+            <TouchableOpacity accessibilityRole="button" style={styles.msgBtn} activeOpacity={0.8} onPress={() => confirmRemove(route)}>
               <Trash2 size={12} color={colors.textPrimary} strokeWidth={2} />
               <Text style={styles.msgBtnText}>Remove</Text>
             </TouchableOpacity>
           ) : (
             <>
-              <TouchableOpacity
+              <TouchableOpacity accessibilityRole="button"
                 style={styles.msgBtn}
                 activeOpacity={0.8}
                 onPress={() => navigation.navigate('ChatRoom', {
@@ -686,14 +686,14 @@ function BoardDetailInner({ navigation, route }) {
     const own = isOwn(item)
     return (
       <Card key={item.id} style={styles.card}>
-        <TouchableOpacity activeOpacity={0.85} onPress={() => openProblem(item)}>
+        <TouchableOpacity accessibilityRole="button" activeOpacity={0.85} onPress={() => openProblem(item)}>
           <View style={styles.metaRow}><View style={styles.metaPill}><Text style={styles.metaPillText}>{item.category}</Text></View></View>
           <Text style={styles.cardBody} numberOfLines={3}>{item.description}</Text>
         </TouchableOpacity>
         <View style={[styles.metaRow, { marginTop: 10, justifyContent: 'space-between' }]}>
           <Text style={styles.posterLine}>{posterLine(item)}</Text>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-            <TouchableOpacity activeOpacity={0.85} onPress={() => openProblem(item)}>
+            <TouchableOpacity accessibilityRole="button" activeOpacity={0.85} onPress={() => openProblem(item)}>
               <Text style={styles.viewSolutionsText}>View solutions →</Text>
             </TouchableOpacity>
             {!own && (
@@ -713,7 +713,7 @@ function BoardDetailInner({ navigation, route }) {
     const own = isOwn(item)
     return (
       <Card key={item.id} style={[styles.card, { flexDirection: 'row', gap: 12 }]}>
-        <TouchableOpacity style={[styles.voteCol, voted && styles.voteColActive]} activeOpacity={0.8} onPress={() => toggleSuggestionVote(item)}>
+        <TouchableOpacity accessibilityRole="button" style={[styles.voteCol, voted && styles.voteColActive]} activeOpacity={0.8} onPress={() => toggleSuggestionVote(item)}>
           <ThumbsUp size={16} color={voted ? colors.accentFg : colors.textPrimary} fill={voted ? colors.accentFg : 'transparent'} />
           <Text style={[styles.voteCount, voted && { color: colors.accentFg }]}>{item._upvotes}</Text>
         </TouchableOpacity>
@@ -777,10 +777,10 @@ function BoardDetailInner({ navigation, route }) {
         <Text style={styles.cardTitle}>{item.title}</Text>
         {item.price != null && <Text style={styles.priceText}>€{item.price}</Text>}
         <Text style={styles.cardBody} numberOfLines={4}>{item.description}</Text>
-        {!!item.photo_url && <Image source={{ uri: item.photo_url }} style={styles.cardPhoto} resizeMode="cover" />}
+        {!!item.photo_url && <Image accessibilityLabel="Photo with this post" source={{ uri: item.photo_url }} style={styles.cardPhoto} resizeMode="cover" />}
         <Text style={styles.posterLine}>{posterLine(item)}</Text>
         {renderGenericActions(item, own && (
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={styles.msgBtn}
             activeOpacity={0.8}
             disabled={adBusyId === item.id}
@@ -814,10 +814,10 @@ function BoardDetailInner({ navigation, route }) {
         {item.rate_amount == null && item.rate_type && <Text style={styles.posterLine}>{item.rate_type}</Text>}
         {!!item.condition && <Text style={styles.posterLine}>Condition: {item.condition}</Text>}
         <Text style={styles.cardBody} numberOfLines={4}>{item.description}</Text>
-        {!!item.photo_url && <Image source={{ uri: item.photo_url }} style={styles.cardPhoto} resizeMode="cover" />}
+        {!!item.photo_url && <Image accessibilityLabel="Photo with this post" source={{ uri: item.photo_url }} style={styles.cardPhoto} resizeMode="cover" />}
         <Text style={styles.posterLine}>{posterLine(item)}</Text>
         {renderGenericActions(item, own && (
-          <TouchableOpacity
+          <TouchableOpacity accessibilityRole="button"
             style={styles.msgBtn}
             activeOpacity={0.8}
             disabled={adBusyId === item.id}
@@ -852,7 +852,7 @@ function BoardDetailInner({ navigation, route }) {
           <Text style={styles.posterLine}>{posterLine(item)} · {item.download_count || 0} download{(item.download_count || 0) !== 1 ? 's' : ''}</Text>
         </View>
         <View style={styles.actionsRow}>
-          <TouchableOpacity style={styles.joinBtn} activeOpacity={0.85} disabled={downloadBusyId === item.id} onPress={() => downloadFile(item)}>
+          <TouchableOpacity accessibilityRole="button" style={styles.joinBtn} activeOpacity={0.85} disabled={downloadBusyId === item.id} onPress={() => downloadFile(item)}>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, justifyContent: 'center' }}>
               <Download size={13} color={colors.accentFg} strokeWidth={2} />
               <Text style={styles.joinBtnText}>Download</Text>
@@ -861,7 +861,7 @@ function BoardDetailInner({ navigation, route }) {
         </View>
         <View style={styles.actionsRow}>
           {own ? (
-            <TouchableOpacity style={styles.msgBtn} activeOpacity={0.8} onPress={() => confirmRemove(item)}>
+            <TouchableOpacity accessibilityRole="button" style={styles.msgBtn} activeOpacity={0.8} onPress={() => confirmRemove(item)}>
               <Trash2 size={12} color={colors.textPrimary} strokeWidth={2} />
               <Text style={styles.msgBtnText}>Remove</Text>
             </TouchableOpacity>
@@ -955,7 +955,7 @@ function BoardDetailInner({ navigation, route }) {
                 <Text style={styles.roomyCardTitle}>{l.title}</Text>
                 <Text style={styles.roomyCardSub}>{l.sub}</Text>
               </View>
-              <TouchableOpacity style={styles.roomyBtn} activeOpacity={0.85} onPress={() => Linking.openURL('https://www.roomy.ie')}>
+              <TouchableOpacity accessibilityRole="button" style={styles.roomyBtn} activeOpacity={0.85} onPress={() => Linking.openURL('https://www.roomy.ie')}>
                 <Text style={styles.roomyBtnText}>View on Roomy.ie</Text>
                 <ExternalLink size={12} color={colors.textPrimary} strokeWidth={2.2} />
               </TouchableOpacity>
@@ -1017,7 +1017,7 @@ function BoardDetailInner({ navigation, route }) {
           {!customView && renderFilterBar()}
 
           {!customView && (
-            <TouchableOpacity style={styles.postBtn} activeOpacity={0.85} onPress={handlePostPress}>
+            <TouchableOpacity accessibilityRole="button" style={styles.postBtn} activeOpacity={0.85} onPress={handlePostPress}>
               <Plus size={15} color={colors.accentFg} />
               <Text style={styles.postBtnText}>{board.postCta}</Text>
             </TouchableOpacity>
@@ -1112,7 +1112,7 @@ function BoardDetailInner({ navigation, route }) {
                 feature.
               </Text>
             </ScrollView>
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               style={[styles.termsAcceptBtn, carpoolAcceptingTerms && { opacity: 0.7 }]}
               activeOpacity={0.85}
               onPress={acceptCarpoolTerms}
@@ -1134,7 +1134,7 @@ function BoardDetailInner({ navigation, route }) {
               It's shown to illustrate what Project Collaboration looks like. There's no real team to join yet, real
               student-posted projects will appear here and above this example set as soon as they're posted.
             </Text>
-            <TouchableOpacity style={styles.exampleBtn} activeOpacity={0.85} onPress={() => setExampleSheetOpen(false)}>
+            <TouchableOpacity accessibilityRole="button" style={styles.exampleBtn} activeOpacity={0.85} onPress={() => setExampleSheetOpen(false)}>
               <Text style={styles.exampleBtnText}>Got it</Text>
             </TouchableOpacity>
           </View>
@@ -1171,7 +1171,7 @@ function BoardDetailInner({ navigation, route }) {
                   const ownSolution = sol.user_id === user?.id
                   return (
                     <Card key={sol.id} style={[styles.card, { flexDirection: 'row', gap: 12, padding: 14 }]}>
-                      <TouchableOpacity style={[styles.voteCol, voted && styles.voteColActive]} activeOpacity={0.8} onPress={() => toggleSolutionVote(sol)}>
+                      <TouchableOpacity accessibilityRole="button" style={[styles.voteCol, voted && styles.voteColActive]} activeOpacity={0.8} onPress={() => toggleSolutionVote(sol)}>
                         <ThumbsUp size={14} color={voted ? colors.accentFg : colors.textPrimary} fill={voted ? colors.accentFg : 'transparent'} />
                         <Text style={[styles.voteCount, voted && { color: colors.accentFg }]}>{solutionVoteCounts[sol.id] || 0}</Text>
                       </TouchableOpacity>

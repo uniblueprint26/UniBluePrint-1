@@ -36,7 +36,7 @@ export default function SUSITab() {
       </Card>
 
       {/* CourseCompass — more funding options beyond what's listed here */}
-      <TouchableOpacity activeOpacity={0.8} onPress={() => Linking.openURL('https://coursecompass.ie')}>
+      <TouchableOpacity accessibilityRole="button" activeOpacity={0.8} onPress={() => Linking.openURL('https://coursecompass.ie')}>
         <View style={styles.compassLinkRow}>
           <Text style={styles.compassLinkText}>Find more funding options on CourseCompass</Text>
           <ChevronRight size={15} color={colors.textPrimary} />
@@ -98,7 +98,7 @@ export default function SUSITab() {
         {APPLICATION_STEPS.map((step, i) => {
           const done = checkedSteps.includes(i)
           return (
-            <TouchableOpacity
+            <TouchableOpacity accessibilityRole="button"
               key={i}
               style={[styles.checklistRow, i < APPLICATION_STEPS.length - 1 && styles.checklistRowBorder]}
               onPress={() => toggleStep(i)}
@@ -116,7 +116,7 @@ export default function SUSITab() {
       </Card>
 
       {/* Official link CTA */}
-      <TouchableOpacity style={styles.susiCta} activeOpacity={0.8} onPress={() => Linking.openURL('https://susi.ie')}>
+      <TouchableOpacity accessibilityRole="button" style={styles.susiCta} activeOpacity={0.8} onPress={() => Linking.openURL('https://susi.ie')}>
         <View>
           <Text style={styles.susiCtaLabel}>Ready to apply?</Text>
           <Text style={styles.susiCtaTitle}>Go to susi.ie</Text>

@@ -44,8 +44,8 @@ export default function PersonCardModal({ person, viewerInterests, follows, onCl
   const name = person.full_name || 'this member'
   return (
     <Modal visible transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable style={[s.backdrop, { backgroundColor: colors.overlay }]} onPress={onClose}>
-        <Pressable style={[s.wrap, { backgroundColor: colors.surface }]} onPress={() => {}}>
+      <Pressable accessibilityRole="button" accessibilityLabel="Close" style={[s.backdrop, { backgroundColor: colors.overlay }]} onPress={onClose}>
+        <Pressable accessibilityRole="button" style={[s.wrap, { backgroundColor: colors.surface }]} onPress={() => {}}>
           <PersonCardFace person={person} viewerInterests={viewerInterests} style={s.flat} />
           <View style={s.actions}>
             <TouchableOpacity

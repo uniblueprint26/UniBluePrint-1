@@ -45,7 +45,7 @@ export default function RepeatingList({ entries, onChange, renderEntry, emptyEnt
           {renderEntry(entry, next => updateEntry(i, next))}
         </Card>
       ))}
-      <TouchableOpacity style={s.addBtn} activeOpacity={0.8} onPress={addEntry}>
+      <TouchableOpacity accessibilityRole="button" style={s.addBtn} activeOpacity={0.8} onPress={addEntry}>
         <Plus size={16} color={colors.textPrimary} />
         <Text style={s.addBtnText}>{addLabel}</Text>
       </TouchableOpacity>

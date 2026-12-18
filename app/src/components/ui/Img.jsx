@@ -8,10 +8,14 @@ import { Image as ExpoImage } from 'expo-image'
 // picture to the size it is drawn at, keeps a disk cache, and frees pictures that scroll away.
 //
 // It takes the same props as the old Image, so call sites only change their import.
+//
+// Screen readers: an image with no accessibilityLabel (or alt) is treated as decoration and skipped,
+// so logos and backgrounds do not read out as "image". Give a photo a label to have it read.
 const FIT = { cover: 'cover', contain: 'contain', stretch: 'fill', center: 'none', repeat: 'cover' }
 
 const Img = forwardRef(function Img({ resizeMode, ...rest }, ref) {
-  return <ExpoImage ref={ref} contentFit={FIT[resizeMode] || 'cover'} {...rest} />
+  const hasLabel = rest.accessibilityLabel != null || rest.alt != null || rest.accessible != null
+  return <ExpoImage ref={ref} contentFit={FIT[resizeMode] || 'cover'} accessible={hasLabel ? true : false} {...rest} />
 })
 
 export default Img
