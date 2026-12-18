@@ -59,7 +59,7 @@ export const INSTITUTION_LINKS = {
   nrc: { services: 'https://www.nrc.ac.uk/supporting-students/student-services' },
   serc: { services: 'https://www.serc.ac.uk/support/pastoral-care' },
   swc: { services: 'https://swc.ac.uk/college-life/support' },
-  // Further education: home pages only for now
+  // Further education: home pages only for now, except where a support page was checked
   liberties: { site: 'https://libertiescollege.ie/' },
   marino_cfe: { site: 'https://marinocfe.ie/' },
   plunket: { site: 'https://plunketcollege.ie/' },
@@ -72,6 +72,22 @@ export const INSTITUTION_LINKS = {
   nenagh_cfe: { site: 'https://www.nenaghcollege.ie/' },
   cavan_fe: { site: 'https://www.cavaninstitute.ie/' },
   portlaoise_cfe: { site: 'https://portlaoisecollege.ie/' },
+  dundrum_cfe: { site: 'https://cfedundrum.com/' },
+  inchicore_cfe: { site: 'https://inchicorecollege.ie/' },
+  whitehall_cfe: { site: 'https://whitehallcollege.com/' },
+  newbridge_cfe: { site: 'https://www.newbridgecollege.ie/' },
+  lcfe: { site: 'https://collegeoffet.ie/' },
+  ennis_cfe: { site: 'https://collegeoffet.ie/' },
+  gti: { site: 'https://www.gti.ie/' },
+  mayo_cfe: { site: 'https://mayocollege.ie/' },
+  donegal_cfe: { site: 'https://donegalcollege.ie/' },
+  crana_college: { site: 'https://www.cranacollege.com/' },
+  longford_cfe: { site: 'https://lwetbfet.ie/' },
+  mullingar_cfe: { site: 'https://lwetbfet.ie/' },
+  coliste_dhulagh: { site: 'https://www.dhulaigh.ie/' },
+  coliste_ide: { site: 'https://www.colaisteide.ie/' },
+  scb: { site: 'https://www.bcfe.ie/' },
+  stillorgan_cfe: { services: 'https://stillorgancollege.ie/Student-Support/Index.html' },
 }
 
 // The official page for a member's college, or null when none is checked yet.
