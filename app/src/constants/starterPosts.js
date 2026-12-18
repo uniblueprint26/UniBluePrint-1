@@ -107,6 +107,37 @@ export const STARTER_POSTS = {
     { id: 'side-2', title: 'Free local help', body: 'Local Enterprise Offices give advice and training to people starting something of their own, in every part of the country.', link: { label: 'localenterprise.ie', url: 'https://www.localenterprise.ie' } },
     { id: 'side-3', title: 'What are you building?', body: 'Say what it is, what you need and how much time you have. Someone may want to build it with you.' },
   ],
+  // Gap year boards
+  'next-step': [
+    { id: 'step-1', title: 'You do not need the answer yet', body: 'A gap year is time to try things. Pick one small thing to test this month, like a short course, a job or a conversation with someone in a line of work you are curious about.' },
+    { id: 'step-2', title: 'Explore your options', body: 'Careers Portal explains jobs, courses and paths in plain language, and helps you see what fits you.', link: { label: 'careersportal.ie', url: 'https://www.careersportal.ie' } },
+    { id: 'step-3', title: 'What are you thinking about?', body: 'Tell us the directions you are weighing up. Others who have been there can share what they learned.' },
+  ],
+  'work-travel': [
+    { id: 'travel-1', title: 'Check the advice before you go', body: 'The Department of Foreign Affairs publishes travel advice for every country, and it is updated as things change.', link: { label: 'Travel advice', url: 'https://www.ireland.ie/en/dfa/overseas-travel/advice/' } },
+    { id: 'travel-2', title: 'Plan the paperwork early', body: 'Visa and work rules differ by country and change often. Check the official government site of the country you are going to, not a forum post.' },
+    { id: 'travel-3', title: 'Looking for a travel buddy?', body: 'Say where, roughly when and what you want to do. Meet in a public place first and tell someone you trust your plans.' },
+  ],
+  'short-jobs': [
+    { id: 'short-1', title: 'Say it is short term', body: 'When you apply for seasonal or short term work, say how long you are available. Employers hiring for a season want to hear it.' },
+    { id: 'short-2', title: 'Volunteer for a cause', body: 'Volunteer Ireland connects people with volunteering opportunities near them. It is a good way to try something new and meet people.', link: { label: 'volunteer.ie', url: 'https://www.volunteer.ie' } },
+    { id: 'short-3', title: 'Found a good one?', body: 'Share short jobs and volunteering you have tried or heard of, and what you would tell the next person.' },
+  ],
+  'gap-housing': [
+    { id: 'gaph-1', title: 'Know your rights as a renter', body: 'The Residential Tenancies Board explains deposits, rent rules and what a landlord can and cannot do. Read it before you sign.', link: { label: 'rtb.ie', url: 'https://www.rtb.ie' } },
+    { id: 'gaph-2', title: 'Short stay?', body: 'Agree the dates, the cost and the house rules before you arrive, and put them in writing.' },
+    { id: 'gaph-3', title: 'Looking for a room?', body: 'Post the area, your budget and your dates. Say if you want to share or live alone.' },
+  ],
+  'gap-meetups': [
+    { id: 'gapm-1', title: 'Start with a walk', body: 'A coffee and a walk is an easy first meet-up. Post a time and a place and see who turns up.' },
+    { id: 'gapm-2', title: 'Meet safely', body: 'Meet in a public place the first time and let someone you trust know where you are going.' },
+    { id: 'gapm-3', title: 'What would you like to do?', body: 'A hike, a game night, a language swap? Tell us what you are into and others can join.' },
+  ],
+  'courses-consider': [
+    { id: 'cons-1', title: 'See what is out there', body: 'The CAO site lists undergraduate courses and how to apply. Browsing is free and you do not have to decide anything.', link: { label: 'cao.ie', url: 'https://www.cao.ie' } },
+    { id: 'cons-2', title: 'An apprenticeship is a course too', body: 'You learn on the job and in training, and you are paid while you do it. The national site shows the options.', link: { label: 'apprenticeship.ie', url: 'https://www.apprenticeship.ie' } },
+    { id: 'cons-3', title: 'Been to an open day?', body: 'Tell us what you saw and what you thought. It helps others decide where to go.' },
+  ],
 }
 
 // Which starter list a board shows, or null. route is the BoardDetail route params.
