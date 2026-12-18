@@ -45,6 +45,37 @@ export const STARTER_POSTS = {
     { id: 'wins-2', title: 'Why share a win', body: 'Seeing someone else get there makes the next step feel possible. Your win might be what someone needed today.' },
     { id: 'wins-3', title: 'What went well this week?', body: 'One thing is enough. Tell us.' },
   ],
+  // Apprentice boards
+  'tools-kit': [
+    { id: 'tools-1', title: 'Before you buy new', body: 'Ask your instructor and the people ahead of you what you really need in your first year. Many trades have a short list, and the rest can wait.' },
+    { id: 'tools-2', title: 'Swap safely', body: 'Check any tool in person before you hand over money. Meet in a public place, and test anything with a battery or a blade.' },
+    { id: 'tools-3', title: 'Got something spare?', body: 'Post a tool or kit you no longer need, or ask for something you are missing. Say what it is, its condition and where you are.' },
+  ],
+  'block-release': [
+    { id: 'block-1', title: 'Plan travel early', body: 'Once you have your block release dates, post your route here. Sharing a lift saves money and makes the week easier.' },
+    { id: 'block-2', title: 'Ask about places to stay', body: 'Ask your training centre if it knows of local digs or a list of places to stay. Other apprentices on your block may already have sorted it.' },
+    { id: 'block-3', title: 'Pack for the week', body: 'What do you always bring on block release that you wish you had known about earlier? Share your list.' },
+  ],
+  'on-the-job': [
+    { id: 'job-site-1', title: 'Ask the question', body: 'Nobody knows everything in their first year. Asking before you cut, mix or connect is how people learn the trade properly.' },
+    { id: 'job-site-2', title: 'Your safety comes first', body: 'You can stop work if something is unsafe. The Health and Safety Authority explains your rights and what your employer must do.', link: { label: 'hsa.ie', url: 'https://www.hsa.ie' } },
+    { id: 'job-site-3', title: 'A tip that saved you time', body: 'Share one thing you learned on the job that you wish someone had told you on day one.' },
+  ],
+  'exams-certs': [
+    { id: 'exam-1', title: 'Find out what is assessed', body: 'Ask your instructor what each assessment covers and how it is marked. Knowing the format is half the preparation.' },
+    { id: 'exam-2', title: 'Keep your records', body: 'Keep your certificates, tickets and work records in one safe place, on paper and on your phone. You will need them again.' },
+    { id: 'exam-3', title: 'Official information', body: 'The national apprenticeship site explains how each apprenticeship works, including training and assessment.', link: { label: 'apprenticeship.ie', url: 'https://www.apprenticeship.ie' } },
+  ],
+  'trade-mentors': [
+    { id: 'mentor-1', title: 'Ask one clear question', body: 'The easiest way to get a good answer is a specific question. "How do you plan a first fix?" gets more than "Any advice?"' },
+    { id: 'mentor-2', title: 'Qualified and happy to help?', body: 'If you are further on in your trade, say what you can offer. A short chat now and then makes a big difference to someone starting out.' },
+    { id: 'mentor-3', title: 'Looking for a mentor', body: 'Tell us your trade, where you are in your training and what you want to learn.' },
+  ],
+  'housing-training': [
+    { id: 'house-1', title: 'Start looking early', body: 'Ask your training centre if it keeps a list of local places to stay. Rooms near a centre go quickly around block release dates.' },
+    { id: 'house-2', title: 'Know your rights as a renter', body: 'The Residential Tenancies Board explains deposits, rent rules and what a landlord can and cannot do.', link: { label: 'rtb.ie', url: 'https://www.rtb.ie' } },
+    { id: 'house-3', title: 'Sharing for a few weeks?', body: 'Short stays work best when you agree dates, costs and house rules before you arrive. Post what you need here.' },
+  ],
 }
 
 // Which starter list a board shows, or null. route is the BoardDetail route params.
