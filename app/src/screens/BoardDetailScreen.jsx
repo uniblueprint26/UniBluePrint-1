@@ -49,6 +49,8 @@ import StudyResourcesScreen from './StudyResourcesScreen'
 import CampusGateModal from '../components/campusConnect/CampusGateModal'
 import { formatCarpoolDays, getBoard, readBoardRows } from '../constants/campusBoards'
 import { getCommunityBoard } from '../constants/communityBoards'
+import { startersFor } from '../constants/starterPosts'
+import StarterPosts from '../components/boards/StarterPosts'
 import { getCourseBoard } from '../constants/courseConnectBoards'
 import { getMarketplaceBoard } from '../constants/marketplaceBoards'
 import { spacing } from '../constants/theme'
@@ -1038,6 +1040,9 @@ function BoardDetailInner({ navigation, route }) {
             <View style={{ gap: 10, marginTop: spacing.md }}>
               {filteredRows.map(renderCard)}
             </View>
+          )}
+          {!customView && !loading && !loadFailed && filteredRows.length < 4 && (
+            <StarterPosts posts={startersFor(board, route.params)} />
           )}
         </View>
       </ScrollView>

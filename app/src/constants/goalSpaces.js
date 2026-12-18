@@ -11,7 +11,7 @@ import { Dumbbell, Wallet, Briefcase, Home, Rocket, Smile, Trophy } from 'lucide
 
 export const GOAL_SPACES = [
   { key: 'fit', title: 'Getting fit', sub: 'Training, food and habits', Icon: Dumbbell },
-  { key: 'money', title: 'Money', sub: 'Budgets, saving and tax', Icon: Wallet },
+  { key: 'money', title: 'Money', sub: 'Budgets, saving and tax', Icon: Wallet, note: 'Information only, not financial advice. Free help: MABS on 0818 07 2000.' },
   { key: 'job', title: 'First job', sub: 'CVs, interviews and offers', Icon: Briefcase },
   { key: 'move', title: 'Moving out', sub: 'Renting, bills and settling in', Icon: Home },
   { key: 'start', title: 'Starting something', sub: 'Ideas, side projects and firsts', Icon: Rocket },
