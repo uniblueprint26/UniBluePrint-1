@@ -16,11 +16,12 @@ import { fetchMoodPulse, DEFAULT_BUZZ_WINDOW } from '../lib/feed'
 import { useCampus, useBoardCounts, countLine, useCampusMemberCount } from '../lib/campus'
 import ErrorState from '../components/ui/ErrorState'
 import SlowLoad from '../components/ui/SlowLoad'
+import { communityBoardsFor } from '../constants/communityBoards'
 import { useUserType } from '../hooks/useUserType'
 import { communityWords } from '../constants/userTypes'
 import { CAMPUS_BOARDS } from '../constants/campusBoards'
 import { useComingSoonEnabled } from '../constants/comingSoon'
-import { usePriorityEnabled } from '../hooks/useAppFlags'
+import { usePriorityEnabled, useAppFlag } from '../hooks/useAppFlags'
 import { fonts } from '../constants/theme'
 import { supportFor, topSupportLink } from '../constants/supportLinks'
 import { openLink } from '../components/explore/ToolBits'
@@ -90,8 +91,13 @@ export default function CampusConnectScreen({ navigation }) {
   const comingOn = useComingSoonEnabled()
   const boardCount = CAMPUS_BOARDS.filter(b => comingOn || !b.coming).length
 
+  // With the community boards switch on, apprentices, workers and a gap year see their own four
+  // boards first, then two shared ones. Students always see the college boards.
+  const communityOn = useAppFlag('community_boards_enabled').value
+  const own = communityBoardsFor(userType, communityOn).slice(0, 4).map(b => ({ key: b.key, title: b.title, Icon: b.Icon, sub: b.sub }))
+  const shared = hubBoardsFor(userType).map(b => ({ ...b, sub: countLine(counts[b.key]) }))
   const boardTiles = [
-    ...hubBoardsFor(userType).map(b => ({ ...b, sub: countLine(counts[b.key]) })),
+    ...(own.length ? [...own, ...shared.slice(0, 2)] : shared),
     // The last tile asks for ideas, so the boards grow with what people want.
     { key: 'suggest', title: 'Give your own suggestions', sub: 'Tell us what board to add', Icon: Plus },
   ]

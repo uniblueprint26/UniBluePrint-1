@@ -431,8 +431,12 @@ const ANONYMIZED_BOARD_FEED_RPC = {
 // which grows without end as the community does. All four feeds are already newest first.
 export const BOARD_ROW_LIMIT = 100
 
-export async function readBoardRows(supabase, table) {
+// rowFilter is optional: { column: value } pairs for a board that shares a table with others
+// (the community boards, which all live in community_posts and differ by board_key).
+export async function readBoardRows(supabase, table, rowFilter) {
   const rpcName = ANONYMIZED_BOARD_FEED_RPC[table]
   if (rpcName) return supabase.rpc(rpcName).limit(BOARD_ROW_LIMIT)
-  return supabase.from(table).select('*').order('created_at', { ascending: false }).limit(BOARD_ROW_LIMIT)
+  let q = supabase.from(table).select('*')
+  Object.entries(rowFilter || {}).forEach(([col, val]) => { q = q.eq(col, val) })
+  return q.order('created_at', { ascending: false }).limit(BOARD_ROW_LIMIT)
 }

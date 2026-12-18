@@ -48,6 +48,7 @@ import PostFormModal from '../components/campusConnect/PostFormModal'
 import StudyResourcesScreen from './StudyResourcesScreen'
 import CampusGateModal from '../components/campusConnect/CampusGateModal'
 import { formatCarpoolDays, getBoard, readBoardRows } from '../constants/campusBoards'
+import { getCommunityBoard } from '../constants/communityBoards'
 import { getCourseBoard } from '../constants/courseConnectBoards'
 import { getMarketplaceBoard } from '../constants/marketplaceBoards'
 import { spacing } from '../constants/theme'
@@ -82,7 +83,7 @@ function BoardDetailInner({ navigation, route }) {
   const { boardKey, openPostForm, openProblemId, registry = 'campus' } = route.params ?? {}
   const foundBoard = registry === 'course' ? getCourseBoard(boardKey)
     : registry === 'marketplace' ? getMarketplaceBoard(boardKey)
-    : getBoard(boardKey)
+    : (getBoard(boardKey) || getCommunityBoard(boardKey))
   // A coming soon board has no table, so it can never open here (an old link or
   // a notification must not reach it). It shows the not found state instead.
   const board = foundBoard && !foundBoard.coming ? foundBoard : null
@@ -176,7 +177,7 @@ function BoardDetailInner({ navigation, route }) {
         setMySuggestionVotes(mine)
         setRows(withCounts)
       } else {
-        const { data, error } = await readBoardRows(supabase, board.table)
+        const { data, error } = await readBoardRows(supabase, board.table, board.rowFilter)
         if (error) throw error
         setRows(data || [])
       }
@@ -1004,10 +1005,10 @@ function BoardDetailInner({ navigation, route }) {
             </View>
           )}
 
-          {!!route.params?.note && (
+          {!!(route.params?.note || board.note) && (
             <View style={styles.safetyBanner} accessibilityRole="text">
               <AlertCircle size={15} color="#92400E" />
-              <Text style={styles.safetyBannerText}>{route.params.note}</Text>
+              <Text style={styles.safetyBannerText}>{route.params?.note || board.note}</Text>
             </View>
           )}
 
@@ -1053,7 +1054,12 @@ function BoardDetailInner({ navigation, route }) {
         board={board}
         onPosted={handlePosted}
         initialValues={route.params?.presetValues}
-        extraValues={board.captureInstitution ? { institution: user?.user_metadata?.institution_short || user?.user_metadata?.institution || null } : undefined}
+        extraValues={(board.captureInstitution || board.fixedValues)
+          ? {
+              ...(board.fixedValues || {}),
+              ...(board.captureInstitution ? { institution: user?.user_metadata?.institution_short || user?.user_metadata?.institution || null } : {}),
+            }
+          : undefined}
       />
 
       {/* Clubs: request a new society, shares PostFormModal with a different target table/column */}

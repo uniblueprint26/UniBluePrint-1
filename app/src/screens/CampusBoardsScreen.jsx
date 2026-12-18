@@ -6,6 +6,8 @@ import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import { TileGrid, EmptyNote, useTone } from '../components/campusConnect/CampusKit'
 import { CAMPUS_BOARDS } from '../constants/campusBoards'
 import { useComingSoonEnabled } from '../constants/comingSoon'
+import { communityBoardsFor } from '../constants/communityBoards'
+import { useAppFlag } from '../hooks/useAppFlags'
 import { useBoardCounts, countLine } from '../lib/campus'
 import { fonts } from '../constants/theme'
 import { useUserType } from '../hooks/useUserType'
@@ -23,12 +25,16 @@ export default function CampusBoardsScreen({ navigation }) {
   const words = communityWords(userType)
   const [q, setQ] = useState('')
 
-  const boards = useMemo(() => CAMPUS_BOARDS.filter(b => comingOn || !b.coming), [comingOn])
+  const communityOn = useAppFlag('community_boards_enabled').value
+  const boards = useMemo(
+    () => [...CAMPUS_BOARDS.filter(b => comingOn || !b.coming), ...communityBoardsFor(userType, communityOn)],
+    [comingOn, communityOn, userType],
+  )
   const items = useMemo(() => {
     const needle = q.trim().toLowerCase()
     return boards
       .filter(b => !needle || b.title.toLowerCase().includes(needle) || (b.tagline || '').toLowerCase().includes(needle))
-      .map(b => ({ key: b.key, title: b.title, Icon: b.Icon, sub: b.coming ? 'Stay tuned. Coming soon.' : countLine(counts[b.key]), coming: b.coming }))
+      .map(b => ({ key: b.key, title: b.title, Icon: b.Icon, sub: b.coming ? 'Stay tuned. Coming soon.' : (b.community ? b.sub : countLine(counts[b.key])), coming: b.coming }))
   }, [boards, q, counts])
 
   return (
