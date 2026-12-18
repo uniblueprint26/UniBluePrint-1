@@ -3,7 +3,7 @@
 Checked against public sources. Nothing in `app/src/data/institutions.js` was changed, because every college id is stored on members' profiles and in their community. Changing a name or an id is your decision.
 
 ## Links added
-Shannon College (University of Galway welfare page), Pulse College, Senior College Dún Laoghaire (now Blackrock Further Education Institute, bfei.ie student support), Ballsbridge College (ballsbridgecollege.com).
+Shannon College (University of Galway welfare page), Pulse College, Senior College Dún Laoghaire (now Blackrock Further Education Institute, bfei.ie student support), Ballsbridge College (ballsbridgecollege.com), Sallynoggin College (scfe.ie), Ballina (campus of Mayo College of FET, mayocollege.ie), Carrick-on-Shannon (Leitrim College of FET, leitrimcollege.ie).
 
 ## Names in our list that do not match a real college, or have changed
 | Our id | Our name | What I found |
@@ -20,7 +20,15 @@ Shannon College (University of Galway welfare page), Pulse College, Senior Colle
 | `kilkenny_cfe` | Kilkenny College of Further Education | Real name is College of FET Kilkenny, Ormonde Road (also called Ormonde College), Kilkenny and Carlow ETB. |
 | `wexford_cfe` | Wexford College of Further Education | Real name is Wexford College of Further Education and Training. Selskar College is a separate school. |
 
-Not yet checked: `greenhills_cfe` (greenhillscollege.ie is a community college, not a further education college), `sallynoggin_cfe`, `tipperary_cfe`, `ballina_cfe`, `carrickonshannon_cfe`, `lsb` (no result from search).
+More findings:
+| Our id | Our name | What I found |
+|---|---|---|
+| `ballina_cfe` | Ballina College of Further Education | Real name is the Ballina campus of Mayo College of Further Education and Training (MSLETB). |
+| `carrickonshannon_cfe` | Carrick-on-Shannon College of Further Education | Real name is Leitrim College of FET, Carrick-on-Shannon (MSLETB). |
+| `tipperary_cfe` | Tipperary College of Further Education | Real name is Tipperary FET College (Thurles and Clonmel), Tipperary ETB. Its site blocked my check, so no link added. |
+| `sallynoggin_cfe` | Sallynoggin College of Further Education | Name is correct. |
+
+Not yet checked or not found: `greenhills_cfe` (greenhillscollege.ie is a community college, not a further education college) and `lsb` (no result from search).
 
 ## Choices for you
 1. Leave names as they are and keep search links for these (safe, nothing changes for members).

@@ -93,6 +93,9 @@ export const INSTITUTION_LINKS = {
   pulse_college: { site: 'https://www.pulsecollege.com/' },
   scdl: { services: 'https://www.bfei.ie/students/support-services' },
   bcfe: { site: 'https://www.ballsbridgecollege.com/' },
+  sallynoggin_cfe: { site: 'https://www.scfe.ie/' },
+  ballina_cfe: { site: 'https://mayocollege.ie/' }, // Ballina campus of Mayo College of FET
+  carrickonshannon_cfe: { site: 'https://leitrimcollege.ie/' }, // Leitrim College of FET, Carrick-on-Shannon
   dundalk_cfe: { site: 'https://ofi.ie/' },
   wcfe: { services: 'https://www.wcfe.ie/page/Student-Support-Services/50462/Index.html' },
   enniscorthy_cfe: { site: 'https://www.enniscorthyccfe.ie/' },
