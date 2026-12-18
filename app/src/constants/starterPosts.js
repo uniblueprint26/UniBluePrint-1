@@ -76,6 +76,37 @@ export const STARTER_POSTS = {
     { id: 'house-2', title: 'Know your rights as a renter', body: 'The Residential Tenancies Board explains deposits, rent rules and what a landlord can and cannot do.', link: { label: 'rtb.ie', url: 'https://www.rtb.ie' } },
     { id: 'house-3', title: 'Sharing for a few weeks?', body: 'Short stays work best when you agree dates, costs and house rules before you arrive. Post what you need here.' },
   ],
+  // Worker boards
+  'shift-swaps': [
+    { id: 'shift-1', title: 'Check before you swap', body: 'Ask your manager before you agree a swap, and get it in writing, even a text. It protects you both if something goes wrong.' },
+    { id: 'shift-2', title: 'Share the commute', body: 'Working the same hours as someone nearby? Post your route and times. Sharing a lift saves money and makes the journey easier.' },
+    { id: 'shift-3', title: 'Need a swap?', body: 'Say the day, the hours and where you work. People in your industry see it here.' },
+  ],
+  'workplace-rights': [
+    { id: 'rights-1', title: 'Where to start', body: 'The Workplace Relations Commission explains your rights at work and how to get help if something goes wrong. It is free to use.', link: { label: 'workplacerelations.ie', url: 'https://www.workplacerelations.ie' } },
+    { id: 'rights-2', title: 'Plain answers', body: 'Citizens Information explains rights on pay, hours, leave and ending a job in plain language, with up to date detail.', link: { label: 'citizensinformation.ie', url: 'https://www.citizensinformation.ie' } },
+    { id: 'rights-3', title: 'Keep a record', body: 'If something at work worries you, write down what happened, the date and who was there. A clear record helps if you need advice later.' },
+  ],
+  'next-move': [
+    { id: 'move-n1', title: 'Start with what you are good at', body: 'List three things you do well at work that other people notice. They point to your next step more than a job title does.' },
+    { id: 'move-n2', title: 'Talk to someone already there', body: 'If you are thinking of a change, ask someone in that line of work for twenty minutes. Ask what a normal week looks like.' },
+    { id: 'move-n3', title: 'What did you move into?', body: 'Changed jobs or field? Tell us how you did it and what you would do differently.' },
+  ],
+  'industry-meetups': [
+    { id: 'meet-1', title: 'Host a small one', body: 'You do not need a venue or a speaker. Six people, a coffee and one question is a good meet-up. Post a time and a place.' },
+    { id: 'meet-2', title: 'Look for the local group', body: 'Many industries have a local group, a trade body or a professional association that runs events. Ask around at work.' },
+    { id: 'meet-3', title: 'What would help you most?', body: 'A talk, a chat over lunch, a skills swap? Tell us what you want and others can organise it with you.' },
+  ],
+  'renting': [
+    { id: 'rent-1', title: 'Know your rights as a renter', body: 'The Residential Tenancies Board explains deposits, rent rules and what a landlord can and cannot do. Read it before you sign.', link: { label: 'rtb.ie', url: 'https://www.rtb.ie' } },
+    { id: 'rent-2', title: 'Before you sign', body: 'Read the whole lease. Ask what is included in the rent. Take dated photos of the place on the day you move in.' },
+    { id: 'rent-3', title: 'Looking near work?', body: 'Post the area, your budget and your dates. Say if you want to share or live alone.' },
+  ],
+  'side-projects': [
+    { id: 'side-1', title: 'Keep it small to begin', body: 'Pick a version you can finish in a month of evenings. A small thing finished teaches more than a big thing planned.' },
+    { id: 'side-2', title: 'Free local help', body: 'Local Enterprise Offices give advice and training to people starting something of their own, in every part of the country.', link: { label: 'localenterprise.ie', url: 'https://www.localenterprise.ie' } },
+    { id: 'side-3', title: 'What are you building?', body: 'Say what it is, what you need and how much time you have. Someone may want to build it with you.' },
+  ],
 }
 
 // Which starter list a board shows, or null. route is the BoardDetail route params.
