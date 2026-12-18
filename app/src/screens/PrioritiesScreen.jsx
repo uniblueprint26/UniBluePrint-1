@@ -122,7 +122,7 @@ export default function PrioritiesScreen({ navigation }) {
   return (
     <View style={[styles.screen, { paddingTop: insets.top }]}>
       <View style={styles.header}>
-        <TouchableOpacity
+        <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
           style={styles.backBtn}
           onPress={safeGoBack}
           activeOpacity={0.75}
@@ -132,7 +132,7 @@ export default function PrioritiesScreen({ navigation }) {
           <ChevronLeft size={20} color={pc.textPrimary} strokeWidth={2.2} />
         </TouchableOpacity>
         <View style={{ flex: 1 }} />
-        <TouchableOpacity
+        <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 0, right: 0 }}
           style={styles.ticketsBtn}
           onPress={() => navigation.navigate('PriorityTickets')}
           activeOpacity={0.8}

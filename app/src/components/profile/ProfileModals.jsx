@@ -177,7 +177,7 @@ export function EditProfileModal({ visible, onClose, userId, currentName, curren
               <Text style={[ep.headerTitle, { color: colors.textPrimary }]}>Edit profile</Text>
               <Text style={[ep.headerSub, { color: colors.textSecondary }]}>Change your photo, name and where you study or work. Who can find you is set in Directory profile.</Text>
             </View>
-            <TouchableOpacity
+            <TouchableOpacity hitSlop={{ top: 5, bottom: 5, left: 5, right: 5 }}
               style={[ep.closeBtn, { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border }]}
               onPress={() => onClose(null)}
               activeOpacity={0.8}
@@ -480,7 +480,7 @@ export function AccountTypeModal({ visible, onClose }) {
             <Text style={[ep.headerTitle, { color: colors.textPrimary }]}>Account type</Text>
             <Text style={[ep.headerSub, { color: colors.textSecondary }]}>Tailors tools like Budgeting to your situation</Text>
           </View>
-          <TouchableOpacity
+          <TouchableOpacity hitSlop={{ top: 5, bottom: 5, left: 5, right: 5 }}
             style={[ep.closeBtn, { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border }]}
             onPress={onClose}
             activeOpacity={0.8}
@@ -584,7 +584,7 @@ export function AppearanceModal({ visible, onClose }) {
             <Text style={[ep.headerTitle, { color: colors.textPrimary }]}>Appearance</Text>
             <Text style={[ep.headerSub, { color: colors.textSecondary }]}>Choose how UniBlueprint looks on this device</Text>
           </View>
-          <TouchableOpacity
+          <TouchableOpacity hitSlop={{ top: 5, bottom: 5, left: 5, right: 5 }}
             style={[ep.closeBtn, { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border }]}
             onPress={onClose}
             activeOpacity={0.8}
@@ -713,7 +713,7 @@ export function DirectoryProfileModal({ visible, onClose }) {
               <Text style={[ep.headerTitle, { color: colors.textPrimary }]}>Directory profile</Text>
               <Text style={[ep.headerSub, { color: colors.textSecondary }]}>Control how other members find and see you</Text>
             </View>
-            <TouchableOpacity
+            <TouchableOpacity hitSlop={{ top: 5, bottom: 5, left: 5, right: 5 }}
               style={[ep.closeBtn, { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border }]}
               onPress={onClose}
               activeOpacity={0.8}

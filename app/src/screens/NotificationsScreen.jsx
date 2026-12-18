@@ -285,10 +285,10 @@ export default function NotificationsScreen({ navigation }) {
         />
 
         <View style={styles.filterRow}>
-          <TouchableOpacity onPress={() => setOnlyUnread(false)} style={[styles.pill, !onlyUnread && styles.pillOn]} accessibilityRole="button" accessibilityState={{ selected: !onlyUnread }}>
+          <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 0, right: 0 }} onPress={() => setOnlyUnread(false)} style={[styles.pill, !onlyUnread && styles.pillOn]} accessibilityRole="button" accessibilityState={{ selected: !onlyUnread }}>
             <Text style={[styles.pillText, !onlyUnread && styles.pillTextOn]}>All</Text>
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => setOnlyUnread(true)} style={[styles.pill, onlyUnread && styles.pillOn]} accessibilityRole="button" accessibilityState={{ selected: onlyUnread }}>
+          <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 0, right: 0 }} onPress={() => setOnlyUnread(true)} style={[styles.pill, onlyUnread && styles.pillOn]} accessibilityRole="button" accessibilityState={{ selected: onlyUnread }}>
             <Text style={[styles.pillText, onlyUnread && styles.pillTextOn]}>{hasUnread ? `Unread ${unreadCount}` : 'Unread'}</Text>
           </TouchableOpacity>
           <View style={{ flex: 1 }} />

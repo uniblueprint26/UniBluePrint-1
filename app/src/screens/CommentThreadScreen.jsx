@@ -274,7 +274,7 @@ export default function CommentThreadScreen({ navigation, route }) {
           multiline
           maxLength={1000}
         />
-        <TouchableOpacity
+        <TouchableOpacity hitSlop={{ top: 3, bottom: 3, left: 3, right: 3 }}
           style={[styles.sendBtn, { backgroundColor: draft.trim() ? colors.accentBg : colors.border }]}
           onPress={handleSend}
           disabled={!draft.trim() || sending}

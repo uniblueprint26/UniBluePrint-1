@@ -421,7 +421,7 @@ function SuggestSheet({ visible, kind, userId, onClose }) {
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <Pressable accessibilityRole="button" accessibilityLabel="Close" style={[s.backdrop, { backgroundColor: colors.overlay }]} onPress={onClose}>
           <Pressable accessible={false} style={[s.sheet, { backgroundColor: colors.surface }]} onPress={e => e.stopPropagation?.()}>
-            <TouchableOpacity onPress={onClose} style={[s.close, { backgroundColor: colors.background }]} accessibilityRole="button" accessibilityLabel="Close">
+            <TouchableOpacity hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }} onPress={onClose} style={[s.close, { backgroundColor: colors.background }]} accessibilityRole="button" accessibilityLabel="Close">
               <X size={16} color={colors.textSecondary} />
             </TouchableOpacity>
             {done ? (

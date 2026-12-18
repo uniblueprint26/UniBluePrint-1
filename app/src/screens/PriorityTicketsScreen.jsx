@@ -79,7 +79,7 @@ export default function PriorityTicketsScreen({ navigation }) {
   return (
     <View style={[styles.screen, { paddingTop: insets.top }]}>
       <View style={styles.header}>
-        <TouchableOpacity
+        <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
           style={styles.backBtn}
           onPress={safeGoBack}
           activeOpacity={0.75}

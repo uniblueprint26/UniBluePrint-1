@@ -117,7 +117,7 @@ function ChipRow({ items, value, onChange, styles, label }) {
       {items.map(it => {
         const on = it.key === value
         return (
-          <TouchableOpacity
+          <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 0, right: 0 }}
             key={String(it.key)}
             onPress={() => onChange(it.key)}
             activeOpacity={0.8}

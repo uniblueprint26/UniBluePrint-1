@@ -51,7 +51,7 @@ export default function SignInScreen({ navigation }) {
         showsVerticalScrollIndicator={false}
       >
         <View style={[styles.header, { paddingTop: insets.top + 20 }]}>
-          <TouchableOpacity
+          <TouchableOpacity hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
             onPress={safeGoBack}
             style={styles.backBtn}
             activeOpacity={0.7}

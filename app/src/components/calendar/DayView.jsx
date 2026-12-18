@@ -68,10 +68,10 @@ export default function DayView({ day, events = [], customCalendars, onDay: setD
       <View style={s.head}>
         <Text style={[s.title, { color: colors.textPrimary }]} numberOfLines={1}>{fmtDayShort(day)}</Text>
         <View style={s.nav}>
-          <TouchableOpacity onPress={() => setDay(addDays(day, -1))} style={[s.navBtn, { backgroundColor: colors.tabFill }]} accessibilityRole="button" accessibilityLabel="Previous day">
+          <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }} onPress={() => setDay(addDays(day, -1))} style={[s.navBtn, { backgroundColor: colors.tabFill }]} accessibilityRole="button" accessibilityLabel="Previous day">
             <ChevronLeft size={18} color={colors.textPrimary} strokeWidth={2} />
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => setDay(addDays(day, 1))} style={[s.navBtn, { backgroundColor: colors.tabFill }]} accessibilityRole="button" accessibilityLabel="Next day">
+          <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }} onPress={() => setDay(addDays(day, 1))} style={[s.navBtn, { backgroundColor: colors.tabFill }]} accessibilityRole="button" accessibilityLabel="Next day">
             <ChevronRight size={18} color={colors.textPrimary} strokeWidth={2} />
           </TouchableOpacity>
         </View>

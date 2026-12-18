@@ -29,14 +29,14 @@ export default function MonthView({ month, selected, events = [], customCalendar
         <Text style={[picker ? s.pickTitle : s.title, { color: colors.textPrimary }]} numberOfLines={1}>{fmtMonth(month)}</Text>
         <View style={s.nav}>
           {!picker && onToday ? (
-            <TouchableOpacity onPress={onToday} style={[s.todayBtn, { backgroundColor: colors.tabFill }]} accessibilityRole="button" accessibilityLabel="Go to today">
+            <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 0, right: 0 }} onPress={onToday} style={[s.todayBtn, { backgroundColor: colors.tabFill }]} accessibilityRole="button" accessibilityLabel="Go to today">
               <Text style={[s.todayText, { color: colors.textPrimary }]}>Today</Text>
             </TouchableOpacity>
           ) : null}
-          <TouchableOpacity onPress={() => onMonth(-1)} style={[s.navBtn, { backgroundColor: colors.tabFill }]} accessibilityRole="button" accessibilityLabel="Previous month">
+          <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }} onPress={() => onMonth(-1)} style={[s.navBtn, { backgroundColor: colors.tabFill }]} accessibilityRole="button" accessibilityLabel="Previous month">
             <ChevronLeft size={18} color={colors.textPrimary} strokeWidth={2} />
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => onMonth(1)} style={[s.navBtn, { backgroundColor: colors.tabFill }]} accessibilityRole="button" accessibilityLabel="Next month">
+          <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }} onPress={() => onMonth(1)} style={[s.navBtn, { backgroundColor: colors.tabFill }]} accessibilityRole="button" accessibilityLabel="Next month">
             <ChevronRight size={18} color={colors.textPrimary} strokeWidth={2} />
           </TouchableOpacity>
         </View>

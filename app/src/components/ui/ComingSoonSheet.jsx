@@ -16,7 +16,7 @@ export default function ComingSoonSheet({ visible, onClose, title = 'Coming soon
       <Pressable accessibilityRole="button" accessibilityLabel="Close" style={styles.backdrop} onPress={onClose}>
         <Pressable accessible={false} style={styles.sheet} onPress={e => e.stopPropagation?.()}>
           <View style={styles.handle} />
-          <TouchableOpacity
+          <TouchableOpacity hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             style={styles.closeBtn}
             onPress={onClose}
             activeOpacity={0.75}

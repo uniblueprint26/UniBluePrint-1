@@ -46,7 +46,7 @@ export default function VerifyEmailScreen({ route, navigation }) {
       showsVerticalScrollIndicator={false}
     >
       <View style={[styles.header]}>
-        <TouchableOpacity
+        <TouchableOpacity hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
           onPress={safeGoBack}
           style={styles.backBtn}
           activeOpacity={0.7}

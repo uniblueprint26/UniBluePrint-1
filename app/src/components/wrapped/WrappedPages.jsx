@@ -624,7 +624,7 @@ function PlaylistPage({ page, section }) {
               {!!s.artist && <Text style={[base.songArtist, { color: a.colors.textSecondary }]}>{s.artist}</Text>}
             </View>
             {s.url ? (
-              <TouchableOpacity
+              <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
                 activeOpacity={0.8}
                 onPress={() => Linking.openURL(s.url).catch(() => {})}
                 accessibilityRole="button"

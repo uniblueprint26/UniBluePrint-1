@@ -427,7 +427,7 @@ export function PartnerExpandCard({ partner, visible, onClose, onViewFull }) {
           onPress={e => e.stopPropagation?.()}
         >
           <View style={styles.detailHandle} />
-          <TouchableOpacity
+          <TouchableOpacity hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             style={styles.detailCloseBtn}
             onPress={onClose}
             activeOpacity={0.75}
@@ -556,7 +556,7 @@ export function PartnerDetailSheet({ partner, visible, onClose, navigation, onSh
           style={[styles.detailSheet, { height: Math.round(winHeight * 0.92), paddingBottom: insets.bottom + 12 }]}
           onPress={e => e.stopPropagation?.()}
         >
-          <TouchableOpacity
+          <TouchableOpacity hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             style={styles.detailCloseBtn}
             onPress={onClose}
             activeOpacity={0.75}

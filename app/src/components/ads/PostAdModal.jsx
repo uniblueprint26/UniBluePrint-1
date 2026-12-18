@@ -125,7 +125,7 @@ export default function PostAdModal({ visible, onClose }) {
               <Text style={m.headerTitle}>Post a listing</Text>
               <Text style={m.headerSub}>Reach young people across Ireland</Text>
             </View>
-            <TouchableOpacity
+            <TouchableOpacity hitSlop={{ top: 5, bottom: 5, left: 5, right: 5 }}
               style={m.closeBtn}
               onPress={onClose}
               activeOpacity={0.8}

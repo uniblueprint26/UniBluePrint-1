@@ -114,7 +114,7 @@ function CategorySheet({ category, visible, onClose }) {
       <Pressable accessibilityRole="button" accessibilityLabel="Close" style={styles.sheetBackdrop} onPress={onClose}>
         <Pressable accessible={false} style={styles.sheet} onPress={e => e.stopPropagation?.()}>
           <View style={styles.sheetHandle} />
-          <TouchableOpacity accessibilityRole="button" style={styles.sheetCloseBtn} onPress={onClose} activeOpacity={0.75} accessibilityLabel="Close">
+          <TouchableOpacity hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }} accessibilityRole="button" style={styles.sheetCloseBtn} onPress={onClose} activeOpacity={0.75} accessibilityLabel="Close">
             <X size={16} color={colors.muted} />
           </TouchableOpacity>
 

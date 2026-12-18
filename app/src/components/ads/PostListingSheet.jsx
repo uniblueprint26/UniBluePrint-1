@@ -36,7 +36,7 @@ export default function PostListingSheet({ visible, onClose, onPick, onCampusCon
               <Text style={[s.title, { color: colors.textPrimary }]}>Post a listing</Text>
               <Text style={[s.sub, { color: colors.textSecondary }]}>What would you like to post?</Text>
             </View>
-            <TouchableOpacity onPress={onClose} style={[s.close, { backgroundColor: colors.tabFill }]} accessibilityRole="button" accessibilityLabel="Close">
+            <TouchableOpacity hitSlop={{ top: 5, bottom: 5, left: 5, right: 5 }} onPress={onClose} style={[s.close, { backgroundColor: colors.tabFill }]} accessibilityRole="button" accessibilityLabel="Close">
               <X size={16} color={colors.textPrimary} />
             </TouchableOpacity>
           </View>

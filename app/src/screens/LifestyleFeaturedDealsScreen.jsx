@@ -83,7 +83,7 @@ function PartnerDealRow({ deal, partner, onPress, colors }) {
               <Text style={[dealStyles.codeLabel, { color: colors.textSecondary }]}>Code</Text>
               <Text style={[dealStyles.codeText, { color: colors.textPrimary }]} numberOfLines={1} selectable>{deal.code}</Text>
             </View>
-            <TouchableOpacity
+            <TouchableOpacity hitSlop={{ top: 5, bottom: 5, left: 0, right: 0 }}
               onPress={copy}
               activeOpacity={0.8}
               accessibilityRole="button"

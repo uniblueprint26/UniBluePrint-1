@@ -255,7 +255,7 @@ export default function ApplicationTrackerScreen({ navigation }) {
                   keyboardType="numbers-and-punctuation"
                 />
                 {!!form.deadline && (
-                  <TouchableOpacity onPress={() => setField('deadline', '')} style={styles.clearDeadlineBtn} accessibilityRole="button" accessibilityLabel="Clear deadline">
+                  <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }} onPress={() => setField('deadline', '')} style={styles.clearDeadlineBtn} accessibilityRole="button" accessibilityLabel="Clear deadline">
                     <X size={14} color={colors.muted} />
                   </TouchableOpacity>
                 )}

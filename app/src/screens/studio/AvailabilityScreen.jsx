@@ -108,7 +108,7 @@ function DayRow({ day, state, onChange }) {
     <Card style={styles.dayCard}>
       <View style={styles.dayHeaderRow}>
         <Text style={styles.dayName}>{day}</Text>
-        <TouchableOpacity
+        <TouchableOpacity hitSlop={{ top: 9, bottom: 9, left: 0, right: 0 }}
           style={[styles.toggle, state.available && styles.toggleOn]}
           activeOpacity={0.8}
           onPress={() => update({ available: !state.available })}
@@ -138,7 +138,7 @@ function DayRow({ day, state, onChange }) {
           <View style={styles.stepperRow}>
             <Text style={styles.stepperLabel}>Max tickets per session</Text>
             <View style={styles.stepperControl}>
-              <TouchableOpacity
+              <TouchableOpacity hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                 style={styles.stepperBtn}
                 activeOpacity={0.7}
                 onPress={() => update({ maxTickets: Math.max(1, state.maxTickets - 1) })}
@@ -148,7 +148,7 @@ function DayRow({ day, state, onChange }) {
                 <Minus size={13} color={colors.textPrimary} />
               </TouchableOpacity>
               <Text style={styles.stepperValue}>{state.maxTickets}</Text>
-              <TouchableOpacity
+              <TouchableOpacity hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
                 style={styles.stepperBtn}
                 activeOpacity={0.7}
                 onPress={() => update({ maxTickets: Math.min(12, state.maxTickets + 1) })}
@@ -378,7 +378,7 @@ export default function AvailabilityScreen({ navigation }) {
                 rota Handlers first thing Monday morning.
               </Text>
             </View>
-            <TouchableOpacity
+            <TouchableOpacity hitSlop={{ top: 9, bottom: 9, left: 0, right: 0 }}
               style={[styles.toggle, rotaOptIn && styles.toggleOn]}
               activeOpacity={0.8}
               onPress={() => updateRotaOptIn(!rotaOptIn)}

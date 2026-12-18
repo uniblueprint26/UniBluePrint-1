@@ -66,7 +66,7 @@ export default function BlockedMembersScreen({ navigation }) {
               <View key={r.id} style={[styles.row, i > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.divider }]}>
                 <Avatar person={r} size={44} />
                 <Text style={[styles.name, { color: colors.textPrimary }]} numberOfLines={1}>{r.full_name || 'Member'}</Text>
-                <TouchableOpacity
+                <TouchableOpacity hitSlop={{ top: 3, bottom: 3, left: 0, right: 0 }}
                   style={[styles.btn, { borderColor: colors.border }]}
                   activeOpacity={0.8}
                   onPress={() => undo(r)}

@@ -172,7 +172,7 @@ export default function EventSheet({ visible, onClose, event, defaultDate, defau
           />
           <View style={s.swatches}>
             {CUSTOM_COLOURS.map(c => (
-              <TouchableOpacity
+              <TouchableOpacity hitSlop={{ top: 5, bottom: 5, left: 5, right: 5 }}
                 key={c}
                 onPress={() => setCalColour(c)}
                 accessibilityRole="button"

@@ -19,7 +19,7 @@ export default function Notice({ Icon, title, sub, ctaLabel, onCta, dashed = tru
         <Text style={[s.title, { color: colors.textPrimary }]}>{title}</Text>
         {!!sub && <Text style={[s.sub, { color: colors.textSecondary }]}>{sub}</Text>}
         {!!ctaLabel && (
-          <TouchableOpacity
+          <TouchableOpacity hitSlop={{ top: 3, bottom: 3, left: 0, right: 0 }}
             onPress={onCta}
             activeOpacity={0.85}
             style={[s.cta, { backgroundColor: t.accent }]}

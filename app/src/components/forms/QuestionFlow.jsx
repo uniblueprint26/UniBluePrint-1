@@ -244,7 +244,7 @@ export default function QuestionFlow({ steps: stepsProp, values, onChange, onCom
                   <View key={r.index} style={[styles.reviewRow, n < arr.length - 1 && styles.reviewRowBorder]}>
                     <Text style={styles.reviewLabel}>{r.label.toUpperCase()}</Text>
                     <Text style={styles.reviewValue} numberOfLines={3}>{r.text}</Text>
-                    <TouchableOpacity onPress={() => jumpTo(r.index)} style={styles.reviewEdit} accessibilityRole="button" accessibilityLabel={`Edit ${r.label}`}>
+                    <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }} onPress={() => jumpTo(r.index)} style={styles.reviewEdit} accessibilityRole="button" accessibilityLabel={`Edit ${r.label}`}>
                       <Pencil size={15} color={colors.textPrimary} />
                     </TouchableOpacity>
                   </View>

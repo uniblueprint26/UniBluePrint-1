@@ -35,7 +35,7 @@ export default function ListingDetailModal({ item, visible, isOwn, onClose, onMe
                   {item.reviewed && <ReviewedMark />}
                 </View>
               </View>
-              <TouchableOpacity onPress={onClose} style={[s.close, { backgroundColor: colors.tabFill }]} accessibilityRole="button" accessibilityLabel="Close">
+              <TouchableOpacity hitSlop={{ top: 5, bottom: 5, left: 5, right: 5 }} onPress={onClose} style={[s.close, { backgroundColor: colors.tabFill }]} accessibilityRole="button" accessibilityLabel="Close">
                 <X size={16} color={colors.textPrimary} />
               </TouchableOpacity>
             </View>

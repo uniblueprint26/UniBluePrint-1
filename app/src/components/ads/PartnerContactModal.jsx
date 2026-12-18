@@ -110,7 +110,7 @@ export default function PartnerContactModal({ ad, visible, onClose }) {
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable accessibilityRole="button" accessibilityLabel="Close" style={styles.backdrop} onPress={onClose}>
         <Pressable accessible={false} style={styles.card} onPress={e => e.stopPropagation?.()}>
-          <TouchableOpacity
+          <TouchableOpacity hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             style={styles.closeBtn}
             onPress={onClose}
             activeOpacity={0.75}

@@ -30,7 +30,7 @@ function CodeRow({ code, t }) {
         <Text style={[s.codeLabel, { color: colors.textSecondary }]}>Code</Text>
         <Text style={[s.codeText, { color: colors.textPrimary }]} numberOfLines={1} selectable>{code}</Text>
       </View>
-      <TouchableOpacity
+      <TouchableOpacity hitSlop={{ top: 5, bottom: 5, left: 0, right: 0 }}
         onPress={copy}
         activeOpacity={0.8}
         accessibilityRole="button"

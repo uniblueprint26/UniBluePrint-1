@@ -53,10 +53,10 @@ export default function WeekView({ weekStart, selected, events = [], customCalen
       <View style={s.head}>
         <Text style={[s.title, { color: colors.textPrimary }]} numberOfLines={1}>{fmtWeekRange(weekStart)}</Text>
         <View style={s.nav}>
-          <TouchableOpacity onPress={() => onWeek(-1)} style={[s.navBtn, { backgroundColor: colors.tabFill }]} accessibilityRole="button" accessibilityLabel="Previous week">
+          <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }} onPress={() => onWeek(-1)} style={[s.navBtn, { backgroundColor: colors.tabFill }]} accessibilityRole="button" accessibilityLabel="Previous week">
             <ChevronLeft size={18} color={colors.textPrimary} strokeWidth={2} />
           </TouchableOpacity>
-          <TouchableOpacity onPress={() => onWeek(1)} style={[s.navBtn, { backgroundColor: colors.tabFill }]} accessibilityRole="button" accessibilityLabel="Next week">
+          <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }} onPress={() => onWeek(1)} style={[s.navBtn, { backgroundColor: colors.tabFill }]} accessibilityRole="button" accessibilityLabel="Next week">
             <ChevronRight size={18} color={colors.textPrimary} strokeWidth={2} />
           </TouchableOpacity>
         </View>

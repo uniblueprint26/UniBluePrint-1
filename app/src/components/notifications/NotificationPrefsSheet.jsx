@@ -92,7 +92,7 @@ export default function NotificationPrefsSheet({ visible, onClose, userId, prefs
                     {DAY_LABELS.map((label, d) => {
                       const on = prefs.night_out_days.includes(d)
                       return (
-                        <TouchableOpacity
+                        <TouchableOpacity hitSlop={{ top: 3, bottom: 3, left: 0, right: 0 }}
                           key={label}
                           onPress={() => toggleDay(d)}
                           style={[s.day, on && s.dayOn]}

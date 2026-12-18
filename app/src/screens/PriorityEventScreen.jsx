@@ -105,7 +105,7 @@ export default function PriorityEventScreen({ route, navigation }) {
     <View style={[styles.screen, { paddingTop: insets.top }]}>
       <ScrollView showsVerticalScrollIndicator={false}>
         <LinearGradient colors={art} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.hero}>
-          <TouchableOpacity
+          <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
             style={styles.backBtn}
             onPress={safeGoBack}
             activeOpacity={0.75}
