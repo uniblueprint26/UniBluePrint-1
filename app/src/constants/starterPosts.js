@@ -45,6 +45,53 @@ export const STARTER_POSTS = {
     { id: 'wins-2', title: 'Why share a win', body: 'Seeing someone else get there makes the next step feel possible. Your win might be what someone needed today.' },
     { id: 'wins-3', title: 'What went well this week?', body: 'One thing is enough. Tell us.' },
   ],
+  // Existing Campus Connect boards (student campuses). Events, Ride shares, Lost and found
+  // and Accommodation have their own empty views and are not listed here.
+  'study-groups': [
+    { id: 'study-1', title: 'Start small', body: 'Two or three people is a good group. Pick one topic, one time a week, and one place. Add people once it works.' },
+    { id: 'study-2', title: 'Make the hour count', body: 'Before you meet, each person brings one question they are stuck on. Take turns explaining the answer. Teaching it is how it sticks.' },
+    { id: 'study-3', title: 'Looking for a group?', body: 'Post your subject, your year and when you are free. Say if you prefer in person or online.' },
+  ],
+  conversations: [
+    { id: 'conv-1', title: 'Say hello', body: 'New here? Tell us one thing you are looking forward to this term. Short is fine.' },
+    { id: 'conv-2', title: 'Keep it kind', body: 'Disagree with the idea, not the person. If something is not okay, use Report and the team will look at it.' },
+    { id: 'conv-3', title: 'Ask the room', body: 'Where is the best place to study on your campus? Where do you go when you need quiet? Share a tip.' },
+  ],
+  clubs: [
+    { id: 'clubs-1', title: 'Try one new thing', body: 'Go to one club or society event this month that you have never tried. Most are glad to see a new face, and you do not need experience.' },
+    { id: 'clubs-2', title: 'Not seeing your club?', body: 'Use Request a society to ask for one to be added. Tell us the name and what it does.' },
+    { id: 'clubs-3', title: 'Running a club?', body: 'Say when you meet, where, and who can join. A clear first line gets more people through the door.' },
+  ],
+  projects: [
+    { id: 'proj-1', title: 'Say what you need', body: 'The best project posts say what you are building, what skills you are missing, and how much time a teammate would need to give.' },
+    { id: 'proj-2', title: 'Agree early', body: 'Before you start, agree who does what, how often you check in, and what happens if someone has to step back. A short chat saves a lot of trouble.' },
+    { id: 'proj-3', title: 'Share what you are working on', body: 'Got an idea or a half-built project? Post it. Someone might have the missing piece.' },
+  ],
+  problems: [
+    { id: 'prob-1', title: 'Ask a clear question', body: 'Say what you tried, what happened, and what you expected. It is much easier to help when we can see where you got stuck.' },
+    { id: 'prob-2', title: 'Share what worked', body: 'Solved something that took you a while? Post the answer. The next person to hit it will thank you.' },
+    { id: 'prob-3', title: 'Not sure where to start?', body: 'Small problems count. A confusing form, a tricky module, a bus route. Ask away.' },
+  ],
+  subscriptions: [
+    { id: 'subs-1', title: 'Check the rules first', body: 'Some plans only allow people in the same home. Read the terms of the service before you share, so nobody loses their account.' },
+    { id: 'subs-2', title: 'Be clear about the split', body: 'Say who pays, when, and how. Agree what happens if someone drops out. Keep it in writing.' },
+    { id: 'subs-3', title: 'Keep passwords private', body: 'Never share your bank details or the password you use for other things. If a plan needs a shared login, use a new one just for that.' },
+  ],
+  reviews: [
+    { id: 'rev-1', title: 'What makes a useful review', body: 'Say what you studied, how it was taught, how it was assessed and what you wish you knew first. Specifics help more than a score.' },
+    { id: 'rev-2', title: 'Be fair', body: 'Write about the course, the module or the place, not about a named person. Reviews that are fair are the ones people trust.' },
+    { id: 'rev-3', title: 'Thinking of a course?', body: 'Read a few reviews, then talk to someone who is on it now. Official course pages on the college site and cao.ie have the facts.', link: { label: 'cao.ie', url: 'https://www.cao.ie' } },
+  ],
+  suggestions: [
+    { id: 'sug-1', title: 'Suggest one thing', body: 'What would make your community better? Keep it to one idea per post, so people can vote on it.' },
+    { id: 'sug-2', title: 'Back the ones you like', body: 'Upvote the ideas you want to see. The most backed ones go to the top.' },
+    { id: 'sug-3', title: 'Tell us what is missing', body: 'A board, a feature, a link you wish was here. Say it plainly and we will read it.' },
+  ],
+  opportunities: [
+    { id: 'opp-1', title: 'Where to start', body: 'Careers Portal explains paths, jobs and courses in plain language. Good if you are not sure where you want to go.', link: { label: 'careersportal.ie', url: 'https://www.careersportal.ie' } },
+    { id: 'opp-2', title: 'Volunteering counts', body: 'Volunteering builds skills and gives you something real to talk about in an interview. Volunteer Ireland lists roles near you.', link: { label: 'volunteer.ie', url: 'https://www.volunteer.ie' } },
+    { id: 'opp-3', title: 'Know of something good?', body: 'Post an internship, a part-time job, a competition or a grant. Include who it is for and how to apply.' },
+  ],
   // Apprentice boards
   'tools-kit': [
     { id: 'tools-1', title: 'Before you buy new', body: 'Ask your instructor and the people ahead of you what you really need in your first year. Many trades have a short list, and the rest can wait.' },
@@ -144,7 +191,7 @@ export const STARTER_POSTS = {
 export function starterKeyFor(board, params) {
   if (!board) return null
   if (board.key === 'course-boards' && params?.presetFilter?.course) return `goal:${params.presetFilter.course}`
-  if (board.community) return board.key
+  if (board.community || STARTER_POSTS[board.key]) return board.key
   return null
 }
 
