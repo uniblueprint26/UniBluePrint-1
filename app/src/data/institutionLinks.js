@@ -87,6 +87,12 @@ export const INSTITUTION_LINKS = {
   coliste_dhulagh: { site: 'https://www.dhulaigh.ie/' },
   coliste_ide: { site: 'https://www.colaisteide.ie/' },
   scb: { site: 'https://www.bcfe.ie/' },
+  dundalk_cfe: { site: 'https://ofi.ie/' },
+  wcfe: { services: 'https://www.wcfe.ie/page/Student-Support-Services/50462/Index.html' },
+  enniscorthy_cfe: { site: 'https://www.enniscorthyccfe.ie/' },
+  csn: { site: 'https://tramoreroadcampus.ie/' },
+  monaghan_cfe: { site: 'https://monaghaninstitute.ie/' },
+  dungarvan_cfe: { site: 'https://www.dungarvancollege.ie/' },
   stillorgan_cfe: { services: 'https://stillorgancollege.ie/Student-Support/Index.html' },
 }
 
