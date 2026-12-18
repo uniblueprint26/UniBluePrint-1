@@ -87,6 +87,12 @@ export const INSTITUTION_LINKS = {
   coliste_dhulagh: { site: 'https://www.dhulaigh.ie/' },
   coliste_ide: { site: 'https://www.colaisteide.ie/' },
   scb: { site: 'https://www.bcfe.ie/' },
+  // Added 18 Dec 2026 (each opened and checked). Shannon College is now part of University of Galway.
+  // Senior College Dun Laoghaire is now Blackrock Further Education Institute.
+  shannon_hotel: { services: 'https://universityofgalway.ie/shannoncollege/student-life/studentwelfaresupport/' },
+  pulse_college: { site: 'https://www.pulsecollege.com/' },
+  scdl: { services: 'https://www.bfei.ie/students/support-services' },
+  bcfe: { site: 'https://www.ballsbridgecollege.com/' },
   dundalk_cfe: { site: 'https://ofi.ie/' },
   wcfe: { services: 'https://www.wcfe.ie/page/Student-Support-Services/50462/Index.html' },
   enniscorthy_cfe: { site: 'https://www.enniscorthyccfe.ie/' },
