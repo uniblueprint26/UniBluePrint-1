@@ -27,7 +27,7 @@ export const lightColors = {
   cream: '#F5F0E8',
   white: '#FFFFFF',
   muted: '#5B6270',      // looks audit 2026-11-28: was #6B7280 (4.3:1 on cream), now 5.5:1
-  light: '#868D9B',
+  light: '#686F7E',      // a11y pass 2026-12-18: was #868D9B (3.0:1 as text and placeholder), now 4.5:1 on cream
   border: 'rgba(30,58,95,0.12)',
   success: '#15803D',    // was #16A34A (3.0:1 on cream as text), now 4.5:1
   destructive: '#C81E1E', // was #DC2626 (4.3:1), now 5.2:1
@@ -81,7 +81,7 @@ export const darkColors = {
   // beating the old blue-grey values' own ratios (~4.3-4.4:1 against navy
   // for `light`, ~6:1/4.8:1 against navy/surface for `muted`).
   muted: '#C4BCA8',
-  light: '#B8AF99',
+  light: '#C2BAA5',      // a11y pass 2026-12-18: 4.1:1 on cards, now 4.6:1
   border: 'rgba(245,240,232,0.14)',
   success: '#4ADE80',
   destructive: '#FCA5A5',
@@ -132,7 +132,7 @@ export const darkColors = {
   accentFg: '#1E3A5F',
   textPrimary: '#FBF6E8',
   textSecondary: '#C4BCA8',
-  textTertiary: '#B8AF99',
+  textTertiary: '#C2BAA5', // a11y pass 2026-12-18: was #B8AF99 (4.1:1 on cards), now 4.6:1
   divider: 'rgba(251,246,232,0.12)', // was 0.2, too heavy for a hairline
   overlay: 'rgba(0,0,0,0.65)',
   // See light mode's `goldText` — dark mode's version, more yellow than
