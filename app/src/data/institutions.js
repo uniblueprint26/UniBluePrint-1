@@ -308,11 +308,11 @@ export const INSTITUTIONS = [
   // City of Dublin ETB (CDETB)
   {
     id: 'bcfe',
-    name: 'Ballsbridge College of Further Education',
+    name: 'City of Dublin FET College Ballsbridge',
     short: 'BCFE',
     type: 'fet',
     city: 'Dublin',
-    aliases: ['bcfe', 'ballsbridge cfe', 'ballsbridge college'],
+    aliases: ['bcfe', 'ballsbridge cfe', 'ballsbridge college', 'ballsbridge college of further education'],
   },
   {
     id: 'coliste_dhulagh',
@@ -356,11 +356,11 @@ export const INSTITUTIONS = [
   },
   {
     id: 'killester_cfe',
-    name: 'Killester College of Further Education',
+    name: 'Cathal Brugha FET Campus (Killester)',
     short: 'Killester',
     type: 'fet',
     city: 'Killester, Dublin',
-    aliases: ['killester cfe', 'killester college'],
+    aliases: ['killester cfe', 'killester college', 'cathal brugha', 'killester college of further education'],
   },
   {
     id: 'liberties',
@@ -380,11 +380,11 @@ export const INSTITUTIONS = [
   },
   {
     id: 'pearse_cfe',
-    name: 'Pearse College of Further Education',
+    name: 'Crumlin College of Further Education',
     short: 'Pearse CFE',
     type: 'fet',
     city: 'Crumlin, Dublin',
-    aliases: ['pearse cfe', 'pearse college', 'crumlin cfe'],
+    aliases: ['pearse cfe', 'pearse college', 'crumlin cfe', 'crumlin college', 'pearse college of further education'],
   },
   {
     id: 'plunket',
@@ -446,11 +446,11 @@ export const INSTITUTIONS = [
   },
   {
     id: 'scdl',
-    name: 'Senior College Dún Laoghaire',
+    name: 'Blackrock Further Education Institute',
     short: 'SCDL',
     type: 'fet',
     city: 'Dún Laoghaire',
-    aliases: ['scdl', 'senior college dun laoghaire'],
+    aliases: ['scdl', 'senior college dun laoghaire', 'blackrock fei', 'bfei', 'dublin college blackrock'],
   },
   {
     id: 'stillorgan_cfe',
@@ -524,11 +524,11 @@ export const INSTITUTIONS = [
   },
   {
     id: 'westcork_cfe',
-    name: 'West Cork College of Further Education',
+    name: 'Cork College of FET, West Cork Campus',
     short: 'West Cork CFE',
     type: 'fet',
     city: 'Skibbereen, Cork',
-    aliases: ['west cork cfe', 'skibbereen cfe', 'west cork college'],
+    aliases: ['west cork cfe', 'skibbereen cfe', 'west cork college', 'skibbereen college', 'cork college of fet west cork'],
   },
 
   // Limerick and Clare ETB (LCETB)
@@ -560,11 +560,11 @@ export const INSTITUTIONS = [
   },
   {
     id: 'roscommon_cfe',
-    name: 'Roscommon College of Further Education',
+    name: 'Roscommon Further Education Centre',
     short: 'Roscommon CFE',
     type: 'fet',
     city: 'Roscommon',
-    aliases: ['roscommon cfe', 'roscommon college'],
+    aliases: ['roscommon cfe', 'roscommon college', 'roscommon fe centre'],
   },
 
   // Kerry ETB (KETB)
@@ -580,11 +580,11 @@ export const INSTITUTIONS = [
   // Tipperary ETB (TETB)
   {
     id: 'tipperary_cfe',
-    name: 'Tipperary College of Further Education',
+    name: 'Tipperary FET College',
     short: 'Tipp CFE',
     type: 'fet',
     city: 'Thurles · Clonmel',
-    aliases: ['tipperary cfe', 'tipperary college', 'thurles cfe', 'tipp cfe', 'clonmel cfe'],
+    aliases: ['tipperary cfe', 'tipperary college', 'thurles cfe', 'tipp cfe', 'clonmel cfe', 'tipperary fet'],
   },
   {
     id: 'nenagh_cfe',
@@ -614,11 +614,11 @@ export const INSTITUTIONS = [
   },
   {
     id: 'wexford_cfe',
-    name: 'Wexford College of Further Education',
+    name: 'Wexford College of Further Education and Training',
     short: 'Wexford CFE',
     type: 'fet',
     city: 'Wexford Town',
-    aliases: ['wexford cfe', 'wexford college'],
+    aliases: ['wexford cfe', 'wexford college', 'wexford fet'],
   },
   {
     id: 'enniscorthy_cfe',
@@ -640,27 +640,27 @@ export const INSTITUTIONS = [
   },
   {
     id: 'ballina_cfe',
-    name: 'Ballina College of Further Education',
+    name: 'Mayo College of FET, Ballina Campus',
     short: 'Ballina CFE',
     type: 'fet',
     city: 'Ballina, Mayo',
-    aliases: ['ballina cfe', 'ballina college', 'north mayo cfe'],
+    aliases: ['ballina cfe', 'ballina college', 'north mayo cfe', 'mayo college ballina'],
   },
   {
     id: 'sligo_cfe',
-    name: 'Sligo College of Further Education',
+    name: 'Sligo College of Further Education and Training',
     short: 'Sligo CFE',
     type: 'fet',
     city: 'Sligo',
-    aliases: ['sligo cfe', 'sligo college', 'scfe'],
+    aliases: ['sligo cfe', 'sligo college', 'scfe', 'sligo college of fet'],
   },
   {
     id: 'carrickonshannon_cfe',
-    name: 'Carrick-on-Shannon College of Further Education',
+    name: 'Leitrim College of FET, Carrick-on-Shannon',
     short: 'Carrick CFE',
     type: 'fet',
     city: 'Carrick-on-Shannon, Leitrim',
-    aliases: ['carrick cfe', 'carrick on shannon cfe', 'leitrim cfe'],
+    aliases: ['carrick cfe', 'carrick on shannon cfe', 'leitrim cfe', 'leitrim college of fet'],
   },
 
   // Donegal ETB (DETB)
@@ -702,11 +702,11 @@ export const INSTITUTIONS = [
   // Kilkenny and Carlow ETB (KCETB)
   {
     id: 'kilkenny_cfe',
-    name: 'Kilkenny College of Further Education',
+    name: 'College of FET Kilkenny, Ormonde Road',
     short: 'Kilkenny CFE',
     type: 'fet',
     city: 'Kilkenny',
-    aliases: ['kilkenny cfe', 'kilkenny college'],
+    aliases: ['kilkenny cfe', 'kilkenny college', 'ormonde college', 'kilkenny fet'],
   },
 
   // Laois and Offaly ETB (LOETB)
@@ -720,11 +720,11 @@ export const INSTITUTIONS = [
   },
   {
     id: 'tullamore_cfe',
-    name: 'Tullamore College of Further Education',
+    name: 'Tullamore Further Education and Training Centre',
     short: 'Tullamore CFE',
     type: 'fet',
     city: 'Tullamore, Offaly',
-    aliases: ['tullamore cfe', 'tullamore college', 'offaly cfe'],
+    aliases: ['tullamore cfe', 'tullamore college', 'offaly cfe', 'tullamore fet'],
   },
 
   // Longford and Westmeath ETB (LWETB)

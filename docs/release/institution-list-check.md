@@ -1,6 +1,6 @@
 # College list check (18 Dec 2026)
 
-Checked against public sources. Nothing in `app/src/data/institutions.js` was changed, because every college id is stored on members' profiles and in their community. Changing a name or an id is your decision.
+Checked against public sources. Update: on your yes, display names (and extra search aliases) were changed for 13 colleges. Ids were not changed, so members keep their community. Navan, Greenhills and LSB were left as they are because I could not confirm a real college. Nothing is applied to production until Apple approves.
 
 ## Links added
 Shannon College (University of Galway welfare page), Pulse College, Senior College Dún Laoghaire (now Blackrock Further Education Institute, bfei.ie student support), Ballsbridge College (ballsbridgecollege.com), Sallynoggin College (scfe.ie), Ballina (campus of Mayo College of FET, mayocollege.ie), Carrick-on-Shannon (Leitrim College of FET, leitrimcollege.ie).
