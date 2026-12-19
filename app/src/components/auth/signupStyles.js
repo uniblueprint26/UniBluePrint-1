@@ -60,8 +60,8 @@ export function signupStyles(colors) {
   // Date of birth — three plain numeric fields (see the field's own comment
   // above for why not a native picker)
   dobRow:       { flexDirection: 'row', gap: 10 },
-  dobInputWrap: { justifyContent: 'center', paddingHorizontal: 0 },
-  dobInput:     { flex: 1, fontSize: 16, fontFamily: fonts.sansSemiBold, paddingVertical: 14 },
+  dobInputWrap: { justifyContent: 'center', paddingHorizontal: 0, minWidth: 0 },
+  dobInput:     { flex: 1, minWidth: 0, width: '100%', fontSize: 16, fontFamily: fonts.sansSemiBold, paddingVertical: 14 },
   dobHint:      { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, marginTop: 8, lineHeight: 17 },
 
   shortBadge: {
