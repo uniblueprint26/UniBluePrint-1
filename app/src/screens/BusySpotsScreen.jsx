@@ -176,7 +176,7 @@ export default function BusySpotsScreen({ navigation }) {
                 {FILTERS.map(f => <Chip key={f.key} label={f.label} active={filter === f.key} onPress={() => setFilter(f.key)} />)}
               </ScrollView>
               <Text style={[s.legend, { color: colors.textSecondary }]}>Strip: reports in the last day, 8am to 7pm.</Text>
-              {shown.length === 0 && <Text style={[s.none, { color: colors.textSecondary }]}>No spots in this group yet.</Text>}
+              {shown.length === 0 && <Text style={[s.none, { color: colors.textSecondary }]}>No spots in this group yet. Add one you know and help others find a seat.</Text>}
               {shown.map(sp => {
                 const Icon = kindIcon(sp.kind)
                 const lvl = sp.latest_level

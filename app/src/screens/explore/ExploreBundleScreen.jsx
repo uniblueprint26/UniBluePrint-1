@@ -27,7 +27,7 @@ export default function ExploreBundleScreen({ navigation, route }) {
   if (!bundle) {
     return (
       <ToolScreen navigation={navigation} title="Explore">
-        <Text style={[s.empty, { color: colors.textSecondary }]}>Nothing to show here.</Text>
+        <Text style={[s.empty, { color: colors.textSecondary }]}>This page is empty for now. Head back to Explore to see what is live.</Text>
       </ToolScreen>
     )
   }

@@ -132,7 +132,7 @@ export default function LifestylePartnersScreen({ navigation, route }) {
             ))}
 
             {categoryGroups.length === 0 && soonVisible.length === 0 && (
-              <Text style={partnerStyles.emptyText}>No partners yet.</Text>
+              <Text style={partnerStyles.emptyText}>Our partners are on their way. Check back soon.</Text>
             )}
 
             {/* Coming Soon — compact grid, separate from the live listings */}

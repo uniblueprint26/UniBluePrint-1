@@ -28,6 +28,8 @@ import {
   TYPES, fetchResources, fetchMyState, openResource, setSaved, setRating, removeResource,
   isLink, keyOf, fileKindLabel, sourceDomain,
 } from '../lib/studyResources'
+import StarterPosts from '../components/boards/StarterPosts'
+import { STARTER_RESOURCES, STARTER_RESOURCE_MIN } from '../constants/starterResources'
 
 const KINDS = [
   { key: 'all', label: 'All' },
@@ -315,6 +317,9 @@ export default function StudyResourcesScreen({ navigation, route }) {
                 </Card>
               )
             })
+          )}
+          {!noCampus && !loading && !failed && visible.length < STARTER_RESOURCE_MIN && (
+            <StarterPosts posts={STARTER_RESOURCES} />
           )}
         </View>
       </ScrollView>
