@@ -471,6 +471,7 @@ function BoardDetailInner({ navigation, route }) {
           <View key={filter.key} style={styles.filterSearch}>
             <Search size={13} color={colors.muted} />
             <TextInput
+              accessibilityLabel={filter.label}
               style={styles.filterSearchInput}
               placeholder={filter.label}
               placeholderTextColor={colors.light}
@@ -1195,6 +1196,7 @@ function BoardDetailInner({ navigation, route }) {
           )}
           <View style={[styles.solutionInputRow, { paddingBottom: insets.bottom + 10 }]}>
             <TextInput
+              accessibilityLabel="Share a solution"
               style={styles.solutionInput}
               placeholder="Share a solution…"
               placeholderTextColor={colors.light}

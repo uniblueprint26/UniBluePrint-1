@@ -141,7 +141,7 @@ export default function CampusConnectScreen({ navigation }) {
           )}
           {topLink && (
             <View style={s.communityLink}>
-              <Text style={[s.communityLinkText, { color: accent }]} numberOfLines={1}>{topLink.label}</Text>
+              <Text style={[s.communityLinkText, { color: accent }]} numberOfLines={1}>{topLink.label.replace(/ student services$/i, '')}</Text>
               <ExternalLink size={14} color={accent} strokeWidth={1.8} />
             </View>
           )}

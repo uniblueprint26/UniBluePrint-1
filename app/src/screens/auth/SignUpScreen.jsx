@@ -354,6 +354,7 @@ export default function SignUpScreen({ navigation }) {
 
               <Field label="Full Name" icon={User}>
                 <TextInput
+                  accessibilityLabel="Your name"
                   style={styles.input}
                   placeholder="Your name"
                   placeholderTextColor={colors.light}
@@ -365,6 +366,7 @@ export default function SignUpScreen({ navigation }) {
 
               <Field label="Email Address" icon={Mail}>
                 <TextInput
+                  accessibilityLabel="Email address"
                   style={styles.input}
                   placeholder="you@example.com"
                   placeholderTextColor={colors.light}
@@ -381,6 +383,7 @@ export default function SignUpScreen({ navigation }) {
                 <View style={styles.inputWrap}>
                   <Lock size={16} color={colors.muted} style={{ marginRight: 10 }} />
                   <TextInput
+                    accessibilityLabel="Password"
                     style={[styles.input, { flex: 1 }]}
                     placeholder="Min. 8 characters"
                     placeholderTextColor={colors.light}
@@ -406,6 +409,7 @@ export default function SignUpScreen({ navigation }) {
                 <View style={styles.inputWrap}>
                   <Lock size={16} color={colors.muted} style={{ marginRight: 10 }} />
                   <TextInput
+                    accessibilityLabel="Confirm password"
                     style={[styles.input, { flex: 1 }]}
                     placeholder="Re-enter your password"
                     placeholderTextColor={colors.light}
@@ -428,6 +432,7 @@ export default function SignUpScreen({ navigation }) {
 
               <Field label="Invite Code (optional)" icon={Users}>
                 <TextInput
+                  accessibilityLabel="Referral code"
                   style={styles.input}
                   placeholder="Got a code from a friend?"
                   placeholderTextColor={colors.light}
@@ -611,6 +616,7 @@ export default function SignUpScreen({ navigation }) {
                     ]}>
                       <GraduationCap size={16} color={colors.muted} style={{ marginRight: 10 }} />
                       <TextInput
+                        accessibilityLabel="Search for your college"
                         style={[styles.input, { flex: 1 }]}
                         placeholder="Search by name or short form…"
                         placeholderTextColor={colors.light}
@@ -672,6 +678,7 @@ export default function SignUpScreen({ navigation }) {
 
                   <Field label="Course or Programme (optional)" icon={BookOpen}>
                     <TextInput
+                      accessibilityLabel="Course or subject"
                       style={styles.input}
                       placeholder="e.g. Business, Computer Science"
                       placeholderTextColor={colors.light}
@@ -682,6 +689,7 @@ export default function SignUpScreen({ navigation }) {
 
                   <Field label="Year of Study (optional)" icon={Calendar}>
                     <TextInput
+                      accessibilityLabel="Year of study"
                       style={styles.input}
                       placeholder="e.g. 1st Year, 3rd Year, Postgrad"
                       placeholderTextColor={colors.light}
@@ -710,6 +718,7 @@ export default function SignUpScreen({ navigation }) {
                     ]}>
                       <GraduationCap size={16} color={colors.muted} style={{ marginRight: 10 }} />
                       <TextInput
+                        accessibilityLabel="Search for your college"
                         style={[styles.input, { flex: 1 }]}
                         placeholder="e.g. Coláiste Dhúlaigh, BCFE, CSN…"
                         placeholderTextColor={colors.light}
@@ -769,6 +778,7 @@ export default function SignUpScreen({ navigation }) {
 
                   <Field label="Course (optional)" icon={BookOpen}>
                     <TextInput
+                      accessibilityLabel="Course or subject"
                       style={styles.input}
                       placeholder="e.g. Business Studies"
                       placeholderTextColor={colors.light}
@@ -779,6 +789,7 @@ export default function SignUpScreen({ navigation }) {
 
                   <Field label="Year of Study (optional)" icon={Calendar}>
                     <TextInput
+                      accessibilityLabel="Year of study"
                       style={styles.input}
                       placeholder="e.g. 1st Year, 2nd Year"
                       placeholderTextColor={colors.light}
@@ -813,6 +824,7 @@ export default function SignUpScreen({ navigation }) {
                     ]}>
                       <Briefcase size={16} color={colors.muted} style={{ marginRight: 10 }} />
                       <TextInput
+                        accessibilityLabel="Search for your trade"
                         style={[styles.input, { flex: 1 }]}
                         placeholder="e.g. Electrical, Plumbing, Software Developer"
                         placeholderTextColor={colors.light}
@@ -882,6 +894,7 @@ export default function SignUpScreen({ navigation }) {
                     ]}>
                       <MapPin size={16} color={colors.muted} style={{ marginRight: 10 }} />
                       <TextInput
+                        accessibilityLabel="Search for your training provider"
                         style={[styles.input, { flex: 1 }]}
                         placeholder="e.g. City of Dublin ETB, Cork ETB"
                         placeholderTextColor={colors.light}
@@ -1046,6 +1059,7 @@ export default function SignUpScreen({ navigation }) {
                   just surfaced at sign-up time too. */}
               <View style={styles.customInterestRow}>
                 <TextInput
+                  accessibilityLabel="Add your own interest"
                   style={styles.customInterestInput}
                   placeholder="Add your own interest…"
                   placeholderTextColor={colors.light}

@@ -226,6 +226,7 @@ export default function OperationsPortalScreen({ navigation }) {
           </Text>
           <View style={styles.lookupRow}>
             <TextInput
+              accessibilityLabel="Submission ID"
               style={styles.lookupInput}
               placeholder="Submission ID"
               placeholderTextColor={colors.light}
@@ -350,6 +351,7 @@ export default function OperationsPortalScreen({ navigation }) {
               </Text>
             )}
             <TextInput
+              accessibilityLabel="What was done"
               style={styles.modalInput}
               placeholder="What was done? e.g. exported to CSV and emailed, or deleted per retention policy"
               placeholderTextColor={colors.light}

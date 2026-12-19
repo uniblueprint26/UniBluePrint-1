@@ -90,6 +90,7 @@ export default function ForgotPasswordScreen({ navigation }) {
                 <View style={styles.inputWrap}>
                   <Mail size={16} color={colors.muted} style={{ marginRight: 10 }} />
                   <TextInput
+                    accessibilityLabel="Email address"
                     style={styles.input}
                     placeholder="you@example.com"
                     placeholderTextColor={colors.light}

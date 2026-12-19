@@ -107,7 +107,7 @@ export default function CampusPulseArchiveScreen({ navigation }) {
                   </View>
                   <Text style={[s.q, { color: colors.textPrimary }]}>{p.prompt_text}</Text>
                   {rs.length === 0 ? (
-                    <Text style={[s.small, { color: colors.textSecondary, marginTop: 8 }]}>No replies this week.</Text>
+                    <Text style={[s.small, { color: colors.textSecondary, marginTop: 8 }]}>No replies that week.</Text>
                   ) : (
                     <>
                       <Reply r={rs[0]} />

@@ -45,6 +45,12 @@ export const STARTER_POSTS = {
     { id: 'wins-2', title: 'Why share a win', body: 'Seeing someone else get there makes the next step feel possible. Your win might be what someone needed today.' },
     { id: 'wins-3', title: 'What went well this week?', body: 'One thing is enough. Tell us.' },
   ],
+  // Course Connect Q and A. Questions to get people started. Nobody can reply to these.
+  'course-qa': [
+    { id: 'qa-1', title: 'Ask the thing you are wondering about', body: 'Work, money, moving, learning, anything. If you are stuck on it, someone else probably is too. Short and specific gets the best answers.' },
+    { id: 'qa-2', title: 'Try asking like this', body: 'What would you tell someone starting their first month at work? How do you keep on top of bills when money is tight? Where do you learn a new skill for free?' },
+    { id: 'qa-3', title: 'Know something? Answer one', body: 'You do not need to be an expert. If you have been through it, say what worked for you. Mark an answer helpful when it helps.' },
+  ],
   // Existing Campus Connect boards (student campuses). Events, Ride shares, Lost and found
   // and Accommodation have their own empty views and are not listed here.
   'study-groups': [

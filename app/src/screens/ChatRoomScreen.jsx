@@ -203,6 +203,7 @@ export default function ChatRoomScreen({ navigation, route }) {
       {/* ── Messages ── */}
       <ScrollView
         ref={scrollRef}
+        keyboardShouldPersistTaps="handled"
         style={s.messagesScroll}
         contentContainerStyle={s.messagesContent}
         showsVerticalScrollIndicator={false}
@@ -277,6 +278,7 @@ export default function ChatRoomScreen({ navigation, route }) {
       {/* ── Input bar ── */}
       <View style={[s.inputBar, { paddingBottom: insets.bottom > 0 ? insets.bottom + 4 : 16 }]}>
         <TextInput
+          accessibilityLabel="Write a message"
           style={s.input}
           placeholder="Write a message…"
           placeholderTextColor={colors.light}

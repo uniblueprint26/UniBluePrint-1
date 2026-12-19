@@ -13,6 +13,11 @@ import DiscoverDeck from './DiscoverDeck'
 import PersonCardModal from './PersonCardModal'
 import ErrorState from '../ui/ErrorState'
 import SlowLoad from '../ui/SlowLoad'
+import { INTERESTS } from '../../data/interests'
+
+// Interests can be stored as an id (for example ai_ml). Show the friendly label.
+const INTEREST_LABEL = Object.fromEntries(INTERESTS.map(i => [i.id, i.label]))
+const interestLabel = t => INTEREST_LABEL[t] || t
 
 // The browse list used by Messages > Discover and by the (hidden) Directory
 // screen: search, interest filters, a "Also on your course" row, and one card
@@ -54,7 +59,7 @@ function PersonCard({ person, viewerInterests, query, follows, onOpenProfile }) 
       {chips.length > 0 && (
         <View style={s.chipRow}>
           {hasShared && <Text style={[s.sharedLabel, { color: colors.textSecondary }]}>Shared</Text>}
-          {chips.map(t => <Chip key={t} label={t} matched={!!query && t.toLowerCase().includes(query)} />)}
+          {chips.map(t => <Chip key={t} label={interestLabel(t)} matched={!!query && (t.toLowerCase().includes(query) || interestLabel(t).toLowerCase().includes(query))} />)}
         </View>
       )}
     </Card>
@@ -149,7 +154,7 @@ export default function DirectoryBrowser({ data, follows, onOpenProfile, bottomP
                 accessibilityState={{ selected: active }}
                 style={[s.pill, { backgroundColor: active ? colors.accentBg : colors.surface, borderColor: active ? colors.accentBg : colors.border }]}
               >
-                <Text style={[s.pillText, { color: active ? colors.accentFg : colors.textPrimary }]}>{f}</Text>
+                <Text style={[s.pillText, { color: active ? colors.accentFg : colors.textPrimary }]}>{interestLabel(f)}</Text>
               </TouchableOpacity>
             )
           })}

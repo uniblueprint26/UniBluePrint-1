@@ -26,6 +26,13 @@ export const STATUS_STYLES = {
   mentor: { color: '#6d28d9', bg: 'rgba(109,40,217,0.07)', border: 'rgba(109,40,217,0.14)' },
 }
 
+// Lighter tints for dark mode so the badge text stays readable on a dark card.
+export const STATUS_STYLES_DARK = {
+  open:   { color: '#7FD6A3', bg: 'rgba(127,214,163,0.12)', border: 'rgba(127,214,163,0.28)' },
+  study:  { color: '#8FB0E8', bg: 'rgba(143,176,232,0.12)', border: 'rgba(143,176,232,0.28)' },
+  mentor: { color: '#C4B0F0', bg: 'rgba(196,176,240,0.12)', border: 'rgba(196,176,240,0.28)' },
+}
+
 // Re-exported: StudentProfileScreen imports these from here.
 export { avatarColorFor, initialsFor }
 
@@ -60,7 +67,7 @@ export default function DirectoryScreen({ navigation, route }) {
   return (
     <View style={[s.screen, { backgroundColor: colors.background }]}>
       <AppHeader navigation={navigation} />
-      <PageTitle title="Directory" subtitle="Search by name, course or any interest" />
+      <PageTitle title="Directory" subtitle="Search by name or any interest" />
       <DirectoryBrowser data={data} follows={follows} onOpenProfile={openProfile} bottomPad={insets.bottom + 32} heading={false} />
     </View>
   )

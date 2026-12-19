@@ -12,7 +12,7 @@ import { fetchRoomContextId, startDirectChat } from '../lib/directMessaging'
 import { SOCIAL_LINK_FIELDS, STATUS_LABEL_BY_KEY } from '../constants/directory'
 import { CUSTOM_ENDORSEMENT_TAG, ENDORSEMENT_TAGS, MAX_CUSTOM_ENDORSEMENT_LENGTH } from '../constants/endorsements'
 import { userTypeLabel } from '../constants/userTypes'
-import { STATUS_STYLES, avatarColorFor, initialsFor } from './DirectoryScreen'
+import { STATUS_STYLES, STATUS_STYLES_DARK, avatarColorFor, initialsFor } from './DirectoryScreen'
 import Button from '../components/ui/Button'
 import AppHeader from '../components/ui/AppHeader'
 import ErrorState from '../components/ui/ErrorState'
@@ -45,7 +45,7 @@ import { studentProfileStyles } from '../components/profile/studentProfileStyles
 //     as their own "What people are saying" list instead of a chip.
 
 export default function StudentProfileScreen({ route, navigation }) {
-  const { colors } = useTheme()
+  const { colors, isDark } = useTheme()
   const styles = studentProfileStyles(colors)
   const insets = useSafeAreaInsets()
   const { user } = useAuth()
@@ -307,7 +307,7 @@ export default function StudentProfileScreen({ route, navigation }) {
             <Text style={styles.sectionLabel}>Open to</Text>
             <View style={styles.statusRow}>
               {statuses.map(s => {
-                const st = STATUS_STYLES[s]
+                const st = (isDark ? STATUS_STYLES_DARK : STATUS_STYLES)[s]
                 if (!st) return null
                 return (
                   <View key={s} style={[styles.statusBadge, { backgroundColor: st.bg, borderColor: st.border }]}>

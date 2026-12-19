@@ -71,6 +71,7 @@ function GenericListScreen({ navigation, route }) {
     <View style={[s.screen, { backgroundColor: colors.background }]}>
       <AppHeader navigation={navigation} showBack />
       <ScrollView
+        keyboardShouldPersistTaps="handled"
         contentContainerStyle={[s.scroll, { paddingBottom: insets.bottom + 40 }]}
         showsVerticalScrollIndicator={false}
       >
@@ -143,6 +144,7 @@ function SocietiesListScreen({ navigation }) {
     <View style={[s.screen, { backgroundColor: colors.background }]}>
       <AppHeader navigation={navigation} showBack />
       <ScrollView
+        keyboardShouldPersistTaps="handled"
         contentContainerStyle={[s.scroll, { paddingBottom: insets.bottom + 40 }]}
         showsVerticalScrollIndicator={false}
       >

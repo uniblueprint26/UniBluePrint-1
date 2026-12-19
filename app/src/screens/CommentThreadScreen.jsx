@@ -240,6 +240,7 @@ export default function CommentThreadScreen({ navigation, route }) {
         </View>
       ) : (
         <FlatList
+          keyboardShouldPersistTaps="handled"
           data={comments.filter(c => !blocked.has(c.user_id))}
           keyExtractor={c => c.id}
           ListHeaderComponent={<PostPreview post={post && blocked.has(post.user_id) ? null : post} colors={colors} />}
@@ -266,6 +267,7 @@ export default function CommentThreadScreen({ navigation, route }) {
       {sendError ? <Text style={[styles.emptyText, { paddingVertical: 8, backgroundColor: colors.surface }]}>{sendError}</Text> : null}
       <View style={[styles.composerRow, { paddingBottom: insets.bottom + 10 }]}>
         <TextInput
+          accessibilityLabel="Write a comment"
           style={styles.input}
           placeholder="Write a comment…"
           placeholderTextColor={colors.textTertiary}

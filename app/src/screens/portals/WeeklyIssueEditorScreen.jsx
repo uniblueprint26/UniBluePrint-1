@@ -95,6 +95,7 @@ function ContentField({ field, value, onChange }) {
         <Text style={s.fieldLabel}>{field.label}</Text>
         {!!field.hint && <Text style={s.fieldHint}>Format: {field.hint}</Text>}
         <TextInput
+          accessibilityLabel={field.label}
           style={[s.input, s.textArea, { minHeight: 110 }]}
           value={(value || []).join('\n')}
           onChangeText={t => onChange(t.split('\n'))}
@@ -111,6 +112,7 @@ function ContentField({ field, value, onChange }) {
       <Text style={s.fieldLabel}>{field.label}</Text>
       {!!field.hint && <Text style={s.fieldHint}>{field.hint}</Text>}
       <TextInput
+        accessibilityLabel={field.label || field.key}
         style={[s.input, field.type === 'textarea' && s.textArea]}
         value={value || ''}
         onChangeText={onChange}
@@ -365,6 +367,7 @@ export default function WeeklyIssueEditorScreen({ navigation }) {
           <Card style={{ marginBottom: 16 }}>
             <Text style={s.fieldLabel}>Theme / headline for this issue</Text>
             <TextInput
+              accessibilityLabel="Issue theme"
               style={s.input}
               defaultValue={activeIssue.theme || ''}
               onEndEditing={e => updateIssueField({ theme: e.nativeEvent.text })}

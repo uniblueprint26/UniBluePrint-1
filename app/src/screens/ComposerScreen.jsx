@@ -452,6 +452,7 @@ export default function ComposerScreen({ navigation, route }) {
 
               <Text style={s.sectionLabel}>Your take</Text>
               <TextInput
+                accessibilityLabel="Write your Take"
                 multiline
                 numberOfLines={4}
                 maxLength={280}
@@ -477,6 +478,7 @@ export default function ComposerScreen({ navigation, route }) {
 
               <Text style={s.sectionLabel}>Caption</Text>
               <TextInput
+                accessibilityLabel="Write a caption"
                 multiline
                 numberOfLines={3}
                 maxLength={500}
@@ -512,6 +514,7 @@ export default function ComposerScreen({ navigation, route }) {
 
               <Text style={s.sectionLabel}>Caption</Text>
               <TextInput
+                accessibilityLabel="Write a caption"
                 multiline
                 numberOfLines={3}
                 maxLength={500}

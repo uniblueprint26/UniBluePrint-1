@@ -46,7 +46,7 @@ export default function InternshipsScreen({ navigation }) {
       >
         <View style={s.scoutTop}>
           <View style={[s.scoutLogoTile, { backgroundColor: SCOUT.mint }]}>
-            <Image source={require('../../../assets/partners/scout/logo.png')} style={s.scoutLogo} resizeMode="contain" />
+            <Image accessibilityLabel="ScoutByRohi logo" source={require('../../../assets/partners/scout/logo.png')} style={s.scoutLogo} resizeMode="contain" />
           </View>
           <View style={[s.pill, { backgroundColor: SCOUT.signal }]}>
             <Text style={[s.pillText, { color: SCOUT.forest }]}>Our partner</Text>
@@ -70,7 +70,7 @@ export default function InternshipsScreen({ navigation }) {
       >
         <View style={s.scoutTop}>
           <View style={[s.scoutLogoTile, { backgroundColor: ORBITS.paper }]}>
-            <Image source={require('../../../assets/partners/orbits/logo.png')} style={s.scoutLogo} resizeMode="contain" />
+            <Image accessibilityLabel="Orbits logo" source={require('../../../assets/partners/orbits/logo.png')} style={s.scoutLogo} resizeMode="contain" />
           </View>
           <View style={[s.pill, { backgroundColor: ORBITS.sky }]}>
             <Text style={[s.pillText, { color: ORBITS.indigo }]}>Our partner</Text>

@@ -584,6 +584,7 @@ export default function TicketDetailScreen({ navigation, route }) {
               account and cannot be undone, explain why before continuing.
             </Text>
             <TextInput
+              accessibilityLabel="Refund reason"
               style={styles.modalInput}
               placeholder="Why is this being refunded? e.g. duplicate charge, service not delivered, student request approved by Operations"
               placeholderTextColor={colors.light}

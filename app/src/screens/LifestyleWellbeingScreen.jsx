@@ -55,6 +55,14 @@ const WELLBEING_RESOURCES = [
   { title: 'Mindfulness for Students',       type: 'Guide',    readTime: '3 min read', Icon: BookOpen, accent: '#15803D' },
 ]
 
+// Darker accents get a lighter twin in dark mode so icons stay readable.
+const DARK_ACCENT = {
+  '#DC2626': '#F87171', '#0369A1': '#5BB5E8', '#7C3AED': '#A78BFA', '#B45309': '#E3A64A',
+  '#BE185D': '#F472B6', '#4B5563': '#9CA3AF', '#991B1B': '#F28B8B', '#1D4ED8': '#8FB0E8',
+  '#DB2777': '#F472B6', '#15803D': '#7FD6A3',
+}
+function accentFor(accent, isDark) { return isDark ? (DARK_ACCENT[accent] || accent) : accent }
+
 function SupportLineRow({ line, accent, last }) {
   const { colors } = useTheme()
   const styles = __gs_styles(colors)
@@ -84,9 +92,10 @@ function SupportLineRow({ line, accent, last }) {
 // Category tile — a real grid cell (icon, accent wash, name, count), not a
 // list row: tapping opens CategorySheet below with the full list.
 function CategoryTile({ category, onPress }) {
-  const { colors } = useTheme()
+  const { colors, isDark } = useTheme()
   const styles = __gs_styles(colors)
-  const meta = CAT_META[category.key] || { Icon: Heart, accent: colors.navy }
+  const base = CAT_META[category.key] || { Icon: Heart, accent: colors.navy }
+  const meta = { ...base, accent: accentFor(base.accent, isDark) }
   return (
     <TouchableOpacity accessibilityRole="button" style={styles.catTile} activeOpacity={0.85} onPress={onPress}>
       <View style={[styles.catTileIcon, { backgroundColor: `${meta.accent}16` }]}>
@@ -103,11 +112,12 @@ function CategoryTile({ category, onPress }) {
 // bottom safe-area padding fix, so a long category list never sits flush
 // against — or under — a device's home indicator / gesture bar.
 function CategorySheet({ category, visible, onClose }) {
-  const { colors } = useTheme()
+  const { colors, isDark } = useTheme()
   const styles = __gs_styles(colors)
   const insets = useSafeAreaInsets()
   if (!category) return null
-  const meta = CAT_META[category.key] || { Icon: Heart, accent: colors.navy }
+  const base = CAT_META[category.key] || { Icon: Heart, accent: colors.navy }
+  const meta = { ...base, accent: accentFor(base.accent, isDark) }
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
@@ -143,7 +153,7 @@ function CategorySheet({ category, visible, onClose }) {
 }
 
 export default function LifestyleWellbeingScreen({ navigation }) {
-  const { colors } = useTheme()
+  const { colors, isDark } = useTheme()
   const styles = __gs_styles(colors)
   const insets = useSafeAreaInsets()
   const [openCategoryKey, setOpenCategoryKey] = useState(null)
@@ -189,7 +199,7 @@ export default function LifestyleWellbeingScreen({ navigation }) {
             {WELLBEING_RESOURCES.map((r, i) => (
               <TouchableOpacity accessibilityRole="button" key={i} activeOpacity={0.85} onPress={() => Linking.openURL('https://spunout.ie')} style={styles.readTile}>
                 <View style={[styles.readIconWrap, { backgroundColor: `${r.accent}16` }]}>
-                  <r.Icon size={16} color={r.accent} strokeWidth={2} />
+                  <r.Icon size={16} color={accentFor(r.accent, isDark)} strokeWidth={2} />
                 </View>
                 <Text style={styles.readTitle} numberOfLines={2}>{r.title}</Text>
                 <View style={styles.readMetaRow}>

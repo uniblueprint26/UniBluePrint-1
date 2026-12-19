@@ -144,6 +144,7 @@ export default function LifestyleScreen({ navigation, route }) {
     <View style={styles.screen} ref={rootRef} collapsable={false}>
       <AppHeader navigation={navigation} showBack />
       <ScrollView
+        keyboardShouldPersistTaps="handled"
         style={styles.scrollView}
         scrollEnabled={!open}
         contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 48 }]}

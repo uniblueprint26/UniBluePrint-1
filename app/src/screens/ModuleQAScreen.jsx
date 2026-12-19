@@ -21,6 +21,8 @@ import { Card, Chip, Pill, EmptyNote, PrimaryButton, useTone } from '../componen
 import { fonts } from '../constants/theme'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../lib/supabase'
+import StarterPosts from '../components/boards/StarterPosts'
+import { STARTER_POSTS } from '../constants/starterPosts'
 import { useReport } from '../components/safety/ReportProvider'
 import { useBlockedIds } from '../lib/reporting'
 import { checkText, GUIDELINES_MESSAGE } from '../lib/moderation'
@@ -176,12 +178,15 @@ function QuestionList({ navigation, openAsk }) {
               </Card>
             )
           })}
+          {!loading && questions.length < 4 && <StarterPosts posts={STARTER_POSTS['course-qa']} />}
         </View>
       </ScrollView>
 
-      <View style={[s.fabWrap, { paddingBottom: insets.bottom + 12 }]} pointerEvents="box-none">
-        <PrimaryButton label="Ask a question" Icon={Plus} onPress={() => { setErr(null); setAskOpen(true) }} style={{ marginTop: 0 }} />
-      </View>
+      {!loading && questions.length > 0 && (
+        <View style={[s.fabWrap, { paddingBottom: insets.bottom + 12 }]} pointerEvents="box-none">
+          <PrimaryButton label="Ask a question" Icon={Plus} onPress={() => { setErr(null); setAskOpen(true) }} style={{ marginTop: 0 }} />
+        </View>
+      )}
 
       <Sheet visible={filterOpen} onClose={() => setFilterOpen(false)} title="Filter" subtitle="Course, programme or workplace">
         {courses.length === 0 ? <Text style={[s.small, { color: colors.textSecondary }]}>Filters appear once questions are asked.</Text> : (

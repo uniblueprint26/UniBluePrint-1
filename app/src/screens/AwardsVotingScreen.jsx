@@ -227,7 +227,17 @@ export default function AwardsVotingScreen({ navigation }) {
           <ErrorState onRetry={load} />
         )}
         {state.status === 'empty' && (
-          <EmptyState icon={Trophy} title="The awards are not live yet" subtitle="The nominees will be here when the Ireland 2026 issue is out." />
+          <>
+            <EmptyState icon={Trophy} title="The awards are not live yet" subtitle="The nominees will be here when the Ireland 2026 issue is out." />
+            <View style={s.pad}>
+              <Card>
+                <Text style={[s.catTitle, { color: colors.textPrimary, fontSize: 19, lineHeight: 25, marginBottom: 0 }]}>How voting will work</Text>
+                <Text style={[s.small, { color: colors.textSecondary, marginTop: 8 }]}>One vote in each category.</Text>
+                <Text style={[s.small, { color: colors.textSecondary, marginTop: 6 }]}>Everyone sees the nominees in a different order.</Text>
+                <Text style={[s.small, { color: colors.textSecondary, marginTop: 6 }]}>You can change your vote until voting closes.</Text>
+              </Card>
+            </View>
+          </>
         )}
         {state.status === 'ready' && (
           <View style={s.pad}>

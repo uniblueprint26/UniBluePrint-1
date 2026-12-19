@@ -256,6 +256,7 @@ export default function FounderPortalScreen({ navigation }) {
           </Text>
           <View style={styles.lookupRow}>
             <TextInput
+              accessibilityLabel="Submission ID"
               style={styles.lookupInput}
               placeholder="Submission ID"
               placeholderTextColor={colors.light}
@@ -430,6 +431,7 @@ export default function FounderPortalScreen({ navigation }) {
 
               <Text style={styles.addLabel}>Caption (optional)</Text>
               <TextInput
+                accessibilityLabel="Caption"
                 value={addCaption}
                 onChangeText={setAddCaption}
                 placeholder="e.g. Founder's pick this month"

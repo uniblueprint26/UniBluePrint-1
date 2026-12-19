@@ -98,6 +98,7 @@ export default function PromptLibraryScreen({ navigation }) {
         <View style={styles.searchBar}>
           <Search size={15} color={colors.light} />
           <TextInput
+            accessibilityLabel="Search prompts"
             style={styles.searchInput}
             value={query}
             onChangeText={setQuery}

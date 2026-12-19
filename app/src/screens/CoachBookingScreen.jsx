@@ -271,7 +271,7 @@ export default function CoachBookingScreen({ route, navigation }) {
           <View style={styles.coachRow}>
             <View style={[styles.coachAvatar, { borderWidth: 3, borderColor: elevAccent, backgroundColor: colors.surface, overflow: 'hidden' }]}>
               {coach.heroImage ? (
-                <Image source={typeof coach.heroImage === 'string' ? { uri: coach.heroImage } : coach.heroImage} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
+                <Image accessibilityLabel={`${coach.name} photo`} source={typeof coach.heroImage === 'string' ? { uri: coach.heroImage } : coach.heroImage} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
               ) : (
                 <User size={22} color={elevAccent} />
               )}
@@ -388,6 +388,7 @@ export default function CoachBookingScreen({ route, navigation }) {
             <Text style={styles.stepLabel}>{effectivePricing.kind === 'pricelist' ? '4' : '3'}. ADD A NOTE (OPTIONAL)</Text>
           </View>
           <TextInput
+            accessibilityLabel="Message to your coach"
             style={styles.input}
             placeholder="e.g. What you'd like to focus on this session…"
             placeholderTextColor={colors.light}

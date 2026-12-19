@@ -7,7 +7,7 @@ import { EmptyNote, PrimaryButton } from './CampusKit'
 
 // Shown on campus tools when the member has not chosen a campus yet. The
 // tools are scoped to your own campus, so there is nothing to show without one.
-export default function CampusRequired({ onChosen, what = 'this' }) {
+export default function CampusRequired({ onChosen }) {
   const [open, setOpen] = useState(false)
   const { userType } = useUserType()
   const group = userType === USER_TYPE_APPRENTICE ? 'training provider' : userType === USER_TYPE_WORKER ? 'industry' : 'campus'
@@ -16,7 +16,7 @@ export default function CampusRequired({ onChosen, what = 'this' }) {
       <EmptyNote
         Icon={Building2}
         title={`Choose your ${group} first`}
-        body={`${what} is shared with people in your own ${group === 'campus' ? 'campus' : 'Campus Connect group'}. Pick yours and it will appear.`}
+        body={`This is shared with people in your own ${group === 'campus' ? 'campus' : 'Campus Connect group'}. Pick yours and it will appear.`}
       >
         <PrimaryButton label={`Choose my ${group}`} onPress={() => setOpen(true)} />
       </EmptyNote>

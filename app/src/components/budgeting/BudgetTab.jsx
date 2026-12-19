@@ -224,7 +224,7 @@ export default function BudgetTab({ navigation }) {
         {balance < 0 ? '-' : ''}€{formatNumber(Math.abs(Math.round(balance)))}
       </Text>
       <Text style={[styles.bigSub, { color: colors.textSecondary }]}>
-        €{formatNumber(Math.round(totalIncome))} in, €{formatNumber(Math.round(totalExpenses))} out
+        €{formatNumber(Math.round(totalIncome))} in, €{formatNumber(Math.round(totalExpenses))} out{totalGoalContributions > 0 ? `, €${formatNumber(Math.round(totalGoalContributions))} put toward goals` : ''}
       </Text>
 
       {spendRows.length > 0 && (

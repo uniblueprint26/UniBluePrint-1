@@ -76,7 +76,7 @@ export default function LiveArchiveScreen({ navigation }) {
             {!!current && (
               <TouchableOpacity style={s.currentCard} onPress={() => open(current)} activeOpacity={0.85} accessibilityRole="button" accessibilityLabel="Open your Live that is on now">
                 <View style={s.currentThumb}>
-                  {urls[current.live_path] ? <Image source={{ uri: urls[current.live_path] }} style={StyleSheet.absoluteFill} resizeMode="cover" /> : null}
+                  {urls[current.live_path] ? <Image accessibilityLabel="Live preview" source={{ uri: urls[current.live_path] }} style={StyleSheet.absoluteFill} resizeMode="cover" /> : null}
                 </View>
                 <View style={{ flex: 1, minWidth: 0 }}>
                   <Text style={s.currentTitle}>On now</Text>
@@ -101,7 +101,7 @@ export default function LiveArchiveScreen({ navigation }) {
                       accessibilityRole="button"
                       accessibilityLabel={`Live from ${dayLabel(p.created_at)}`}
                     >
-                      {urls[p.live_path] ? <Image source={{ uri: urls[p.live_path] }} style={StyleSheet.absoluteFill} resizeMode="cover" /> : null}
+                      {urls[p.live_path] ? <Image accessibilityLabel="Live from your campus" source={{ uri: urls[p.live_path] }} style={StyleSheet.absoluteFill} resizeMode="cover" /> : null}
                       <View style={s.cellScrim} />
                       <View style={s.cellGlyph}><AudienceGlyph audience={p.audience} size={13} color="#fff" /></View>
                       <Text style={s.cellDay} numberOfLines={1}>{dayLabel(p.created_at)}</Text>
