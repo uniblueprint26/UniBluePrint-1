@@ -95,6 +95,12 @@ export const INSTITUTION_LINKS = {
   bcfe: { site: 'https://www.ballsbridgecollege.com/' },
   sallynoggin_cfe: { site: 'https://www.scfe.ie/' },
   ballina_cfe: { site: 'https://mayocollege.ie/' }, // Ballina campus of Mayo College of FET
+  tullamore_cfe: { site: 'https://www.loetb.ie/tullamore-fetc' },
+  kilkenny_cfe: { site: 'https://ormondecollege.ie/' },
+  wexford_cfe: { site: 'https://www.wwetb.ie/fet-centres/wexford-college-of-further-education-and-training/' },
+  sligo_cfe: { site: 'https://msletb.ie/school/sligo-college-of-further-education/' },
+  westcork_cfe: { site: 'https://www.westcorkcampus.ie/' },
+  pearse_cfe: { site: 'https://www.crumlincollege.ie/' }, // Pearse and Crumlin colleges merged
   carrickonshannon_cfe: { site: 'https://leitrimcollege.ie/' }, // Leitrim College of FET, Carrick-on-Shannon
   dundalk_cfe: { site: 'https://ofi.ie/' },
   wcfe: { services: 'https://www.wcfe.ie/page/Student-Support-Services/50462/Index.html' },

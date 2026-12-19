@@ -34,3 +34,6 @@ Not yet checked or not found: `greenhills_cfe` (greenhillscollege.ie is a commun
 1. Leave names as they are and keep search links for these (safe, nothing changes for members).
 2. Rename the display names only, keep the ids. Members keep their community and see the real name. This is the cleanest fix.
 3. Merge duplicates later (for example Pearse into Crumlin) with a database step. Do not do this before Apple approves.
+
+## Links added 19 Dec
+Tullamore (loetb.ie), Kilkenny (ormondecollege.ie), Wexford (wwetb.ie college page), Sligo (msletb.ie college page), West Cork (westcorkcampus.ie) and Pearse (crumlincollege.ie, merged with Crumlin). Still on the search fallback because no page could be verified: Killester (Cathal Brugha), Roscommon, Tipperary (sites block my check), Navan, Greenhills and LSB (no real college found).
