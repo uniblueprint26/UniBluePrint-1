@@ -68,9 +68,10 @@ export function useBoardCounts() {
   return { ...counts, __loading: status.loading, __failed: status.failed, __reload: () => setTries(n => n + 1) }
 }
 
-export function countLine(c) {
+// hasStarters: the board shows UBP starter posts (constants/starterPosts.js) while it is quiet.
+export function countLine(c, hasStarters) {
   if (!c) return ''
-  if (!c.total) return 'No posts yet'
+  if (!c.total) return hasStarters ? 'Starter posts inside' : 'Be the first to post'
   const base = `${c.total} post${c.total === 1 ? '' : 's'}`
   return c.week ? `${base}, ${c.week} new this week` : base
 }

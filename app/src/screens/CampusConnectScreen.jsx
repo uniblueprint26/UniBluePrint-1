@@ -14,6 +14,7 @@ import LiveRail from '../components/live/LiveRail'
 import { MoodPulse } from '../components/feed/FeedKit'
 import { fetchMoodPulse, DEFAULT_BUZZ_WINDOW } from '../lib/feed'
 import { useCampus, useBoardCounts, countLine, useCampusMemberCount } from '../lib/campus'
+import { STARTER_POSTS } from '../constants/starterPosts'
 import ErrorState from '../components/ui/ErrorState'
 import SlowLoad from '../components/ui/SlowLoad'
 import { communityBoardsFor } from '../constants/communityBoards'
@@ -95,7 +96,7 @@ export default function CampusConnectScreen({ navigation }) {
   // boards first, then two shared ones. Students always see the college boards.
   const communityOn = useAppFlag('community_boards_enabled').value
   const own = communityBoardsFor(userType, communityOn).slice(0, 4).map(b => ({ key: b.key, title: b.title, Icon: b.Icon, sub: b.sub }))
-  const shared = hubBoardsFor(userType).map(b => ({ ...b, sub: countLine(counts[b.key]) }))
+  const shared = hubBoardsFor(userType).map(b => ({ ...b, sub: countLine(counts[b.key], !!STARTER_POSTS[b.key]) }))
   const boardTiles = [
     ...(own.length ? [...own, ...shared.slice(0, 2)] : shared),
     // The last tile asks for ideas, so the boards grow with what people want.

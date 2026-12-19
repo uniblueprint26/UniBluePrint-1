@@ -9,6 +9,7 @@ import { useComingSoonEnabled } from '../constants/comingSoon'
 import { communityBoardsFor } from '../constants/communityBoards'
 import { useAppFlag } from '../hooks/useAppFlags'
 import { useBoardCounts, countLine } from '../lib/campus'
+import { STARTER_POSTS } from '../constants/starterPosts'
 import { fonts } from '../constants/theme'
 import { useUserType } from '../hooks/useUserType'
 import { communityWords } from '../constants/userTypes'
@@ -34,7 +35,7 @@ export default function CampusBoardsScreen({ navigation }) {
     const needle = q.trim().toLowerCase()
     return boards
       .filter(b => !needle || b.title.toLowerCase().includes(needle) || (b.tagline || '').toLowerCase().includes(needle))
-      .map(b => ({ key: b.key, title: b.title, Icon: b.Icon, sub: b.coming ? 'Stay tuned. Coming soon.' : (b.community ? b.sub : countLine(counts[b.key])), coming: b.coming }))
+      .map(b => ({ key: b.key, title: b.title, Icon: b.Icon, sub: b.coming ? 'Stay tuned. Coming soon.' : (b.community ? b.sub : countLine(counts[b.key], !!STARTER_POSTS[b.key])), coming: b.coming }))
   }, [boards, q, counts])
 
   return (
