@@ -12,6 +12,7 @@ import { openMenu } from '../navigation/helpers'
 import { useLightBackgroundStatusBar } from '../hooks/useStatusBarStyle'
 import { useAuth } from '../context/AuthContext'
 import { useFoundationEnabled } from '../hooks/useAppFlags'
+import { useComingSoonEnabled } from '../constants/comingSoon'
 import { PARTNERS } from '../data/lifestylePartners'
 import { useRoster } from '../lib/rosterStore'
 import { isRealDeal } from '../lib/adBoard'
@@ -50,6 +51,7 @@ import { weeklyStyles } from '../components/weeklyBlueprint/weeklyStyles'
 export default function WeeklyBlueprintScreen({ navigation, route }) {
   const { colors } = useTheme()
   const styles = weeklyStyles(colors)
+  const comingSoonOn = useComingSoonEnabled()
   // Cream strip under the status bar — the global light icons are invisible
   // here without this (L3).
   useLightBackgroundStatusBar()
@@ -333,6 +335,11 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
       {!loading && screenData.issue && screenData.issue.is_live === false ? (
         <View style={styles.previewBanner} accessibilityRole="alert">
           <Text style={styles.previewBannerText}>Preview only. Members cannot see this issue yet.</Text>
+        </View>
+      ) : null}
+      {comingSoonOn ? (
+        <View style={styles.previewBanner} accessibilityRole="text">
+          <Text style={styles.previewBannerText}>Listen to this issue. Coming soon.</Text>
         </View>
       ) : null}
       {shareNote ? <View style={styles.previewBanner} accessibilityLiveRegion="polite"><Text style={styles.previewBannerText}>{shareNote}</Text></View> : null}
