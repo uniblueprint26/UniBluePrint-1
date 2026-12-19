@@ -23,6 +23,7 @@ import { mixRealAndUbp, fetchFeedPage, fetchBuzzingHighlight, fetchActivePlaceme
 import { spacing } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
+import BlueprintButton from '../components/blueprint/BlueprintButton'
 import { supabase } from '../lib/supabase'
 import { useNotificationPrefs } from '../lib/notificationPrefs'
 import { syncBudgetNudges } from '../lib/budgetNudges'
@@ -575,8 +576,8 @@ export default function HomeScreen({ navigation }) {
         </View>
       ) : null}
 
-      <View style={{ paddingTop: 14, paddingBottom: 26 }}>
-        <StoryRail navigation={navigation} name={firstName} />
+      <View style={{ paddingTop: 10, paddingBottom: 20 }}>
+        <StoryRail navigation={navigation} />
       </View>
 
       {aboveKeys.map(key => {
@@ -679,7 +680,7 @@ export default function HomeScreen({ navigation }) {
         {/* ── MAIN ── */}
         <View style={styles.main}>
 
-          <AppHeader navigation={navigation} unreadCount={unreadCount} />
+          <AppHeader navigation={navigation} unreadCount={unreadCount} showMenu />
 
           {/* Dual portal switcher — Handlers and Coaches only. My Blueprint
               is this screen; switching to Studio hands off to the
@@ -730,6 +731,7 @@ export default function HomeScreen({ navigation }) {
 
       <EditHomeSheet visible={editOpen} layout={layout} onChange={setLayout} onClose={() => setEditOpen(false)} />
       <SlowLoad loading={loadingFeed} />
+      <BlueprintButton navigation={navigation} />
     </View>
   )
 }

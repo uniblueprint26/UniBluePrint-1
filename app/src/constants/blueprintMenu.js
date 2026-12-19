@@ -1,0 +1,154 @@
+import {
+  Tag, Newspaper, BookOpen, Store, PlusCircle, CalendarDays, Trophy, Radio, Ticket, Compass,
+} from 'lucide-react-native'
+import { PILLARS } from './pillars'
+import { EXPLORE_BUNDLES } from './exploreCatalog'
+import { searchApp } from './searchIndex'
+
+// The one list behind the Blueprint button, its quick access sheet and the
+// full screen Home menu. Every item opens a real screen. Items are built from
+// the Explore catalog and the pillars, so the menu can never point somewhere
+// that does not exist.
+//
+// An item looks like { key, label, Icon, color, nav | row }. It is shaped like
+// a search result, so openSearchResult(navigation, item, { fromDrawer: true })
+// opens it from anywhere in the app.
+
+const H = (screen, params) => ({ nav: { tab: 'Home', screen, params } })
+const AD = (screen, params) => ({ nav: { tab: 'AdBoard', screen, params } })
+
+const ROW = {}
+EXPLORE_BUNDLES.forEach(b => b.rows.forEach(r => { ROW[r.key] = r }))
+
+function fromRow(key, extra = {}) {
+  const r = ROW[key]
+  if (!r) return null
+  return { key: `row-${r.key}`, label: extra.label || r.name, Icon: r.Icon, row: r, ...extra }
+}
+
+const BLUEPRINT_KEYS = ['foundation', 'elevation', 'lifestyle', 'campus', 'course']
+
+function pillarItem(k, label) {
+  const p = PILLARS[k]
+  return { key: k, label: label || p.label, Icon: p.Icon, color: p.color, ...H(p.route), pillar: k }
+}
+
+// Sections in the order the founder approved. Campus life is called Everyday
+// for people who are not at college. Study is for students only.
+function sectionsFor(audience) {
+  const isStudent = audience === 'student'
+  const sections = [
+    {
+      key: 'blueprints',
+      title: 'Blueprints',
+      items: [
+        pillarItem('foundation', 'Foundation Blueprint'),
+        pillarItem('elevation', 'Elevation Blueprint'),
+        pillarItem('lifestyle', 'Lifestyle Blueprint'),
+        pillarItem('course'),
+        pillarItem('campus'),
+      ],
+    },
+    {
+      key: 'adboard',
+      title: 'Ad Board',
+      items: [
+        { key: 'adboard', label: 'Ad Board', Icon: Tag, ...AD('AdBoardMain') },
+        { key: 'weekly', label: 'Weekly Blueprint', Icon: Newspaper, ...AD('WeeklyBlueprint') },
+        { key: 'blogs', label: 'Blogs', Icon: BookOpen, ...AD('Blog') },
+        { key: 'marketplace', label: 'Marketplace', Icon: Store, ...AD('Marketplace') },
+        { key: 'post-listing', label: 'Post a listing', Icon: PlusCircle, ...AD('AdBoardMain') },
+      ],
+    },
+    {
+      key: 'money',
+      title: 'Money and career',
+      items: [
+        fromRow('budgeting'),
+        fromRow('split-the-bill'),
+        fromRow('jobs-board'),
+        isStudent && fromRow('internships'),
+      ],
+    },
+    {
+      key: 'life',
+      title: isStudent ? 'Campus life' : 'Everyday',
+      items: [
+        { key: 'calendar', label: 'Calendar', Icon: CalendarDays, ...H('Calendar') },
+        fromRow('transport'),
+        isStudent && fromRow('societies', { label: 'Societies' }),
+        isStudent && fromRow('discounts', { label: 'Student discounts' }),
+        fromRow('support'),
+        fromRow('volunteering'),
+        fromRow('lost-found'),
+      ],
+    },
+    isStudent && {
+      key: 'study',
+      title: 'Study',
+      items: [
+        fromRow('grade-calculator'),
+        fromRow('exam-clash'),
+        fromRow('scholarships'),
+        { key: 'compass', label: 'Course Compass', Icon: Compass, color: PILLARS.compass.color, ...H('Compass'), pillar: 'compass' },
+        fromRow('course-swap'),
+        fromRow('peer-tutoring'),
+        fromRow('lecture-notes'),
+      ],
+    },
+    {
+      key: 'milestones',
+      title: 'Milestones',
+      items: [
+        fromRow('goal-countdown'),
+        fromRow('time-capsule'),
+        isStudent && fromRow('freshers', { label: 'Freshers guide' }),
+      ],
+    },
+    {
+      key: 'events',
+      title: 'Events and live',
+      items: [
+        { key: 'priority', label: 'Priority events', Icon: Ticket, ...H('Priorities') },
+        { key: 'live', label: 'Live', Icon: Radio, ...H('LiveArchive') },
+        { key: 'awards', label: 'UBP Awards', Icon: Trophy, ...H('AwardsVoting') },
+      ],
+    },
+  ]
+  return sections
+    .filter(Boolean)
+    .map(s => ({ ...s, items: s.items.filter(Boolean) }))
+    .filter(s => s.items.length)
+}
+
+// Maps the app's user type onto the two shapes of menu.
+export function menuAudience(userType) {
+  return userType === 'student' ? 'student' : 'other'
+}
+
+// Sections ready to draw. Foundation hides while it is switched off.
+export function buildMenu(userType, { foundationOpen = true } = {}) {
+  return sectionsFor(menuAudience(userType)).map(s => ({
+    ...s,
+    items: s.items.filter(i => foundationOpen || i.key !== 'foundation'),
+  }))
+}
+
+export function flattenMenu(sections) {
+  return sections.flatMap(s => s.items.map(i => ({ ...i, section: s.title })))
+}
+
+// Three to start with, as chosen. People add more from the plus tiles.
+export const DEFAULT_SHORTCUTS = ['course', 'campus', 'row-budgeting']
+export const MAX_SHORTCUTS = 6
+
+// Menu search reuses the app wide search so every screen can be found.
+export function searchMenu(q, flat, limit = 12) {
+  const term = String(q || '').trim().toLowerCase()
+  if (!term) return { items: [], more: [] }
+  const items = flat.filter(i => i.label.toLowerCase().includes(term) || (i.section || '').toLowerCase().includes(term))
+  const more = searchApp(q, limit).filter(e => !items.some(i => (e.row && i.row === e.row) || (e.nav && i.nav && i.nav.screen === e.nav.screen && i.nav.tab === e.nav.tab && JSON.stringify(i.nav.params) === JSON.stringify(e.nav.params))))
+  return { items, more }
+}
+
+export { BLUEPRINT_KEYS }

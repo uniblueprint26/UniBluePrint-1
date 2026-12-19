@@ -564,7 +564,7 @@ function AppShell() {
           headerShown: false,
           drawerType: 'front',
           overlayColor: 'rgba(15,23,32,0.5)',
-          drawerStyle: { width: 280 },
+          drawerStyle: { width: '100%', backgroundColor: '#0E1C34' },
           swipeEdgeWidth: 40,
         }}
         drawerContent={props => <SidebarDrawer {...props} />}

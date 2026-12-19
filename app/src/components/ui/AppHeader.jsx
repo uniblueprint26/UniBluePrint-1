@@ -1,9 +1,9 @@
 import { View, Text, TouchableOpacity, StyleSheet, useWindowDimensions } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { Search, CalendarDays, Wallet, Bell, ChevronLeft } from 'lucide-react-native'
+import { Search, CalendarDays, Wallet, Bell, ChevronLeft, Menu } from 'lucide-react-native'
 import { fonts } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
-import { goToHome, openInHomeStack } from '../../navigation/helpers'
+import { goToHome, openInHomeStack, openMenu } from '../../navigation/helpers'
 import { useSafeGoBack } from '../../hooks/useSafeGoBack'
 
 // The one top bar for every main screen (founder decision 2026-11-17):
@@ -13,10 +13,12 @@ import { useSafeGoBack } from '../../hooks/useSafeGoBack'
 // serif title in the page with <PageTitle> so the wordmark never gets replaced.
 //
 // `showBack` swaps Search for a back chevron on pushed screens.
+// `showMenu` adds the menu button next to Search (Home only). It opens the full screen glass menu.
 export default function AppHeader({
   navigation,
   unreadCount = 0,
   showBack = false,
+  showMenu = false,
   onSearch,
   onCalendar,
   onBudget,
@@ -47,7 +49,10 @@ export default function AppHeader({
         {showBack ? (
           <IconBtn btn={btn} back label="Go back" onPress={safeGoBack}><ChevronLeft size={24} color={colors.textPrimary} strokeWidth={1.8} /></IconBtn>
         ) : (
-          <IconBtn btn={btn} label="Search" onPress={search}><Search size={20} color={colors.textPrimary} strokeWidth={1.8} /></IconBtn>
+          <>
+            {showMenu && <IconBtn btn={btn} label="Menu" onPress={() => openMenu(navigation)}><Menu size={22} color={colors.textPrimary} strokeWidth={1.8} /></IconBtn>}
+            <IconBtn btn={btn} label="Search" onPress={search}><Search size={20} color={colors.textPrimary} strokeWidth={1.8} /></IconBtn>
+          </>
         )}
       </View>
 
