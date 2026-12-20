@@ -1,0 +1,33 @@
+# Placement student dashboard: to do
+
+From the placement pairing notes. Nothing here is started. Start date for students is 1 Feb 2027. Internal. Keep it plain and factual.
+
+## 1. Placement student hub (asked for by Desmond)
+- **Task labels.** Free roam: already signed off by Desmond or a team leader, pick it up any time. Time sensitive: set by Desmond, or sent by team leaders by Sunday night or before 9 a.m. Monday. High risk: longer-term projects.
+- **Two projects each.** At least two per student. One uses skills they are comfortable with. One uses skills they want to improve. Add-ons on top.
+- **Green online button.** One tap each morning to show you are on. Not a clock-in system.
+- **UBP doc for every student.** A branded template for a dated, named strategic analysis and creative spin. It is the proof of work.
+- **Personal evidence bank.** Each student keeps a record of what they built and learned.
+- **Documentation toolkit.** Templates for notes, handovers and write-ups. Pairs with sprints and Scrum.
+- **Principles with numbers.** Turn personal principles into things we can measure, using the quants approach.
+- **Team calls.** Consider WebEx for placement communication.
+
+## 2. Foundation storage lockers
+- Each industry gets a research locker. Each member also has a personalisation locker, which is their evidence bank. Together they give industry specific output.
+- The student evidence bank and the member locker can share one design, so what students build also feeds Foundation.
+
+## 3. New dashboard ideas
+- **Pair view.** Each student sees their A or B partner, shared projects and a shared task list on one screen.
+- **Task cards with time.** Label, estimate in hours and who signed it off.
+- **Sprint board.** A simple week view for sprints.
+- **Support settings for everyone.** Extra time on timed tasks, voice to text, large text, captions on calls and plain language briefs. Options anyone can switch on. Never labelled and never shown to others.
+- **Quiet hours.** A set time each day with no pings.
+- **Evidence to CV.** One tap turns the evidence bank into a short summary to paste into a CV or university form.
+- **AI tool shelf.** What different AIs can do, with safe use rules and examples from our own work.
+- **Handover note.** A short template when a task moves between pair partners.
+- **Friday check-in.** What shipped, what blocked you, what you want next.
+
+## Rules to keep
+- No sensitive personal circumstances in candidate notes or dashboards.
+- Support settings are never labelled or shown to others.
+- Website content pages stay for the placement students to fill in.
