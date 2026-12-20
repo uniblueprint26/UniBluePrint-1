@@ -3,7 +3,8 @@ import { View, Text, TouchableOpacity, Linking } from 'react-native'
 import { ChevronRight, ExternalLink, CheckCircle, Circle } from 'lucide-react-native'
 import Card from '../ui/Card'
 import SectionHeader from '../ui/SectionHeader'
-import { spacing } from '../../constants/theme'
+import { spacing, fonts } from '../../constants/theme'
+import { useUserType } from '../../hooks/useUserType'
 import { useTheme } from '../../context/ThemeContext'
 import { SUSI_TERMS, OTHER_SCHEMES, APPLICATION_STEPS } from './budgetData'
 import { SchemeCard, SUSITerm } from './budgetParts'
@@ -15,6 +16,12 @@ export default function SUSITab() {
   const { colors } = useTheme()
   const styles = budgetStyles(colors)
   const [checkedSteps, setCheckedSteps] = useState([])
+  const { userType } = useUserType()
+  const [who, setWho] = useState(null)
+  const myGroup = userType === 'apprentice' ? 'apprentices' : userType === 'worker' ? 'workers' : 'students'
+  const group = who || 'all'
+  const shown = OTHER_SCHEMES.filter(s => group === 'all' || (s.tags || []).includes(group))
+  const GROUPS = [['all', 'All'], ['students', 'Students'], ['apprentices', 'Apprentices'], ['workers', 'Workers']]
 
   function toggleStep(i) {
     setCheckedSteps(prev =>
@@ -129,8 +136,28 @@ export default function SUSITab() {
       <Text style={styles.schemesIntro}>
         These are separate applications, separate funding bodies, and worth checking even if you already get SUSI, or even if SUSI turned you down.
       </Text>
+      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 14 }}>
+        {GROUPS.map(([key, label]) => {
+          const on = group === key
+          return (
+            <TouchableOpacity
+              key={key}
+              accessibilityRole="button"
+              accessibilityState={{ selected: on }}
+              activeOpacity={0.8}
+              onPress={() => setWho(key)}
+              style={{ paddingHorizontal: 14, paddingVertical: 8, borderRadius: 999, backgroundColor: on ? colors.accentBg : colors.surfaceAlt }}
+            >
+              <Text style={{ fontFamily: fonts.sansMedium, fontSize: 13, color: on ? colors.accentFg : colors.muted }}>
+                {label}{key === myGroup && key !== 'all' ? ' · you' : ''}
+              </Text>
+            </TouchableOpacity>
+          )
+        })}
+      </View>
+      <Text style={styles.schemesIntro}>{shown.length} {shown.length === 1 ? 'scheme' : 'schemes'}. Tap one to see how to apply. Check the official page before you apply, as amounts and dates change.</Text>
       <View style={{ gap: 12 }}>
-        {OTHER_SCHEMES.map(s => <SchemeCard key={s.name} item={s} />)}
+        {shown.map(s => <SchemeCard key={s.name} item={s} />)}
       </View>
     </View>
   )

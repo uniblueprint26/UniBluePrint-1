@@ -57,3 +57,7 @@ Left: loaders (pillar dots, stamp ring, underline sweep), branded pull to refres
 ## Progress, later on 20 Dec 2026
 Also built: pillar-dot loader on page and section loads, Light taps switch in Settings, invite QR code on Profile, success tick after posting, feed cards ease in, Campus Connect shows a Share something strip then Boards first, splash colour, notification colour and app icon in the new navy (native build only), cream chip behind title buttons in light mode, softback bend on the Weekly Blueprint page turn (JS only, still needs a real phone test).
 Not built: Live now ring, branded pull to refresh, stamp-ring and underline-sweep loaders, tint/dark app icons, real blur and smooth curl (next native build).
+
+## 20 Dec 2026: feed spacing and grants
+- Home feed: UBP Takes now sit between real posts, never together, one after every three posts (every one or two when posts are few). Posts outnumber Takes.
+- Budgeting grants page: 9 more verified schemes (tuition fees tax relief, Rent Tax Credit, Local Enterprise Office, FETCH courses, apprenticeship supports, St Vincent de Paul, Galway, DCU and UL scholarships). Every scheme now has steps to apply, filter chips for Students, Apprentices and Workers, and expandable guidance. Facts taken from the official pages on 20 Dec 2026.

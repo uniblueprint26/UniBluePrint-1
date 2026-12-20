@@ -296,24 +296,25 @@ export async function createClip({ userId, videoUrl, caption, audience }) {
   await createFeedPost({ userId, postType: 'clip', audience, video_url: videoUrl, body: caption || null })
 }
 
-// Real member posts and UBP posts (no author) take turns, one then one, within
-// each loaded page, so Home never shows a wall of either. Each side keeps its
-// own newest first order. When one side runs out the other carries on. Pages
-// are mixed on their own so earlier posts do not jump when more load.
+// UBP posts (no author, today all Takes) sit in between real member posts and
+// never next to each other. Posts outnumber Takes: one Take after every three
+// posts, or after every one or two when posts are few, so the seeded Takes
+// still show. Each side keeps its own newest first order. With no real posts
+// at all, the UBP ones show as they are so the feed is never empty. Pages are
+// mixed on their own so earlier posts do not jump when more load.
 export function mixRealAndUbp(posts, pageSize = 20) {
   const out = []
   for (let i = 0; i < posts.length; i += pageSize) {
     const page = posts.slice(i, i + pageSize)
     const real = page.filter(p => p.user_id)
     const ubp = page.filter(p => !p.user_id)
-    let a = 0, b = 0
-    const realFirst = !ubp.length || !real.length || new Date(real[0].created_at) >= new Date(ubp[0].created_at)
-    let turn = realFirst ? 'real' : 'ubp'
-    while (a < real.length || b < ubp.length) {
-      if ((turn === 'real' && a < real.length) || b >= ubp.length) out.push(real[a++])
-      else out.push(ubp[b++])
-      turn = turn === 'real' ? 'ubp' : 'real'
-    }
+    if (!real.length) { out.push(...ubp); continue }
+    const gap = Math.max(1, Math.min(3, Math.floor(real.length / Math.max(1, ubp.length))))
+    let b = 0
+    real.forEach((post, idx) => {
+      out.push(post)
+      if ((idx + 1) % gap === 0 && b < ubp.length) out.push(ubp[b++])
+    })
   }
   return out
 }

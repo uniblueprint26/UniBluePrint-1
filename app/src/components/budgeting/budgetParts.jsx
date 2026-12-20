@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { ScrollView, View, Text, TextInput, TouchableOpacity, KeyboardAvoidingView, Platform, Linking, Modal, ActivityIndicator } from 'react-native'
 import { Target, Plus, Minus, ChevronDown, ChevronUp, ExternalLink, CheckCircle, X } from 'lucide-react-native'
 import Card from '../ui/Card'
+import { fonts } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { formatNumber } from '../../utils/formatNumber'
 import { supabase } from '../../lib/supabase'
@@ -11,15 +12,63 @@ import { budgetStyles, budgetSheetStyles } from './budgetStyles'
 export function SchemeCard({ item }) {
   const { colors } = useTheme()
   const styles = budgetStyles(colors)
+  const [open, setOpen] = useState(false)
+  const hasGuide = !!(item.howto?.length || item.good?.length)
+  const Label = ({ children }) => (
+    <Text style={{ fontFamily: fonts.sansSemiBold, fontSize: 11, letterSpacing: 0.8, textTransform: 'uppercase', color: colors.muted, marginTop: 16, marginBottom: 6 }}>{children}</Text>
+  )
+  const line = { fontFamily: fonts.sans, fontSize: 13.5, color: colors.textPrimary, lineHeight: 20 }
   return (
     <Card style={styles.schemeCard}>
-      <Text style={styles.schemeName}>{item.name}</Text>
-      <Text style={styles.schemeForWho}>{item.forWho}</Text>
-      <Text style={styles.schemeDesc}>{item.description}</Text>
+      <TouchableOpacity
+        accessibilityRole="button"
+        accessibilityState={{ expanded: open }}
+        accessibilityLabel={item.name}
+        activeOpacity={hasGuide ? 0.8 : 1}
+        onPress={() => hasGuide && setOpen(o => !o)}
+      >
+        <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
+          <View style={{ flex: 1, minWidth: 0 }}>
+            <Text style={styles.schemeName}>{item.name}</Text>
+            <Text style={styles.schemeForWho}>{item.forWho}</Text>
+          </View>
+          {hasGuide && (open
+            ? <ChevronUp size={18} color={colors.muted} style={{ marginTop: 2 }} />
+            : <ChevronDown size={18} color={colors.muted} style={{ marginTop: 2 }} />)}
+        </View>
+        <Text style={styles.schemeDesc}>{item.description}</Text>
+        {hasGuide && !open && <Text style={[styles.schemeLinkText, { marginTop: 10 }]}>How to apply</Text>}
+      </TouchableOpacity>
+      {open && (
+        <View>
+          {!!item.howto?.length && (
+            <>
+              <Label>How to apply</Label>
+              {item.howto.map((t, i) => (
+                <View key={i} style={{ flexDirection: 'row', gap: 8, marginBottom: 4 }}>
+                  <Text style={[line, { width: 18, color: colors.muted }]}>{i + 1}.</Text>
+                  <Text style={[line, { flex: 1 }]}>{t}</Text>
+                </View>
+              ))}
+            </>
+          )}
+          {!!item.good?.length && (
+            <>
+              <Label>Good to know</Label>
+              {item.good.map((t, i) => (
+                <View key={i} style={{ flexDirection: 'row', gap: 8, marginBottom: 4 }}>
+                  <Text style={[line, { width: 18, color: colors.muted }]}>•</Text>
+                  <Text style={[line, { flex: 1 }]}>{t}</Text>
+                </View>
+              ))}
+            </>
+          )}
+        </View>
+      )}
       <TouchableOpacity accessibilityRole="button"
         style={styles.schemeLinkRow}
         activeOpacity={0.7}
-        onPress={() => Linking.openURL(`https://${item.link}`)}
+        onPress={() => Linking.openURL(item.url || `https://${item.link}`)}
       >
         <Text style={styles.schemeLinkText}>{item.link}</Text>
         <ExternalLink size={12} color={colors.textPrimary} />
