@@ -191,6 +191,64 @@ export const STARTER_POSTS = {
     { id: 'cons-2', title: 'An apprenticeship is a course too', body: 'You learn on the job and in training, and you are paid while you do it. The national site shows the options.', link: { label: 'apprenticeship.ie', url: 'https://www.apprenticeship.ie' } },
     { id: 'cons-3', title: 'Been to an open day?', body: 'Tell us what you saw and what you thought. It helps others decide where to go.' },
   ],
+  accommodation: [
+    { id: 'acc-1', title: 'Before you pay anything', body: 'See the place in person, or have someone you trust see it, before you send a deposit. Be careful if the price looks too good or you are asked to pay by transfer to someone you have not met.' },
+    { id: 'acc-2', title: 'Know your rights as a renter', body: 'The Residential Tenancies Board explains deposits, rent rules, notice and what a landlord can and cannot do. It applies to most rooms and flats.', link: { label: 'rtb.ie', url: 'https://www.rtb.ie' } },
+    { id: 'acc-3', title: 'Free housing advice', body: 'Threshold gives free advice to renters, including help if you are worried about losing your home.', link: { label: 'threshold.ie', url: 'https://www.threshold.ie' } },
+    { id: 'acc-4', title: 'Posting a room or looking for one?', body: 'Say the area, the rent, what bills are included, the dates, and who you are hoping to share with. A clear post gets better replies.' },
+  ],
+  carpool: [
+    { id: 'car-1', title: 'Agree the details first', body: 'Before you travel, agree the pick up point, the time, and how you will split fuel or parking. Short messages are fine. It avoids awkward moments on the day.' },
+    { id: 'car-2', title: 'Keep yourself safe', body: 'Tell a friend who you are travelling with and when you expect to arrive. Meet in a public place the first time. You can say no to a trip at any point.' },
+    { id: 'car-3', title: 'Check the bus or train first', body: 'The Transport for Ireland journey planner shows public routes, times and stops across the country. Useful as a back up if a lift falls through.', link: { label: 'transportforireland.ie', url: 'https://www.transportforireland.ie' } },
+  ],
+  events: [
+    { id: 'evt-1', title: 'What makes a good event post', body: 'What it is, where, what time, what it costs, and who it is for. Add one line on why someone new would enjoy it.' },
+    { id: 'evt-2', title: 'Run something yourself', body: 'A walk, a games night or a study afternoon is enough. Pick a time, pick a public place, and post it. People come if they know exactly where to go.' },
+    { id: 'evt-3', title: 'Volunteer and meet people', body: 'Volunteer Ireland lists ways to give a few hours locally. It is a good way to meet people outside your usual circle.', link: { label: 'volunteer.ie', url: 'https://www.volunteer.ie' } },
+  ],
+  'lost-found': [
+    { id: 'lost-1', title: 'Lost something? Say where and when', body: 'Post what it looks like, where you think you lost it and roughly when. Keep one detail back, like a mark inside, so you can tell the real owner.' },
+    { id: 'lost-2', title: 'Found something? Keep it simple', body: 'Say what you found and where, but not every detail. Ask the person to describe it. Hand valuables to the college or workplace front desk if you can.' },
+    { id: 'lost-3', title: 'If it was a phone or a card', body: 'Call your network provider to block a lost phone, and your bank to freeze a lost card. Do it first, then post here.' },
+  ],
+  ads: [
+    { id: 'ads-1', title: 'Selling something?', body: 'Add a clear photo, the price, and where you can meet. A public place on campus or near work is safest.' },
+    { id: 'ads-2', title: 'Offering a service', body: 'Say what you do, what it costs and when you are free. Lessons, lifts, haircuts, fixing bikes, tutoring. Be specific so people know it is for them.' },
+    { id: 'ads-3', title: 'Stay safe when you pay', body: 'Meet in person and check what you are buying before you pay. Be careful of anyone who asks you to pay first and send it later.' },
+  ],
+  erasmus: [
+    { id: 'eras-1', title: 'Where to start', body: 'The official Erasmus+ site explains who can take part, what it covers and how to apply. Your own college or training body has the final say on places.', link: { label: 'erasmus-plus.ec.europa.eu', url: 'https://erasmus-plus.ec.europa.eu' } },
+    { id: 'eras-2', title: 'Ask your international office early', body: 'Deadlines, partner colleges and credit recognition are set by your own college. Ask what you need and by when, before the term you want to go.' },
+    { id: 'eras-3', title: 'Been on Erasmus?', body: 'Tell us where you went, what you wish you had known, and what it cost you beyond the grant. It helps the next person plan.' },
+  ],
+  'international-students': [
+    { id: 'intl-1', title: 'Study in Ireland, the official guide', body: 'Education in Ireland explains studying here, from choosing a course to arriving and settling in.', link: { label: 'educationinireland.com', url: 'https://www.educationinireland.com' } },
+    { id: 'intl-2', title: 'Support from people who have done it', body: 'The Irish Council for International Students gives information and support to students from outside Ireland.', link: { label: 'icosirl.ie', url: 'https://www.icosirl.ie' } },
+    { id: 'intl-3', title: 'Say hello', body: 'Where are you from, and what is one thing you wish you had known before you arrived? Share it for the next person.' },
+  ],
+  'course-boards': [
+    { id: 'cb-1', title: 'Find the people on your course', body: 'Post the name of your course, programme or workplace, so others on the same path can find you. Short and exact works best.' },
+    { id: 'cb-2', title: 'Ask what you would ask a friend', body: 'Not sure about a module, a placement or a first week? Ask here. Someone a year ahead of you has been through it.' },
+  ],
+  notes: [
+    { id: 'notes-1', title: 'Share your own notes, not someone else\u2019s', body: 'Only share notes you wrote yourself, or that the author said you can pass on. Do not post textbook scans or lecturer slides unless you are allowed to.' },
+    { id: 'notes-2', title: 'Make a note easy to use', body: 'Give it a clear title, the subject, the year and what it covers. A page of tidy notes helps more than a folder with no label.' },
+  ],
+  papers: [
+    { id: 'papers-1', title: 'Past papers for Leaving Cert and Junior Cycle', body: 'The State Examinations Commission has past papers, marking schemes and chief examiner reports. Useful for repeats and for anyone studying a subject again.', link: { label: 'examinations.ie', url: 'https://www.examinations.ie/' } },
+    { id: 'papers-2', title: 'Past papers for your own college', body: 'Most college libraries keep past papers online. Search your college name with "past exam papers", or ask the library desk. Share the link here when you find it.' },
+  ],
+  industry: [
+    { id: 'ind-1', title: 'Ask someone in the job', body: 'What does a normal week look like? What did you not expect? What would you tell yourself at the start? Ask the question you most want answered.' },
+    { id: 'ind-2', title: 'Explore the options', body: 'Careers Portal explains jobs, courses and routes in plain language, including how people moved from one field to another.', link: { label: 'careersportal.ie', url: 'https://www.careersportal.ie' } },
+    { id: 'ind-3', title: 'Working in your industry?', body: 'Tell us what you do and what you would say to someone thinking about it. Honest and specific is best.' },
+  ],
+  'course-reviews': [
+    { id: 'crev-1', title: 'What makes a useful review', body: 'Say what you studied, what helped, what did not, and what you would tell yourself at the start. Be fair and specific. Skip names and personal details.' },
+    { id: 'crev-2', title: 'Thinking about a course?', body: 'The CAO site lists undergraduate courses and how to apply. Browsing is free, and a review from someone who has done it is worth reading alongside it.', link: { label: 'cao.ie', url: 'https://www.cao.ie' } },
+  ],
+
 }
 
 // Which starter list a board shows, or null. route is the BoardDetail route params.

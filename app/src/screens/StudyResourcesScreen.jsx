@@ -31,6 +31,7 @@ import {
 } from '../lib/studyResources'
 import StarterPosts from '../components/boards/StarterPosts'
 import { STARTER_RESOURCES, STARTER_RESOURCE_MIN } from '../constants/starterResources'
+import { starterLibraryFor } from '../constants/starterLibrary'
 
 const KINDS = [
   { key: 'all', label: 'All' },
@@ -354,7 +355,10 @@ export default function StudyResourcesScreen({ navigation, route }) {
               )
             })
           )}
-          {!noCampus && !loading && !failed && visible.length < STARTER_RESOURCE_MIN && (
+          {!noCampus && !loading && !failed && scope === 'course' && !!industry && list.length < STARTER_RESOURCE_MIN && (
+            <StarterPosts posts={starterLibraryFor(industry)} />
+          )}
+          {!noCampus && !loading && !failed && (!industry || scope === 'campus') && visible.length < STARTER_RESOURCE_MIN && (
             <StarterPosts posts={STARTER_RESOURCES} />
           )}
         </View>
