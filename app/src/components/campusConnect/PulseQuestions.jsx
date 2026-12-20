@@ -9,6 +9,7 @@ import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../lib/supabase'
 import { createFeedPost } from '../../lib/feed'
 import { checkText, GUIDELINES_MESSAGE } from '../../lib/moderation'
+import Loader from '../ui/Loader'
 
 // The weekly Campus Pulse, now a pool of questions that rotate: serious ones
 // and light ones, all written by UBP. Answer one, optionally add a picture, and
@@ -97,7 +98,7 @@ export default function PulseQuestions({ navigation, audience = 'campus' }) {
   }
 
   if (loading) {
-    return <Card style={{ alignItems: 'center', padding: 28 }}><ActivityIndicator color={colors.textPrimary} /></Card>
+    return <Card style={{ alignItems: 'center', padding: 28 }}><Loader /></Card>
   }
   if (!current) {
     return (

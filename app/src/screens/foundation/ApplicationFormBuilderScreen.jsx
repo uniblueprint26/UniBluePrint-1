@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from 'react'
-import { View, TouchableOpacity, ActivityIndicator, StyleSheet } from 'react-native'
+import { View, TouchableOpacity, StyleSheet } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { X, BookOpen } from 'lucide-react-native'
 import { spacing } from '../../constants/theme'
@@ -15,6 +15,7 @@ import EmptyState from '../../components/ui/EmptyState'
 import { FieldLabel, FormTextInput, FormTextArea, ChoiceGrid } from '../../components/forms/FormControls'
 import FoundationCheckoutModal from '../../components/foundation/FoundationCheckoutModal'
 import { useFoundationBuilder } from '../../hooks/useFoundationBuilder'
+import Loader from '../../components/ui/Loader'
 
 // Application Form Assistance intake — same CV Optimisation pattern (QuestionFlow +
 // an application_forms-shaped table + submit_document_for_review + a generate-*
@@ -218,7 +219,7 @@ export default function ApplicationFormBuilderScreen({ navigation, route }) {
   if (evidenceCheck === 'loading' && !saveMode) {
     return (
       <View style={styles.loadingScreen}>
-        <ActivityIndicator color={colors.textPrimary} />
+        <Loader />
       </View>
     )
   }

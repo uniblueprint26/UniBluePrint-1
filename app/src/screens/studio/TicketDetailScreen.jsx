@@ -16,6 +16,7 @@ import { useSafeGoBack } from '../../hooks/useSafeGoBack'
 import { ContentBlock, DOC_CONFIG, META_FIELD_LABELS, SCORE_DIMENSIONS, SCORE_OPTIONS, URGENCY_COLOR, formatCents, formatDate, formatDeadline, hasTwoSentencesClient } from '../../components/studio/ticketDetailData'
 import { Pill } from '../../components/studio/ticketDetailParts'
 import { ticketDetailStyles } from '../../components/studio/ticketDetailStyles'
+import Loader from '../../components/ui/Loader'
 
 // TicketDetailScreen — what a Campus Handler actually needs to review and act
 // on one ticket, opened from StudioQueueScreen's TicketCard (replacing the
@@ -417,7 +418,7 @@ export default function TicketDetailScreen({ navigation, route }) {
         {/* Student's submission */}
         <Text style={styles.sectionLabel}>STUDENT'S SUBMISSION</Text>
         <Card style={styles.sectionCard}>
-          {docStatus === 'loading' && <ActivityIndicator color={colors.textPrimary} />}
+          {docStatus === 'loading' && <Loader />}
           {docStatus === 'unsupported' && (
             <View style={styles.inlineNotice}>
               <AlertCircle size={16} color={colors.muted} />

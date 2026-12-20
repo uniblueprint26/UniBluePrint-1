@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from 'react'
-import { View, Text, TextInput, ActivityIndicator, StyleSheet } from 'react-native'
+import { View, Text, TextInput, StyleSheet } from 'react-native'
 import { Lock, LockOpen, Bell, PenLine } from 'lucide-react-native'
 import { ToolScreen, Card, Eyebrow, H2, Body, Btn } from '../../components/explore/ToolBits'
 import { supabase } from '../../lib/supabase'
@@ -7,6 +7,7 @@ import { checkText, GUIDELINES_MESSAGE, moderationMessage } from '../../lib/mode
 import { scheduleReminders, cancelRemindersWithPrefix } from '../../lib/explore/localReminders'
 import { fonts } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
+import Loader from '../../components/ui/Loader'
 
 // Note to your 2027 self. One short private note, locked until the capsule
 // opens (1 January 2027 at 9am Irish time, set by the app_flags key
@@ -158,7 +159,7 @@ export default function TimeCapsuleScreen({ navigation }) {
       subtitle={subtitle}
     >
       {state.status === 'loading' && (
-        <View style={s.center}><ActivityIndicator color={colors.textSecondary} /></View>
+        <View style={s.center}><Loader /></View>
       )}
 
       {state.status === 'error' && (

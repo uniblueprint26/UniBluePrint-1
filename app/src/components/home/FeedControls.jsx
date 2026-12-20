@@ -62,7 +62,7 @@ export function AudienceTabs({ value, onChange, onEdit }) {
   )
 }
 
-export function ComposerBar({ onPress, initial }) {
+export function ComposerBar({ onPress, initial, label = 'Share something' }) {
   const { colors, isDark } = useTheme()
   return (
     <Press
@@ -73,12 +73,12 @@ export function ComposerBar({ onPress, initial }) {
       ]}
       onPress={() => { tap(); onPress() }}
       accessibilityRole="button"
-      accessibilityLabel="Share something"
+      accessibilityLabel={label}
     >
       <View style={[s.avatar, { backgroundColor: isDark ? '#24437A' : '#14284A' }]}>
         <Text style={s.avatarText}>{(initial || 'U').slice(0, 1).toUpperCase()}</Text>
       </View>
-      <Text style={[s.compText, { color: colors.textSecondary }]} numberOfLines={1}>Share something</Text>
+      <Text style={[s.compText, { color: colors.textSecondary }]} numberOfLines={1}>{label}</Text>
       <View style={s.icons}>
         <Camera size={20} color={colors.textSecondary} strokeWidth={1.8} />
         <Play size={18} color={colors.textSecondary} strokeWidth={1.8} />

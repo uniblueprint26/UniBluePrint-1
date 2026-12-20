@@ -12,6 +12,7 @@ import { useTheme } from '../../context/ThemeContext'
 import { PILLARS } from '../../constants/pillars'
 import { startDirectChat, fetchRoomContextId } from '../../lib/directMessaging'
 import { timeAgo } from './format'
+import Loader from '../ui/Loader'
 
 // Message requests: nobody can message you until you accept. connection_requests
 // has no message column, so each request shows a plain one-line note about the
@@ -130,7 +131,7 @@ export default function RequestsTab({
   return (
     <ScrollView style={s.scroll} contentContainerStyle={[s.content, { paddingBottom: bottomPad }]} showsVerticalScrollIndicator={false}>
       {loading ? (
-        <View style={s.loading}><ActivityIndicator color={colors.textPrimary} /></View>
+        <View style={s.loading}><Loader /></View>
       ) : requests.length === 0 ? (
         <EmptyState
           icon={Inbox}

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { View, Text, FlatList, ScrollView, TextInput, TouchableOpacity, ActivityIndicator, StyleSheet } from 'react-native'
+import { View, Text, FlatList, ScrollView, TextInput, TouchableOpacity, StyleSheet } from 'react-native'
 import { Search, X } from 'lucide-react-native'
 import Card from '../ui/Card'
 import Avatar from './Avatar'
@@ -14,6 +14,7 @@ import PersonCardModal from './PersonCardModal'
 import ErrorState from '../ui/ErrorState'
 import SlowLoad from '../ui/SlowLoad'
 import { INTERESTS } from '../../data/interests'
+import Loader from '../ui/Loader'
 
 // Interests can be stored as an id (for example ai_ml). Show the friendly label.
 const INTEREST_LABEL = Object.fromEntries(INTERESTS.map(i => [i.id, i.label]))
@@ -162,7 +163,7 @@ export default function DirectoryBrowser({ data, follows, onOpenProfile, bottomP
       )}
 
       {loading ? (
-        <View style={s.center}><ActivityIndicator color={colors.textPrimary} /></View>
+        <View style={s.center}><Loader /></View>
       ) : error ? (
         <ErrorState onRetry={data.reload} />
       ) : filtered.length === 0 ? (

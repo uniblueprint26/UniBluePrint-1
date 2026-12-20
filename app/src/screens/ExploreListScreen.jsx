@@ -17,6 +17,7 @@ import { fonts, radius } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../lib/supabase'
+import Loader from '../components/ui/Loader'
 
 const TICKS_KEY_PREFIX = 'ubp_freshers_ticks_'
 
@@ -78,7 +79,7 @@ function GenericListScreen({ navigation, route }) {
         <PageTitle title={meta.title} subtitle={meta.subtitle} style={s.title} />
 
         {status === 'loading' && (
-          <View style={s.center}><ActivityIndicator color={colors.textPrimary} /></View>
+          <View style={s.center}><Loader /></View>
         )}
 
         {status === 'error' && (
@@ -151,7 +152,7 @@ function SocietiesListScreen({ navigation }) {
         <PageTitle title={meta.title} subtitle={meta.subtitle} style={s.title} />
 
         {status === 'loading' && (
-          <View style={s.center}><ActivityIndicator color={colors.textPrimary} /></View>
+          <View style={s.center}><Loader /></View>
         )}
 
         {status === 'error' && (

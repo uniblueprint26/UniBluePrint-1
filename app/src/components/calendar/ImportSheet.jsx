@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { View, Text, TextInput, TouchableOpacity, ActivityIndicator, Platform, StyleSheet } from 'react-native'
+import { View, Text, TextInput, TouchableOpacity, Platform, StyleSheet } from 'react-native'
 import { Link2, Smartphone, Lock, Check } from 'lucide-react-native'
 import { fonts } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
@@ -7,6 +7,7 @@ import { BUILTIN_CALENDARS, calendarColor, fmtDayShort, fmtTime } from '../../li
 import { fetchIcs, parseIcs } from '../../lib/calendar/ics'
 import { deviceCalendarAvailable, requestDeviceCalendar, listDeviceCalendars } from '../../lib/calendar/device'
 import { Sheet, Chip, PrimaryButton, SecondaryButton } from './Parts'
+import Loader from '../ui/Loader'
 
 // Bring in a calendar. Two options only:
 //   1. Paste a public calendar link (.ics). We fetch and read it on the phone,
@@ -137,7 +138,7 @@ export default function ImportSheet({ visible, onClose, customCalendars = [], de
         />
         {!!error && <Text style={[s.error, { color: colors.destructive }]} accessibilityLiveRegion="polite">{error}</Text>}
         <PrimaryButton label={busy ? 'Reading' : 'Import'} onPress={readLink} disabled={busy || !url.trim()} />
-        {busy && <ActivityIndicator color={colors.textPrimary} />}
+        {busy && <Loader />}
       </View>
 
       {/* this phone's calendar */}

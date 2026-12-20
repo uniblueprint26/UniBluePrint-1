@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
-import { View, Text, StyleSheet, Switch, TextInput, TouchableOpacity, Alert, ActivityIndicator } from 'react-native'
+import { View, Text, StyleSheet, Switch, TextInput, TouchableOpacity, Alert } from 'react-native'
 import Card from '../ui/Card'
 import { fonts, spacing, radius } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../context/AuthContext'
 import { refreshAppFlags, listSwitchStates } from '../../hooks/useAppFlags'
+import Loader from '../ui/Loader'
 
 // Founder and Operations: every remote switch, in plain words. The list comes from the
 // app_flag_defs table, so a switch added in the database shows up here with no new build.
@@ -101,7 +102,7 @@ export default function SwitchesPanel() {
     ])
   }
 
-  if (!defs) return <Card><View style={styles.row}><ActivityIndicator color={colors.textPrimary} /></View></Card>
+  if (!defs) return <Card><View style={styles.row}><Loader /></View></Card>
 
   const groups = {}
   defs.forEach((d) => { (groups[d.grp] = groups[d.grp] || []).push(d) })

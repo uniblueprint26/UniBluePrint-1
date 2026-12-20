@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState, useCallback, useMemo } from 'react'
 import { Appearance } from 'react-native'
 import AsyncStorage from '@react-native-async-storage/async-storage'
-import { getColors, darkColors, fonts } from '../constants/theme'
+import { getColors, fonts } from '../constants/theme'
 
 // ── Dark mode (#82) ─────────────────────────────────────────────────────────
 //
@@ -112,10 +112,3 @@ export function ThemeProvider({ children }) {
 
 export const useTheme = () => useContext(ThemeContext)
 
-// Draws its children with the dark palette, whatever mode the app is in. Used for things that sit on
-// the always-navy hero (the title row's right-hand button), so their text and icons stay readable.
-export function OnDark({ children }) {
-  const outer = useContext(ThemeContext)
-  const value = useMemo(() => ({ ...outer, mode: 'dark', isDark: true, colors: darkColors }), [outer])
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>
-}

@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { View, Text, FlatList, StyleSheet, ActivityIndicator, Share } from 'react-native'
+import { View, Text, FlatList, StyleSheet, Share } from 'react-native'
 import { useFocusEffect } from '@react-navigation/native'
 import { Bookmark, WifiOff } from 'lucide-react-native'
 import EmptyState from '../components/ui/EmptyState'
@@ -12,6 +12,7 @@ import { FeedPostCard } from '../components/feed/FeedKit'
 import {
   fetchSavedPostsWithData, fetchMyReactions, setReaction, clearReaction, unsavePost,
 } from '../lib/feed'
+import Loader from '../components/ui/Loader'
 
 // Saved Posts — a private list of every post the signed-in user has
 // bookmarked (feed_saved_posts, own-rows-only RLS — see
@@ -98,7 +99,7 @@ export default function SavedPostsScreen({ navigation }) {
 
       {loading ? (
         <View style={styles.centerWrap}>
-          <ActivityIndicator color={colors.textPrimary} />
+          <Loader />
         </View>
       ) : (
         <FlatList

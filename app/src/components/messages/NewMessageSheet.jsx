@@ -6,6 +6,7 @@ import Avatar from '../directory/Avatar'
 import { fonts, spacing, radius } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { startDirectChat, fetchRoomContextId, fetchDirectMessageContacts } from '../../lib/directMessaging'
+import Loader from '../ui/Loader'
 
 // "New message": start a direct chat with someone the user already shares a
 // chat with (get_direct_message_contacts), minus anyone blocked either way.
@@ -59,7 +60,7 @@ export default function NewMessageSheet({ visible, onClose, onOpenChat }) {
 
         <ScrollView style={{ flex: 1 }} showsVerticalScrollIndicator={false}>
           {loading ? (
-            <View style={s.center}><ActivityIndicator color={colors.textPrimary} /></View>
+            <View style={s.center}><Loader /></View>
           ) : contacts.length > 0 ? (
             contacts.map(c => {
               const name = c.peer_display_name || 'Member'

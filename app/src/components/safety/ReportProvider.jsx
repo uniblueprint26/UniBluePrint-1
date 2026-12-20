@@ -1,10 +1,11 @@
 import { createContext, useCallback, useContext, useMemo, useState } from 'react'
-import { Modal, View, Text, TouchableOpacity, StyleSheet, Pressable, ActivityIndicator, ScrollView } from 'react-native'
+import { Modal, View, Text, TouchableOpacity, StyleSheet, Pressable, ScrollView } from 'react-native'
 import { Flag, UserX, Check, ChevronRight, X } from 'lucide-react-native'
 import { fonts, radius } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { useAuth } from '../../context/AuthContext'
 import { REPORT_REASONS, submitReport, blockUser } from '../../lib/reporting'
+import Loader from '../ui/Loader'
 
 // One report and block sheet for the whole app. Any screen can open it:
 //
@@ -166,7 +167,7 @@ function ReportSheet({ target, mode, userId, onClose }) {
   } else if (step === 'sending' || step === 'blocking') {
     body = (
       <View style={s.center}>
-        <ActivityIndicator color={colors.textPrimary} />
+        <Loader />
       </View>
     )
   } else if (step === 'done') {

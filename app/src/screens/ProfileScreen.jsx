@@ -12,10 +12,11 @@ import Image from '../components/ui/Img'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Svg, { Circle } from 'react-native-svg'
 import {
-  GraduationCap, Briefcase, Hammer, Pencil, Bookmark, Eye, Gift, Shield, Radio,
+  GraduationCap, Briefcase, Hammer, Pencil, Bookmark, Eye, Gift, Shield, Radio, QrCode as QrIcon,
 } from 'lucide-react-native'
 import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import { Row, RowGroup } from '../components/profile/Rows'
+import InviteQrModal from '../components/profile/InviteQrModal'
 import HandlerRatingPrompt from '../components/profile/HandlerRatingPrompt'
 import { EditProfileModal, DirectoryProfileModal } from '../components/profile/ProfileModals'
 import { fonts, radius } from '../constants/theme'
@@ -45,6 +46,7 @@ export default function ProfileScreen({ navigation }) {
   const [profileAvatar, setProfileAvatar] = useState(null)
   const [editVisible, setEditVisible] = useState(false)
   const [directoryVisible, setDirectoryVisible] = useState(false)
+  const [qrOpen, setQrOpen] = useState(false)
 
   const meta = user?.user_metadata || {}
   const displayName = meta.full_name || user?.email?.split('@')[0] || ''
@@ -215,9 +217,12 @@ export default function ProfileScreen({ navigation }) {
           <Row Icon={Radio} label="Live archive" sub="Your Live moments, private to you" onPress={() => openInHomeStack(navigation, 'LiveArchive')} />
           <Row Icon={Eye} label="Directory profile" value={discoverable ? 'Visible' : 'Hidden'} onPress={() => setDirectoryVisible(true)} />
           <Row Icon={Gift} label="Invite friends" value={invited > 0 ? `${invited} joined` : undefined} onPress={handleInvite} />
+          <Row Icon={QrIcon} label="Invite with a QR code" sub="Let a friend scan your link" onPress={() => (shareLink ? setQrOpen(true) : handleInvite())} />
           <Row Icon={Shield} label="Settings" sub="Account, privacy, appearance" onPress={() => navigation.navigate('Settings')} last />
         </RowGroup>
       </ScrollView>
+
+      <InviteQrModal visible={qrOpen} link={shareLink} onClose={() => setQrOpen(false)} />
 
       <EditProfileModal
         visible={editVisible}

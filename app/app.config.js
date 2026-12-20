@@ -204,7 +204,7 @@ module.exports = {
       'expo-splash-screen',
       {
         image: './assets/splash.png',
-        backgroundColor: '#1E3A5F',
+        backgroundColor: '#10213A',
         resizeMode: 'contain',
       },
     ],
@@ -214,7 +214,7 @@ module.exports = {
         // Android status bar icon: white mark on a clear background. Without it
         // Android shows the app icon as a grey square.
         icon: './assets/notification-icon.png',
-        color: '#1E3A5F',
+        color: '#10213A',
         // aps-environment: "production" for store builds, "development" otherwise.
         mode: IS_PRODUCTION_BUILD ? 'production' : 'development',
       },

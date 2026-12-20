@@ -6,6 +6,7 @@ import {
   Building2, MapPin, DoorOpen, Footprints, CloudSun, Bus, Trophy, MessageCircle, FileText, ShieldCheck, ExternalLink, LifeBuoy, Briefcase,
 } from 'lucide-react-native'
 
+import { ComposerBar } from '../components/home/FeedControls'
 import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import BoardPickerModal from '../components/campusConnect/BoardPickerModal'
 import PulseQuestions from '../components/campusConnect/PulseQuestions'
@@ -27,6 +28,7 @@ import { fonts } from '../constants/theme'
 import { supportFor, topSupportLink } from '../constants/supportLinks'
 import { openLink } from '../components/explore/ToolBits'
 import { priorityColors, priorityFonts } from '../constants/priorityTheme'
+import { useAuth } from '../context/AuthContext'
 
 // Campus Connect hub (founder pick r3-11 A). Your own community in the same
 // situation: for college students that is their campus, for apprentices and
@@ -77,6 +79,7 @@ export default function CampusConnectScreen({ navigation }) {
   const campus = useCampus()
   const priorityOn = usePriorityEnabled()
   const { userType } = useUserType()
+  const { user } = useAuth()
   const counts = useBoardCounts()
   const members = useCampusMemberCount(campus.institution)
   const [pickerOpen, setPickerOpen] = useState(false)
@@ -147,8 +150,14 @@ export default function CampusConnectScreen({ navigation }) {
           )}
         </TouchableOpacity>
 
-        <LiveRail audience="campus" navigation={navigation} />
+        <ComposerBar onPress={() => setPickerOpen(true)} initial={(user?.user_metadata?.full_name || user?.email || 'U').trim()} />
 
+        <View style={s.body}>
+          <SectionRow title="Boards" action={`All ${boardCount}`} onAction={() => navigation.navigate('CampusBoards')} />
+          <TileGrid items={boardTiles} onPress={t => (t.key === 'suggest' ? navigation.navigate('BoardDetail', { boardKey: 'suggestions', openPostForm: true }) : navigation.navigate('BoardDetail', { boardKey: t.key }))} />
+
+        </View>
+        <LiveRail audience="campus" navigation={navigation} style={{ marginTop: 8 }} />
         <View style={s.body}>
           <PulseQuestions navigation={navigation} audience="campus" />
 
@@ -188,23 +197,6 @@ export default function CampusConnectScreen({ navigation }) {
               </TouchableOpacity>
             ))}
           </Card>
-
-          <SectionRow title="Boards" action={`All ${boardCount}`} onAction={() => navigation.navigate('CampusBoards')} />
-          <TileGrid items={boardTiles} onPress={t => (t.key === 'suggest' ? navigation.navigate('BoardDetail', { boardKey: 'suggestions', openPostForm: true }) : navigation.navigate('BoardDetail', { boardKey: t.key }))} />
-
-          <TouchableOpacity
-            style={[s.postBar, { backgroundColor: colors.surface, borderColor: colors.border }]}
-            onPress={() => setPickerOpen(true)}
-            activeOpacity={0.85}
-            accessibilityRole="button"
-            accessibilityLabel="Post to a board"
-          >
-            <View style={[s.postAvatar, { backgroundColor: colors.accentBg }]}>
-              <Text style={[s.postAvatarText, { color: colors.accentFg }]}>You</Text>
-            </View>
-            <Text style={[s.postText, { color: colors.textSecondary }]}>Post to a board</Text>
-            <Plus size={22} color={colors.textPrimary} strokeWidth={1.8} />
-          </TouchableOpacity>
 
           <SectionRow title="Campus toolkit" />
           <TileGrid items={words.isCollege ? TOOLKIT : TOOLKIT.filter(t => t.key !== 'ranked')} onPress={t => navigation.navigate(t.route, t.params)} />
@@ -263,10 +255,6 @@ const s = StyleSheet.create({
   communityLink: { flexDirection: 'row', alignItems: 'center', gap: 4, marginLeft: 'auto', flexShrink: 1, minHeight: 44, paddingLeft: 8 },
   communityLinkText: { fontFamily: fonts.sansSemiBold, fontSize: 13, flexShrink: 1 },
   body: { paddingHorizontal: 16 },
-  postBar: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 14, borderRadius: 999, borderWidth: 1, paddingVertical: 10, paddingLeft: 10, paddingRight: 18 },
-  postAvatar: { width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center' },
-  postAvatarText: { fontFamily: fonts.sansBold, fontSize: 12 },
-  postText: { flex: 1, fontFamily: fonts.sans, fontSize: 16 },
 })
 
 // Priority keeps its own black and silver look.

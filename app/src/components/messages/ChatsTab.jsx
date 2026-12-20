@@ -1,4 +1,4 @@
-import { View, Text, ScrollView, TouchableOpacity, ActivityIndicator, StyleSheet } from 'react-native'
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native'
 import { MessageSquare, Pin } from 'lucide-react-native'
 import Card from '../ui/Card'
 import EmptyState from '../ui/EmptyState'
@@ -8,6 +8,7 @@ import { PILLARS } from '../../constants/pillars'
 import { avatarColorFor } from '../directory/helpers'
 import { timeAgo, roomInitials } from './format'
 import ErrorState from '../ui/ErrorState'
+import Loader from '../ui/Loader'
 
 // Pinned rows come from the user's real rooms only: a society chat (a Campus
 // Connect club room) and a course group chat (a Course Connect board room).
@@ -66,7 +67,7 @@ export default function ChatsTab({ rooms, loading, failed, onRetry, onOpenRoom, 
   const { colors } = useTheme()
 
   if (loading) {
-    return <View style={s.loading}><ActivityIndicator color={colors.textPrimary} /></View>
+    return <View style={s.loading}><Loader /></View>
   }
   if (rooms.length === 0 && failed) {
     return <ErrorState title="Could not load your chats" onRetry={onRetry} />

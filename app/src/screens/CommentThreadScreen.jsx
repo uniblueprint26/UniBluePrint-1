@@ -2,7 +2,7 @@ import { moderationMessage } from '../lib/moderation'
 import { useCallback, useState } from 'react'
 import {
   View, Text, FlatList, TouchableOpacity, StyleSheet, TextInput,
-  KeyboardAvoidingView, Platform, ActivityIndicator, Image,
+  KeyboardAvoidingView, Platform, Image,
 } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useFocusEffect } from '@react-navigation/native'
@@ -18,6 +18,7 @@ import ReportButton from '../components/safety/ReportButton'
 import { useBlockedIds } from '../lib/reporting'
 import { fetchPostById, fetchComments, createComment, deleteComment, getPostImages } from '../lib/feed'
 import PostGallery from '../components/feed/PostGallery'
+import Loader from '../components/ui/Loader'
 
 function initialsOf(name) {
   if (!name) return '?'
@@ -236,7 +237,7 @@ export default function CommentThreadScreen({ navigation, route }) {
 
       {loading ? (
         <View style={styles.centerWrap}>
-          <ActivityIndicator color={colors.textPrimary} />
+          <Loader />
         </View>
       ) : (
         <FlatList

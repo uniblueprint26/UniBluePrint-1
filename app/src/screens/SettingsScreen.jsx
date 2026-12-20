@@ -1,10 +1,10 @@
-import { useState } from 'react'
-import { ScrollView, View, Text, TouchableOpacity, StyleSheet, Alert } from 'react-native'
+import { useState, useEffect } from 'react'
+import { ScrollView, View, Text, TouchableOpacity, StyleSheet, Alert, Switch } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Constants from 'expo-constants'
 import {
   Briefcase, Heart, Eye, UserX, Bell, Sun, Lock, Download, Trash2, Compass,
-  HelpCircle, LifeBuoy, Info, Users, LogOut,
+  HelpCircle, LifeBuoy, Info, Users, LogOut, Vibrate,
 } from 'lucide-react-native'
 import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import { Row, RowGroup, SectionLabel } from '../components/profile/Rows'
@@ -22,6 +22,7 @@ import { useInterests } from '../hooks/useInterests'
 import { useDirectoryProfile } from '../hooks/useDirectoryProfile'
 import { useNotificationPrefs } from '../lib/notificationPrefs'
 import { useBlockedIds } from '../lib/reporting'
+import { lightTapsEnabled, setLightTaps, subscribeLightTaps } from '../lib/haptics'
 
 const appVersion = Constants.expoConfig?.version || '1.0.0'
 
@@ -41,6 +42,8 @@ export default function SettingsScreen({ navigation }) {
   const [interestsOpen, setInterestsOpen] = useState(false)
   const [directory, setDirectory] = useState(false)
   const [appearance, setAppearance] = useState(false)
+  const [taps, setTaps] = useState(lightTapsEnabled())
+  useEffect(() => subscribeLightTaps(setTaps), [])
   const [notifOpen, setNotifOpen] = useState(false)
   const [signingOut, setSigningOut] = useState(false)
 
@@ -77,7 +80,15 @@ export default function SettingsScreen({ navigation }) {
         <SectionLabel>App</SectionLabel>
         <RowGroup>
           <Row Icon={Bell} label="Notifications" value={notifValue} onPress={() => setNotifOpen(true)} />
-          <Row Icon={Sun} label="Appearance" value={appearanceValue} onPress={() => setAppearance(true)} last />
+          <Row Icon={Sun} label="Appearance" value={appearanceValue} onPress={() => setAppearance(true)} />
+          <Row
+            Icon={Vibrate}
+            label="Light taps"
+            sub="A small buzz when you tap"
+            onPress={() => setLightTaps(!taps)}
+            rightNode={<Switch value={taps} onValueChange={setLightTaps} accessibilityLabel="Light taps" />}
+            last
+          />
         </RowGroup>
 
         <SectionLabel>Privacy and data</SectionLabel>

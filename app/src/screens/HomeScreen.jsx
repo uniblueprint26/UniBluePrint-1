@@ -26,6 +26,7 @@ import { fetchRealDealCount } from '../lib/adBoard'
 import { useConnect } from '../hooks/useConnect'
 import { useBlockedIds } from '../lib/reporting'
 import ErrorState from '../components/ui/ErrorState'
+import Animated, { FadeInDown, useReducedMotion } from 'react-native-reanimated'
 import { PostSkeleton } from '../components/ui/Skeleton'
 import SlowLoad from '../components/ui/SlowLoad'
 import { FEED_PAGE_SIZE, NAV_GROUPS, getFirstName } from '../components/home/homeData'
@@ -37,6 +38,7 @@ export default function HomeScreen({ navigation }) {
   const { colors } = useTheme()
   const styles = homeStyles(colors)
   const insets = useSafeAreaInsets()
+  const reduceMotion = useReducedMotion()
   // The full-navigation sidebar rail below is a desktop-web-only
   // convenience (a wide browser window has the horizontal room for a
   // persistent nav rail alongside the dashboard content). It duplicates
@@ -385,7 +387,7 @@ export default function HomeScreen({ navigation }) {
   // dependency list would be a classic stale-closure risk for no real
   // benefit, since the actual performance win already comes from the cards'
   // own memoization, not from this wrapper being stable.
-  const renderFeedItem = useCallback(({ item }) => {
+  const renderFeedItemInner = useCallback(({ item }) => {
     if (item.kind === 'post') {
       return (
         <FeedPostCard
@@ -441,6 +443,14 @@ export default function HomeScreen({ navigation }) {
     handleSuggestedConnect, handleViewSuggestedProfile,
   ])
 
+
+  // The first few cards ease in once when the feed arrives. Later ones just scroll in, so fast
+  // scrolling never flickers.
+  const renderFeedItem = useCallback(({ item, index }) => {
+    const node = renderFeedItemInner({ item })
+    if (reduceMotion || index > 3) return node
+    return <Animated.View entering={FadeInDown.delay(index * 70).duration(300)}>{node}</Animated.View>
+  }, [renderFeedItemInner, reduceMotion])
   // Header content above the virtualized feed list: Quick Access's slim
   // row, the composer entry bar, This Week's Buzz, and Campus Pulse. All of
   // this scrolls away with the feed (it's FlatList's ListHeaderComponent,

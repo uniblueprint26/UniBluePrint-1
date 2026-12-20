@@ -2,7 +2,7 @@ import { View, Text, TouchableOpacity, StyleSheet, useWindowDimensions } from 'r
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Search, CalendarDays, Bell, ChevronLeft, Menu } from 'lucide-react-native'
 import { fonts, smooth } from '../../constants/theme'
-import { useTheme, OnDark } from '../../context/ThemeContext'
+import { useTheme } from '../../context/ThemeContext'
 import HeroGrid from './HeroGrid'
 import { goToHome, openInHomeStack, openMenu } from '../../navigation/helpers'
 import { useSafeGoBack } from '../../hooks/useSafeGoBack'
@@ -101,9 +101,10 @@ function IconBtn({ children, onPress, label, btn = 40, back = false }) {
 
 // Large serif page title that sits under the header, e.g. "Ad Board". It is the navy hero of the
 // page: the blueprint grid, a soft rounded bottom edge, a serif title and a quiet subtitle. Anything
-// passed as `right` is drawn with the dark palette so it reads on the navy.
+// passed as `right` was styled for the page colour, so in light mode it sits on a small cream chip to
+// keep it readable on the navy (in dark mode the page and the hero are both navy already).
 export function PageTitle({ title, subtitle, right, style }) {
-  const { colors } = useTheme()
+  const { colors, isDark } = useTheme()
   const bg = colors.chromeBg
   return (
     <View style={[s.hero, { backgroundColor: bg }, smooth, style]}>
@@ -113,7 +114,7 @@ export function PageTitle({ title, subtitle, right, style }) {
           <Text style={[s.title, { color: colors.chromeFg }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} accessibilityRole="header">{title}</Text>
           {!!subtitle && <Text style={[s.subtitle, { color: 'rgba(245,240,232,0.72)' }]}>{subtitle}</Text>}
         </View>
-        {right ? <OnDark>{right}</OnDark> : null}
+        {right ? (isDark ? right : <View style={[s.rightChip, smooth]}>{right}</View>) : null}
       </View>
     </View>
   )
@@ -135,6 +136,7 @@ const s = StyleSheet.create({
     backgroundColor: '#E5484D', borderWidth: 1.5,
   },
   hero: { borderBottomLeftRadius: 24, borderBottomRightRadius: 24, overflow: 'hidden', marginBottom: 14 },
+  rightChip: { backgroundColor: '#F5F0E8', borderRadius: 24, padding: 4, alignItems: 'center', justifyContent: 'center' },
   titleRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 12, paddingHorizontal: 16, paddingTop: 6, paddingBottom: 18 },
   title: { fontFamily: fonts.serif, fontSize: 28, lineHeight: 32, includeFontPadding: false },
   subtitle: { fontFamily: fonts.sans, fontSize: 14, marginTop: 3 },

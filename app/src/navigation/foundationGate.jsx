@@ -1,7 +1,8 @@
 import { useEffect } from 'react'
-import { View, ActivityIndicator } from 'react-native'
+import { View } from 'react-native'
 import { useTheme } from '../context/ThemeContext'
 import { useFoundationEnabled } from '../hooks/useAppFlags'
+import Loader from '../components/ui/Loader'
 
 // Foundation is visible everywhere by default. The app_flags row
 // `foundation_visible` (default true, see hooks/useAppFlags.js) is only a
@@ -44,7 +45,7 @@ function GateWait() {
   const { colors } = useTheme()
   return (
     <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.background }}>
-      <ActivityIndicator color={colors.textSecondary} />
+      <Loader />
     </View>
   )
 }

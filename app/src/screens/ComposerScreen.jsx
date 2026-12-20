@@ -6,6 +6,8 @@ import { SaveFormat, manipulateAsync } from 'expo-image-manipulator'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { Archive, Camera, ChevronDown, ChevronLeft, ChevronUp, Play, RefreshCw, Video, X } from 'lucide-react-native'
 import { spacing } from '../constants/theme'
+import { success } from '../lib/haptics'
+import SuccessTick from '../components/ui/SuccessTick'
 import { useTheme } from '../context/ThemeContext'
 import { COMPOSER_MOODS, MOOD_FIRST_GROUPS, MOOD_MORE_GROUPS, isFirstMood, moodDef } from '../constants/moods'
 import { DEFAULT_AUDIENCE } from '../constants/pillars'
@@ -82,6 +84,7 @@ export default function ComposerScreen({ navigation, route }) {
   const [photos, setPhotos] = useState([]) // [{ key, uri, width }] in the member's order
   const [localVideoUri, setLocalVideoUri] = useState(null)
   const [posting, setPosting] = useState(false)
+  const [done, setDone] = useState(false)
   const [errorMsg, setErrorMsg] = useState(null)
 
   const activeMood = moodDef(mood) || COMPOSER_MOODS[0]
@@ -280,6 +283,9 @@ export default function ComposerScreen({ navigation, route }) {
         const videoUrl = await uploadVideo()
         await createClip({ userId: user.id, videoUrl, caption: clipCaption.trim(), audience })
       }
+      success()
+      setDone(true)
+      await new Promise(r => setTimeout(r, 700))
       navigation.goBack()
     } catch (e) {
       // The database repeats the guideline check; show the same calm line.
@@ -561,6 +567,7 @@ export default function ComposerScreen({ navigation, route }) {
           </Pressable>
         </Pressable>
       </Modal>
+      {done ? <SuccessTick /> : null}
     </KeyboardAvoidingView>
   )
 }
