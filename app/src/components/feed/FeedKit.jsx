@@ -78,12 +78,12 @@ function Sheen({ isDark, radius: r }) {
 
 // ── Buzz strip (filter chips) ────────────────────────────────────────────────
 
-export function BuzzStrip({ selected, onSelect }) {
+export function BuzzStrip({ selected, onSelect, compact = false }) {
   const { colors, isDark } = useTheme()
   const k = getStyles(colors, isDark)
   return (
-    <View style={k.buzzRow}>
-      <Text style={k.buzzEyebrow}>This week's buzz</Text>
+    <View style={compact ? k.buzzRowCompact : k.buzzRow}>
+      {!compact && <Text style={k.buzzEyebrow}>This week's buzz</Text>}
       <View style={k.buzzChipsRow}>
         {BUZZ_WINDOWS.map(w => {
           const active = w.id === selected
@@ -628,6 +628,7 @@ function getStyles(colors, isDark) {
   const cardShadow = isDark ? shadows.glowDark : shadows.glow
   return StyleSheet.create({
   buzzRow: { marginTop: 8 },
+  buzzRowCompact: { marginTop: 0 },
   buzzEyebrow: {
     fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted,
     textTransform: 'uppercase', letterSpacing: 0.9, marginBottom: 12,

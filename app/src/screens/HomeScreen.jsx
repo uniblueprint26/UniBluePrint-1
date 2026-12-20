@@ -1,20 +1,15 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import { View, Text, TouchableOpacity, ScrollView, FlatList, Linking, Platform, useWindowDimensions, Share, ActivityIndicator } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { CheckCircle2, Bell, Tag, Newspaper, SlidersHorizontal, Target, CalendarDays, Wallet } from 'lucide-react-native'
+import { CheckCircle2 } from 'lucide-react-native'
 import { useFocusEffect } from '@react-navigation/native'
 import PortalSwitcher from '../components/ui/PortalSwitcher'
-import ActiveMemberBadge from '../components/ui/ActiveMemberBadge'
 import UBPLogo from '../components/ui/UBPLogo'
-import AppHeader, { PageTitle } from '../components/ui/AppHeader'
-import HomeDigest from '../components/home/HomeDigest'
-import StoryRail from '../components/home/StoryRail'
-import NextUpRow from '../components/home/NextUpRow'
-import { routeExists } from '../components/home/routeExists'
+import AppHeader from '../components/ui/AppHeader'
+import HomeHero from '../components/home/HomeHero'
+import { AudienceTabs, ComposerBar } from '../components/home/FeedControls'
 import { useGoalSummary, useBudgetLeft } from '../components/home/personalStats'
 import { useCalendarSummary } from '../lib/calendar/useCalendarData'
-import { openInHomeStack } from '../navigation/helpers'
-import { formatNumber } from '../utils/formatNumber'
 import GoalsGrid from '../components/home/GoalsGrid'
 import EditHomeSheet from '../components/home/EditHomeSheet'
 import { useHomeLayout, splitLayout, POSTS_BEFORE_INLINE } from '../components/home/homeLayout'
@@ -32,7 +27,7 @@ import { useConnect } from '../hooks/useConnect'
 import { useBlockedIds } from '../lib/reporting'
 import ErrorState from '../components/ui/ErrorState'
 import SlowLoad from '../components/ui/SlowLoad'
-import { FEED_PAGE_SIZE, NAV_GROUPS, getFirstName, formatEyebrowDate, isSameLocalDay } from '../components/home/homeData'
+import { FEED_PAGE_SIZE, NAV_GROUPS, getFirstName } from '../components/home/homeData'
 import { homeStyles } from '../components/home/homeStyles'
 
 
@@ -53,7 +48,7 @@ export default function HomeScreen({ navigation }) {
   const showSidebar = Platform.OS === 'web' && windowWidth >= 900
   const {
     user, isAnyPortalEligible, isHandler, isFounder, isOperations, isBusiness, isFinance,
-    studioLabel, isComplimentaryPro, portalMode, setPortalMode,
+    studioLabel, portalMode, setPortalMode,
   } = useAuth()
 
   // Profile row — full_name (canonical source of truth).
@@ -263,10 +258,13 @@ export default function HomeScreen({ navigation }) {
   // few posts, so Your goals is never the first thing you see.
   // People you have blocked never show up in the feed.
   const blockedIds = useBlockedIds(user?.id)
+  // Which audience the feed shows. Course Connect first and the default (public across Ireland).
+  const [audience, setAudience] = useState('course')
+  const audiencePosts = useMemo(() => feedPosts.filter(p => (p?.audience || 'course') === audience), [feedPosts, audience])
   const feedRenderItems = useMemo(() => {
     const notBlocked = p => !p?.user_id || !blockedIds.has(p.user_id)
     const base = postsOn
-      ? buildFeedRenderList(mixRealAndUbp(feedPosts.filter(notBlocked), FEED_PAGE_SIZE), { buzzingHighlight: notBlocked(buzzingHighlight) ? buzzingHighlight : null, placement, suggestedProfiles })
+      ? buildFeedRenderList(mixRealAndUbp(audiencePosts.filter(notBlocked), FEED_PAGE_SIZE), { buzzingHighlight: notBlocked(buzzingHighlight) ? buzzingHighlight : null, placement, suggestedProfiles })
       : []
     if (inlineKeys.length === 0) return base
     let seen = 0
@@ -276,7 +274,7 @@ export default function HomeScreen({ navigation }) {
     }
     const inline = inlineKeys.map(key => ({ kind: 'section', key: `section-${key}`, section: key }))
     return [...base.slice(0, at), ...inline, ...base.slice(at)]
-  }, [feedPosts, buzzingHighlight, placement, suggestedProfiles, postsOn, inlineKeys, blockedIds])
+  }, [audiencePosts, buzzingHighlight, placement, suggestedProfiles, postsOn, inlineKeys, blockedIds])
 
   // Unread notification count for the bell badge, kept live via realtime so
   // it clears the moment a notification is read elsewhere and increments the
@@ -344,41 +342,8 @@ export default function HomeScreen({ navigation }) {
     return () => { cancelled = true }
   }, [user?.id])
 
-  // Today's Digest — real counts only: unread notifications (the bell's own
-  // count), live Ad Board deals, and feed posts made today among the posts
-  // already loaded (shown as "N+" when the first page is all from today and
-  // more are still unloaded). No timetable/events facts: the app has no
-  // data source for those yet.
-  const postsToday = feedPosts.filter(p => p.created_at && isSameLocalDay(p.created_at)).length
-  const postsTodayLabel = postsToday > 0 && postsToday === feedPosts.length && hasMoreFeed
-    ? `${postsToday}+` : String(postsToday)
-  const digestFacts = [
-    unreadCount > 0 ? `${unreadCount} unread` : null,
-    activeDealsCount > 0 ? `${activeDealsCount} ${activeDealsCount === 1 ? 'deal' : 'deals'} live` : null,
-  ].filter(Boolean)
-  const digestTitle = digestFacts.length > 0 ? digestFacts.join(' · ') : "You're all caught up"
-  const digestStats = [
-    {
-      key: 'unread', label: 'Unread', value: unreadCount, Icon: Bell,
-      onPress: () => navigation.navigate('Notifications'),
-      accessibilityLabel: `${unreadCount} unread notifications`,
-    },
-    {
-      key: 'deals', label: 'Deals live', value: activeDealsCount, Icon: Tag,
-      onPress: () => navigation.getParent()?.navigate('AdBoard'),
-      accessibilityLabel: `${activeDealsCount} deals live on the Ad Board`,
-    },
-    {
-      key: 'posts', label: 'Posts today', value: postsTodayLabel, Icon: Newspaper,
-      accessibilityLabel: `${postsTodayLabel} feed posts today`,
-    },
-  ]
-
-  // Second row of the digest: personal numbers, each one real or left out.
-  // Goals read from the same user_goals data as the Your goals grid. Calendar
-  // has no data source yet, so it shows a dash (never an invented event) and a
-  // quiet link to the timetable once that screen is registered. Budget left
-  // only appears for a monthly budget saved in Budgeting.
+  // Personal numbers for the hero dropdown, each one real or left out. Goals read from the same
+  // user_goals data as the Your goals grid. Budget left only shows for a monthly budget saved in Budgeting.
   const goalSummary = useGoalSummary(user?.id)
   const budgetLeft = useBudgetLeft(user?.id)
   // Budget nudges are scheduled on this phone, only when the member switched them on.
@@ -386,34 +351,7 @@ export default function HomeScreen({ navigation }) {
   useEffect(() => {
     if (user?.id && notifPrefs.budget_nudges) syncBudgetNudges(user.id, notifPrefs)
   }, [user?.id, notifPrefs, budgetLeft])
-  const calendarReady = routeExists(navigation, 'Calendar')
   const calendarSummary = useCalendarSummary(user?.id)
-  const calendarValue = calendarSummary.todayCount > 0
-    ? `${calendarSummary.todayCount} today`
-    : calendarSummary.weekCount > 0 ? `${calendarSummary.weekCount} this week` : 'None yet'
-  const personalStats = [
-    goalSummary ? {
-      key: 'goals', label: 'Goals', Icon: Target,
-      value: goalSummary.total > 0 ? `${goalSummary.done} of ${goalSummary.total}` : 'None yet',
-      accessibilityLabel: goalSummary.total > 0
-        ? `${goalSummary.done} of ${goalSummary.total} goals done`
-        : 'No goals set yet',
-    } : null,
-    {
-      key: 'calendar', label: 'Calendar', Icon: CalendarDays, value: calendarValue,
-      caption: calendarReady && calendarValue === 'None yet' ? 'Add your timetable' : undefined,
-      onPress: calendarReady ? () => openInHomeStack(navigation, 'Calendar') : undefined,
-      accessibilityLabel: calendarValue === 'None yet'
-        ? (calendarReady ? 'No events yet. Add your timetable' : 'No events yet')
-        : `${calendarValue}. Open Calendar`,
-    },
-    budgetLeft !== null ? {
-      key: 'budget', label: 'Budget left', Icon: Wallet,
-      value: `${budgetLeft < 0 ? '-' : ''}€${formatNumber(Math.abs(budgetLeft), { decimals: 0 })}`,
-      onPress: routeExists(navigation, 'Budgeting') ? () => navigation.navigate('Budgeting') : undefined,
-      accessibilityLabel: `${budgetLeft < 0 ? 'Over budget by' : 'Budget left this month:'} €${formatNumber(Math.abs(budgetLeft), { decimals: 0 })}`,
-    } : null,
-  ].filter(Boolean)
 
   function handleNav(item) {
     if (!item) return
@@ -497,7 +435,7 @@ export default function HomeScreen({ navigation }) {
     }
     return null
   }, [
-    myReactions, savedPostIds, suggestedConnectingId, digestTitle, digestStats, user?.id, firstName,
+    myReactions, savedPostIds, suggestedConnectingId, user?.id, firstName,
     handleReact, handleCommentPost, handleSharePost, handleToggleSave,
     handleSuggestedConnect, handleViewSuggestedProfile,
   ])
@@ -517,29 +455,13 @@ export default function HomeScreen({ navigation }) {
   // No Next up event yet: the Calendar feature supplies one later. Never fake it.
   const nextUp = calendarSummary.nextUp
 
-  // One Home section. Digest, Next up and Your goals are drawn here so they can
-  // sit above the feed or inside it, wherever the layout puts them.
+  // One Home section. Your goals is drawn here so it can sit above the feed or inside it, wherever
+  // the layout puts it. Next up and the Today digest live in the hero.
   function renderSection(key) {
-    if (key === 'digest') {
+    if (key === 'goals') {
       return (
         <View style={{ paddingHorizontal: spacing.md }}>
-          <HomeDigest
-            eyebrow={`Today · ${formatEyebrowDate()}`}
-            title={digestTitle}
-            stats={[...digestStats, ...personalStats]}
-            nextUpLabel={nextUp ? `Next up: ${nextUp.title}${nextUp.timeLabel ? ` at ${nextUp.timeLabel}` : ''}${nextUp.inLabel ? `, ${nextUp.inLabel}` : ''}.` : null}
-            onEditHome={() => setEditOpen(true)}
-          >
-            <GoalsGrid navigation={navigation} userId={user?.id} name={firstName} />
-          </HomeDigest>
-        </View>
-      )
-    }
-    if (key === 'nextUp') {
-      if (!nextUp) return null
-      return (
-        <View style={{ paddingHorizontal: spacing.md }}>
-          <NextUpRow nextUp={nextUp} navigation={navigation} />
+          <GoalsGrid navigation={navigation} userId={user?.id} name={firstName} />
         </View>
       )
     }
@@ -549,36 +471,27 @@ export default function HomeScreen({ navigation }) {
   const emptyFeed = postsOn && !loadingFeed && feedPosts.length === 0 && !feedFailed
   const failedFeed = postsOn && !loadingFeed && feedPosts.length === 0 && feedFailed
 
+  const audienceLabel = audience === 'friends' ? 'friends' : audience === 'campus' ? 'Campus Connect' : 'Course Connect'
   const feedListHeader = (
     <View>
-      <PageTitle
-        title="Home"
-        right={(
-          <View style={styles.titleRight}>
-            <TouchableOpacity
-              style={styles.editHome}
-              activeOpacity={0.7}
-              onPress={() => setEditOpen(true)}
-              hitSlop={14}
-              accessibilityRole="button"
-              accessibilityLabel="Edit Home"
-            >
-              <SlidersHorizontal size={15} color={colors.textSecondary} strokeWidth={1.9} />
-              <Text style={styles.editHomeText}>Edit Home</Text>
-            </TouchableOpacity>
-          </View>
-        )}
+      <HomeHero
+        navigation={navigation}
+        userId={user?.id}
+        firstName={firstName}
+        nextUp={nextUp}
+        unreadCount={unreadCount}
+        dealsCount={activeDealsCount}
+        goalSummary={goalSummary}
+        budgetLeft={budgetLeft}
+        onUnread={() => navigation.navigate('Notifications')}
+        onDeals={() => navigation.getParent()?.navigate('AdBoard')}
+        onEdit={() => setEditOpen(true)}
       />
 
-      {isComplimentaryPro ? (
-        <View style={{ paddingHorizontal: spacing.md, marginBottom: 10 }}>
-          <ActiveMemberBadge />
-        </View>
-      ) : null}
+      <AudienceTabs value={audience} onChange={setAudience} />
+      <ComposerBar onPress={() => navigation.navigate('Composer')} initial={firstName} />
 
-      <View style={{ paddingTop: 10, paddingBottom: 20 }}>
-        <StoryRail navigation={navigation} />
-      </View>
+      <View style={{ height: 10 }} />
 
       {aboveKeys.map(key => {
         const node = renderSection(key)
@@ -588,12 +501,19 @@ export default function HomeScreen({ navigation }) {
       {postsOn && (
         <>
           <View style={{ paddingHorizontal: spacing.md }}>
-            <BuzzStrip selected={buzzWindow} onSelect={setBuzzWindow} />
+            <BuzzStrip selected={buzzWindow} onSelect={setBuzzWindow} compact />
           </View>
 
           {emptyFeed && (
             <Text style={styles.feedStatusText}>
               No posts yet. Tap + to share the first one.
+            </Text>
+          )}
+          {!emptyFeed && !failedFeed && audiencePosts.length === 0 && feedPosts.length > 0 && (
+            <Text style={styles.feedStatusText}>
+              {audience === 'friends'
+                ? 'Posts from people you follow back show here.'
+                : `No ${audienceLabel} posts in what has loaded yet. Pull down to refresh.`}
             </Text>
           )}
           {failedFeed && (
@@ -604,7 +524,7 @@ export default function HomeScreen({ navigation }) {
               style={{ paddingTop: 8 }}
             />
           )}
-          <View style={{ height: 14 }} />
+          <View style={{ height: 8 }} />
         </>
       )}
     </View>
@@ -680,7 +600,7 @@ export default function HomeScreen({ navigation }) {
         {/* ── MAIN ── */}
         <View style={styles.main}>
 
-          <AppHeader navigation={navigation} unreadCount={unreadCount} showMenu />
+          <AppHeader navigation={navigation} unreadCount={unreadCount} onHero />
 
           {/* Dual portal switcher — Handlers and Coaches only. My Blueprint
               is this screen; switching to Studio hands off to the

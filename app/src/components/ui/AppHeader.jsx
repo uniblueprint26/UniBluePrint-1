@@ -1,27 +1,30 @@
 import { View, Text, TouchableOpacity, StyleSheet, useWindowDimensions } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { Search, CalendarDays, Wallet, Bell, ChevronLeft, Menu } from 'lucide-react-native'
-import { fonts } from '../../constants/theme'
-import { useTheme } from '../../context/ThemeContext'
+import { Search, CalendarDays, Bell, ChevronLeft, Menu } from 'lucide-react-native'
+import { fonts, smooth } from '../../constants/theme'
+import { useTheme, OnDark } from '../../context/ThemeContext'
+import HeroGrid from './HeroGrid'
 import { goToHome, openInHomeStack, openMenu } from '../../navigation/helpers'
 import { useSafeGoBack } from '../../hooks/useSafeGoBack'
 
-// The one top bar for every main screen (founder decision 2026-11-17):
-// "UniBlueprint" in the middle, Search on the left, Calendar, Budget and
-// Notifications on the right (the Budget wallet opens Budgeting when that route
-// exists, otherwise it does nothing). Live is not in the header. The screen's own name is NOT shown here: render it as a large
-// serif title in the page with <PageTitle> so the wordmark never gets replaced.
+// The one top bar for every main screen. Founder decision 2026-12-20: menu and
+// Search on the left, "UniBlueprint" in the middle, Calendar and Notifications on
+// the right. Budgeting is no longer in the bar (it is in the menu, and in Next up on
+// Home). Live is not in the header. The screen's own name is NOT shown here: render
+// it as a large serif title in the page with <PageTitle> so the wordmark never gets replaced.
 //
-// `showBack` swaps Search for a back chevron on pushed screens.
-// `showMenu` adds the menu button next to Search (Home only). It opens the full screen glass menu.
+// `showBack` swaps the left side for a back chevron on pushed screens.
+// `showMenu` (on by default) adds the menu button next to Search. It opens the full screen glass menu.
+// `onHero` (on by default) draws the bar on the navy hero: hero navy fill, cream icons, no line. Pass
+// onHero={false} for the old cream bar.
 export default function AppHeader({
   navigation,
   unreadCount = 0,
   showBack = false,
-  showMenu = false,
+  showMenu = true,
+  onHero = true,
   onSearch,
   onCalendar,
-  onBudget,
   onBell,
   style,
 }) {
@@ -29,29 +32,30 @@ export default function AppHeader({
   const { colors } = useTheme()
   const safeGoBack = useSafeGoBack(navigation)
   const { width } = useWindowDimensions()
-  // Three icons sit on the right, so the sides must stay equal to keep the
-  // wordmark truly centred. Phone widths get a slightly tighter button so the
+  // Two icons sit on each side, so the sides stay equal and the wordmark is truly centred. Phone widths get a slightly tighter button so the
   // wordmark never truncates at 360px.
   // Looks audit: at 320 wide the wordmark still clipped ('UniBlue...'), so the
   // narrowest phones get a smaller wordmark and tighter buttons.
   const btn = width >= 380 ? 40 : width >= 340 ? 36 : 34
-  const side = btn * 3
+  const side = btn * 2
   const wordSize = width >= 380 ? 22 : width >= 340 ? 20 : 17
 
   const search = onSearch || (() => openInHomeStack(navigation, 'Search'))
   const calendar = onCalendar || (() => openInHomeStack(navigation, 'Calendar'))
-  const budget = onBudget || (() => openInHomeStack(navigation, 'Budgeting'))
   const bell = onBell || (() => openInHomeStack(navigation, 'Notifications'))
 
+  const ink = onHero ? colors.chromeFg : colors.textPrimary
+  const barBg = onHero ? colors.chromeBg : colors.surface
+
   return (
-    <View style={[s.bar, { paddingTop: insets.top + 6, backgroundColor: colors.surface, borderBottomColor: colors.border }, style]}>
+    <View style={[s.bar, { paddingTop: insets.top + 6, backgroundColor: barBg, borderBottomColor: colors.border, borderBottomWidth: onHero ? 0 : StyleSheet.hairlineWidth }, style]}>
       <View style={[s.side, { width: side }]}>
         {showBack ? (
-          <IconBtn btn={btn} back label="Go back" onPress={safeGoBack}><ChevronLeft size={24} color={colors.textPrimary} strokeWidth={1.8} /></IconBtn>
+          <IconBtn btn={btn} back label="Go back" onPress={safeGoBack}><ChevronLeft size={24} color={ink} strokeWidth={1.8} /></IconBtn>
         ) : (
           <>
-            {showMenu && <IconBtn btn={btn} label="Menu" onPress={() => openMenu(navigation)}><Menu size={22} color={colors.textPrimary} strokeWidth={1.8} /></IconBtn>}
-            <IconBtn btn={btn} label="Search" onPress={search}><Search size={20} color={colors.textPrimary} strokeWidth={1.8} /></IconBtn>
+            {showMenu && <IconBtn btn={btn} label="Menu" onPress={() => openMenu(navigation)}><Menu size={22} color={ink} strokeWidth={1.8} /></IconBtn>}
+            <IconBtn btn={btn} label="Search" onPress={search}><Search size={20} color={ink} strokeWidth={1.8} /></IconBtn>
           </>
         )}
       </View>
@@ -63,15 +67,14 @@ export default function AppHeader({
         accessibilityRole="button"
         accessibilityLabel="UniBlueprint, go to Home"
       >
-        <Text style={[s.wordmark, { color: colors.textPrimary, fontSize: wordSize }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>UniBlueprint</Text>
+        <Text style={[s.wordmark, { color: ink, fontSize: wordSize }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>UniBlueprint</Text>
       </TouchableOpacity>
 
       <View style={[s.side, s.right, { width: side }]}>
-        <IconBtn btn={btn} label="Calendar" onPress={calendar}><CalendarDays size={20} color={colors.textPrimary} strokeWidth={1.8} /></IconBtn>
-        <IconBtn btn={btn} label="Budget" onPress={budget}><Wallet size={20} color={colors.textPrimary} strokeWidth={1.8} /></IconBtn>
+        <IconBtn btn={btn} label="Calendar" onPress={calendar}><CalendarDays size={20} color={ink} strokeWidth={1.8} /></IconBtn>
         <IconBtn btn={btn} label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : 'Notifications'} onPress={bell}>
-          <Bell size={20} color={colors.textPrimary} strokeWidth={1.8} />
-          {unreadCount > 0 && <View style={[s.dot, { borderColor: colors.surface }]} />}
+          <Bell size={20} color={ink} strokeWidth={1.8} />
+          {unreadCount > 0 && <View style={[s.dot, { borderColor: barBg }]} />}
         </IconBtn>
       </View>
     </View>
@@ -96,16 +99,22 @@ function IconBtn({ children, onPress, label, btn = 40, back = false }) {
   )
 }
 
-// Large serif page title that sits under the header, e.g. "Ad Board".
-export function PageTitle({ title, subtitle, color, right, style }) {
+// Large serif page title that sits under the header, e.g. "Ad Board". It is the navy hero of the
+// page: the blueprint grid, a soft rounded bottom edge, a serif title and a quiet subtitle. Anything
+// passed as `right` is drawn with the dark palette so it reads on the navy.
+export function PageTitle({ title, subtitle, right, style }) {
   const { colors } = useTheme()
+  const bg = colors.chromeBg
   return (
-    <View style={[s.titleRow, style]}>
-      <View style={{ flex: 1, minWidth: 0 }}>
-        <Text style={[s.title, { color: color || colors.textPrimary }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} accessibilityRole="header">{title}</Text>
-        {!!subtitle && <Text style={[s.subtitle, { color: colors.textSecondary }]}>{subtitle}</Text>}
+    <View style={[s.hero, { backgroundColor: bg }, smooth, style]}>
+      <HeroGrid bg={bg} id="titleGrid" />
+      <View style={s.titleRow}>
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <Text style={[s.title, { color: colors.chromeFg }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} accessibilityRole="header">{title}</Text>
+          {!!subtitle && <Text style={[s.subtitle, { color: 'rgba(245,240,232,0.72)' }]}>{subtitle}</Text>}
+        </View>
+        {right ? <OnDark>{right}</OnDark> : null}
       </View>
-      {right || null}
     </View>
   )
 }
@@ -125,7 +134,8 @@ const s = StyleSheet.create({
     position: 'absolute', top: 7, right: 7, width: 9, height: 9, borderRadius: 5,
     backgroundColor: '#E5484D', borderWidth: 1.5,
   },
-  titleRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 12, paddingHorizontal: 16, paddingTop: 14, paddingBottom: 6 },
-  title: { fontFamily: fonts.serif, fontSize: 34, lineHeight: 38, includeFontPadding: false },
-  subtitle: { fontFamily: fonts.sans, fontSize: 14, marginTop: 2 },
+  hero: { borderBottomLeftRadius: 24, borderBottomRightRadius: 24, overflow: 'hidden', marginBottom: 14 },
+  titleRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 12, paddingHorizontal: 16, paddingTop: 6, paddingBottom: 18 },
+  title: { fontFamily: fonts.serif, fontSize: 28, lineHeight: 32, includeFontPadding: false },
+  subtitle: { fontFamily: fonts.sans, fontSize: 14, marginTop: 3 },
 })

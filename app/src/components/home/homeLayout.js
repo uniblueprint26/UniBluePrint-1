@@ -7,17 +7,15 @@ import AsyncStorage from '@react-native-async-storage/async-storage'
 // above the feed.
 
 export const HOME_SECTIONS = [
-  { key: 'digest', label: "Today's Digest", hint: 'Slim until you tap it. Holds your goals' },
-  { key: 'nextUp', label: 'Next up', hint: 'Your next event. Only shows when you have one' },
-  { key: 'posts',  label: 'Posts', hint: 'Your feed' },
+  { key: 'posts', label: 'Posts', hint: 'Your feed' },
+  { key: 'goals', label: 'Your goals', hint: 'Shows after the first few posts' },
 ]
 
-// Default: digest, next up, then posts with your goals tucked in after the
-// first few posts.
+// Default: posts, with your goals tucked in after the first few posts. The hero
+// (Next up, the Today dropdown and the blueprints) is always on, so it is not a section.
 export const DEFAULT_HOME_LAYOUT = [
-  { key: 'digest', on: true },
-  { key: 'nextUp', on: false },
-  { key: 'posts',  on: true },
+  { key: 'posts', on: true },
+  { key: 'goals', on: true },
 ]
 
 // How many posts show before an inline section (your goals) in the feed.

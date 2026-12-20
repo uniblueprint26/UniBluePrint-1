@@ -7,7 +7,7 @@ export function envelopePaper(isDark) {
     return {
       body: '#274468',
       flap: '#203B5D',
-      inner: '#17304C',
+      inner: '#0A1528',
       letter: '#2F5080',
       letterText2: '#D6CEBA',
       edge: 'rgba(251,246,232,0.20)',

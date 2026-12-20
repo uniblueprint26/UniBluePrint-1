@@ -1,3 +1,5 @@
+import { Platform } from 'react-native'
+
 // ── Color tokens: light + dark ──────────────────────────────────────────────
 //
 // `colors` (the plain object below) is the original, unchanged light palette
@@ -42,15 +44,15 @@ export const lightColors = {
 
   // Semantic roles (mode-aware) — prefer these in any screen/component
   // that's been migrated to useTheme() over the brand swatches above.
-  background: '#F7F2EA',   // page background
+  background: '#F6F2EA',   // page background
   surface: '#FFFFFF',      // card/sheet background
   surfaceSunk: '#ECE4D5',  // recessed surface (story-rail ring base)
   surfaceAlt: '#F7F2EA',   // secondary surface, e.g. nested sections
-  chromeBg: '#1E3A5F',     // "always navy" bars — TopBar, drawer, dark-variant ScreenHeader
+  chromeBg: '#10213A',     // "always navy" bars and the Home hero. One deep navy (2026-12-20)
   chromeFg: '#F5F0E8',     // text/icons on chromeBg
-  accentBg: '#1E3A5F',     // primary button / active-state fill
+  accentBg: '#14284A',     // primary button / active-state fill
   accentFg: '#F5F0E8',     // text/icons on accentBg
-  textPrimary: '#1E3A5F',  // headings/body ink on background/surface
+  textPrimary: '#14284A',  // headings/body ink on background/surface, 13:1 on cream
   textSecondary: '#5B6270', // muted/secondary text, 5.5:1 on cream
   textTertiary: '#686F7E', // placeholders, disabled, least-emphasis text, 4.5:1 on cream (was #9CA3AF at 2.3:1)
   divider: 'rgba(30,58,95,0.09)',
@@ -80,9 +82,9 @@ export const darkColors = {
   // re-verified against both background and surface, matching or slightly
   // beating the old blue-grey values' own ratios (~4.3-4.4:1 against navy
   // for `light`, ~6:1/4.8:1 against navy/surface for `muted`).
-  muted: '#C4BCA8',
-  light: '#C2BAA5',      // a11y pass 2026-12-18: 4.1:1 on cards, now 4.6:1
-  border: 'rgba(245,240,232,0.14)',
+  muted: '#9FADC4',
+  light: '#94A3BC',      // deep navy palette 2026-12-20: 5.9:1 on cards
+  border: 'rgba(245,240,232,0.10)',
   success: '#4ADE80',
   destructive: '#FCA5A5',
   gold: '#C9A24B',
@@ -90,7 +92,7 @@ export const darkColors = {
   goldLight: '#E4C77E',
   warning: '#FBBF24',
   warningBg: 'rgba(251,191,36,0.14)',
-  infoBg: 'rgba(245,240,232,0.07)',
+  infoBg: 'rgba(245,240,232,0.06)',
   successBg: 'rgba(74,222,128,0.12)',
   newBadge: '#A78BFA',
 
@@ -122,24 +124,27 @@ export const darkColors = {
   // mockup sign-off after several rounds: too dark/muddy, then too close
   // to white — this is the settled value, closer to white while staying
   // clearly cream, not the plain `#F5F0E8` brand swatch).
-  background: '#1E3A5F',
-  surface: '#2B4A74',
-  surfaceSunk: '#17304C',
-  surfaceAlt: '#1E3A5F',
-  chromeBg: '#2B4A74',
+  // Founder decision 2026-12-20: dark mode is the one deep navy from the blueprint grid hero, not
+  // the brighter blue it used before. Three steps of depth only: page, card (a faint white tint
+  // on the page, solid here), and sheet. Hairlines do the rest. All text clears 5.5:1 on the card.
+  background: '#0E1C34',
+  surface: '#1A273E',
+  surfaceSunk: '#0A1528',
+  surfaceAlt: '#0E1C34',
+  chromeBg: '#0E1C34',
   chromeFg: '#FBF6E8',
   accentBg: '#FBF6E8',
   accentFg: '#1E3A5F',
   textPrimary: '#FBF6E8',
-  textSecondary: '#C4BCA8',
-  textTertiary: '#C2BAA5', // a11y pass 2026-12-18: was #B8AF99 (4.1:1 on cards), now 4.6:1
-  divider: 'rgba(251,246,232,0.12)', // was 0.2, too heavy for a hairline
+  textSecondary: '#9FADC4',
+  textTertiary: '#94A3BC', // 5.9:1 on cards
+  divider: 'rgba(251,246,232,0.09)',
   overlay: 'rgba(0,0,0,0.65)',
   // See light mode's `goldText` — dark mode's version, more yellow than
   // orange per founder feedback, lightened to clear contrast on navy.
   goldText: '#E0C06C',
   // See light mode's `tabFill` — cream-tinted wash against the dark bar.
-  tabFill: 'rgba(251,246,232,0.16)',
+  tabFill: 'rgba(251,246,232,0.10)',
 }
 
 // getColors(mode) — the one place that resolves a 'light' | 'dark' mode to
@@ -165,11 +170,11 @@ export const fonts = {
 
 export const shadows = {
   card: {
-    shadowColor: '#1E3A5F',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.08,
-    shadowRadius: 12,
-    elevation: 3,
+    shadowColor: '#10213A',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.07,
+    shadowRadius: 14,
+    elevation: 2,
   },
   elevated: {
     shadowColor: '#1E3A5F',
@@ -209,9 +214,11 @@ export const shadows = {
 // surface, rather than a flat painted color. Pass to expo-linear-gradient's
 // `colors` prop. Picked per mode since a light sheen needs more opacity to
 // read against navy than it does against white/cream.
+// Founder decision 2026-12-20: no shine anywhere. The export stays so existing screens keep working,
+// but both stops are clear, so the sheen layer draws nothing.
 export const sheen = {
-  light: ['rgba(255,255,255,0.55)', 'rgba(255,255,255,0)'],
-  dark: ['rgba(255,255,255,0.10)', 'rgba(255,255,255,0)'],
+  light: ['rgba(255,255,255,0)', 'rgba(255,255,255,0)'],
+  dark: ['rgba(255,255,255,0)', 'rgba(255,255,255,0)'],
 }
 
 // One radius family (looks audit 2026-11-28): cards 16, buttons 12, badges 8,
@@ -234,3 +241,32 @@ export const spacing = {
   xxl: 48,
   section: 64,
 }
+
+// ── Finishing tokens (2026-12-20) ───────────────────────────────────────────
+// Smooth ("continuous") corners on iOS, a plain round corner on Android and web. Spread it into any
+// style that has a borderRadius: { borderRadius: 16, ...smooth }.
+export const smooth = Platform.OS === 'ios' ? { borderCurve: 'continuous' } : {}
+
+// Spacing rhythm for screens: 16 at the sides, 10 between cards, 20 between sections, 16 inside a card.
+export const layout = {
+  gutter: 16,
+  cardGap: 10,
+  sectionGap: 20,
+  cardPad: 16,
+  hairline: 1,
+}
+
+// One set of timings and one spring, so every press, sheet and fade feels the same.
+export const motion = {
+  fast: 150,
+  base: 250,
+  slow: 400,
+  spring: { damping: 18, stiffness: 220, mass: 0.9 },
+  press: 0.97,
+}
+
+// The faint ring around photos and avatars so they never bleed into the page.
+export const photoEdge = (isDark) => ({
+  borderWidth: 1,
+  borderColor: isDark ? 'rgba(245,240,232,0.10)' : 'rgba(20,40,74,0.08)',
+})
