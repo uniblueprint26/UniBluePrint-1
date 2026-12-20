@@ -15,8 +15,6 @@
  */
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, RefreshControl } from 'react-native'
-import { useFocusEffect } from '@react-navigation/native'
-import { setStatusBarStyle } from 'expo-status-bar'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Plus, WifiOff } from 'lucide-react-native'
 import AppHeader, { PageTitle } from '../components/ui/AppHeader'
@@ -35,7 +33,7 @@ import { fonts } from '../constants/theme'
 
 export default function AdBoardScreen({ navigation }) {
   const t = useAdTokens()
-  const { colors, isDark } = t
+  const { colors } = t
   const insets = useSafeAreaInsets()
   useFoundationEnabled() // re-render when the flag arrives, so the From UBP count is right
 
@@ -47,12 +45,6 @@ export default function AdBoardScreen({ navigation }) {
   const [overlay, setOverlay] = useState(null)    // basket key, when drawn in place
   const reqId = useRef(0)
 
-  // The header and page are the surface colour, so the status bar icons
-  // follow the theme (dark icons on light, light icons on dark).
-  useFocusEffect(useCallback(() => {
-    setStatusBarStyle(isDark ? 'light' : 'dark')
-    return () => setStatusBarStyle('light')
-  }, [isDark]))
 
   const load = useCallback(async () => {
     const id = ++reqId.current

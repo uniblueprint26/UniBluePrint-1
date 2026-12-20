@@ -3,6 +3,7 @@ import { Camera, Play, Plus, SlidersHorizontal } from 'lucide-react-native'
 import { fonts, smooth, shadows } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { AUDIENCES, AUDIENCE_ORDER } from '../../constants/pillars'
+import Press from '../ui/Press'
 import IrishFlag from '../ui/IrishFlag'
 import { tap } from '../../lib/haptics'
 
@@ -64,14 +65,13 @@ export function AudienceTabs({ value, onChange, onEdit }) {
 export function ComposerBar({ onPress, initial }) {
   const { colors, isDark } = useTheme()
   return (
-    <TouchableOpacity
+    <Press
       style={[
         s.comp, smooth,
         { backgroundColor: colors.surface, borderColor: isDark ? 'rgba(245,240,232,0.08)' : 'rgba(20,40,74,0.07)' },
         isDark ? null : shadows.card,
       ]}
       onPress={() => { tap(); onPress() }}
-      activeOpacity={0.8}
       accessibilityRole="button"
       accessibilityLabel="Share something"
     >
@@ -84,7 +84,7 @@ export function ComposerBar({ onPress, initial }) {
         <Play size={18} color={colors.textSecondary} strokeWidth={1.8} />
         <Plus size={20} color={colors.textSecondary} strokeWidth={1.8} />
       </View>
-    </TouchableOpacity>
+    </Press>
   )
 }
 

@@ -11,7 +11,7 @@ import {
 import Image from '../ui/Img'
 import { LinearGradient } from 'expo-linear-gradient'
 import { Smile, ExternalLink, Users, MessageCircle, Send, Bookmark, Play, Plus, Video, Image as ImageIcon, Flame, WifiOff, RotateCcw, MessageSquareQuote } from 'lucide-react-native'
-import { fonts, radius, spacing, shadows, sheen } from '../../constants/theme'
+import { fonts, radius, spacing, shadows, sheen, smooth } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { MOODS, moodDef } from '../../constants/moods'
 import UbpStamp from '../ui/UbpStamp'
@@ -645,7 +645,7 @@ function getStyles(colors, isDark) {
 
   pulseWrap: { marginTop: 20 },
   pulseCard: {
-    backgroundColor: colors.surface, borderRadius: radius.card,
+    backgroundColor: colors.surface, borderRadius: radius.card, ...smooth,
     padding: spacing.md, ...cardShadow,
   },
   pulseBar: {
@@ -682,7 +682,7 @@ function getStyles(colors, isDark) {
 
   card: {
     marginHorizontal: spacing.md, marginBottom: 16,
-    backgroundColor: colors.surface, borderRadius: radius.card,
+    backgroundColor: colors.surface, borderRadius: radius.card, ...smooth,
     overflow: 'hidden',
     ...cardShadow,
   },
@@ -781,7 +781,7 @@ function getStyles(colors, isDark) {
   suggestedRow: { paddingHorizontal: spacing.md, gap: 12 },
   suggestedChip: {
     width: 128, alignItems: 'center', gap: 8,
-    backgroundColor: colors.surfaceAlt, borderRadius: radius.card,
+    backgroundColor: colors.surfaceAlt, borderRadius: radius.card, ...smooth,
     paddingVertical: 14, paddingHorizontal: 8,
   },
   suggestedAvatar: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },

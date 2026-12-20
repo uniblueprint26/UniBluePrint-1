@@ -10,6 +10,7 @@ import {
 } from 'react-native'
 import Image from '../components/ui/Img'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import Svg, { Circle } from 'react-native-svg'
 import {
   GraduationCap, Briefcase, Hammer, Pencil, Bookmark, Eye, Gift, Shield, Radio,
 } from 'lucide-react-native'
@@ -34,7 +35,7 @@ import { openInHomeStack } from '../navigation/helpers'
 // Everything else (account, notifications, privacy, help) lives in Settings.
 export default function ProfileScreen({ navigation }) {
   const insets = useSafeAreaInsets()
-  const { colors } = useTheme()
+  const { colors, isDark } = useTheme()
   const { user, isPro, hasRealPro, isProFree, isComplimentaryPro, subscription } = useAuth()
   const { label: proFreeLabelShort } = useProFree()
   const { label: userTypeLabel } = useUserType()
@@ -58,6 +59,16 @@ export default function ProfileScreen({ navigation }) {
   const BadgeIcon = situation === 'apprenticeship' ? Hammer : (situation === 'working' || industry) ? Briefcase : GraduationCap
   const place = situation === 'apprenticeship' ? trainingProvider : (institution || industry)
   const badge = [userTypeLabel, place].filter(Boolean).join(', ')
+
+  // Profile completion, from what is really on the profile. Four small steps, nothing sensitive.
+  const todo = [
+    !profileAvatar && 'Add a photo',
+    !displayName && 'Add your name',
+    !place && 'Say where you are',
+    !discoverable && 'Join the directory',
+  ].filter(Boolean)
+  const completion = (4 - todo.length) / 4
+  const ringColor = isDark ? '#62C5B3' : '#1E8F7A'
   const subLine = situation === 'apprenticeship' ? (trade ? `${trade} apprenticeship` : '') : course
 
   const planLabel = isComplimentaryPro
@@ -126,7 +137,17 @@ export default function ProfileScreen({ navigation }) {
         />
 
         <View style={styles.idRow}>
-          <View style={[styles.avatarRing, { borderColor: colors.border }]}>
+          <View style={styles.avatarRing}>
+            <Svg width={84} height={84} style={StyleSheet.absoluteFill} pointerEvents="none">
+              <Circle cx={42} cy={42} r={40} stroke={colors.border} strokeWidth={4} fill="none" />
+              {completion > 0 && (
+                <Circle
+                  cx={42} cy={42} r={40} stroke={ringColor} strokeWidth={4} fill="none" strokeLinecap="round"
+                  strokeDasharray={`${2 * Math.PI * 40 * completion} ${2 * Math.PI * 40}`}
+                  transform="rotate(-90 42 42)"
+                />
+              )}
+            </Svg>
             <View style={[styles.avatar, { backgroundColor: colors.accentBg }]}>
               {profileAvatar ? (
                 <Image accessibilityLabel="Your profile photo" source={{ uri: profileAvatar }} style={styles.avatarImg} resizeMode="cover" />
@@ -143,6 +164,17 @@ export default function ProfileScreen({ navigation }) {
                 <BadgeIcon size={15} color={colors.textPrimary} strokeWidth={1.9} />
                 <Text style={[styles.badgeText, { color: colors.textPrimary }]} numberOfLines={1}>{badge}</Text>
               </View>
+            )}
+            {todo.length > 0 && (
+              <TouchableOpacity
+                onPress={() => (todo[0] === 'Join the directory' ? setDirectoryVisible(true) : setEditVisible(true))}
+                activeOpacity={0.7}
+                hitSlop={8}
+                accessibilityRole="button"
+                accessibilityLabel={`Profile ${Math.round(completion * 100)} percent complete. ${todo[0]}`}
+              >
+                <Text style={[styles.nudge, { color: ringColor }]}>{Math.round(completion * 100)}% done · {todo[0]}</Text>
+              </TouchableOpacity>
             )}
           </View>
         </View>
@@ -207,7 +239,8 @@ const styles = StyleSheet.create({
   editBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, height: 40, borderRadius: 14, marginBottom: 2 },
   editText: { fontFamily: fonts.sansSemiBold, fontSize: 14 },
   idRow: { flexDirection: 'row', alignItems: 'center', gap: 16, paddingHorizontal: 16, paddingTop: 16, paddingBottom: 20 },
-  avatarRing: { width: 84, height: 84, borderRadius: 42, borderWidth: 4, alignItems: 'center', justifyContent: 'center' },
+  avatarRing: { width: 84, height: 84, alignItems: 'center', justifyContent: 'center' },
+  nudge: { fontFamily: fonts.sansSemiBold, fontSize: 12.5, marginTop: 8 },
   avatar: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   avatarImg: { width: 72, height: 72 },
   initials: { fontFamily: fonts.serif, fontSize: 28 },

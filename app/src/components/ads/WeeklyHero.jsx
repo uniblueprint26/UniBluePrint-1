@@ -3,6 +3,7 @@ import { LinearGradient } from 'expo-linear-gradient'
 import { Image } from 'expo-image'
 import { ChevronRight } from 'lucide-react-native'
 import UBPLogo from '../ui/UBPLogo'
+import Press from '../ui/Press'
 import { fonts } from '../../constants/theme'
 import { useAdTokens } from './adTheme'
 
@@ -25,11 +26,11 @@ export default function WeeklyHero({ issue, onPress, onPastIssues }) {
 
   return (
     <View style={s.wrap}>
-      <TouchableOpacity
-        activeOpacity={0.94}
+      <Press
         onPress={onPress}
         accessibilityRole="button"
         accessibilityLabel={`Open this week's issue of The Weekly Blueprint${badge ? `, ${badge.toLowerCase()}` : ''}`}
+        scaleTo={0.98}
         style={{ width: W + 8, height: H + 8 }}
       >
         <View style={[s.ground, { width: W * 0.86, left: W * 0.07 }]} pointerEvents="none" />
@@ -70,7 +71,7 @@ export default function WeeklyHero({ issue, onPress, onPastIssues }) {
             </View>
           </View>
         </View>
-      </TouchableOpacity>
+      </Press>
       {!!onPastIssues && (
         <TouchableOpacity onPress={onPastIssues} style={s.past} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Past issues of The Weekly Blueprint">
           <Text style={[s.pastText, { color: t.accentText }]}>Past issues</Text>

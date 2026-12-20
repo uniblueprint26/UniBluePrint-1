@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Platform } from 'react-native'
 import { StatusBar } from 'expo-status-bar'
 import * as SplashScreen from 'expo-splash-screen'
@@ -20,7 +20,7 @@ import Outfit_400Regular from '@expo-google-fonts/outfit/Outfit_400Regular.ttf'
 import Outfit_500Medium from '@expo-google-fonts/outfit/Outfit_500Medium.ttf'
 import Outfit_600SemiBold from '@expo-google-fonts/outfit/Outfit_600SemiBold.ttf'
 import { useFonts } from 'expo-font'
-import { NavigationContainer } from '@react-navigation/native'
+import { NavigationContainer, DefaultTheme, DarkTheme } from '@react-navigation/native'
 import { SafeAreaProvider } from 'react-native-safe-area-context'
 import { GestureHandlerRootView } from 'react-native-gesture-handler'
 import { AuthProvider } from './src/context/AuthContext'
@@ -208,7 +208,13 @@ export default function App() {
 // — needs to be a child of ThemeProvider (useTheme()) rather than inline in
 // App(), which renders above that provider.
 function AppChrome() {
-  const { colors } = useTheme()
+  const { colors, isDark } = useTheme()
+  // Give the navigator our own page colours, so a screen change never shows the stock white or grey
+  // behind it (that was a white flash in dark mode).
+  const navTheme = useMemo(() => {
+    const base = isDark ? DarkTheme : DefaultTheme
+    return { ...base, colors: { ...base.colors, background: colors.background, card: colors.background, border: colors.border, text: colors.textPrimary } }
+  }, [isDark, colors])
   if (CardGallery && isGalleryPath()) {
     return <ReportProvider><CardGallery /></ReportProvider>
   }
@@ -217,7 +223,7 @@ function AppChrome() {
       {/* chromeBg is a dark navy (light mode) / near-black (dark mode) in
           both palettes, so light status bar icons are correct either way. */}
       <StatusBar style="light" backgroundColor={colors.chromeBg} />
-      <NavigationContainer ref={navigationRef} linking={linking} fallback={null}>
+      <NavigationContainer ref={navigationRef} linking={linking} fallback={null} theme={navTheme}>
         <RootNavigator />
       </NavigationContainer>
       <OfflineBanner />

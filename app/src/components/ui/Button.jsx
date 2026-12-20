@@ -1,5 +1,6 @@
-import { TouchableOpacity, Text, View, StyleSheet, ActivityIndicator } from 'react-native'
-import { fonts, radius } from '../../constants/theme'
+import { Text, View, StyleSheet, ActivityIndicator } from 'react-native'
+import Press from './Press'
+import { fonts, radius, smooth } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 
 const VARIANT_STYLE = {
@@ -33,10 +34,9 @@ export default function Button({ label, onPress, variant = 'primary', loading = 
   }[v]
 
   return (
-    <TouchableOpacity
+    <Press
       onPress={onPress}
       disabled={disabled || loading}
-      activeOpacity={0.8}
       accessibilityRole="button"
       accessibilityState={{ disabled: disabled || loading, busy: loading }}
       style={[
@@ -56,7 +56,7 @@ export default function Button({ label, onPress, variant = 'primary', loading = 
           </Text>
         </View>
       )}
-    </TouchableOpacity>
+    </Press>
   )
 }
 
@@ -64,6 +64,7 @@ const styles = StyleSheet.create({
   base: {
     height: 52,
     borderRadius: radius.button,
+    ...smooth,
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 32,

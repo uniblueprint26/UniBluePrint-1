@@ -1,5 +1,5 @@
 import { View } from 'react-native'
-import { shadows, radius } from '../../constants/theme'
+import { shadows, radius, smooth } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 
 export default function Card({ children, style }) {
@@ -11,6 +11,7 @@ export default function Card({ children, style }) {
           backgroundColor: colors.surface,
           borderRadius: radius.card,
           padding: 20,
+          ...smooth,
           // Dark mode leans on a hairline border for separation instead of a
           // shadow — a dark shadow barely reads against an already-dark
           // page, where light mode's soft navy shadow (shadows.card) works
