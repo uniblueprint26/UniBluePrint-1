@@ -13,6 +13,7 @@ import { getCardConfig, endsTag } from '../data/partnerCards'
 import { usePartnerContact } from '../hooks/usePartnerContact'
 import { useBrandFollow } from '../hooks/useBrandFollow'
 import ReportLink from '../components/safety/ReportLink'
+import PartnerOffers from '../components/lifestyle/PartnerOffers'
 import { useWallet } from '../lib/walletStore'
 import { cleanCopy } from '../lib/plainCopy'
 import { fonts } from '../constants/theme'
@@ -93,6 +94,8 @@ export function PartnerProfileView({ partner, onOpenCard, forceFollow }) {
           <BankCard partner={partner} cfg={cfg} width={Math.min(cardW, 358)} variant="static" regular={regular} tag={tag} hideHeart />
         </Pressable>
       </ProfileSection>
+
+      <PartnerOffers partnerSlug={partner.id} />
 
       {services.length > 0 && (
         <ProfileSection title="Services">

@@ -1,6 +1,7 @@
 import { useState, useMemo, useEffect, useCallback } from 'react'
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, ActivityIndicator, Linking } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { StatusBar } from 'expo-status-bar'
 import { LinearGradient } from 'expo-linear-gradient'
 import {
   ChevronLeft, ChevronRight, MapPin, Calendar, Disc3, Music2, Guitar, Sparkles, Ticket,
@@ -11,6 +12,7 @@ import {
   PRIORITY_FILTERS, PRIORITY_ANNOUNCED, PRIORITY_URLS, fetchPriorityEvents, formatEventDate, formatPriceCents, cheapestTierCents,
 } from '../constants/priorityEvents'
 import { useSafeGoBack } from '../hooks/useSafeGoBack'
+import { useMenuRoles } from '../hooks/useMenuRoles'
 import { NATIVE_NEUTRAL_BILLING } from '../constants/platformPolicy'
 
 // ─── Priority, UniBlueprint's events arm ───────────────────────────────────
@@ -98,6 +100,7 @@ export default function PrioritiesScreen({ navigation }) {
   const [filter, setFilter] = useState('all')
   const [allEvents, setAllEvents] = useState(null) // null while loading
   const [failed, setFailed] = useState(false)
+  const { door } = useMenuRoles()
 
   const load = useCallback(async () => {
     setFailed(false)
@@ -121,6 +124,7 @@ export default function PrioritiesScreen({ navigation }) {
 
   return (
     <View style={[styles.screen, { paddingTop: insets.top }]}>
+      <StatusBar style="light" />
       <View style={styles.header}>
         <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
           style={styles.backBtn}
@@ -132,6 +136,12 @@ export default function PrioritiesScreen({ navigation }) {
           <ChevronLeft size={20} color={pc.textPrimary} strokeWidth={2.2} />
         </TouchableOpacity>
         <View style={{ flex: 1 }} />
+        {door && (
+          <TouchableOpacity style={[styles.ticketsBtn, { marginRight: 8 }]} onPress={() => navigation.navigate('PriorityScan')}
+            activeOpacity={0.8} accessibilityRole="button" accessibilityLabel="Door check-in">
+            <Text style={styles.ticketsBtnText}>Door check-in</Text>
+          </TouchableOpacity>
+        )}
         <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 0, right: 0 }}
           style={styles.ticketsBtn}
           onPress={() => navigation.navigate('PriorityTickets')}

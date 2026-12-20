@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback } from 'react'
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Linking, Alert, ActivityIndicator } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { StatusBar } from 'expo-status-bar'
 import { LinearGradient } from 'expo-linear-gradient'
 import {
   ChevronLeft, MapPin, Calendar, Clock, Disc3, Music2, Guitar, Sparkles, Users, ExternalLink,
@@ -69,6 +70,7 @@ export default function PriorityEventScreen({ route, navigation }) {
   if (event === undefined) {
     return (
       <View style={[styles.screen, styles.center, { paddingTop: insets.top }]}>
+      <StatusBar style="light" />
         <ActivityIndicator color={pc.gold} />
       </View>
     )

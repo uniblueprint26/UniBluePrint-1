@@ -10,6 +10,7 @@ import { fonts } from '../../constants/theme'
 import { useAuth } from '../../context/AuthContext'
 import { useUserType } from '../../hooks/useUserType'
 import { useFoundationEnabled } from '../../hooks/useAppFlags'
+import { useMenuRoles } from '../../hooks/useMenuRoles'
 import { useMenuShortcuts } from '../../hooks/useMenuShortcuts'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { buildMenu } from '../../constants/blueprintMenu'
@@ -32,6 +33,7 @@ export default function BlueprintButton({ navigation }) {
   const { user } = useAuth()
   const { userType } = useUserType()
   const { enabled: foundationOpen } = useFoundationEnabled()
+  const roles = useMenuRoles()
   const shortcuts = useMenuShortcuts()
   const reduced = useReducedMotion()
   const { height: winH } = useWindowDimensions()
@@ -105,7 +107,7 @@ export default function BlueprintButton({ navigation }) {
     transform: [{ translateX: x.value }, { translateY: y.value }, { scale: withSpring(dragging.value ? 1.1 : 1, { damping: 15, stiffness: 240 }) }],
   }))
 
-  const sections = useMemo(() => buildMenu(userType, { foundationOpen }), [userType, foundationOpen])
+  const sections = useMemo(() => buildMenu(userType, { foundationOpen, roles }), [userType, foundationOpen, roles])
 
   const onOpenItem = useCallback((item) => {
     tap()

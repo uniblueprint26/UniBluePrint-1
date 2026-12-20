@@ -7,6 +7,7 @@ import { buildMenu } from '../constants/blueprintMenu'
 import { openSearchResult } from '../constants/searchIndex'
 import { useUserType } from '../hooks/useUserType'
 import { useFoundationEnabled } from '../hooks/useAppFlags'
+import { useMenuRoles } from '../hooks/useMenuRoles'
 import { useMenuShortcuts } from '../hooks/useMenuShortcuts'
 import { tap } from '../lib/haptics'
 
@@ -18,8 +19,9 @@ export default function SidebarDrawer({ navigation }) {
   const insets = useSafeAreaInsets()
   const { userType } = useUserType()
   const { enabled: foundationOpen } = useFoundationEnabled()
+  const roles = useMenuRoles()
   const shortcuts = useMenuShortcuts()
-  const sections = useMemo(() => buildMenu(userType, { foundationOpen }), [userType, foundationOpen])
+  const sections = useMemo(() => buildMenu(userType, { foundationOpen, roles }), [userType, foundationOpen, roles])
 
   function open(item) {
     tap()

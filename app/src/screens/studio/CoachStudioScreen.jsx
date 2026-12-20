@@ -1,4 +1,4 @@
-import { ActivityIndicator, ScrollView, Text, View } from 'react-native'
+import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { BarChart3, Calendar, Clock, MessageSquare, Ticket, TrendingUp, Users } from 'lucide-react-native'
 import Card from '../../components/ui/Card'
@@ -55,6 +55,15 @@ export default function CoachStudioScreen({ navigation }) {
         contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 40 }]}
         showsVerticalScrollIndicator={false}
       >
+
+        {/* Coach tools: bookings, hours, clients, check-ins, packages, exercises */}
+        <Card style={{ marginBottom: spacing.lg }}>
+          <Text style={styles.sectionEyebrow}>COACH TOOLS</Text>
+          <Text style={[styles.editUnlinkedText, { marginTop: 6, marginBottom: 12 }]}>Bookings, your hours, clients, check-ins, packages and exercises.</Text>
+          <TouchableOpacity accessibilityRole="button" activeOpacity={0.85} onPress={() => navigation.navigate('CoachTools')}>
+            <Text style={[styles.editUnlinkedText, { fontWeight: '700' }]}>Open coach tools</Text>
+          </TouchableOpacity>
+        </Card>
 
         {/* Upcoming sessions */}
         <View style={styles.sectionRow}>

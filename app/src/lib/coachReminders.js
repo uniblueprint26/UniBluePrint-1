@@ -63,3 +63,35 @@ export function calendarLink({ title, startsAt, endsAt, details }) {
   return `https://calendar.google.com/calendar/render?${q.toString()}`
 }
 export const openCalendarLink = opts => Linking.openURL(calendarLink(opts)).catch(() => {})
+
+// Priority tickets: a nudge two hours before doors. Prefix is separate so it
+// never clears coaching reminders. Returns 'scheduled' | 'off' | 'denied' | 'unavailable'.
+const PRIO = 'ubp-prio-'
+export async function syncPriorityReminders(tickets = [], { ask = false, on = true } = {}) {
+  if (Platform.OS === 'web') return 'unavailable'
+  try {
+    const all = await Notifications.getAllScheduledNotificationsAsync()
+    await Promise.all(all.filter(n => String(n.identifier || '').startsWith(PRIO)).map(n => Notifications.cancelScheduledNotificationAsync(n.identifier)))
+    if (!on) return 'off'
+    let perm = await Notifications.getPermissionsAsync()
+    if (!perm.granted && ask) perm = await Notifications.requestPermissionsAsync()
+    if (!perm.granted) return 'denied'
+    const T = Notifications.SchedulableTriggerInputTypes
+    const now = Date.now()
+    for (const t of tickets) {
+      const e = t.event
+      if (t.status !== 'valid' || !e) continue
+      const doors = new Date(e.doors_at || e.starts_at).getTime()
+      const at = doors - 2 * 60 * 60 * 1000
+      if (!(at > now)) continue
+      await Notifications.scheduleNotificationAsync({
+        identifier: `${PRIO}${t.id}`,
+        content: { title: 'Doors open in two hours', body: `${e.title}. Your ticket is ready in the app.` },
+        trigger: { type: T.DATE, date: new Date(at) },
+      })
+    }
+    return 'scheduled'
+  } catch {
+    return 'unavailable'
+  }
+}

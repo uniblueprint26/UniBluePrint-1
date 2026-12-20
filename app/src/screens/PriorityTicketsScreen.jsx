@@ -1,7 +1,8 @@
 import { useState, useEffect, useCallback } from 'react'
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, Linking, Alert, ActivityIndicator, Platform } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { ChevronLeft, ExternalLink, Ticket } from 'lucide-react-native'
+import { StatusBar } from 'expo-status-bar'
+import { ChevronLeft, ExternalLink, Ticket, CalendarPlus, Bell, BellOff, Check, Clock } from 'lucide-react-native'
 
 import { priorityColors as pc, priorityFonts as pf } from '../constants/priorityTheme'
 import {
@@ -9,11 +10,14 @@ import {
 } from '../constants/priorityEvents'
 import { useSafeGoBack } from '../hooks/useSafeGoBack'
 import { useAuth } from '../context/AuthContext'
+import QrCode from '../components/lifestyle/wallet/QrCode'
+import { syncPriorityReminders, remindersAllowed, openCalendarLink } from '../lib/coachReminders'
+import { PRIORITY_PERKS, PERK_STATUS_LABEL } from '../constants/perks'
 
 // ─── Priority, My tickets ──────────────────────────────────────────────────
 // The signed in person's own tickets (row level security returns only theirs).
-// Each ticket shows its code. The app has no QR library, so the QR code for the
-// door lives on the website: "Open my tickets on the website".
+// Each ticket shows its QR code, drawn on the phone so it opens with no signal,
+// plus the code in text as a backup for the door. Tickets are bought on the website.
 
 const STATUS = {
   valid: { text: 'Valid', color: pc.success, bg: pc.successBg },
@@ -39,8 +43,27 @@ function TicketCard({ ticket }) {
           {event.venue}, {event.city}
         </Text>
       )}
+      {ticket.status === 'valid' && (
+        <View style={styles.qrWrap} accessible accessibilityLabel={`QR code for ticket ${ticket.code}`}>
+          <QrCode value={`UBP-T:${ticket.code}`} size={196} color="#0B0B0B" background="#FFFFFF" quiet={2} />
+        </View>
+      )}
       <Text style={styles.codeLabel}>TICKET CODE</Text>
       <Text style={styles.code} selectable accessibilityLabel={`Ticket code ${ticket.code}`}>{ticket.code}</Text>
+      {ticket.status === 'valid' && !!event?.starts_at && (
+        <TouchableOpacity
+          style={styles.calBtn} activeOpacity={0.85} accessibilityRole="button"
+          onPress={() => openCalendarLink({
+            title: event.title,
+            startsAt: event.doors_at || event.starts_at,
+            endsAt: new Date(new Date(event.starts_at).getTime() + 4 * 3600000),
+            details: `${event.venue}, ${event.city}. Your ticket is in the UniBlueprint app.`,
+          })}
+        >
+          <CalendarPlus size={15} color={pc.textPrimary} strokeWidth={2.1} />
+          <Text style={styles.calBtnText}>Add to calendar</Text>
+        </TouchableOpacity>
+      )}
     </View>
   )
 }
@@ -52,6 +75,7 @@ export default function PriorityTicketsScreen({ navigation }) {
 
   const [tickets, setTickets] = useState(null) // null while loading
   const [failed, setFailed] = useState(false)
+  const [remind, setRemind] = useState(false)
 
   const load = useCallback(async () => {
     if (!user) { setTickets([]); return }
@@ -67,6 +91,18 @@ export default function PriorityTicketsScreen({ navigation }) {
   }, [user])
 
   useEffect(() => { load() }, [load])
+  useEffect(() => { remindersAllowed().then(setRemind) }, [])
+  useEffect(() => { if (remind && tickets?.length) syncPriorityReminders(tickets, { on: true }) }, [tickets]) // eslint-disable-line react-hooks/exhaustive-deps
+
+  async function toggleRemind() {
+    const next = !remind
+    const r = await syncPriorityReminders(tickets || [], { ask: next, on: next })
+    if (next && r === 'denied') {
+      Alert.alert('Notifications are off', 'Turn them on for UniBlueprint in your phone settings to get a reminder.')
+      return
+    }
+    setRemind(next && r === 'scheduled')
+  }
 
   async function openWebsite() {
     try {
@@ -78,6 +114,7 @@ export default function PriorityTicketsScreen({ navigation }) {
 
   return (
     <View style={[styles.screen, { paddingTop: insets.top }]}>
+      <StatusBar style="light" />
       <View style={styles.header}>
         <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
           style={styles.backBtn}
@@ -120,11 +157,32 @@ export default function PriorityTicketsScreen({ navigation }) {
           </View>
         )}
 
+        {!!tickets?.some(t => t.status === 'valid') && (
+          <TouchableOpacity style={[styles.webBtn, { marginTop: 20 }]} onPress={toggleRemind} activeOpacity={0.85} accessibilityRole="switch" accessibilityState={{ checked: remind }}>
+            {remind ? <Bell size={15} color={pc.gold} strokeWidth={2.2} /> : <BellOff size={15} color={pc.textPrimary} strokeWidth={2.2} />}
+            <Text style={styles.webBtnText}>{remind ? 'Reminder on: two hours before doors' : 'Remind me before doors'}</Text>
+          </TouchableOpacity>
+        )}
+
+        <Text style={styles.perkHead}>WITH YOUR TICKET</Text>
+        <View style={styles.perkCard}>
+          {PRIORITY_PERKS.map((p, i) => (
+            <View key={p.key} style={[styles.perkRow, i > 0 && { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: pc.border }]}>
+              {p.status === 'live' ? <Check size={15} color={pc.success} strokeWidth={2.4} /> : <Clock size={15} color={pc.textMuted} strokeWidth={2} />}
+              <View style={{ flex: 1 }}>
+                <Text style={styles.perkTitle}>{p.title}</Text>
+                <Text style={styles.perkBody}>{p.body}</Text>
+              </View>
+              <Text style={styles.perkTag}>{PERK_STATUS_LABEL[p.status]}</Text>
+            </View>
+          ))}
+        </View>
+
         <TouchableOpacity style={styles.webBtn} onPress={openWebsite} activeOpacity={0.85} accessibilityRole="link">
           <Text style={styles.webBtnText}>Open my tickets on the website</Text>
           <ExternalLink size={15} color={pc.textPrimary} strokeWidth={2.2} />
         </TouchableOpacity>
-        <Text style={styles.webHint}>The QR code for the door is on the website.</Text>
+        <Text style={styles.webHint}>Buy more tickets on the website. They show up here.</Text>
 
         <View style={{ height: 24 }} />
       </ScrollView>
@@ -170,6 +228,18 @@ const styles = StyleSheet.create({
   codeLabel: { fontFamily: pf.sansBold, fontSize: 11, letterSpacing: 1.2, color: pc.gold, marginTop: 20 },
   code: { fontFamily: MONO, fontSize: 19, letterSpacing: 1, color: pc.textPrimary, marginTop: 6 },
 
+  qrWrap: { alignSelf: 'center', marginTop: 18, padding: 10, borderRadius: 16, backgroundColor: '#FFFFFF' },
+  calBtn: {
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 16,
+    paddingVertical: 11, borderRadius: 12, borderWidth: 1, borderColor: pc.borderStrong,
+  },
+  calBtnText: { fontFamily: pf.sansSemiBold, fontSize: 13.5, color: pc.textPrimary },
+  perkHead: { fontFamily: pf.sansBold, fontSize: 11, letterSpacing: 1.2, color: pc.gold, marginTop: 32 },
+  perkCard: { marginTop: 10, borderRadius: 16, backgroundColor: pc.card, borderWidth: 1, borderColor: pc.border, paddingHorizontal: 14 },
+  perkRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 13 },
+  perkTitle: { fontFamily: pf.sansSemiBold, fontSize: 14, color: pc.textPrimary },
+  perkBody: { fontFamily: pf.sans, fontSize: 12.5, lineHeight: 18, color: pc.textMuted, marginTop: 2 },
+  perkTag: { fontFamily: pf.sansMedium, fontSize: 11, color: pc.textMuted, marginTop: 2 },
   webBtn: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, marginTop: 32,
     paddingVertical: 14, borderRadius: 14, borderWidth: 1, borderColor: pc.borderStrong, backgroundColor: pc.card,

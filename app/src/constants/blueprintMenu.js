@@ -1,5 +1,6 @@
 import {
   Tag, Newspaper, BookOpen, Store, PlusCircle, CalendarDays, Trophy, Radio, Ticket, Compass,
+  HeartHandshake, LayoutDashboard, CalendarCheck, Users, Package, ScanLine, Percent, ClipboardCheck,
 } from 'lucide-react-native'
 import { PILLARS } from './pillars'
 import { EXPLORE_BUNDLES } from './exploreCatalog'
@@ -35,7 +36,7 @@ function pillarItem(k, label) {
 
 // Sections in the order the founder approved. Campus life is called Everyday
 // for people who are not at college. Study is for students only.
-function sectionsFor(audience) {
+function sectionsFor(audience, roles = {}) {
   const isStudent = audience === 'student'
   const sections = [
     {
@@ -114,6 +115,40 @@ function sectionsFor(audience) {
         { key: 'awards', label: 'UBP Awards', Icon: Trophy, ...H('AwardsVoting') },
       ],
     },
+    {
+      key: 'coaching',
+      title: 'Coaching',
+      items: [
+        { key: 'my-coaching', label: 'My coaching', Icon: HeartHandshake, ...H('MyCoaching') },
+      ],
+    },
+    roles.coach && {
+      key: 'for-coaches',
+      title: 'For coaches',
+      items: [
+        { key: 'coach-tools', label: 'Coach tools', Icon: LayoutDashboard, ...H('CoachTools') },
+        { key: 'coach-bookings', label: 'Bookings', Icon: CalendarCheck, ...H('CoachBookingsInbox') },
+        { key: 'coach-clients', label: 'Clients', Icon: Users, ...H('CoachClients') },
+        { key: 'coach-checkins', label: 'Check-ins', Icon: ClipboardCheck, ...H('CoachCheckins') },
+        { key: 'coach-packages', label: 'Packages', Icon: Package, ...H('CoachPackages') },
+      ],
+    },
+    roles.partner && {
+      key: 'for-partners',
+      title: 'For partners',
+      items: [
+        { key: 'partner-portal', label: 'Partner home', Icon: Store, ...H('PartnerPortalApp') },
+        { key: 'partner-codes', label: 'Offer codes', Icon: Percent, ...H('PartnerCodes') },
+        { key: 'partner-scan', label: 'Scan a member pass', Icon: ScanLine, ...H('PartnerScan') },
+      ],
+    },
+    roles.door && {
+      key: 'at-the-door',
+      title: 'At the door',
+      items: [
+        { key: 'door-scan', label: 'Scan tickets', Icon: ScanLine, ...H('PriorityScan') },
+      ],
+    },
   ]
   return sections
     .filter(Boolean)
@@ -127,8 +162,8 @@ export function menuAudience(userType) {
 }
 
 // Sections ready to draw. Foundation hides while it is switched off.
-export function buildMenu(userType, { foundationOpen = true } = {}) {
-  return sectionsFor(menuAudience(userType)).map(s => ({
+export function buildMenu(userType, { foundationOpen = true, roles = {} } = {}) {
+  return sectionsFor(menuAudience(userType), roles).map(s => ({
     ...s,
     items: s.items.filter(i => foundationOpen || i.key !== 'foundation'),
   }))

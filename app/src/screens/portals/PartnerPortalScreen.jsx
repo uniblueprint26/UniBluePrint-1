@@ -158,6 +158,16 @@ export default function PartnerPortalScreen({ navigation }) {
         contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 40 }]}
         showsVerticalScrollIndicator={false}
       >
+        <View style={styles.toolRow}>
+          <TouchableOpacity style={styles.toolBtn} onPress={() => navigation.navigate('PartnerCodes')} activeOpacity={0.8} accessibilityRole="button">
+            <Tag size={16} color={colors.textPrimary} strokeWidth={2} />
+            <Text style={styles.toolBtnText}>Offer codes</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.toolBtn} onPress={() => navigation.navigate('PartnerScan')} activeOpacity={0.8} accessibilityRole="button">
+            <Ticket size={16} color={colors.textPrimary} strokeWidth={2} />
+            <Text style={styles.toolBtnText}>Scan a pass</Text>
+          </TouchableOpacity>
+        </View>
         {loading ? (
           <ActivityIndicator size="small" color={colors.textPrimary} style={{ marginTop: 40 }} />
         ) : loadError ? (
@@ -410,6 +420,12 @@ function __gs_styles(colors) {
   negotiatedEffective: { fontFamily: fonts.sans, fontSize: 11, color: colors.muted, marginTop: 6 },
 
   unlinkedCard: { marginTop: 10 },
+  toolRow: { flexDirection: 'row', gap: 10, marginTop: 4, marginBottom: 6 },
+  toolBtn: {
+    flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 13,
+    borderRadius: 14, borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border, backgroundColor: colors.surface,
+  },
+  toolBtnText: { fontFamily: fonts.sansSemiBold, fontSize: 14, color: colors.textPrimary },
   unlinkedText: { fontFamily: fonts.sans, fontSize: 13, color: colors.muted, lineHeight: 20 },
 
   trendCard: { paddingTop: 20, paddingBottom: 12 },

@@ -61,3 +61,20 @@ Not built: Live now ring, branded pull to refresh, stamp-ring and underline-swee
 ## 20 Dec 2026: feed spacing and grants
 - Home feed: UBP Takes now sit between real posts, never together, one after every three posts (every one or two when posts are few). Posts outnumber Takes.
 - Budgeting grants page: 9 more verified schemes (tuition fees tax relief, Rent Tax Credit, Local Enterprise Office, FETCH courses, apprenticeship supports, St Vincent de Paul, Galway, DCU and UL scholarships). Every scheme now has steps to apply, filter chips for Students, Apprentices and Workers, and expandable guidance. Facts taken from the official pages on 20 Dec 2026.
+
+## 20 Dec 2026: coaches, bookings, partners and Priority (all JS only, held until Apple approves)
+Built in the app:
+- Coach tools hub (Coach Studio card and menu): packages, exercise library with starters, clients, programme builder, check-ins with weekly repeat, weekly availability, time off, bookings inbox. Members get My coaching (sessions, join link, add to calendar, check-ins, plan tick-off, opt-in reminders).
+- Booking: the coach booking screen now shows real open slots for the next 14 days when the coach has set availability, and falls back to the old request flow when not. Payment for coach packages stays a request (no card step) until the checkout edge function is updated.
+- Partners: menu section, Offer codes screen (percent, amount, freebie, end date, max uses, on/off, stats), Scan a member pass screen, member side "Member codes" on a partner profile with a QR pass that expires after 10 minutes and works once.
+- Priority: tickets now draw their QR in the app, add to calendar, a reminder two hours before doors (opt in), perks list, Door check-in screen for door staff (menu and Priorities page). Tickets are still bought on the website.
+- Menu: new sections show only to the right people (coach, partner, door staff).
+
+Held, apply in this order after Apple approves and the priority ticketing migration (20261119120000) is applied:
+1. supabase/migrations/20261220000100_coach_toolkit.sql
+2. supabase/migrations/20261220000200_partner_codes_and_door_scan.sql
+Both were tested on a scratch Postgres. Until applied, the new screens show "Switching on soon" and nothing breaks.
+
+Next native build: the camera permission text in app.config.js (CAMERA_TEXT) says the camera is only for Live. Change it to also cover scanning QR codes. The scanner has a typed fallback and the camera only starts after a tap.
+Later: update create-coach-checkout-session so coach packages can be paid in the app.
+Needs a real phone test: QR scanning, reminders, add to calendar.

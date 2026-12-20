@@ -125,11 +125,24 @@ import PromptLibraryScreen  from '../screens/studio/PromptLibraryScreen'
 import AvailabilityScreen   from '../screens/studio/AvailabilityScreen'
 import SpecialismScreen     from '../screens/studio/SpecialismScreen'
 import CoachStudioScreen    from '../screens/studio/CoachStudioScreen'
+import CoachToolsScreen     from '../screens/studio/CoachToolsScreen'
+import CoachPackagesScreen  from '../screens/studio/CoachPackagesScreen'
+import CoachExercisesScreen from '../screens/studio/CoachExercisesScreen'
+import CoachClientsScreen   from '../screens/studio/CoachClientsScreen'
+import CoachClientScreen    from '../screens/studio/CoachClientScreen'
+import ProgrammeBuilderScreen from '../screens/studio/ProgrammeBuilderScreen'
+import CoachCheckinsScreen  from '../screens/studio/CoachCheckinsScreen'
+import CoachScheduleScreen  from '../screens/studio/CoachScheduleScreen'
+import CoachBookingsInboxScreen from '../screens/studio/CoachBookingsInboxScreen'
+import MyCoachingScreen     from '../screens/MyCoachingScreen'
 
 // Dual Portal — Founder / Operations / Partner (business)
 import FounderPortalScreen      from '../screens/portals/FounderPortalScreen'
 import OperationsPortalScreen   from '../screens/portals/OperationsPortalScreen'
 import PartnerPortalScreen      from '../screens/portals/PartnerPortalScreen'
+import PartnerCodesScreen       from '../screens/portals/PartnerCodesScreen'
+import PartnerScanScreen        from '../screens/portals/PartnerScanScreen'
+import PriorityScanScreen       from '../screens/portals/PriorityScanScreen'
 import FinancePortalScreen      from '../screens/portals/FinancePortalScreen'
 import WeeklyIssueEditorScreen  from '../screens/portals/WeeklyIssueEditorScreen'
 
@@ -290,11 +303,24 @@ function HomeStack() {
       <Stack.Screen name="Availability"     component={AvailabilityScreen}  />
       <Stack.Screen name="Specialism"       component={SpecialismScreen}    />
       <Stack.Screen name="CoachStudio"      component={CoachStudioScreen}   />
+      <Stack.Screen name="CoachTools"       component={CoachToolsScreen}    />
+      <Stack.Screen name="CoachPackages"    component={CoachPackagesScreen} />
+      <Stack.Screen name="CoachExercises"   component={CoachExercisesScreen} />
+      <Stack.Screen name="CoachClients"     component={CoachClientsScreen}  />
+      <Stack.Screen name="CoachClient"      component={CoachClientScreen}   />
+      <Stack.Screen name="ProgrammeBuilder" component={ProgrammeBuilderScreen} />
+      <Stack.Screen name="CoachCheckins"    component={CoachCheckinsScreen} />
+      <Stack.Screen name="CoachSchedule"    component={CoachScheduleScreen} />
+      <Stack.Screen name="CoachBookingsInbox" component={CoachBookingsInboxScreen} />
+      <Stack.Screen name="MyCoaching"       component={MyCoachingScreen}    />
 
       {/* Dual Portal — Founder / Operations / Partner (business) / Finance */}
       <Stack.Screen name="FounderPortal"    component={FounderPortalScreen}    />
       <Stack.Screen name="OperationsPortal" component={OperationsPortalScreen} />
       <Stack.Screen name="PartnerPortalApp" component={PartnerPortalScreen}    />
+      <Stack.Screen name="PartnerCodes" component={PartnerCodesScreen} />
+      <Stack.Screen name="PartnerScan" component={PartnerScanScreen} />
+      <Stack.Screen name="PriorityScan" component={PriorityScanScreen} />
       <Stack.Screen name="FinancePortal"    component={FinancePortalScreen}    />
       <Stack.Screen name="WeeklyIssueEditor" component={WeeklyIssueEditorScreen} />
     </Stack.Navigator>

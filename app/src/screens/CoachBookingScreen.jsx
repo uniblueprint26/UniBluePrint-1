@@ -17,6 +17,8 @@ import { coachSlug } from './ElevationScreen'
 import { useSafeGoBack } from '../hooks/useSafeGoBack'
 import { formatEuro, getCoachPricingShape, withIntroCallOffer } from '../lib/coachPricing'
 import { fetchActiveIntroCallOffer } from '../lib/introCallOffers'
+import { getSlots, listPackages } from '../lib/coachToolkit'
+import { fmtTime, dayKey } from '../components/toolkit/ToolkitBits'
 import { MONTH_LABELS, TIME_SLOTS, WEEKDAY_LABELS, buildUpcomingDays, isoDate } from '../components/coachBooking/coachBookingData'
 import { bk, coachBookingStyles } from '../components/coachBooking/coachBookingStyles'
 
@@ -78,7 +80,22 @@ export default function CoachBookingScreen({ route, navigation }) {
   // than trusting the caller.
   const { canAccess: hasProAccess, loading: proLoading } = useProAccess()
 
-  const days = useMemo(() => buildUpcomingDays(10), [])
+  // Real open times from the coach's own hours, when they have set any. If
+  // they have not, the original "preferred time" request flow carries on.
+  const [live, setLive] = useState([])
+  useEffect(() => {
+    if (!coach) return
+    let cancelled = false
+    const from = new Date()
+    const to = new Date(Date.now() + 14 * 86400000)
+    getSlots(coachSlug(coach.id), isoDate(from), isoDate(to)).then(r => { if (!cancelled && !r.error) setLive(r.data || []) })
+    return () => { cancelled = true }
+  }, [coach?.id])
+  const days = useMemo(() => {
+    if (!live.length) return buildUpcomingDays(10)
+    const keys = Array.from(new Set(live.map(x => dayKey(x.starts_at))))
+    return keys.map(k => new Date(`${k}T12:00:00`))
+  }, [live])
   // getCoachPricingShape already reads coach?.pricelist defensively, so a
   // missing coach just resolves to its 'enquiry' fallback shape here.
   const pricing = useMemo(() => getCoachPricingShape(coach), [coach])
@@ -94,7 +111,28 @@ export default function CoachBookingScreen({ route, navigation }) {
     })
     return () => { cancelled = true }
   }, [coach?.id])
-  const effectivePricing = useMemo(() => withIntroCallOffer(pricing, introOffer), [pricing, introOffer])
+  // The coach's own packages, if they have made any. They are requests: the
+  // coach agrees the payment with the member, so nothing is charged here.
+  const [packages, setPackages] = useState([])
+  useEffect(() => {
+    if (!coach) return
+    let cancelled = false
+    supabase.from('coach_profiles').select('user_id').eq('coach_slug', coachSlug(coach.id)).maybeSingle().then(({ data }) => {
+      if (!data?.user_id || cancelled) return
+      listPackages(data.user_id).then(r => { if (!cancelled && !r.error) setPackages(r.data || []) })
+    }).catch(() => {})
+    return () => { cancelled = true }
+  }, [coach?.id])
+  const effectivePricing = useMemo(() => {
+    const base = withIntroCallOffer(pricing, introOffer)
+    if (!packages.length || base.kind === 'flat') return base
+    const items = packages.map(pk => ({
+      label: `${pk.title} (${pk.sessions} ${pk.sessions === 1 ? 'session' : 'sessions'})`,
+      priceLabel: pk.price_cents ? `€${pk.price_cents % 100 ? (pk.price_cents / 100).toFixed(2) : pk.price_cents / 100}` : 'Free',
+      cents: 0, chargeable: false, isPackage: true,
+    }))
+    return { kind: 'pricelist', items: [...(base.kind === 'pricelist' ? base.items : []), ...items] }
+  }, [pricing, introOffer, packages])
   const [selectedDay, setSelectedDay] = useState(null)
   const [selectedTime, setSelectedTime] = useState(null)
   const [selectedItem, setSelectedItem] = useState(null)
@@ -107,6 +145,11 @@ export default function CoachBookingScreen({ route, navigation }) {
   // cancelled-and-retried checkout attempt, so retrying re-uses it instead
   // of inserting a duplicate row for the same selection.
   const pendingBookingIdRef = useRef(null)
+
+  const daySlots = selectedDay && live.length ? live.filter(x => dayKey(x.starts_at) === isoDate(selectedDay)) : []
+  const timeOptions = live.length ? daySlots.map(x => fmtTime(x.starts_at)) : TIME_SLOTS
+  const pickedSlot = live.length && selectedTime ? daySlots.find(x => fmtTime(x.starts_at) === selectedTime) : null
+  const slotFields = pickedSlot ? { starts_at: pickedSlot.starts_at, ends_at: pickedSlot.ends_at, call_kind: pickedSlot.call_kind } : {}
 
   const itemReady = effectivePricing.kind !== 'pricelist' || !!selectedItem
   const ready = !!(selectedDay && selectedTime && itemReady)
@@ -158,6 +201,7 @@ export default function CoachBookingScreen({ route, navigation }) {
           slot_date: isoDate(selectedDay),
           slot_label: selectedTime,
           message: message.trim() || null,
+          ...slotFields,
         })
         if (error) throw error
         setSent(true)
@@ -181,6 +225,7 @@ export default function CoachBookingScreen({ route, navigation }) {
           message: message.trim() || null,
           pricelist_item: itemLabel,
           amount_cents: 0,
+          ...slotFields,
         })
         if (error) throw error
         setSent(true)
@@ -202,6 +247,7 @@ export default function CoachBookingScreen({ route, navigation }) {
             slot_date: isoDate(selectedDay),
             slot_label: selectedTime,
             message: message.trim() || null,
+            ...slotFields,
             status: 'pending_payment',
             pricelist_item: itemLabel,
             amount_cents: amountCents,
@@ -312,15 +358,15 @@ export default function CoachBookingScreen({ route, navigation }) {
               against their actual availability. */}
           <View style={[styles.stepRow, { marginTop: spacing.lg }]}>
             <Clock size={14} color={colors.textPrimary} />
-            <Text style={styles.stepLabel}>2. PREFERRED TIME</Text>
+            <Text style={styles.stepLabel}>{live.length ? '2. PICK A TIME' : '2. PREFERRED TIME'}</Text>
           </View>
           {!selectedDay ? (
             <Text style={styles.hintText}>Choose a date above to pick a preferred time.</Text>
           ) : (
             <>
-              <Text style={styles.hintText}>Preferred times, {coach.name} will confirm what actually works.</Text>
+              <Text style={styles.hintText}>{live.length ? (timeOptions.length ? `Free times in Irish time. ${coach.name} confirms each booking.` : 'No free times on this day. Try another.') : `Preferred times, ${coach.name} will confirm what actually works.`}</Text>
               <View style={styles.timeGrid}>
-                {TIME_SLOTS.map(t => {
+                {timeOptions.map(t => {
                   const active = selectedTime === t
                   return (
                     <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: !!active }}
@@ -347,7 +393,7 @@ export default function CoachBookingScreen({ route, navigation }) {
                 <Wallet size={14} color={colors.textPrimary} />
                 <Text style={styles.stepLabel}>3. WHAT YOU ARE BOOKING</Text>
               </View>
-              <Text style={styles.hintText}>Paid items are charged now to confirm the request; free items send straight away.</Text>
+              <Text style={styles.hintText}>Paid items are charged now to confirm the request; free items send straight away. Packages are requests, and your coach agrees payment with you.</Text>
               <View style={styles.pricelistWrap}>
                 {effectivePricing.items.map(item => {
                   const active = selectedItem?.label === item.label
