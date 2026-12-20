@@ -237,7 +237,7 @@ export default function LoadingScreen({ onShown, onDone, still = false }) {
 
 function styles(colors) {
   return StyleSheet.create({
-    root: { flex: 1, backgroundColor: colors.navy, overflow: 'hidden' },
+    root: { flex: 1, backgroundColor: colors.chromeBg, overflow: 'hidden' },
     vLine: { position: 'absolute', top: 0, bottom: 0, width: StyleSheet.hairlineWidth, backgroundColor: 'rgba(245,240,232,0.13)' },
     hLine: { position: 'absolute', left: 0, right: 0, height: StyleSheet.hairlineWidth, backgroundColor: 'rgba(245,240,232,0.13)' },
     mark: { position: 'absolute', width: 18, height: 18 },

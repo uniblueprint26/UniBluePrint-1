@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect, useMemo, useCallback } from 'react'
 import { View, Text, TouchableOpacity, StyleSheet, LayoutAnimation, Platform, UIManager } from 'react-native'
 import Animated, { useSharedValue, useAnimatedStyle, withTiming } from 'react-native-reanimated'
 import HeroGrid from '../ui/HeroGrid'
@@ -106,6 +106,28 @@ function StatTile({ value, label, onPress, color, tint }) {
   )
 }
 
+// A one-time hint on the Next up bar. It shows until the person opens the bar once (saved on the
+// phone), and it fades on its own after a few seconds so it never nags.
+function useOpenHint(userId) {
+  const [show, setShow] = useState(false)
+  const key = `ubp_nextup_hint_${userId || 'anon'}`
+  useEffect(() => {
+    let alive = true
+    let timer
+    AsyncStorage.getItem(key).then(v => {
+      if (!alive || v) return
+      setShow(true)
+      timer = setTimeout(() => alive && setShow(false), 9000)
+    }).catch(() => {})
+    return () => { alive = false; clearTimeout(timer) }
+  }, [key])
+  const done = useCallback(() => {
+    setShow(false)
+    AsyncStorage.setItem(key, '1').catch(() => {})
+  }, [key])
+  return [show, done]
+}
+
 export default function HomeHero({
   navigation,
   userId,
@@ -124,6 +146,7 @@ export default function HomeHero({
   const pillarKeys = usePillarOrder(['compass'])
   const namesOn = useNamesOn(userId)
   const [open, setOpen] = useState(false)
+  const [hint, hintDone] = useOpenHint(userId)
 
   const bg = colors.chromeBg
   const ink = colors.chromeFg
@@ -136,6 +159,7 @@ export default function HomeHero({
 
   function toggle() {
     tap()
+    hintDone()
     if (!reduced) LayoutAnimation.configureNext(LayoutAnimation.create(motion.base, 'easeInEaseOut', 'opacity'))
     const next = !open
     setOpen(next)
@@ -193,6 +217,10 @@ export default function HomeHero({
           <Animated.View style={chevStyle}><ChevronDown size={20} color={ink} strokeWidth={1.8} /></Animated.View>
         </View>
       </TouchableOpacity>
+
+      {hint && !open ? (
+        <Text style={[styles.hint, { color: soft }]} maxFontSizeMultiplier={1.2}>Tap the bar to see your day</Text>
+      ) : null}
 
       {open && (
         <View style={[styles.panel, smooth, { backgroundColor: glass, borderColor: hair }]}>
@@ -299,6 +327,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 16, marginTop: 12, minHeight: 44, paddingHorizontal: 14, borderRadius: 12, borderWidth: 1,
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
   },
+  hint: { fontFamily: fonts.sans, fontSize: 12, textAlign: 'right', marginTop: 6, marginRight: 4 },
   barLeft: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, minWidth: 0 },
   barRight: { flexDirection: 'row', alignItems: 'center', gap: 8, marginLeft: 8 },
   barText: { flexShrink: 1, fontFamily: fonts.sans, fontSize: 13 },

@@ -26,6 +26,7 @@ import { fetchRealDealCount } from '../lib/adBoard'
 import { useConnect } from '../hooks/useConnect'
 import { useBlockedIds } from '../lib/reporting'
 import ErrorState from '../components/ui/ErrorState'
+import { PostSkeleton } from '../components/ui/Skeleton'
 import SlowLoad from '../components/ui/SlowLoad'
 import { FEED_PAGE_SIZE, NAV_GROUPS, getFirstName } from '../components/home/homeData'
 import { homeStyles } from '../components/home/homeStyles'
@@ -624,9 +625,11 @@ export default function HomeScreen({ navigation }) {
               DirectoryScreen's own scrollView style comment). */}
           <View style={styles.mainScroll}>
             {loadingFeed ? (
-              <View style={styles.centerWrap}>
-                <ActivityIndicator color={colors.textPrimary} />
-              </View>
+              <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: insets.bottom + 28 }} scrollEnabled={false}>
+                {feedListHeader}
+                <PostSkeleton />
+                <PostSkeleton />
+              </ScrollView>
             ) : (
               <FlatList
                 data={feedRenderItems}

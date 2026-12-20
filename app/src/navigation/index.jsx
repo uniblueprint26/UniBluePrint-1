@@ -8,6 +8,7 @@ import { useState, useEffect } from 'react'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import UnverifiedEmailBanner from '../components/ui/UnverifiedEmailBanner'
 import LoadingScreen from '../components/ui/LoadingScreen'
+import TabIcon from '../components/ui/TabIcon'
 import SidebarDrawer from './SidebarDrawer'
 
 import { useAuth } from '../context/AuthContext'
@@ -457,19 +458,19 @@ function MainTabsInner() {
       <Tab.Screen
         name="Home"
         component={HomeStack}
-        options={{ tabBarIcon: ({ color }) => <Home size={22} color={color} />, tabBarLabel: 'Home' }}
+        options={{ tabBarIcon: ({ color, focused }) => <TabIcon Icon={Home} color={color} focused={focused} />, tabBarLabel: 'Home' }}
       />
       <Tab.Screen
         name="AdBoard"
         component={AdBoardStack}
-        options={{ tabBarIcon: ({ color }) => <Tag size={22} color={color} />, tabBarLabel: 'Ad Board' }}
+        options={{ tabBarIcon: ({ color, focused }) => <TabIcon Icon={Tag} color={color} focused={focused} />, tabBarLabel: 'Ad Board' }}
       />
       {/* Post is a bare "+", no circle. It never becomes the active tab: it
           opens the composer on top of wherever you are. */}
       <Tab.Screen
         name="Post"
         component={PostTabPlaceholder}
-        options={{ tabBarIcon: ({ color }) => <Plus size={30} color={color} strokeWidth={2.1} />, tabBarLabel: 'Post' }}
+        options={{ tabBarIcon: ({ color, focused }) => <TabIcon Icon={Plus} size={30} color={color} focused={focused} strokeWidth={2.1} />, tabBarLabel: 'Post' }}
         listeners={({ navigation }) => ({
           tabPress: e => {
             e.preventDefault()
@@ -480,7 +481,7 @@ function MainTabsInner() {
       <Tab.Screen
         name="Messages"
         component={MessagesStack}
-        options={{ tabBarIcon: ({ color }) => <MessageSquare size={22} color={color} />, tabBarLabel: 'Messages' }}
+        options={{ tabBarIcon: ({ color, focused }) => <TabIcon Icon={MessageSquare} color={color} focused={focused} />, tabBarLabel: 'Messages' }}
       />
       {/* Directory is no longer a tab (founder decision 2026-11-17): people live
           in Messages > Discover. The route stays registered, hidden from the bar,
@@ -493,7 +494,7 @@ function MainTabsInner() {
       <Tab.Screen
         name="Profile"
         component={ProfileStack}
-        options={{ tabBarIcon: ({ color }) => <User size={22} color={color} />, tabBarLabel: 'Profile' }}
+        options={{ tabBarIcon: ({ color, focused }) => <TabIcon Icon={User} color={color} focused={focused} />, tabBarLabel: 'Profile' }}
       />
     </Tab.Navigator>
   )

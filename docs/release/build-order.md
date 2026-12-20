@@ -49,3 +49,7 @@ Decided on 20 Dec: navy #0E1C34 becomes the dark mode for the whole app. Home is
 
 ## Not decided
 - Maybes from Look and Feel: pick your blueprints, bottom sheets for pickers, three-screen welcome, share a deal as an image, share into UBP, your week in UBP, one-hand check.
+
+## Progress, 20 Dec 2026
+Built (JS only, on the branch, not on production): shared navy tokens and no shine; Home hero, Next up drop-down, frosted pillar box, audience tabs, composer, tighter feed top; navy page titles on every screen; Weekly Blueprint as a book on the Ad Board; Profile completion ring; smooth corners on shared cards and buttons; soft press; tab icon response; feed skeleton; first-run hint on Next up; navigator and loading screen use the new navy.
+Left: loaders (pillar dots, stamp ring, underline sweep), branded pull to refresh, Light taps switch, Live now ring, profile QR share, success tick, list ease-in, softback page curl, then items needing Apple or a native build (splash colour to #10213A, real blur).
