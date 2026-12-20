@@ -29,6 +29,10 @@ From the placement pairing notes. Start date for students is 1 Feb 2027. Interna
 - **Handover note.** A short template when a task moves between pair partners.
 - **Friday check-in.** What shipped, what blocked you, what you want next.
 
+- **Report button (problems and solutions log).** Students log a problem, what they tried and how they dealt with it, even when they solved it alone. Reports feed a problems and solutions library for future placements. The placement agreement (section 8) promises this button, so it must exist before the induction in the week of 25 January 2027. Screen change is JS only. It needs a reports table, so the migration stays held until Apple clears the app. Warn students never to put passwords, keys or real user data in a report.
+- **Work summary doc.** The UBP branded template each student fills in after a piece of work, and at least weekly. It carries the date and the student's full name. It feeds the evidence bank. The agreement (section 8) tells students to use it.
+- **Placement policies pack.** The agreement says UBP goes through the policies at the induction. Write a short pack that matches section 8 before 25 January 2027.
+
 ## Rules to keep
 - No sensitive personal circumstances in candidate notes or dashboards.
 - Support settings are never labelled or shown to others.
