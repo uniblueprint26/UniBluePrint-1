@@ -1,6 +1,8 @@
-# Placement student dashboard: to do
+# Placement student dashboard
 
-From the placement pairing notes. Nothing here is started. Start date for students is 1 Feb 2027. Internal. Keep it plain and factual.
+Built on 20 Dec 2026 as the Placement hub in the app (JS only, works on the phone today; team sharing needs migration 20261220000300 after Apple approves). See docs/release/placement-programme.md for what it does, how to switch it on and the ideas bank. Original notes below.
+
+From the placement pairing notes. Start date for students is 1 Feb 2027. Internal. Keep it plain and factual.
 
 ## 1. Placement student hub (asked for by Desmond)
 - **Task labels.** Free roam: already signed off by Desmond or a team leader, pick it up any time. Time sensitive: set by Desmond, or sent by team leaders by Sunday night or before 9 a.m. Monday. High risk: longer-term projects.

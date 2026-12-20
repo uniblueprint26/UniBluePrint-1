@@ -140,6 +140,17 @@ import MyCoachingScreen     from '../screens/MyCoachingScreen'
 import FounderPortalScreen      from '../screens/portals/FounderPortalScreen'
 import OperationsPortalScreen   from '../screens/portals/OperationsPortalScreen'
 import PartnerPortalScreen      from '../screens/portals/PartnerPortalScreen'
+import HubHomeScreen from '../screens/hub/HubHomeScreen'
+import HubProjectsScreen from '../screens/hub/HubProjectsScreen'
+import HubSprintScreen from '../screens/hub/HubSprintScreen'
+import HubLearnScreen from '../screens/hub/HubLearnScreen'
+import HubSkillsScreen from '../screens/hub/HubSkillsScreen'
+import HubEvidenceScreen from '../screens/hub/HubEvidenceScreen'
+import HubBuddyScreen from '../screens/hub/HubBuddyScreen'
+import HubToolkitScreen from '../screens/hub/HubToolkitScreen'
+import HubFridayScreen from '../screens/hub/HubFridayScreen'
+import HubLockersScreen from '../screens/hub/HubLockersScreen'
+import HubTeamScreen from '../screens/hub/HubTeamScreen'
 import PartnerCodesScreen       from '../screens/portals/PartnerCodesScreen'
 import PartnerScanScreen        from '../screens/portals/PartnerScanScreen'
 import PriorityScanScreen       from '../screens/portals/PriorityScanScreen'
@@ -318,6 +329,17 @@ function HomeStack() {
       <Stack.Screen name="FounderPortal"    component={FounderPortalScreen}    />
       <Stack.Screen name="OperationsPortal" component={OperationsPortalScreen} />
       <Stack.Screen name="PartnerPortalApp" component={PartnerPortalScreen}    />
+      <Stack.Screen name="HubHome" component={HubHomeScreen} />
+      <Stack.Screen name="HubProjects" component={HubProjectsScreen} />
+      <Stack.Screen name="HubSprint" component={HubSprintScreen} />
+      <Stack.Screen name="HubLearn" component={HubLearnScreen} />
+      <Stack.Screen name="HubSkills" component={HubSkillsScreen} />
+      <Stack.Screen name="HubEvidence" component={HubEvidenceScreen} />
+      <Stack.Screen name="HubBuddy" component={HubBuddyScreen} />
+      <Stack.Screen name="HubToolkit" component={HubToolkitScreen} />
+      <Stack.Screen name="HubFriday" component={HubFridayScreen} />
+      <Stack.Screen name="HubLockers" component={HubLockersScreen} />
+      <Stack.Screen name="HubTeam" component={HubTeamScreen} />
       <Stack.Screen name="PartnerCodes" component={PartnerCodesScreen} />
       <Stack.Screen name="PartnerScan" component={PartnerScanScreen} />
       <Stack.Screen name="PriorityScan" component={PriorityScanScreen} />

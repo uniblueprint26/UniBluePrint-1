@@ -1,6 +1,6 @@
 import {
   Tag, Newspaper, BookOpen, Store, PlusCircle, CalendarDays, Trophy, Radio, Ticket, Compass,
-  HeartHandshake, LayoutDashboard, CalendarCheck, Users, Package, ScanLine, Percent, ClipboardCheck,
+  HeartHandshake, LayoutDashboard, GraduationCap, FolderOpen, ListChecks, Sparkles, BookMarked, Wrench, BarChart3, CalendarCheck, Users, Package, ScanLine, Percent, ClipboardCheck,
 } from 'lucide-react-native'
 import { PILLARS } from './pillars'
 import { EXPLORE_BUNDLES } from './exploreCatalog'
@@ -120,6 +120,23 @@ function sectionsFor(audience, roles = {}) {
       title: 'Coaching',
       items: [
         { key: 'my-coaching', label: 'My coaching', Icon: HeartHandshake, ...H('MyCoaching') },
+      ],
+    },
+    roles.placement && {
+      key: 'placement',
+      title: 'Placement',
+      items: [
+        { key: 'hub-home', label: 'Placement hub', Icon: LayoutDashboard, ...H('HubHome') },
+        { key: 'hub-projects', label: 'Projects', Icon: FolderOpen, ...H('HubProjects') },
+        { key: 'hub-sprint', label: 'Sprint', Icon: ListChecks, ...H('HubSprint') },
+        { key: 'hub-learn', label: 'Learn', Icon: GraduationCap, ...H('HubLearn') },
+        { key: 'hub-skills', label: 'Skills', Icon: Sparkles, ...H('HubSkills') },
+        { key: 'hub-evidence', label: 'Evidence bank', Icon: BookMarked, ...H('HubEvidence') },
+        { key: 'hub-lockers', label: 'Lockers', Icon: BookMarked, ...H('HubLockers') },
+        { key: 'hub-buddy', label: 'Buddy', Icon: Users, ...H('HubBuddy') },
+        { key: 'hub-toolkit', label: 'Toolkit', Icon: Wrench, ...H('HubToolkit') },
+        { key: 'hub-friday', label: 'Friday check-in', Icon: ClipboardCheck, ...H('HubFriday') },
+        roles.placementLead && { key: 'hub-team', label: 'Team view', Icon: BarChart3, ...H('HubTeam') },
       ],
     },
     roles.coach && {

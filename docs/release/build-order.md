@@ -78,3 +78,9 @@ Both were tested on a scratch Postgres. Until applied, the new screens show "Swi
 Next native build: the camera permission text in app.config.js (CAMERA_TEXT) says the camera is only for Live. Change it to also cover scanning QR codes. The scanner has a typed fallback and the camera only starts after a tap.
 Later: update create-coach-checkout-session so coach packages can be paid in the app.
 Needs a real phone test: QR scanning, reminders, add to calendar.
+
+## 20 Dec 2026: placement hub (JS only, held migration)
+Built: Placement hub in the app (home with green online button, streaks, charts, projects with 75 ideas and an in-progress view, sprint board, learning paths, skills map, evidence bank with CV summary, buddy and pair view, toolkit with templates and AI shelf and numbers and ways of working, Friday check-in, industry lockers, team view for leaders). Menu section "Placement" for placement students, founder and operations. Details, ideas bank and switch on steps: docs/release/placement-programme.md.
+Held: supabase/migrations/20261220000300_placement_hub.sql (apply after 20261220000200). Until then data stays on each phone.
+Native build prep done in config: the camera permission text now covers scanning QR codes.
+Native build still to do in January: install expo-blur and expo-brightness, real frosted blur, smooth page curl, tinted and dark app icons. Not done now because new native modules cannot ship over the air and the app is under review.

@@ -50,10 +50,11 @@ const googleMapsKey = String(process.env.GOOGLE_MAPS_ANDROID_API_KEY || '').trim
 
 const PHOTO_LIBRARY_TEXT =
   'UniBlueprint needs access to your photo library so you can choose a profile picture, or a photo or clip for a post or listing.'
-// Live (a camera moment) is the only place the camera is used. The words match
-// what the explainer screen says before the system prompt.
+// The camera is used in two places: Live, and scanning QR codes for partner
+// passes and Priority tickets (only after a tap on Scan). The words match what
+// the screens say before the system prompt.
 const CAMERA_TEXT =
-  'UniBlueprint uses your camera only when you open Live. It takes the shot with the back and front cameras and never records in the background.'
+  'UniBlueprint uses your camera only when you open Live, or when you tap Scan to read a QR code for a pass or ticket. It never records in the background.'
 const CALENDAR_TEXT =
   'UniBlueprint reads the events in the calendars you choose, only to show them on your UBP Calendar. It never changes or deletes them, and they stay on your phone.'
 const LOCATION_TEXT =
