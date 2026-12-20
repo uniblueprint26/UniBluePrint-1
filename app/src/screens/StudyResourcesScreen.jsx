@@ -14,6 +14,7 @@ import { useState, useEffect, useCallback, useMemo } from 'react'
 import { View, Text, TouchableOpacity, TextInput, ScrollView, StyleSheet, ActivityIndicator, Alert } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Search, FileText, Link2, Image as ImageIcon, Flag, UserX, Bookmark, Trash2, Star, ExternalLink, Download, Plus, Lightbulb } from 'lucide-react-native'
+import { INDUSTRY_CATEGORIES } from '../constants/courseConnectBoards'
 import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import UbpStamp from '../components/ui/UbpStamp'
 import AddResourceSheet from '../components/studyResources/AddResourceSheet'
@@ -51,6 +52,31 @@ function checkedLabel(d) {
   return `Checked ${dt.getDate()} ${dt.toLocaleString('en-IE', { month: 'short' })} ${dt.getFullYear()}`
 }
 
+// A resource belongs to an industry when its sector, course or subject says so. Sector comes from the
+// sharer's trade or industry, which is free text, so this matches on the words rather than exactly.
+const INDUSTRY_WORDS = {
+  Technology: ['technolog', 'software', 'computer', 'computing', 'it ', 'data', 'cyber', 'digital'],
+  Healthcare: ['health', 'nurs', 'medic', 'pharm', 'dental', 'physio'],
+  Finance: ['financ', 'account', 'bank', 'insur', 'audit'],
+  Law: ['law', 'legal', 'solicitor', 'barrister'],
+  Engineering: ['engineer', 'electr', 'mechanic', 'plumb', 'fitter', 'mechatron'],
+  Education: ['educat', 'teach', 'school'],
+  Business: ['business', 'management', 'enterprise', 'retail', 'sales'],
+  Creative: ['creative', 'design', ' art', 'media', 'film', 'music'],
+  Science: ['science', 'biolog', 'chem', 'physics'],
+  Construction: ['construct', 'carpent', 'joiner', 'brick', 'plaster', 'paint', 'trade', 'build'],
+  Hospitality: ['hospitalit', 'chef', 'cook', 'hotel', 'tourism', 'catering'],
+  'Public Sector': ['public', 'civil service', 'garda', 'defence', 'government'],
+  'Social Work': ['social', 'community', 'youth'],
+  Sports: ['sport', 'fitness', 'coach', 'exercise'],
+  Marketing: ['market', 'advertis', 'communicat', 'pr '],
+}
+function matchesIndustry(item, industry) {
+  const hay = ` ${[item.sector, item.course, item.subject].filter(Boolean).join(' ').toLowerCase()} `
+  if (!hay.trim()) return false
+  return (INDUSTRY_WORDS[industry] || [industry.toLowerCase()]).some(w => hay.includes(w))
+}
+
 export default function StudyResourcesScreen({ navigation, route }) {
   const params = route?.params || {}
   const [scope, setScope] = useState(params.scope === 'campus' ? 'campus' : 'course')
@@ -71,6 +97,8 @@ export default function StudyResourcesScreen({ navigation, route }) {
   const [fCourse, setFCourse] = useState(null)
   const [fSector, setFSector] = useState(null)
   const [fCounty, setFCounty] = useState(null)
+  // The National Library is sorted by industry. Set from a tile on Course Connect or the chips here.
+  const [industry, setIndustry] = useState(typeof params.industry === 'string' ? params.industry : null)
   const filtersOn = useAppFlag('library_filters_enabled').value
   const [showFilters, setShowFilters] = useState(false)
   const [loading, setLoading] = useState(true)
@@ -91,6 +119,7 @@ export default function StudyResourcesScreen({ navigation, route }) {
     fetchMyState(user?.id, res.items).then(setMine).catch(() => {})
   }, [scope, user?.id])
   useEffect(() => { load() }, [load])
+  useEffect(() => { if (scope === 'campus') setIndustry(null) }, [scope])
   useEffect(() => { setFInst(null); setFSubject(null); setFYear(null); setFCourse(null); setFSector(null); setFCounty(null) }, [scope])
   useEffect(() => { if (params.suggest) { setAddMode({ suggest: true }); setAddOpen(true) } }, [params.suggest])
 
@@ -114,6 +143,7 @@ export default function StudyResourcesScreen({ navigation, route }) {
       .filter(i => !fYear || (i.year || '').trim() === fYear)
       .filter(i => !fSector || (i.sector || '').trim() === fSector)
       .filter(i => !fCounty || (i.county || '').trim() === fCounty)
+      .filter(i => !industry || matchesIndustry(i, industry))
       .filter(i => !q || [i._title, i.subject, i.course, i.module, i.institution, i.description, i.year, sourceDomain(i.link_url)]
         .some(v => (v || '').toLowerCase().includes(q)))
       .sort((a, b) => {
@@ -121,7 +151,7 @@ export default function StudyResourcesScreen({ navigation, route }) {
         if (sort === 'rated') return score(b) - score(a) || (b.download_count || 0) - (a.download_count || 0)
         return (b.download_count || 0) - (a.download_count || 0) || new Date(b.created_at) - new Date(a.created_at)
       })
-  }, [visible, kind, query, sort, fInst, fSubject, fCourse, fYear, fSector, fCounty, mine])
+  }, [visible, kind, query, sort, fInst, fSubject, fCourse, fYear, fSector, fCounty, industry, mine])
 
   const activeFilters = [fInst, fSubject, fCourse, fYear, fSector, fCounty].filter(Boolean).length
 
@@ -186,7 +216,7 @@ export default function StudyResourcesScreen({ navigation, route }) {
     <View style={[s.screen, { backgroundColor: colors.background }]}>
       <AppHeader navigation={navigation} showBack />
       <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 48 }} keyboardShouldPersistTaps="handled">
-        <PageTitle title="Study resources" subtitle={subtitle} />
+        <PageTitle title={scope === 'course' ? 'National Library' : 'Study resources'} subtitle={subtitle} />
         <View style={s.body}>
           <View style={s.row}>
             <Chip kind={scope} label="Course Connect" active={scope === 'course'} onPress={() => setScope('course')} />
@@ -207,6 +237,12 @@ export default function StudyResourcesScreen({ navigation, route }) {
             <TextInput value={query} onChangeText={setQuery} placeholder="Search resources" placeholderTextColor={colors.textTertiary}
               style={[s.input, { color: colors.textPrimary }]} accessibilityLabel="Search resources" />
           </View>
+          {scope === 'course' && (
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.chips} accessibilityLabel="Industry">
+              <Chip kind={scope} label="All industries" active={!industry} onPress={() => setIndustry(null)} />
+              {INDUSTRY_CATEGORIES.map(n => <Chip key={n} kind={scope} label={n === 'Construction' ? 'Construction and trades' : n} active={industry === n} onPress={() => setIndustry(industry === n ? null : n)} />)}
+            </ScrollView>
+          )}
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={s.chips}>
             {KINDS.map(k => <Chip key={k.key} kind={scope} label={k.label} active={kind === k.key} onPress={() => setKind(k.key)} />)}
           </ScrollView>

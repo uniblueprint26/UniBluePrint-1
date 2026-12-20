@@ -6,7 +6,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import {
   FileText, Users, BookMarked, Star, Briefcase, GraduationCap, Lightbulb,
-  Plus, Heart, HelpCircle,
+  Plus, Heart, HelpCircle, Cpu, HeartPulse, Landmark, Scale, Wrench, Palette, HardHat, Library,
 } from 'lucide-react-native'
 
 import AppHeader, { PageTitle } from '../components/ui/AppHeader'
@@ -58,6 +58,19 @@ const GROUPS = [
   { key: 'groups', title: 'Study groups', Icon: Users, note: 'Learn together' },
   { key: 'industry', title: 'Ask someone ahead', Icon: Briefcase, note: 'Industry talk, with people in the field' },
   { key: 'cross_projects', title: 'Projects', Icon: Lightbulb, note: 'Find teammates' },
+]
+
+// The National Library is sorted by industry. These are the first six tiles; the rest are one tap
+// away inside the library. Industry names match INDUSTRY_CATEGORIES.
+const LIBRARY_INDUSTRIES = [
+  { key: 'Technology', title: 'Technology', Icon: Cpu },
+  { key: 'Healthcare', title: 'Healthcare', Icon: HeartPulse },
+  { key: 'Construction', title: 'Construction and trades', Icon: HardHat },
+  { key: 'Engineering', title: 'Engineering', Icon: Wrench },
+  { key: 'Finance', title: 'Finance', Icon: Landmark },
+  { key: 'Law', title: 'Law', Icon: Scale },
+  { key: 'Creative', title: 'Creative', Icon: Palette },
+  { key: 'all', title: 'All industries', Icon: Library },
 ]
 
 // The national library is one row: notes, past papers and reviews side by side.
@@ -295,10 +308,16 @@ export default function CourseConnectScreen({ navigation }) {
           <TileGrid kind="course" items={groupTiles} onPress={t => openCourseFeature(navigation, t.key)} />
 
           {/* National library: notes, past papers and reviews in one row */}
-          <SectionRow title="Resources across Ireland" kind="course" action="Find resources" onAction={() => openCourseFeature(navigation, 'resources')} />
+          <SectionRow title="National Library" kind="course" action="Open" onAction={() => openCourseFeature(navigation, 'resources')} />
           <Text style={[s.small, { color: colors.textSecondary, marginBottom: 10 }]}>
-            Notes, past papers, guides and links that members chose to share with everyone in Ireland. What you share only with your own community stays there.
+            Notes, past papers, guides and links that members chose to share with everyone in Ireland. Pick your industry to start. What you share only with your own community stays there.
           </Text>
+          <TileGrid
+            kind="course"
+            items={LIBRARY_INDUSTRIES}
+            onPress={t => navigation.navigate('StudyResources', { scope: 'course', ...(t.key === 'all' ? {} : { industry: t.key }) })}
+          />
+          <View style={{ height: 12 }} />
           <Card style={s.learning}>
             {LEARNING.map((l, i) => (
               <TouchableOpacity

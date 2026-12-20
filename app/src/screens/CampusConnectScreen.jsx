@@ -3,7 +3,7 @@ import { ScrollView, View, Text, TouchableOpacity, StyleSheet } from 'react-nati
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import {
   Armchair, Car, CalendarDays, GraduationCap, Search, Users, Plus, Ticket, ChevronRight,
-  Building2, MapPin, DoorOpen, Footprints, CloudSun, Bus, Trophy, MessageCircle, FileText, ShieldCheck, ExternalLink, LifeBuoy, Briefcase,
+  Building2, MapPin, DoorOpen, Footprints, CloudSun, Bus, Trophy, MessageCircle, FileText, ShieldCheck, ExternalLink, LifeBuoy, Briefcase, BookMarked, Library,
 } from 'lucide-react-native'
 
 import { ComposerBar } from '../components/home/FeedControls'
@@ -100,8 +100,25 @@ export default function CampusConnectScreen({ navigation }) {
   const communityOn = useAppFlag('community_boards_enabled').value
   const own = communityBoardsFor(userType, communityOn).slice(0, 4).map(b => ({ key: b.key, title: b.title, Icon: b.Icon, sub: b.sub }))
   const shared = hubBoardsFor(userType).map(b => ({ ...b, sub: countLine(counts[b.key], !!STARTER_POSTS[b.key]) }))
+  // Notes, past papers and study resources are boards too. The words change with who you are, so
+  // an apprentice or a worker never sees "past papers" they do not have.
+  const libraryTiles = words.place === 'campus' ? [
+    { key: 'lib-notes', title: 'Shared notes', sub: 'From your campus', Icon: FileText, route: 'StudyResources', params: { scope: 'campus', type: 'note' } },
+    { key: 'lib-papers', title: 'Past papers', sub: 'Exams to practise on', Icon: BookMarked, route: 'StudyResources', params: { scope: 'campus', type: 'paper' } },
+    { key: 'lib-resources', title: 'Study resources', sub: 'Links and guides', Icon: Library, route: 'StudyResources', params: { scope: 'campus' } },
+  ] : words.place === 'apprentice group' ? [
+    { key: 'lib-notes', title: 'Course notes', sub: 'From your apprentice group', Icon: FileText, route: 'StudyResources', params: { scope: 'campus', type: 'note' } },
+    { key: 'lib-papers', title: 'Exam prep', sub: 'Papers and practice', Icon: BookMarked, route: 'StudyResources', params: { scope: 'campus', type: 'paper' } },
+    { key: 'lib-resources', title: 'Trade guides', sub: 'Links, tips and how-tos', Icon: Library, route: 'StudyResources', params: { scope: 'campus' } },
+  ] : words.place === 'industry group' ? [
+    { key: 'lib-notes', title: 'Industry notes', sub: 'Shared by your group', Icon: FileText, route: 'StudyResources', params: { scope: 'campus', type: 'note' } },
+    { key: 'lib-resources', title: 'Training and guides', sub: 'Certs, links and templates', Icon: Library, route: 'StudyResources', params: { scope: 'campus' } },
+  ] : [
+    { key: 'lib-notes', title: 'Shared notes', sub: 'From people near you', Icon: FileText, route: 'StudyResources', params: { scope: 'campus', type: 'note' } },
+    { key: 'lib-resources', title: 'Resources', sub: 'Links and guides', Icon: Library, route: 'StudyResources', params: { scope: 'campus' } },
+  ]
   const boardTiles = [
-    ...(own.length ? [...own, ...shared.slice(0, 2)] : shared),
+    ...(own.length ? [...own, ...libraryTiles, ...shared.slice(0, 2)] : [...libraryTiles, ...shared]),
     // The last tile asks for ideas, so the boards grow with what people want.
     { key: 'suggest', title: 'Give your own suggestions', sub: 'Tell us what board to add', Icon: Plus },
   ]
@@ -154,21 +171,12 @@ export default function CampusConnectScreen({ navigation }) {
 
         <View style={s.body}>
           <SectionRow title="Boards" action={`All ${boardCount}`} onAction={() => navigation.navigate('CampusBoards')} />
-          <TileGrid items={boardTiles} onPress={t => (t.key === 'suggest' ? navigation.navigate('BoardDetail', { boardKey: 'suggestions', openPostForm: true }) : navigation.navigate('BoardDetail', { boardKey: t.key }))} />
+          <TileGrid items={boardTiles} onPress={t => (t.route ? navigation.navigate(t.route, t.params) : t.key === 'suggest' ? navigation.navigate('BoardDetail', { boardKey: 'suggestions', openPostForm: true }) : navigation.navigate('BoardDetail', { boardKey: t.key }))} />
 
         </View>
         <LiveRail audience="campus" navigation={navigation} style={{ marginTop: 8 }} />
         <View style={s.body}>
           <PulseQuestions navigation={navigation} audience="campus" />
-
-          <Card onPress={() => navigation.navigate('StudyResources', { scope: 'campus' })} accessibilityLabel="Open Study resources" style={s.resCard}>
-            <View style={[s.resIcon, { backgroundColor: tint }]}><FileText size={20} color={accent} strokeWidth={1.8} /></View>
-            <View style={{ flex: 1 }}>
-              <Text style={[s.resTitle, { color: colors.textPrimary }]}>Study resources</Text>
-              <Text style={[s.resSub, { color: colors.textSecondary }]}>Notes, past papers and links. Add your own.</Text>
-            </View>
-            <ChevronRight size={20} color={colors.textSecondary} strokeWidth={1.8} />
-          </Card>
 
           <Card style={s.supportCard}>
             <View style={s.supportHead}>
@@ -242,7 +250,6 @@ export default function CampusConnectScreen({ navigation }) {
 
 const s = StyleSheet.create({
   screen: { flex: 1 },
-  resCard: { flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: 8 },
   resIcon: { width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   resTitle: { fontFamily: fonts.sansSemiBold, fontSize: 16, lineHeight: 22 },
   resSub: { fontFamily: fonts.sans, fontSize: 13, lineHeight: 19, marginTop: 2 },
