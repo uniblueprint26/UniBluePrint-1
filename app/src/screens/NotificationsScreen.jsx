@@ -174,7 +174,7 @@ function EmptyState() {
       </View>
       <Text style={styles.emptyTitle}>All caught up</Text>
       <Text style={styles.emptySub}>
-        Notifications from UniBlueprint, your Campus Handler, and your coaches will appear here.
+        Replies, reminders and news from UniBlueprint, your coaches and your community show up here. Use Choices to pick what you get.
       </Text>
     </View>
   )

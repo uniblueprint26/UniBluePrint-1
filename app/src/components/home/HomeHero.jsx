@@ -232,7 +232,7 @@ export default function HomeHero({
 
           <Text style={[styles.lab, { color: soft, marginTop: 14 }]}>GOALS AND BUDGET</Text>
           <View style={styles.row}>
-            <Text style={[styles.rowText, { color: ink }]}>{goalsText || 'No goals yet'}</Text>
+            <Text style={[styles.rowText, { color: ink }]}>{goalsText || 'No goals yet. Add one under Your goals.'}</Text>
             {goalsText ? <Text style={[styles.rowSide, { color: soft }]}>{goalsPct}%</Text> : null}
           </View>
           {goalsText ? (

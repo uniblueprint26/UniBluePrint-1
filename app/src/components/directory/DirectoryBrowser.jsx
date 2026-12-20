@@ -169,8 +169,8 @@ export default function DirectoryBrowser({ data, follows, onOpenProfile, bottomP
       ) : filtered.length === 0 ? (
         <Text style={[s.note, { color: colors.textSecondary }]}>
           {candidates.length === 0
-            ? 'No one is discoverable yet. More people join every week.'
-            : query ? 'No one matches that search yet.' : 'No one has that interest set yet.'}
+            ? 'No one is listed yet. Switch on your directory profile in Settings so people can find you, and help start it.'
+            : query ? 'No one matches that search. Try a shorter word.' : 'No one has that interest set yet. Try another one.'}
         </Text>
       ) : null}
     </View>

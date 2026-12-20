@@ -1034,7 +1034,8 @@ function BoardDetailInner({ navigation, route }) {
             <EmptyState
               icon={board.Icon || MessageSquare}
               title="Nothing here yet"
-              subtitle={rows.length > 0 ? 'Nothing matches those filters. Try changing them.' : 'Be the first to post.'}
+              subtitle={rows.length > 0 ? 'Nothing matches those filters. Try changing them.' : 'Be the first to post, and it will show here for everyone on this board.'}
+              {...(rows.length === 0 && board.postCta ? { ctaLabel: board.postCta, onCtaPress: handlePostPress } : {})}
               style={{ paddingTop: 24 }}
             />
           ) : (

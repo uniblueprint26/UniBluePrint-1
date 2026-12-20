@@ -27,6 +27,8 @@ import { useConnect } from '../hooks/useConnect'
 import { useBlockedIds } from '../lib/reporting'
 import ErrorState from '../components/ui/ErrorState'
 import Animated, { FadeInDown, useReducedMotion } from 'react-native-reanimated'
+import StarterPosts from '../components/boards/StarterPosts'
+import { STARTER_HOME } from '../constants/starterExplore'
 import { PostSkeleton } from '../components/ui/Skeleton'
 import SlowLoad from '../components/ui/SlowLoad'
 import { FEED_PAGE_SIZE, NAV_GROUPS, getFirstName } from '../components/home/homeData'
@@ -482,7 +484,6 @@ export default function HomeScreen({ navigation }) {
   const emptyFeed = postsOn && !loadingFeed && feedPosts.length === 0 && !feedFailed
   const failedFeed = postsOn && !loadingFeed && feedPosts.length === 0 && feedFailed
 
-  const audienceLabel = audience === 'friends' ? 'friends' : audience === 'campus' ? 'Campus Connect' : 'Course Connect'
   const feedListHeader = (
     <View>
       <HomeHero
@@ -517,15 +518,13 @@ export default function HomeScreen({ navigation }) {
 
           {emptyFeed && (
             <Text style={styles.feedStatusText}>
-              No posts yet. Tap + to share the first one.
+              Nothing here yet. Use Share something above to post the first one.
             </Text>
           )}
           {!emptyFeed && !failedFeed && audiencePosts.length === 0 && feedPosts.length > 0 && (
-            <Text style={styles.feedStatusText}>
-              {audience === 'friends'
-                ? 'Posts from people you follow back show here.'
-                : `No ${audienceLabel} posts in what has loaded yet. Pull down to refresh.`}
-            </Text>
+            audience === 'course'
+              ? <Text style={styles.feedStatusText}>No Course Connect posts yet. Use Share something above to post the first one.</Text>
+              : <View style={{ paddingHorizontal: spacing.md }}><StarterPosts posts={STARTER_HOME[audience] || []} /></View>
           )}
           {failedFeed && (
             <ErrorState

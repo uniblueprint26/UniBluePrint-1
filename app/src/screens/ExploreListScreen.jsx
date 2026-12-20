@@ -1,4 +1,6 @@
 import { useState, useEffect, useCallback, useMemo } from 'react'
+import StarterPosts from '../components/boards/StarterPosts'
+import { starterExploreFor } from '../constants/starterExplore'
 import {
   ScrollView, View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator, Linking,
   Modal, Pressable, KeyboardAvoidingView, Platform,
@@ -93,7 +95,9 @@ function GenericListScreen({ navigation, route }) {
         )}
 
         {status === 'ready' && rows.length === 0 && (
-          <EmptyState icon={Library} title={meta.emptyTitle} subtitle={meta.empty} />
+          starterExploreFor(kind).length > 0
+            ? <StarterPosts posts={starterExploreFor(kind)} />
+            : <EmptyState icon={Library} title={meta.emptyTitle} subtitle={meta.empty} />
         )}
 
         {status === 'ready' && rows.length > 0 && (
@@ -166,7 +170,9 @@ function SocietiesListScreen({ navigation }) {
         )}
 
         {status === 'ready' && items.length === 0 && (
-          <EmptyState icon={Library} title={meta.emptyTitle} subtitle={meta.empty} />
+          starterExploreFor('societies').length > 0
+            ? <StarterPosts posts={starterExploreFor('societies')} />
+            : <EmptyState icon={Library} title={meta.emptyTitle} subtitle={meta.empty} />
         )}
 
         {status === 'ready' && items.length > 0 && (
