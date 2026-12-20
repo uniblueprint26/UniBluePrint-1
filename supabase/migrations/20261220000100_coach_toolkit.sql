@@ -280,7 +280,7 @@ returns void language plpgsql security definer set search_path = public as $$
 begin
   update public.coach_bookings b
      set status = case when _accept then 'confirmed' else 'declined' end,
-         meeting_link = case when _accept then nullif(_meeting_link, '') else null end
+         meeting_link = case when _accept then coalesce(nullif(_meeting_link, ''), (select a.meeting_link from public.coach_availability a where a.coach_id = auth.uid() and a.meeting_link is not null limit 1)) else null end
    where b.id = _booking
      and b.status = 'requested'
      and exists (select 1 from public.coach_profiles cp where cp.coach_slug = b.coach_slug and cp.user_id = auth.uid())
