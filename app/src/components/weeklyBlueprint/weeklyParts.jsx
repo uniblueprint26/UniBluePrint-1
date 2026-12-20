@@ -1,5 +1,6 @@
 import { View, Animated, StyleSheet } from 'react-native'
 import Reanimated, { useAnimatedStyle, interpolate, Extrapolation } from 'react-native-reanimated'
+import { LinearGradient } from 'expo-linear-gradient'
 import { useTheme } from '../../context/ThemeContext'
 import { SCREEN_W } from './weeklyData'
 import { weeklyStyles } from './weeklyStyles'
@@ -79,7 +80,17 @@ export function TurnPage({ page, index, total, active, near, turnX, navigation, 
         { perspective: 1200 },
         { rotateY: `${angle}deg` },
       ],
+      overflow: 'hidden',
+      // A softback page bends as it lifts: the free corners round off a little.
+      borderTopRightRadius: interpolate(p, [0, 0.25, 1], [0, 22, 10], Extrapolation.CLAMP),
+      borderBottomRightRadius: interpolate(p, [0, 0.25, 1], [0, 22, 10], Extrapolation.CLAMP),
     }
+  })
+  // The bend itself: a band of light and shade along the free edge that grows as the page lifts and
+  // fades once it is flat on the far side. This is what makes the paper read as curved, not stiff.
+  const curlStyle = useAnimatedStyle(() => {
+    const p = turnX.value / W - index
+    return { opacity: p <= 0 ? 0 : interpolate(p, [0, 0.12, 0.55, 0.8], [0, 1, 0.9, 0], Extrapolation.CLAMP) }
   })
   // Darkens as the page lifts, and the page underneath starts in shadow.
   const shadeStyle = useAnimatedStyle(() => {
@@ -98,6 +109,15 @@ export function TurnPage({ page, index, total, active, near, turnX, navigation, 
     >
       {near ? <PageContent page={page} index={index} total={total} shotRef={shotRefFor(data, index)} navigation={navigation} onJump={onJump} onOpenPost={onOpenPost} data={data} isPro={isPro} /> : null}
       <Reanimated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: '#000' }, shadeStyle]} />
+      <Reanimated.View pointerEvents="none" style={[{ position: 'absolute', top: 0, bottom: 0, right: 0, width: 72 }, curlStyle]}>
+        <LinearGradient
+          colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.22)', 'rgba(255,255,255,0.20)', 'rgba(0,0,0,0.10)']}
+          locations={[0, 0.5, 0.82, 1]}
+          start={{ x: 0, y: 0 }}
+          end={{ x: 1, y: 0 }}
+          style={StyleSheet.absoluteFill}
+        />
+      </Reanimated.View>
       <View pointerEvents="none" style={[styles.spine, { backgroundColor: isDark ? 'rgba(0,0,0,0.35)' : 'rgba(30,58,95,0.10)' }]} />
     </Reanimated.View>
   )

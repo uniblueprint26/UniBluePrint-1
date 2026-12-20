@@ -53,3 +53,7 @@ Decided on 20 Dec: navy #0E1C34 becomes the dark mode for the whole app. Home is
 ## Progress, 20 Dec 2026
 Built (JS only, on the branch, not on production): shared navy tokens and no shine; Home hero, Next up drop-down, frosted pillar box, audience tabs, composer, tighter feed top; navy page titles on every screen; Weekly Blueprint as a book on the Ad Board; Profile completion ring; smooth corners on shared cards and buttons; soft press; tab icon response; feed skeleton; first-run hint on Next up; navigator and loading screen use the new navy.
 Left: loaders (pillar dots, stamp ring, underline sweep), branded pull to refresh, Light taps switch, Live now ring, profile QR share, success tick, list ease-in, softback page curl, then items needing Apple or a native build (splash colour to #10213A, real blur).
+
+## Progress, later on 20 Dec 2026
+Also built: pillar-dot loader on page and section loads, Light taps switch in Settings, invite QR code on Profile, success tick after posting, feed cards ease in, Campus Connect shows a Share something strip then Boards first, splash colour, notification colour and app icon in the new navy (native build only), cream chip behind title buttons in light mode, softback bend on the Weekly Blueprint page turn (JS only, still needs a real phone test).
+Not built: Live now ring, branded pull to refresh, stamp-ring and underline-sweep loaders, tint/dark app icons, real blur and smooth curl (next native build).
