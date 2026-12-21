@@ -90,7 +90,7 @@ function Row({ item, picking, pinned, onPress, onToggle, sub }) {
 
 // Search, your shortcuts (three to start, with a plus to add more) and the full
 // list of sections. `onOpen(item)` is called with something openSearchResult can open.
-export default function GlassMenu({ sections, shortcuts, onOpen, onClose, full = false, bottomPad = 24 }) {
+export default function GlassMenu({ sections, shortcuts, onOpen, onClose, full = false, bottomPad = 24, onPullDown }) {
   const reduced = useReducedMotion()
   const [q, setQ] = useState('')
   const [picking, setPicking] = useState(false)
@@ -136,6 +136,9 @@ export default function GlassMenu({ sections, shortcuts, onOpen, onClose, full =
         contentContainerStyle={{ paddingHorizontal: 18, paddingBottom: bottomPad }}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
+        bounces
+        alwaysBounceVertical
+        onScrollEndDrag={onPullDown ? (e => { if (e.nativeEvent.contentOffset.y < -60) onPullDown() }) : undefined}
       >
         {searching ? (
           <View>

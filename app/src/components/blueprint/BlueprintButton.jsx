@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { View, Text, Modal, Animated, Easing, StyleSheet, TouchableOpacity, Pressable, useWindowDimensions } from 'react-native'
+import { View, Text, Modal, Animated, Easing, StyleSheet, TouchableOpacity, Pressable, PanResponder, useWindowDimensions } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { LinearGradient } from 'expo-linear-gradient'
 import { Gesture, GestureDetector } from 'react-native-gesture-handler'
@@ -151,6 +151,7 @@ export default function BlueprintButton({ navigation }) {
           shortcuts={shortcuts}
           onOpen={onOpenItem}
           bottomPad={insets.bottom + 24}
+          onPullDown={() => setOpen(false)}
         />
       </SweepSheet>
     </View>
@@ -182,11 +183,37 @@ function SweepSheet({ visible, reduced, winH, topInset, bottomInset, onClose, ch
   const sheet = useRef(new Animated.Value(0)).current
   const dim = useRef(new Animated.Value(0)).current
   const running = useRef(null)
+  const drag = useRef(new Animated.Value(0)).current
+  const closeRef = useRef(onClose)
+  closeRef.current = onClose
+  const heightRef = useRef(600)
+  heightRef.current = Math.min(winH - topInset - 24, winH * 0.9)
+
+  // Swipe down on the top of the sheet to close it. The sheet follows the finger, then either
+  // slides away (far enough or fast enough) or springs back.
+  const pan = useMemo(() => PanResponder.create({
+    onStartShouldSetPanResponder: () => false,
+    onMoveShouldSetPanResponderCapture: (_e, g) => g.dy > 6 && Math.abs(g.dy) > Math.abs(g.dx) * 1.2,
+    onPanResponderTerminationRequest: () => false,
+    onPanResponderMove: (_e, g) => { drag.setValue(Math.max(0, g.dy)) },
+    onPanResponderRelease: (_e, g) => {
+      if (g.dy > 90 || g.vy > 0.9) {
+        Animated.timing(drag, { toValue: heightRef.current, duration: 180, easing: Easing.out(Easing.cubic), useNativeDriver: true }).start()
+        closeRef.current?.()
+      } else {
+        Animated.spring(drag, { toValue: 0, damping: 18, stiffness: 220, mass: 1, useNativeDriver: true }).start()
+      }
+    },
+    onPanResponderTerminate: () => {
+      Animated.spring(drag, { toValue: 0, damping: 18, stiffness: 220, mass: 1, useNativeDriver: true }).start()
+    },
+  }), [drag])
 
   useEffect(() => {
     running.current?.stop?.()
     if (visible) {
       setMounted(true)
+      drag.setValue(0)
       veil.setValue(0); line.setValue(0); sheet.setValue(0); dim.setValue(0)
       if (reduced) {
         running.current = Animated.parallel([
@@ -237,14 +264,16 @@ function SweepSheet({ visible, reduced, winH, topInset, bottomInset, onClose, ch
       </Animated.View>
 
       <Animated.View
-        style={[styles.sheet, { height: sheetH, opacity: reduced ? sheet : 1, transform: [{ translateY }] }]}
+        style={[styles.sheet, { height: sheetH, opacity: reduced ? sheet : 1, transform: [{ translateY }, { translateY: drag }] }]}
         accessibilityViewIsModal
       >
         <LinearGradient colors={['rgba(24,44,78,0.97)', 'rgba(14,28,52,0.97)']} style={StyleSheet.absoluteFill} />
         <View style={styles.sheetEdge} pointerEvents="none" />
-        <TouchableOpacity onPress={onClose} style={styles.grabber} accessibilityRole="button" accessibilityLabel="Close menu" hitSlop={{ top: 8, bottom: 8, left: 40, right: 40 }}>
-          <View style={styles.grabberBar} />
-        </TouchableOpacity>
+        <View {...pan.panHandlers}>
+          <TouchableOpacity onPress={onClose} style={styles.grabber} accessibilityRole="button" accessibilityLabel="Close menu" hitSlop={{ top: 8, bottom: 8, left: 40, right: 40 }}>
+            <View style={styles.grabberBar} />
+          </TouchableOpacity>
+        </View>
         <View style={{ flex: 1, paddingTop: 6 }}>{children}</View>
       </Animated.View>
 
@@ -270,7 +299,7 @@ const styles = StyleSheet.create({
   cell: { width: 17, height: 17, alignItems: 'center', justifyContent: 'center' },
   sheet: { position: 'absolute', left: 0, right: 0, bottom: 0, borderTopLeftRadius: 28, borderTopRightRadius: 28, overflow: 'hidden' },
   sheetEdge: { ...StyleSheet.absoluteFillObject, borderTopLeftRadius: 28, borderTopRightRadius: 28, borderWidth: 1, borderBottomWidth: 0, borderColor: 'rgba(245,240,232,0.16)' },
-  grabber: { alignItems: 'center', paddingTop: 10, paddingBottom: 6 },
+  grabber: { alignItems: 'center', paddingTop: 12, paddingBottom: 14 },
   grabberBar: { width: 40, height: 4, borderRadius: 2, backgroundColor: 'rgba(245,240,232,0.3)' },
   veil: { backgroundColor: NAVY, alignItems: 'center', justifyContent: 'center' },
   veilMark: { fontFamily: fonts.serif, fontSize: 64, color: '#F5F0E8', includeFontPadding: false },

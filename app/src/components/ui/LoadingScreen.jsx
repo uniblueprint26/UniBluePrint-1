@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { View, Animated, Easing, Image, Platform, StyleSheet, AccessibilityInfo, useWindowDimensions } from 'react-native'
 import AsyncStorage from '@react-native-async-storage/async-storage'
-import { LinearGradient } from 'expo-linear-gradient'
 import { useTheme } from '../../context/ThemeContext'
 
 /**
@@ -10,7 +9,7 @@ import { useTheme } from '../../context/ThemeContext'
  * Frame 0 draws the same cream lockup as the native splash (assets/splash.png, contain,
  * on navy), so the hand over from the phone's own splash is invisible. It dissolves into a
  * faint blueprint grid with corner marks, the grid lines draw, UBP blooms out of a soft
- * light, a cream shine crosses it, the grid fades away, then an underline, UniBlueprint and
+ * light, the grid fades away, then an underline, UniBlueprint and
  * "EST. 2026" settle in and hold.
  *
  * Runs:
@@ -31,6 +30,8 @@ const SEEN_KEY = 'ubp_splash_seen_v1'
 const FULL_MS = 2700
 const FAST_MS = 1700
 const REDUCED_MS = 600
+// expo-splash-screen draws the iPhone splash image in a box this many points wide (its default).
+const NATIVE_SPLASH_W = 100
 
 // One shared timeline, in seconds of a 2.7s run. Every piece reads from it.
 const K = {
@@ -40,7 +41,6 @@ const K = {
   hDraw: [0.45, 0.95],
   glow: [0.5, 1.0],
   ubp: [0.6, 1.05],
-  shine: [0.95, 1.5],
   gridOut: [1.2, 1.7],
   line: [1.25, 1.6],
   name: [1.45, 1.85],
@@ -139,18 +139,19 @@ export default function LoadingScreen({ onShown, onDone, still = false }) {
   const glowS = seg(K.glow, [0.6, 1.05])
   const ubpO = seg(K.ubp)
   const ubpS = seg(K.ubp, [0.94, 1])
-  const shineX = seg(K.shine, [-ubpW * 0.5, ubpW * 1.4])
-  const shineO = t.interpolate({
-    inputRange: [0, K.shine[0] / TOTAL, (K.shine[0] + 0.1) / TOTAL, (K.shine[1] - 0.1) / TOTAL, K.shine[1] / TOTAL, 1],
-    outputRange: [0, 0, 1, 1, 0, 0],
-    extrapolate: 'clamp',
-  })
   const lineS = seg(K.line)
   const nameO = seg(K.name)
   const nameY = seg(K.name, [8, 0])
   const estO = seg(K.est)
 
   const stylesList = styles(colors)
+
+  // Frame 0 has to match the phone's own splash exactly or the logo jumps when the app takes over.
+  // On iPhone that splash is the image in a NATIVE_SPLASH_W point box, centred, so it is drawn the same size.
+  // (Other platforms keep the full screen picture.)
+  const frame0Box = Platform.OS === 'ios'
+    ? { position: 'absolute', width: NATIVE_SPLASH_W, height: NATIVE_SPLASH_W * (449 / 722), left: (W - NATIVE_SPLASH_W) / 2, top: (H - NATIVE_SPLASH_W * (449 / 722)) / 2 }
+    : { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%' }
 
   return (
     <View
@@ -188,21 +189,9 @@ export default function LoadingScreen({ onShown, onDone, still = false }) {
             }}
           />
 
-          {/* UBP, with the shine crossing it */}
+          {/* UBP */}
           <Animated.View style={{ position: 'absolute', left: (W - ubpW) / 2, top, width: ubpW, height: ubpH, opacity: ubpO, transform: [{ scale: ubpS }] }}>
             <Image source={require('../../../assets/splash/ubp.png')} style={{ width: ubpW, height: ubpH }} resizeMode="contain" />
-            <View style={StyleSheet.absoluteFill} pointerEvents="none">
-              <View style={{ flex: 1, overflow: 'hidden' }}>
-                <Animated.View style={{ position: 'absolute', top: -ubpH * 0.3, bottom: -ubpH * 0.3, width: ubpW * 0.28, opacity: shineO, transform: [{ translateX: shineX }, { rotate: '20deg' }] }}>
-                  <LinearGradient
-                    colors={['rgba(251,246,232,0)', 'rgba(251,246,232,0.10)', 'rgba(255,252,242,0.32)', 'rgba(251,246,232,0.10)', 'rgba(251,246,232,0)']}
-                    locations={[0, 0.3, 0.5, 0.7, 1]}
-                    start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
-                    style={StyleSheet.absoluteFill}
-                  />
-                </Animated.View>
-              </View>
-            </View>
           </Animated.View>
 
           {/* Underline */}
@@ -229,7 +218,7 @@ export default function LoadingScreen({ onShown, onDone, still = false }) {
         source={require('../../../assets/splash.png')}
         pointerEvents="none"
         resizeMode="contain"
-        style={[StyleSheet.absoluteFill, { width: '100%', height: '100%', opacity: mode === 'pending' ? 1 : mode === 'still' || mode === 'reduced' ? 0 : f0 }]}
+        style={[frame0Box, { opacity: mode === 'pending' ? 1 : mode === 'still' || mode === 'reduced' ? 0 : f0 }]}
       />
     </View>
   )
