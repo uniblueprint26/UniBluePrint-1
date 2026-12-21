@@ -2,6 +2,7 @@ import { Platform, Linking } from 'react-native'
 import { supabase } from './supabase'
 import { checkText, GUIDELINES_MESSAGE, moderationMessage } from './moderation'
 import { getAppFlag } from '../hooks/useAppFlags'
+import { readFileBody } from './uploadBody'
 
 // Shared resources (notes, past papers and links) for Campus Connect and
 // Course Connect. One place for the rules, so the browse screen, the add sheet
@@ -201,13 +202,12 @@ export function fileProblem(asset) {
 export async function uploadFile(userId, asset) {
   const problem = fileProblem(asset)
   if (problem) throw new Error(problem)
-  const res = await fetch(asset.uri)
-  const blob = await res.blob()
-  if (blob.size > MAX_FILE_BYTES) throw new Error('That file is over 15 MB. Choose a smaller one.')
+  const file = await readFileBody(asset.uri)
+  if (file.size > MAX_FILE_BYTES) throw new Error('That file is over 15 MB. Choose a smaller one.')
   const ext = extOf(asset.name, asset.mimeType)
   const path = `${userId}/${Date.now()}.${ext}`
   const { error } = await supabase.storage.from('course-connect-files')
-    .upload(path, blob, { contentType: asset.mimeType || 'application/octet-stream', upsert: false })
+    .upload(path, file.buffer, { contentType: asset.mimeType || 'application/octet-stream', upsert: false })
   if (error) throw error
   const { data } = supabase.storage.from('course-connect-files').getPublicUrl(path)
   return { url: data.publicUrl, path, mime: asset.mimeType || null, name: asset.name || null }

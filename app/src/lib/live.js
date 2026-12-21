@@ -3,6 +3,7 @@ import { manipulateAsync, SaveFormat } from 'expo-image-manipulator'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { supabase } from './supabase'
 import { createFeedPost } from './feed'
+import { readFileBody } from './uploadBody'
 
 // Live: a camera moment a member can post at any time.
 //
@@ -146,12 +147,12 @@ export async function uploadLiveShot(userId, uri, label) {
     [{ resize: { width: LIVE_MAX_DIM } }],
     { compress: 0.8, format: SaveFormat.JPEG },
   )
-  const blob = await (await fetch(processed.uri)).blob()
-  if (blob.size > LIVE_MAX_BYTES) throw new Error('That picture is too big. Please retake it.')
+  const file = await readFileBody(processed.uri)
+  if (file.size > LIVE_MAX_BYTES) throw new Error('That picture is too big. Please retake it.')
   const path = `${userId}/${Date.now()}-${label}.jpg`
   const { error } = await supabase.storage
     .from(LIVE_BUCKET)
-    .upload(path, blob, { contentType: 'image/jpeg', upsert: false })
+    .upload(path, file.buffer, { contentType: 'image/jpeg', upsert: false })
   if (error) throw error
   return path
 }

@@ -34,6 +34,7 @@ import { Camera, Upload, X, RefreshCw } from 'lucide-react-native'
 import { supabase } from '../../lib/supabase'
 import { fonts, radius } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
+import { readFileBody } from '../../lib/uploadBody'
 
 // ── Config ────────────────────────────────────────────────────────────────────
 
@@ -152,11 +153,10 @@ export default function ImageUploader({
       )
 
       // 2. Read as blob for upload
-      const response = await fetch(processed.uri)
-      const blob     = await response.blob()
+      const file     = await readFileBody(processed.uri)
 
       // 3. Post-compression size guard
-      if (blob.size > MAX_BYTES) {
+      if (file.size > MAX_BYTES) {
         setErrorMsg('Image is still over 5 MB after compression. Please choose a smaller image.')
         setUploading(false)
         return
@@ -177,7 +177,7 @@ export default function ImageUploader({
       // 5. Upload (upsert overwrites files at the same path)
       const { error: uploadErr } = await supabase.storage
         .from(bucket)
-        .upload(storagePath, blob, { contentType: 'image/jpeg', upsert: true })
+        .upload(storagePath, file.buffer, { contentType: 'image/jpeg', upsert: true })
 
       if (uploadErr) throw uploadErr
 

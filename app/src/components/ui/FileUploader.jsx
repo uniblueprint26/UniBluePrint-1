@@ -20,6 +20,7 @@ import { FileText, Image as ImageIcon, Upload, X, CheckCircle2 } from 'lucide-re
 import { supabase } from '../../lib/supabase'
 import { fonts, radius, smooth } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
+import { readFileBody } from '../../lib/uploadBody'
 
 const MAX_BYTES = 15 * 1024 * 1024 // 15 MB — notes/papers are often scanned PDFs
 
@@ -61,9 +62,8 @@ export default function FileUploader({ bucket, storagePath, onUpload, label = 'F
     setUploading(true)
     setErrorMsg(null)
     try {
-      const response = await fetch(picked.uri)
-      const blob = await response.blob()
-      if (blob.size > MAX_BYTES) {
+      const file = await readFileBody(picked.uri)
+      if (file.size > MAX_BYTES) {
         setErrorMsg('File is over 15 MB, please choose a smaller file.')
         setUploading(false)
         return
@@ -72,12 +72,12 @@ export default function FileUploader({ bucket, storagePath, onUpload, label = 'F
       const path = `${storagePath}.${ext}`
       const { error: uploadErr } = await supabase.storage
         .from(bucket)
-        .upload(path, blob, { contentType: picked.mimeType || 'application/octet-stream', upsert: true })
+        .upload(path, file.buffer, { contentType: picked.mimeType || 'application/octet-stream', upsert: true })
       if (uploadErr) throw uploadErr
       const { data: { publicUrl } } = supabase.storage.from(bucket).getPublicUrl(path)
       setUploadedName(picked.name)
       setPicked(null)
-      onUpload(publicUrl, { name: picked.name, mimeType: picked.mimeType, sizeBytes: blob.size })
+      onUpload(publicUrl, { name: picked.name, mimeType: picked.mimeType, sizeBytes: file.size })
     } catch {
       setErrorMsg('Upload failed. Please try again.')
     } finally {

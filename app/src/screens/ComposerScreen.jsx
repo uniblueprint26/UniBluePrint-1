@@ -20,6 +20,7 @@ import PostTypeTiles from '../components/feed/PostTypeTiles'
 import ImageStrip from '../components/feed/ImageStrip'
 import { AUDIENCE_KEY_PREFIX, CLIP_TYPES, MAX_BYTES, MAX_CLIP_SECONDS, MAX_DIM, MAX_VIDEO_BYTES, initialsOf } from '../components/composer/composerScreenData'
 import { composerStyles } from '../components/composer/composerScreenStyles'
+import { readFileBody } from '../lib/uploadBody'
 
 // Composer: two steps, all writing to public.feed_posts.
 //
@@ -224,31 +225,29 @@ export default function ComposerScreen({ navigation, route }) {
   async function uploadPhoto(photo, index) {
     const actions = !photo.width || photo.width > MAX_DIM ? [{ resize: { width: MAX_DIM } }] : []
     const processed = await manipulateAsync(photo.uri, actions, { compress: 0.85, format: SaveFormat.JPEG })
-    const response = await fetch(processed.uri)
-    const blob = await response.blob()
-    if (blob.size > MAX_BYTES) {
+    const file = await readFileBody(processed.uri)
+    if (file.size > MAX_BYTES) {
       throw new Error('A picture is still over 10 MB after compression. Please choose a smaller one.')
     }
     const storagePath = `${user.id}/${Date.now()}-${index}.jpg`
     const { error: uploadErr } = await supabase.storage
       .from('feed-photos')
-      .upload(storagePath, blob, { contentType: 'image/jpeg', upsert: false })
+      .upload(storagePath, file.buffer, { contentType: 'image/jpeg', upsert: false })
     if (uploadErr) throw uploadErr
     const { data: { publicUrl } } = supabase.storage.from('feed-photos').getPublicUrl(storagePath)
     return { url: publicUrl, path: storagePath }
   }
 
   async function uploadVideo() {
-    const response = await fetch(localVideoUri)
-    const blob = await response.blob()
-    if (blob.size > MAX_VIDEO_BYTES) {
+    const file = await readFileBody(localVideoUri)
+    if (file.size > MAX_VIDEO_BYTES) {
       throw new Error('Clip is over 50 MB. Please choose a shorter clip.')
     }
-    const contentType = CLIP_TYPES[blob.type] ? blob.type : 'video/mp4'
+    const contentType = CLIP_TYPES[file.type] ? file.type : 'video/mp4'
     const storagePath = `${user.id}/${Date.now()}.${CLIP_TYPES[contentType]}`
     const { error: uploadErr } = await supabase.storage
       .from('feed-clips')
-      .upload(storagePath, blob, { contentType, upsert: false })
+      .upload(storagePath, file.buffer, { contentType, upsert: false })
     if (uploadErr) throw uploadErr
     const { data: { publicUrl } } = supabase.storage.from('feed-clips').getPublicUrl(storagePath)
     return publicUrl
