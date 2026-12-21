@@ -159,7 +159,7 @@ export default function CampusConnectScreen({ navigation }) {
               {words.place === 'campus' ? 'Add your campus in Settings to see your community.' : words.place === 'area' ? 'Your area' : 'Add where you train or work in Settings to see your community.'}
             </Text>
           )}
-          {topLink && (
+          {topLink && communityName && (
             <View style={s.communityLink}>
               <Text style={[s.communityLinkText, { color: accent }]} numberOfLines={1}>{topLink.label.replace(/ student services$/i, '')}</Text>
               <ExternalLink size={14} color={accent} strokeWidth={1.8} />
