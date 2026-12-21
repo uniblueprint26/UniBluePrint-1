@@ -100,7 +100,7 @@ export default function LoadingScreen({ onShown, onDone, still = false }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mode])
 
-  const L = Math.min(W * 0.66, 340)           // underline width, the width of the lockup
+  const L = Math.min(W * 0.5, 260)            // underline width, the width of the lockup
   const ubpW = L * 0.735
   const ubpH = ubpW * (450 / 1176)
   const nameW = L * 0.9775
@@ -108,7 +108,8 @@ export default function LoadingScreen({ onShown, onDone, still = false }) {
   const estW = L * 0.3
   const estH = estW * (59 / 520)
   const blockH = ubpH + 26 + 2 + 22 + nameH + 18 + estH
-  const top = (H - blockH) / 2
+  // Centred on the screen, lifted a touch (2.5%) so it reads as centred: the heavy UBP sits at the top.
+  const top = (H - blockH) / 2 - H * 0.025
 
   // Interpolate a [from, to] pair of seconds into 0..1 on the shared timeline.
   const seg = (pair, out = [0, 1]) => t.interpolate({
