@@ -6,9 +6,8 @@ import { useTheme } from '../../context/ThemeContext'
 /**
  * LoadingScreen: the app's single splash and loading surface (splash design I).
  *
- * Frame 0 draws the same cream lockup as the native splash (assets/splash.png, contain,
- * on navy), so the hand over from the phone's own splash is invisible. It dissolves into a
- * faint blueprint grid with corner marks, the grid lines draw, UBP blooms out of a soft
+ * Frame 0 is plain navy, so the phone's own small splash logo is gone the moment the app is on
+ * screen and never shows a second time. A faint blueprint grid with corner marks, the grid lines draw, UBP blooms out of a soft
  * light, the grid fades away, then an underline, UniBlueprint and
  * "EST. 2026" settle in and hold.
  *
@@ -30,12 +29,9 @@ const SEEN_KEY = 'ubp_splash_seen_v1'
 const FULL_MS = 2700
 const FAST_MS = 1700
 const REDUCED_MS = 600
-// expo-splash-screen draws the iPhone splash image in a box this many points wide (its default).
-const NATIVE_SPLASH_W = 100
 
 // One shared timeline, in seconds of a 2.7s run. Every piece reads from it.
 const K = {
-  f0Out: [0.25, 0.55],
   gridIn: [0.3, 0.7],
   vDraw: [0.35, 0.85],
   hDraw: [0.45, 0.95],
@@ -125,7 +121,6 @@ export default function LoadingScreen({ onShown, onDone, still = false }) {
   const cols = useMemo(() => Array.from({ length: Math.ceil(W / gridStep) + 1 }, (_, i) => i * gridStep), [W])
   const rows = useMemo(() => Array.from({ length: Math.ceil(H / gridStep) + 1 }, (_, i) => i * gridStep), [H])
 
-  const f0 = seg(K.f0Out, [1, 0])
   const gridIn = seg(K.gridIn)
   const gridOut = seg(K.gridOut, [1, 0])
   const gridOpacity = Animated.multiply(gridIn, gridOut)
@@ -146,13 +141,6 @@ export default function LoadingScreen({ onShown, onDone, still = false }) {
 
   const stylesList = styles(colors)
 
-  // Frame 0 has to match the phone's own splash exactly or the logo jumps when the app takes over.
-  // On iPhone that splash is the image in a NATIVE_SPLASH_W point box, centred, so it is drawn the same size.
-  // (Other platforms keep the full screen picture.)
-  const frame0Box = Platform.OS === 'ios'
-    ? { position: 'absolute', width: NATIVE_SPLASH_W, height: NATIVE_SPLASH_W * (449 / 722), left: (W - NATIVE_SPLASH_W) / 2, top: (H - NATIVE_SPLASH_W * (449 / 722)) / 2 }
-    : { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%' }
-
   return (
     <View
       style={stylesList.root}
@@ -160,7 +148,7 @@ export default function LoadingScreen({ onShown, onDone, still = false }) {
       accessibilityLabel="UniBlueprint is loading"
       onLayout={() => { if (!shown.current) { shown.current = true; onShown?.() } }}
     >
-      {/* The scene. Hidden until the run is decided so frame 0 is only the lockup. */}
+      {/* The scene. Hidden until the run is decided so frame 0 is plain navy. */}
       {mode !== 'pending' && (
         <>
           {/* Blueprint grid */}
@@ -212,14 +200,6 @@ export default function LoadingScreen({ onShown, onDone, still = false }) {
           </Animated.View>
         </>
       )}
-
-      {/* Frame 0: the same lockup the phone shows as its own splash */}
-      <Animated.Image
-        source={require('../../../assets/splash.png')}
-        pointerEvents="none"
-        resizeMode="contain"
-        style={[frame0Box, { opacity: mode === 'pending' ? 1 : mode === 'still' || mode === 'reduced' ? 0 : f0 }]}
-      />
     </View>
   )
 }
