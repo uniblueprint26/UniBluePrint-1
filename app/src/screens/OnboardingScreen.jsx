@@ -82,6 +82,14 @@ export default function OnboardingScreen({ onFinish }) {
     setAsking(false)
   }
 
+  // The calendar step always goes on to the phone's own permission prompt (App Store guideline 5.1.1).
+  // There is no skip here. The person can still choose Don't Allow in the prompt.
+  async function onNext() {
+    if (last) return finish()
+    if (i === 3 && !calendar) await connectCalendar()
+    setI(v => v + 1)
+  }
+
   function finish() {
     if (user?.id) AsyncStorage.setItem(`${TOUR_SEEN_KEY_PREFIX}${user.id}`, '1').catch(() => {})
     onFinish?.()
@@ -202,11 +210,6 @@ export default function OnboardingScreen({ onFinish }) {
                 </Text>
               </View>
             </View>
-            {!calendar && (
-              <TouchableOpacity style={[s.secondary, { borderColor: fg }]} onPress={connectCalendar} disabled={asking} accessibilityRole="button">
-                {asking ? <ActivityIndicator color={fg} /> : <Text style={[s.secondaryText, { color: fg }]}>Connect this phone&apos;s calendar</Text>}
-              </TouchableOpacity>
-            )}
           </>
         )}
 
@@ -256,12 +259,13 @@ export default function OnboardingScreen({ onFinish }) {
         <TouchableOpacity
           style={[s.cta, { backgroundColor: fg }]}
           activeOpacity={0.8}
-          onPress={() => (last ? finish() : setI(v => v + 1))}
+          onPress={onNext}
+          disabled={asking}
           accessibilityRole="button"
         >
-          <Text style={[s.ctaText, { color: bg }]}>{last ? 'Go to Home' : 'Continue'}</Text>
+          {asking ? <ActivityIndicator color={bg} /> : <Text style={[s.ctaText, { color: bg }]}>{last ? 'Go to Home' : 'Continue'}</Text>}
         </TouchableOpacity>
-        {!last && (i === 0 || i === 3) && (
+        {!last && i === 0 && (
           <TouchableOpacity style={s.skip} onPress={() => setI(v => v + 1)} accessibilityRole="button">
             <Text style={[s.skipText, { color: soft }]}>Skip for now</Text>
           </TouchableOpacity>
@@ -290,8 +294,6 @@ const s = StyleSheet.create({
   infoBody: { fontFamily: fonts.sans, fontSize: 14, lineHeight: 20, marginTop: 2 },
   note: { fontFamily: fonts.sans, fontSize: 14, lineHeight: 21, marginTop: 20 },
   toggleRow: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 16 },
-  secondary: { marginTop: 18, height: 52, borderRadius: 16, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
-  secondaryText: { fontFamily: fonts.sansSemiBold, fontSize: 16 },
   pillarTile: { width: 42, height: 42, borderRadius: 14, backgroundColor: '#F5F0E8', alignItems: 'center', justifyContent: 'center' },
   recap: { borderRadius: 16, padding: 16 },
   recapKey: { fontFamily: fonts.sans, fontSize: 13, marginBottom: 4 },
