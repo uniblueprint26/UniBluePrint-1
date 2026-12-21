@@ -509,15 +509,18 @@ function ClipTile({ post, k, colors }) {
 function PostCardBody({ post, myMood, onReact, commentCount, saved, onComment, onShare, onToggleSave, highlight }) {
   const { colors, isDark } = useTheme()
   const k = getStyles(colors, isDark)
+  const hasMedia = post.post_type === 'post' ? getPostImages(post).length > 0 : !!post.video_url
   return (
     <View style={k.postCard}>
       <PostHeader post={post} k={k} />
       <PostChips post={post} highlight={highlight} colors={colors} k={k} />
-      {!!post.body && <Text style={k.bodyText}>{post.body}</Text>}
+      {/* A Take is words only, so the words lead. A Post or Clip shows the picture first and the caption below it. */}
+      {!hasMedia && !!post.body && <Text style={k.bodyText}>{post.body}</Text>}
       {post.post_type === 'post' && (
         <PostGallery images={getPostImages(post)} style={{ marginTop: 14 }} />
       )}
       <ClipTile post={post} k={k} colors={colors} />
+      {hasMedia && !!post.body && <Text style={k.bodyText}>{post.body}</Text>}
       <EngagementRow
         post={post}
         myMood={myMood}
