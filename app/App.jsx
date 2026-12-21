@@ -32,6 +32,7 @@ import LoadingScreen from './src/components/ui/LoadingScreen'
 import ErrorBoundary from './src/components/ErrorBoundary'
 import ReportProvider from './src/components/safety/ReportProvider'
 import OfflineBanner from './src/components/ui/OfflineBanner'
+import UpdateBanner from './src/components/ui/UpdateBanner'
 import { refreshAppFlags } from './src/hooks/useAppFlags'
 import { startRoster } from './src/lib/roster'
 import { installWebAlert } from './src/lib/webAlert'
@@ -227,6 +228,7 @@ function AppChrome() {
         <RootNavigator />
       </NavigationContainer>
       <OfflineBanner />
+      <UpdateBanner />
     </ReportProvider>
   )
 }
