@@ -400,7 +400,7 @@ const s = StyleSheet.create({
   bar: { paddingHorizontal: 16, paddingTop: 10, borderTopWidth: StyleSheet.hairlineWidth },
   answerBox: { flexDirection: 'row', alignItems: 'flex-end', borderRadius: 26, paddingLeft: 18, paddingRight: 6, paddingVertical: 6 },
   answerInput: { flex: 1, fontFamily: fonts.sans, fontSize: 16, maxHeight: 110, paddingVertical: 8 },
-  send: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center' },
+  send: { width: 42, height: 42, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   field: { borderRadius: 14, borderWidth: 1, paddingHorizontal: 16, height: 52, fontFamily: fonts.sans, fontSize: 16 },
   fabWrap: { position: 'absolute', left: 16, right: 16, bottom: 0, alignItems: 'flex-end' },
 })

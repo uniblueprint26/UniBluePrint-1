@@ -79,7 +79,7 @@ const s = StyleSheet.create({
   body: { paddingHorizontal: 16, paddingTop: 8 },
   meta: { fontFamily: fonts.sans, fontSize: 14, lineHeight: 20 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  rank: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center' },
+  rank: { width: 42, height: 42, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   rankText: { fontFamily: fonts.serif, fontSize: 20 },
   name: { fontFamily: fonts.sansSemiBold, fontSize: 16, lineHeight: 22 },
   score: { fontFamily: fonts.serif, fontSize: 28 },

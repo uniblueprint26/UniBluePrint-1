@@ -220,6 +220,6 @@ const s = StyleSheet.create({
   nudgeRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 20, minHeight: 48 },
   nudgeText: { flex: 1, fontFamily: fonts.sansMedium, fontSize: 14, lineHeight: 20 },
   switchTrack: { width: 46, height: 28, borderRadius: 14, padding: 3, justifyContent: 'center' },
-  switchKnob: { width: 22, height: 22, borderRadius: 11 },
+  switchKnob: { width: 22, height: 22, borderRadius: 12 },
   error: { fontFamily: fonts.sansMedium, fontSize: 13, marginTop: 12 },
 })

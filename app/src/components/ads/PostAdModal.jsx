@@ -212,7 +212,7 @@ function __gs_m(colors) {
   header: { backgroundColor: colors.chromeBg, paddingHorizontal: 20, paddingTop: 28, paddingBottom: 24, flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
   headerTitle: { fontFamily: fonts.serif, fontSize: 22, color: colors.chromeFg },
   headerSub: { fontFamily: fonts.sans, fontSize: 12, color: 'rgba(245,240,232,0.55)', marginTop: 4 },
-  closeBtn: { width: 34, height: 34, borderRadius: 17, backgroundColor: colors.chromeFg, alignItems: 'center', justifyContent: 'center', marginTop: 2, flexShrink: 0 },
+  closeBtn: { width: 34, height: 34, borderRadius: 18, backgroundColor: colors.chromeFg, alignItems: 'center', justifyContent: 'center', marginTop: 2, flexShrink: 0 },
   scroll: { padding: 20, paddingBottom: 60 },
   label: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted, textTransform: 'uppercase', letterSpacing: 0.7, marginBottom: 8 },
   input: { backgroundColor: colors.surface, borderRadius: radius.button, borderWidth: 1, borderColor: 'rgba(30,58,95,0.12)', paddingHorizontal: 14, paddingVertical: 12, fontFamily: fonts.sans, fontSize: 14, color: colors.textPrimary },

@@ -232,7 +232,7 @@ function __gs_styles(colors) {
     paddingHorizontal: 12, paddingVertical: 10,
   },
   methodIconWrap: {
-    width: 30, height: 30, borderRadius: 9,
+    width: 30, height: 30, borderRadius: 10,
     backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center',
     borderWidth: 1, borderColor: 'rgba(30,58,95,0.08)',
   },

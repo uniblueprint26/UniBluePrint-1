@@ -183,7 +183,7 @@ const s = StyleSheet.create({
   notice: { flexDirection: 'row', gap: 12, borderRadius: 16, padding: 16, marginTop: 4 },
   noticeText: { flex: 1, fontFamily: fonts.sans, fontSize: 14, lineHeight: 21 },
   pillar: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 12 },
-  pillarIcon: { width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
+  pillarIcon: { width: 36, height: 36, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12, minHeight: 52 },
   rowTitle: { fontFamily: fonts.sansSemiBold, fontSize: 15, lineHeight: 21 },
   rowSub: { fontFamily: fonts.sans, fontSize: 13, lineHeight: 19, marginTop: 1 },

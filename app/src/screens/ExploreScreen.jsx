@@ -211,13 +211,13 @@ const s = StyleSheet.create({
 
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   tile: { width: '47.8%', flexGrow: 1, borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, padding: 16, minHeight: 148 },
-  tileIcon: { width: 44, height: 44, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
+  tileIcon: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   tileTitle: { fontFamily: fonts.serif, fontSize: 20, lineHeight: 25, marginTop: 14 },
   tileBlurb: { fontFamily: fonts.sans, fontSize: 13, lineHeight: 18, marginTop: 4 },
 
   pillarRow: { flexDirection: 'row', justifyContent: 'space-between' },
   pillarItem: { width: 56, alignItems: 'center', gap: 6 },
-  pillarCircle: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center' },
+  pillarCircle: { width: 46, height: 46, borderRadius: 24, alignItems: 'center', justifyContent: 'center' },
   pillarLabel: { fontFamily: fonts.sansMedium, fontSize: 11, lineHeight: 13, textAlign: 'center' },
 
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 10, paddingHorizontal: 14, minHeight: 56 },

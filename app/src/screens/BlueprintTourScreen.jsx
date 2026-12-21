@@ -489,7 +489,7 @@ function __gs_styles(colors) {
   dotUpcoming: { opacity: 0.5 },
 
   iconWrap: {
-    width: 44, height: 44, borderRadius: 13,
+    width: 44, height: 44, borderRadius: 14,
     alignItems: 'center', justifyContent: 'center', marginBottom: spacing.sm,
   },
   cardTitle: { fontFamily: fonts.serif, fontSize: 23, color: colors.textPrimary, marginBottom: 2 },
@@ -522,7 +522,7 @@ function __gs_mock(colors) {
     padding: 14, ...shadows.card,
   },
   quickAccessIconWrap: {
-    width: 32, height: 32, borderRadius: 9, backgroundColor: colors.surfaceAlt,
+    width: 32, height: 32, borderRadius: 10, backgroundColor: colors.surfaceAlt,
     alignItems: 'center', justifyContent: 'center', marginBottom: 8,
   },
   quickAccessLabel: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.textPrimary, marginBottom: 2 },

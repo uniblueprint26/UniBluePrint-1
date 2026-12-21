@@ -212,7 +212,7 @@ const s = StyleSheet.create({
 
   search: {
     flexDirection: 'row', alignItems: 'center', gap: 10,
-    height: 46, borderRadius: 23, paddingHorizontal: 16, borderWidth: 1,
+    height: 46, borderRadius: 24, paddingHorizontal: 16, borderWidth: 1,
   },
   searchInput: { flex: 1, fontFamily: fonts.sans, fontSize: 14, padding: 0 },
   filterScroll: { flexGrow: 0, marginHorizontal: -spacing.md },

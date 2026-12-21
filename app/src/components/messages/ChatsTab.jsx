@@ -128,7 +128,7 @@ const s = StyleSheet.create({
   name: { flex: 1, fontSize: 16 },
   time: { fontFamily: fonts.sans, fontSize: 12 },
   preview: { flex: 1, fontFamily: fonts.sans, fontSize: 14, lineHeight: 20 },
-  unreadDot: { width: 10, height: 10, borderRadius: 5 },
+  unreadDot: { width: 10, height: 10, borderRadius: 6 },
   pinRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   pinLabel: { fontFamily: fonts.sansSemiBold, fontSize: 11, letterSpacing: 0.3 },
 })

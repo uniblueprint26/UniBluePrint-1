@@ -470,7 +470,7 @@ const s = StyleSheet.create({
   amount: { fontFamily: fonts.serif, fontSize: 28, marginTop: 8 },
   filters: { flexDirection: 'row', gap: 8, marginTop: 22, flexWrap: 'wrap' },
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, padding: 14, marginBottom: 10 },
-  rowIcon: { width: 42, height: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
+  rowIcon: { width: 42, height: 42, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   rowTitle: { fontFamily: fonts.sansSemiBold, fontSize: 15.5, lineHeight: 21 },
   rowSub: { fontFamily: fonts.sans, fontSize: 12.5, lineHeight: 17, marginTop: 2 },
   rowAmt: { fontFamily: fonts.sansSemiBold, fontSize: 16 },

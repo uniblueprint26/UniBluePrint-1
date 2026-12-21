@@ -112,7 +112,7 @@ const s = StyleSheet.create({
   tile: { width: 52, height: 52, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   tags: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', columnGap: 8, rowGap: 2 },
   type: { fontFamily: fonts.sansSemiBold, fontSize: 13 },
-  close: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
+  close: { width: 34, height: 34, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   title: { fontFamily: fonts.serif, fontSize: 26, lineHeight: 31, marginTop: 16 },
   price: { fontFamily: fonts.serif, fontSize: 22, marginTop: 8 },
   priceSub: { fontFamily: fonts.sans, fontSize: 13 },

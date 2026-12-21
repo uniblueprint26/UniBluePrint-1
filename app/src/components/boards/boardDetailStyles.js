@@ -93,7 +93,7 @@ export function boardDetailStyles(colors) {
     flex: 1, backgroundColor: colors.surfaceAlt, borderRadius: radius.card, paddingHorizontal: 14, paddingVertical: 10,
     fontFamily: fonts.sans, fontSize: 13, color: colors.textPrimary, maxHeight: 90,
   },
-  solutionSendBtn: { width: 42, height: 42, borderRadius: 21, backgroundColor: colors.accentBg, alignItems: 'center', justifyContent: 'center' },
+  solutionSendBtn: { width: 42, height: 42, borderRadius: 22, backgroundColor: colors.accentBg, alignItems: 'center', justifyContent: 'center' },
 
   // Carpool
   safetyBanner: {

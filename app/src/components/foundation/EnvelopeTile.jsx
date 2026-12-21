@@ -75,7 +75,7 @@ const s = StyleSheet.create({
   },
   flap: { position: 'absolute', top: 0, left: 0 },
   seal: {
-    position: 'absolute', width: 30, height: 30, borderRadius: 15,
+    position: 'absolute', width: 30, height: 30, borderRadius: 16,
     alignItems: 'center', justifyContent: 'center',
   },
   textBlock: { position: 'absolute', left: 12, right: 12, top: 98, bottom: 8, justifyContent: 'center' },

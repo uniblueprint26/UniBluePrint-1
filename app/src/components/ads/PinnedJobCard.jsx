@@ -46,6 +46,6 @@ const s = StyleSheet.create({
   tags: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', columnGap: 8, rowGap: 4 },
   title: { fontFamily: fonts.sansSemiBold, fontSize: 16, lineHeight: 21, marginTop: 6 },
   summary: { fontFamily: fonts.sans, fontSize: 13.5, lineHeight: 20, marginTop: 12 },
-  apply: { alignSelf: 'flex-start', marginTop: 14, height: 38, paddingHorizontal: 22, borderRadius: 19, alignItems: 'center', justifyContent: 'center' },
+  apply: { alignSelf: 'flex-start', marginTop: 14, height: 38, paddingHorizontal: 22, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   applyText: { fontFamily: fonts.sansSemiBold, fontSize: 13.5 },
 })

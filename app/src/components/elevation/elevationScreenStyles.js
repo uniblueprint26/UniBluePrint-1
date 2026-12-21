@@ -106,7 +106,7 @@ export function elevationScreenStyles(colors) {
   cardSheetShell: { backgroundColor: 'rgba(30,58,95,0.03)', borderStyle: 'dashed' },
   indexTab: {
     position: 'absolute', top: 0, left: 18, zIndex: 1,
-    backgroundColor: colors.accentBg, borderRadius: 7,
+    backgroundColor: colors.accentBg, borderRadius: 8,
     paddingHorizontal: 10, paddingVertical: 4,
     ...shadows.card,
   },

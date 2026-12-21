@@ -292,7 +292,7 @@ const s = StyleSheet.create({
   toggleRow: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 16 },
   secondary: { marginTop: 18, height: 52, borderRadius: 16, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
   secondaryText: { fontFamily: fonts.sansSemiBold, fontSize: 16 },
-  pillarTile: { width: 42, height: 42, borderRadius: 13, backgroundColor: '#F5F0E8', alignItems: 'center', justifyContent: 'center' },
+  pillarTile: { width: 42, height: 42, borderRadius: 14, backgroundColor: '#F5F0E8', alignItems: 'center', justifyContent: 'center' },
   recap: { borderRadius: 16, padding: 16 },
   recapKey: { fontFamily: fonts.sans, fontSize: 13, marginBottom: 4 },
   recapVal: { fontFamily: fonts.sansSemiBold, fontSize: 17 },

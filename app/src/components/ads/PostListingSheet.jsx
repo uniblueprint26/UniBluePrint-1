@@ -79,7 +79,7 @@ const s = StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, marginBottom: 14 },
   title: { fontFamily: fonts.serif, fontSize: 26 },
   sub: { fontFamily: fonts.sans, fontSize: 14, marginTop: 2 },
-  close: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
+  close: { width: 34, height: 34, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   scroll: { paddingBottom: 8 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 14 },
   cell: { width: '47.5%', flexGrow: 1, flexDirection: 'column' },

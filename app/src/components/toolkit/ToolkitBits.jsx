@@ -132,7 +132,7 @@ const s = StyleSheet.create({
   pill: { alignSelf: 'flex-start', paddingHorizontal: 9, paddingVertical: 3, borderRadius: 999 },
   pillText: { fontFamily: fonts.sansSemiBold, fontSize: 11 },
   perk: { flexDirection: 'row', gap: 12, paddingVertical: 14 },
-  perkIcon: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
+  perkIcon: { width: 30, height: 30, borderRadius: 16, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
   perkHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   perkTitle: { flex: 1, fontFamily: fonts.sansSemiBold, fontSize: 14.5 },
   perkBody: { fontFamily: fonts.sans, fontSize: 13.5, lineHeight: 20, marginTop: 4 },

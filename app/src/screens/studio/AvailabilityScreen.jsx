@@ -499,7 +499,7 @@ function __gs_styles(colors) {
 
   // Toggle switch
   toggle: {
-    width: 44, height: 26, borderRadius: 13,
+    width: 44, height: 26, borderRadius: 14,
     backgroundColor: 'rgba(30,58,95,0.15)',
     padding: 3, flexShrink: 0,
   },

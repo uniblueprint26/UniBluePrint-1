@@ -62,7 +62,7 @@ export function getStyles(colors) {
   },
   radioRowActive: { borderColor: colors.accentBg, backgroundColor: 'rgba(30,58,95,0.04)' },
   radioCircle: {
-    width: 18, height: 18, borderRadius: 9, borderWidth: 1.5, borderColor: colors.light,
+    width: 18, height: 18, borderRadius: 10, borderWidth: 1.5, borderColor: colors.light,
     alignItems: 'center', justifyContent: 'center',
   },
   radioCircleActive: { borderColor: colors.accentBg },
@@ -70,7 +70,7 @@ export function getStyles(colors) {
   radioLabel: { fontFamily: fonts.sansMedium, fontSize: 14, color: colors.muted, flex: 1 },
   radioSeal: { width: 28, height: 28, borderRadius: 14, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   paperCard: { borderRadius: 22, borderWidth: 1, padding: 20 },
-  paperSeal: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center', marginBottom: 14 },
+  paperSeal: { width: 34, height: 34, borderRadius: 18, alignItems: 'center', justifyContent: 'center', marginBottom: 14 },
   paperSealText: { fontFamily: fonts.sansBold, fontSize: 14 },
   radioLabelActive: { color: colors.accentBg, fontFamily: fonts.sansSemiBold },
 

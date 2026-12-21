@@ -144,7 +144,7 @@ function CommentRow({ comment, isOwn, onDelete, colors }) {
 function rowStyles(colors) {
   return StyleSheet.create({
     row: { flexDirection: 'row', gap: 10, paddingHorizontal: spacing.md, paddingVertical: 10 },
-    avatar: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: 2 },
+    avatar: { width: 30, height: 30, borderRadius: 16, alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: 2 },
     avatarText: { fontFamily: fonts.sansBold, fontSize: 11, color: colors.navy },
     bubble: {
       backgroundColor: colors.surfaceAlt, borderRadius: radius.card,
@@ -314,7 +314,7 @@ function __gs_styles(colors) {
       paddingHorizontal: 14, paddingVertical: 10,
     },
     sendBtn: {
-      width: 38, height: 38, borderRadius: 19,
+      width: 38, height: 38, borderRadius: 20,
       alignItems: 'center', justifyContent: 'center', flexShrink: 0,
     },
   })

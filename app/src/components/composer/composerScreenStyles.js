@@ -48,7 +48,7 @@ export function composerStyles(colors) {
       paddingHorizontal: spacing.md, paddingTop: 16, paddingBottom: 4,
     },
     avatar: {
-      width: 22, height: 22, borderRadius: 11,
+      width: 22, height: 22, borderRadius: 12,
       backgroundColor: colors.accentBg, alignItems: 'center', justifyContent: 'center',
     },
     avatarText: { fontFamily: fonts.sansBold, fontSize: 11, color: colors.accentFg },

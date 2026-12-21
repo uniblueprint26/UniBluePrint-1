@@ -163,7 +163,7 @@ export function PrimaryButton({ label, onPress, Icon, disabled, style }) {
 }
 
 const k = StyleSheet.create({
-  stamp: { borderWidth: 1.5, borderRadius: 5, paddingHorizontal: 6, paddingVertical: 2, transform: [{ rotate: '-2deg' }], alignSelf: 'flex-start' },
+  stamp: { borderWidth: 1.5, borderRadius: 6, paddingHorizontal: 6, paddingVertical: 2, transform: [{ rotate: '-2deg' }], alignSelf: 'flex-start' },
   stampText: { fontFamily: fonts.sansBold, fontSize: 11, letterSpacing: 0.9 },
   pill: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, alignSelf: 'flex-start', maxWidth: '100%' },
   pillText: { fontFamily: fonts.sansSemiBold, fontSize: 12 },

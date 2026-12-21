@@ -220,7 +220,7 @@ function getStyles(colors) {
     card: { marginBottom: spacing.md },
     headerRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
     iconBubble: {
-      width: 22, height: 22, borderRadius: 11, backgroundColor: colors.accentBg,
+      width: 22, height: 22, borderRadius: 12, backgroundColor: colors.accentBg,
       alignItems: 'center', justifyContent: 'center',
     },
     eyebrow: {

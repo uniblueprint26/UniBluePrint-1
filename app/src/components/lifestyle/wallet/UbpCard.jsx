@@ -95,5 +95,5 @@ const styles = StyleSheet.create({
   marks: { position: 'absolute', flexDirection: 'row', alignItems: 'center', gap: 8 },
   number: { fontFamily: fonts.sansBold, color: FG, letterSpacing: 6, marginTop: 1 },
   statusPill: { position: 'absolute', borderWidth: 1, borderRadius: 99, paddingHorizontal: 11, paddingVertical: 4, backgroundColor: 'rgba(255,255,255,0.08)' },
-  go: { width: 30, height: 30, borderRadius: 15, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  go: { width: 30, height: 30, borderRadius: 16, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
 })

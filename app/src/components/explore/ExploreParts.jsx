@@ -145,7 +145,7 @@ const s = StyleSheet.create({
   pTag: { borderWidth: 1, borderRadius: 10, paddingHorizontal: 8, height: 22, justifyContent: 'center', flexShrink: 1 },
   pTagText: { fontSize: 11 },
   pTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  pCta: { flexDirection: 'row', alignItems: 'center', gap: 2, paddingHorizontal: 13, height: 30, borderRadius: 15 },
+  pCta: { flexDirection: 'row', alignItems: 'center', gap: 2, paddingHorizontal: 13, height: 30, borderRadius: 16 },
   pCtaText: { fontSize: 12.5 },
   pName: { fontSize: 22, lineHeight: 28, marginTop: 14 },
   pBlurb: { fontSize: 13, lineHeight: 18, marginTop: 3, opacity: 0.78 },

@@ -26,7 +26,7 @@ export default function UbpStamp({ label = 'From UBP', example = false, style })
 }
 
 const s = StyleSheet.create({
-  outer: { borderWidth: 1.5, borderRadius: 7, padding: 2, flexShrink: 0, alignSelf: 'flex-start' },
+  outer: { borderWidth: 1.5, borderRadius: 8, padding: 2, flexShrink: 0, alignSelf: 'flex-start' },
   inner: {
     flexDirection: 'row', alignItems: 'center', gap: 5, borderWidth: 1,
     borderRadius: 4, paddingHorizontal: 7, paddingVertical: 2,

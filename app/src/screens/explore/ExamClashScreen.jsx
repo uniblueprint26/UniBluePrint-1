@@ -228,7 +228,7 @@ const s = StyleSheet.create({
   live: { borderRadius: 14, borderWidth: 1, padding: 14, marginTop: 16 },
   liveText: { flex: 1, fontFamily: fonts.sansSemiBold, fontSize: 14, lineHeight: 20 },
   track: { height: 42, borderRadius: 10, marginTop: 14, overflow: 'hidden' },
-  bar: { position: 'absolute', height: 14, borderRadius: 7 },
+  bar: { position: 'absolute', height: 14, borderRadius: 8 },
   trackLabels: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 6 },
   remindRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 18, minHeight: 44 },
   box: { width: 22, height: 22, borderRadius: 6, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },

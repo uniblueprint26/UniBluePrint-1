@@ -4,8 +4,8 @@ import { fonts, radius, shadows, spacing } from '../../constants/theme'
 export const bk = StyleSheet.create({
   footer: { paddingHorizontal: 16, paddingTop: 12, borderTopWidth: StyleSheet.hairlineWidth },
   summary: { marginBottom: 10 },
-  radio: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
-  radioDot: { width: 10, height: 10, borderRadius: 5 },
+  radio: { width: 22, height: 22, borderRadius: 12, borderWidth: 2, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
+  radioDot: { width: 10, height: 10, borderRadius: 6 },
 })
 
 export function coachBookingStyles(colors) {

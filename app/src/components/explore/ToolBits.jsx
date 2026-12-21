@@ -203,7 +203,7 @@ const s = StyleSheet.create({
   body: { fontFamily: fonts.sans, fontSize: 14.5, lineHeight: 21 },
   btn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 48, borderRadius: 14, paddingHorizontal: 18 },
   btnText: { fontFamily: fonts.sansSemiBold, fontSize: 15 },
-  chip: { minHeight: 38, paddingHorizontal: 14, borderRadius: 19, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
+  chip: { minHeight: 38, paddingHorizontal: 14, borderRadius: 20, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   chipText: { fontFamily: fonts.sansMedium, fontSize: 13.5 },
   field: { marginTop: 14 },
   fieldLabel: { fontFamily: fonts.sansMedium, fontSize: 12.5, marginBottom: 6 },

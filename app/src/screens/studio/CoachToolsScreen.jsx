@@ -65,7 +65,7 @@ const st = StyleSheet.create({
   cell: { width: '47.8%' },
   tile: { padding: 16 },
   icon: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
-  badge: { position: 'absolute', top: -4, right: -6, minWidth: 18, height: 18, borderRadius: 9, backgroundColor: '#D4574A', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
+  badge: { position: 'absolute', top: -4, right: -6, minWidth: 18, height: 18, borderRadius: 10, backgroundColor: '#D4574A', alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
   badgeText: { color: '#fff', fontSize: 11, fontFamily: fonts.sansSemiBold },
   label: { fontFamily: fonts.serif, fontSize: 18, marginTop: 12 },
   sub: { fontFamily: fonts.sans, fontSize: 12.5, marginTop: 3 },

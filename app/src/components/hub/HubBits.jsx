@@ -86,7 +86,7 @@ const st = StyleSheet.create({
   bannerBody: { fontFamily: fonts.sans, fontSize: 12.5, marginTop: 1, lineHeight: 17 },
   bannerBtn: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, borderWidth: 1 },
   secHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  pill: { alignSelf: 'flex-start', paddingHorizontal: 9, paddingVertical: 3, borderRadius: 9 },
+  pill: { alignSelf: 'flex-start', paddingHorizontal: 9, paddingVertical: 3, borderRadius: 10 },
   pillText: { fontFamily: fonts.sansSemiBold, fontSize: 11 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { paddingHorizontal: 13, paddingVertical: 8, borderRadius: 18, borderWidth: 1 },

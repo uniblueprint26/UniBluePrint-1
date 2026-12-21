@@ -40,6 +40,6 @@ const s = StyleSheet.create({
   text: { flex: 1, minWidth: 0 },
   title: { fontFamily: fonts.sansSemiBold, fontSize: 14.5 },
   sub: { fontFamily: fonts.sans, fontSize: 13, lineHeight: 18, marginTop: 2 },
-  cta: { alignSelf: 'flex-start', marginTop: 12, height: 38, paddingHorizontal: 16, borderRadius: 19, alignItems: 'center', justifyContent: 'center' },
+  cta: { alignSelf: 'flex-start', marginTop: 12, height: 38, paddingHorizontal: 16, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
   ctaText: { fontFamily: fonts.sansSemiBold, fontSize: 13.5 },
 })

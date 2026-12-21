@@ -226,7 +226,7 @@ const st2 = StyleSheet.create({
   ringCell: { alignItems: 'center', gap: 8 },
   ringLabel: { fontFamily: fonts.sansMedium, fontSize: 12 },
   checkRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 8 },
-  tick: { width: 22, height: 22, borderRadius: 11, borderWidth: 1.5, borderColor: '#9AA6B8', alignItems: 'center', justifyContent: 'center' },
+  tick: { width: 22, height: 22, borderRadius: 12, borderWidth: 1.5, borderColor: '#9AA6B8', alignItems: 'center', justifyContent: 'center' },
   checkText: { fontFamily: fonts.sans, fontSize: 14, flex: 1 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },
   cell: { width: '48%', flexGrow: 1 },

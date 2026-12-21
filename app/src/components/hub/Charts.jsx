@@ -114,7 +114,7 @@ export function HeatGrid({ weeks, color = CHART.teal }) {
         <View key={wi} style={{ flex: 1, gap: 6 }}>
           {w.map(d => (
             <View key={d.key} accessibilityLabel={`${d.label} ${d.on ? 'online' : d.future ? 'to come' : 'not online'}`}
-              style={{ aspectRatio: 1, borderRadius: 7, backgroundColor: d.on ? color : colors.tabFill, opacity: d.future ? 0.35 : 1 }} />
+              style={{ aspectRatio: 1, borderRadius: 8, backgroundColor: d.on ? color : colors.tabFill, opacity: d.future ? 0.35 : 1 }} />
           ))}
         </View>
       ))}
@@ -150,7 +150,7 @@ export function Legend({ items }) {
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 14, marginTop: 8 }}>
       {items.map(i => (
         <View key={i.label} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-          <View style={{ width: 9, height: 9, borderRadius: 5, backgroundColor: i.color }} />
+          <View style={{ width: 9, height: 9, borderRadius: 6, backgroundColor: i.color }} />
           <Text style={{ fontFamily: fonts.sans, fontSize: 12, color: colors.textSecondary }}>{i.label}</Text>
         </View>
       ))}

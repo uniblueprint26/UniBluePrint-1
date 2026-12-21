@@ -221,7 +221,7 @@ function __gs_styles(colors) {
     flexDirection: 'row', alignItems: 'center', gap: 12,
     padding: 16,
   },
-  urgencyDot: { width: 10, height: 10, borderRadius: 5, flexShrink: 0 },
+  urgencyDot: { width: 10, height: 10, borderRadius: 6, flexShrink: 0 },
   ticketTopRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   ticketName: { fontFamily: fonts.sansSemiBold, fontSize: 15, color: colors.textPrimary },
   ticketService: { fontFamily: fonts.sans, fontSize: 13, color: colors.muted, marginTop: 2 },

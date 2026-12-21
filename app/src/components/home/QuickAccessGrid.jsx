@@ -352,7 +352,7 @@ function getStyles(colors) {
   sub:   { fontFamily: fonts.sans, fontSize: 11, color: colors.muted, lineHeight: 14 },
   removeBadge: {
     position: 'absolute', top: -7, right: -7,
-    width: 22, height: 22, borderRadius: 11,
+    width: 22, height: 22, borderRadius: 12,
     backgroundColor: '#DC2626',
     alignItems: 'center', justifyContent: 'center',
     borderWidth: 2, borderColor: colors.cream,

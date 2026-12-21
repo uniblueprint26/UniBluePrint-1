@@ -403,7 +403,7 @@ export default function BudgetTab({ navigation }) {
         accessibilityLabel="Split the bill. Share a bill or subscription with friends."
         style={{ flexDirection: 'row', alignItems: 'center', gap: 14, marginTop: spacing.xl, padding: 16, borderRadius: radius.card, backgroundColor: colors.surface, ...shadows.card }}
       >
-        <View style={{ width: 42, height: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surfaceAlt }}>
+        <View style={{ width: 42, height: 42, borderRadius: 14, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surfaceAlt }}>
           <Receipt size={20} color={colors.textPrimary} />
         </View>
         <View style={{ flex: 1, minWidth: 0 }}>

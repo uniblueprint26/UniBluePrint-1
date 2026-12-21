@@ -132,7 +132,7 @@ const s = StyleSheet.create({
   wordmark: { fontFamily: fonts.serif, fontSize: 22, letterSpacing: -0.2, includeFontPadding: false },
   btn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   dot: {
-    position: 'absolute', top: 7, right: 7, width: 9, height: 9, borderRadius: 5,
+    position: 'absolute', top: 7, right: 7, width: 9, height: 9, borderRadius: 6,
     backgroundColor: '#E5484D', borderWidth: 1.5,
   },
   hero: { borderBottomLeftRadius: 24, borderBottomRightRadius: 24, overflow: 'hidden', marginBottom: 14 },

@@ -101,7 +101,7 @@ export default function TransportScreen({ navigation }) {
 
 const s = StyleSheet.create({
   plannerHead: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  iconBox: { width: 44, height: 44, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
+  iconBox: { width: 44, height: 44, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   plannerTitle: { fontFamily: fonts.serif, fontSize: 24, lineHeight: 30 },
   plannerSub: { fontFamily: fonts.sans, fontSize: 14, marginTop: 2 },
   tiles: { flexDirection: 'row', gap: 12, marginTop: 14 },

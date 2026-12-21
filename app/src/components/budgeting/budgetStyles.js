@@ -5,14 +5,14 @@ import { fonts, spacing, radius, shadows } from '../../constants/theme'
 export function budgetStyles(colors) {
   return StyleSheet.create({
   switchRow: { flexDirection: 'row', marginHorizontal: 16, marginTop: 8, padding: 4, borderRadius: 14 },
-  switchBtn: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 12, borderRadius: 11 },
+  switchBtn: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 12, borderRadius: 12 },
   switchText: { fontFamily: fonts.sansSemiBold, fontSize: 15 },
   bigLabel: { fontFamily: fonts.sansSemiBold, fontSize: 12, letterSpacing: 1.2, marginTop: 8 },
   bigNumber: { fontFamily: fonts.serif, fontSize: 68, lineHeight: 78, marginTop: 6 },
   bigSub: { fontFamily: fonts.sans, fontSize: 15, marginTop: 2 },
-  spendBar: { flexDirection: 'row', height: 14, borderRadius: 7, overflow: 'hidden' },
+  spendBar: { flexDirection: 'row', height: 14, borderRadius: 8, overflow: 'hidden' },
   spendRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14, paddingHorizontal: 4 },
-  spendDot: { width: 10, height: 10, borderRadius: 5 },
+  spendDot: { width: 10, height: 10, borderRadius: 6 },
   spendLabel: { flex: 1, fontFamily: fonts.sans, fontSize: 15 },
   spendValue: { fontFamily: fonts.sansBold, fontSize: 15 },
   addExpenseBig: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 10, height: 54, borderRadius: radius.button, backgroundColor: colors.accentBg, marginTop: spacing.lg },

@@ -278,7 +278,7 @@ const s = StyleSheet.create({
   timeChip: { minHeight: 40, paddingHorizontal: 12, minWidth: 48, justifyContent: 'center' },
   newCal: { borderWidth: StyleSheet.hairlineWidth, borderRadius: 18, padding: 12, gap: 12, marginTop: 12 },
   swatches: { flexDirection: 'row', gap: 12, flexWrap: 'wrap' },
-  swatch: { width: 34, height: 34, borderRadius: 17, borderWidth: 0 },
+  swatch: { width: 34, height: 34, borderRadius: 18, borderWidth: 0 },
   error: { fontFamily: fonts.sansMedium, fontSize: 14, textAlign: 'center' },
   delete: { minHeight: 44, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 },
   deleteText: { fontFamily: fonts.sansSemiBold, fontSize: 15 },

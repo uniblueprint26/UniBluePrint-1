@@ -758,7 +758,7 @@ function getStyles(colors, isDark) {
 
   adCard: { backgroundColor: colors.surfaceAlt },
   adLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: spacing.md, paddingBottom: 6 },
-  adLabel: { backgroundColor: colors.surface, borderRadius: 5, paddingHorizontal: 7, paddingVertical: 2 },
+  adLabel: { backgroundColor: colors.surface, borderRadius: 6, paddingHorizontal: 7, paddingVertical: 2 },
   adLabelText: { fontFamily: fonts.sansBold, fontSize: 11, color: colors.muted, letterSpacing: 0.5 },
   adSponsor: { fontFamily: fonts.sansMedium, fontSize: 11.5, color: colors.muted, flex: 1 },
   adTitle: { fontFamily: fonts.sansSemiBold, fontSize: 14.5, color: colors.textPrimary, paddingHorizontal: spacing.md },

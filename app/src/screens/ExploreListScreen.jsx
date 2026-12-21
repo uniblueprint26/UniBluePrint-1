@@ -492,7 +492,7 @@ const s = StyleSheet.create({
   progress: { fontFamily: fonts.sansMedium, fontSize: 13, paddingHorizontal: 2, minHeight: 18 },
   groupName: { fontFamily: fonts.serif, fontSize: 20, marginBottom: 8, paddingHorizontal: 2 },
   checkRow: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingVertical: 13, paddingHorizontal: 16 },
-  box: { width: 24, height: 24, borderRadius: 7, borderWidth: 1.6, alignItems: 'center', justifyContent: 'center' },
+  box: { width: 24, height: 24, borderRadius: 8, borderWidth: 1.6, alignItems: 'center', justifyContent: 'center' },
   checkTitle: { fontFamily: fonts.sansSemiBold, fontSize: 15, lineHeight: 21 },
 
   suggestBtn: { alignSelf: 'center', marginTop: 28, paddingVertical: 10, paddingHorizontal: 16 },

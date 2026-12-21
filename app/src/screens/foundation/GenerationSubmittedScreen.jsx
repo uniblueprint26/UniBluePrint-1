@@ -165,7 +165,7 @@ function getStyles(colors) {
     borderWidth: 5, borderColor: colors.background,
   },
   sealTick: {
-    position: 'absolute', right: 8, bottom: 8, width: 18, height: 18, borderRadius: 9,
+    position: 'absolute', right: 8, bottom: 8, width: 18, height: 18, borderRadius: 10,
     backgroundColor: colors.accentFg, alignItems: 'center', justifyContent: 'center',
   },
   title: { fontFamily: fonts.serif, fontSize: 30, lineHeight: 36, color: colors.textPrimary, textAlign: 'center' },
@@ -176,7 +176,7 @@ function getStyles(colors) {
   dot: { width: 28, height: 28, borderRadius: 14, borderWidth: 1.5, borderColor: colors.border, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surface },
   dotDone: { backgroundColor: colors.accentBg, borderColor: colors.accentBg },
   dotNow: { borderColor: colors.accentBg },
-  dotCore: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.accentBg },
+  dotCore: { width: 10, height: 10, borderRadius: 6, backgroundColor: colors.accentBg },
   routeLine: { flex: 1, width: 2, backgroundColor: colors.border, marginVertical: 2, minHeight: 22 },
   routeText: { flex: 1, paddingBottom: 18 },
   routeTitle: { fontFamily: fonts.sansSemiBold, fontSize: 17, color: colors.textPrimary },

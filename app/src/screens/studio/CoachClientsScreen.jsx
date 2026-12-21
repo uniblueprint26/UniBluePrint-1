@@ -43,7 +43,7 @@ export default function CoachClientsScreen({ navigation }) {
 
 const st = StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 10 },
-  avatar: { width: 42, height: 42, borderRadius: 21, alignItems: 'center', justifyContent: 'center' },
+  avatar: { width: 42, height: 42, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
   initial: { fontFamily: fonts.serif, fontSize: 18 },
   name: { fontFamily: fonts.sansSemiBold, fontSize: 15.5 },
 })

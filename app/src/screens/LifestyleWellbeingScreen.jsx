@@ -291,7 +291,7 @@ function __gs_styles(colors) {
     backgroundColor: colors.surfaceAlt, alignItems: 'center', justifyContent: 'center',
   },
   sheetHeaderRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingRight: 34 },
-  sheetHeaderIcon: { width: 34, height: 34, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
+  sheetHeaderIcon: { width: 34, height: 34, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   sheetTitle: { fontFamily: fonts.serif, fontSize: 19, color: colors.textPrimary, flex: 1 },
 
   // Wellbeing Reads — a real 2-up grid, not a list of rows.

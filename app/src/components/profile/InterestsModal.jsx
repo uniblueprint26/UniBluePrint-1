@@ -219,7 +219,7 @@ function __gs_s(colors) {
     fontFamily: fonts.sans, fontSize: 13.5, color: colors.textPrimary,
   },
   customAddBtn: {
-    width: 42, height: 42, borderRadius: 21, backgroundColor: colors.accentBg,
+    width: 42, height: 42, borderRadius: 22, backgroundColor: colors.accentBg,
     alignItems: 'center', justifyContent: 'center', flexShrink: 0,
   },
   customHint: { fontFamily: fonts.sans, fontSize: 11.5, color: colors.muted, fontStyle: 'italic', marginTop: 6 },

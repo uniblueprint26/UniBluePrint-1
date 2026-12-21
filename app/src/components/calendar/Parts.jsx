@@ -146,10 +146,10 @@ export { withAlpha }
 
 const s = StyleSheet.create({
   seg: { flexDirection: 'row', borderRadius: 14, padding: 4 },
-  segItem: { flex: 1, minHeight: 40, alignItems: 'center', justifyContent: 'center', borderRadius: 11 },
+  segItem: { flex: 1, minHeight: 40, alignItems: 'center', justifyContent: 'center', borderRadius: 12 },
   segText: { fontSize: 14.5 },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 7, minHeight: 40, paddingHorizontal: 14, borderRadius: 20, borderWidth: 1 },
-  chipDot: { width: 10, height: 10, borderRadius: 5 },
+  chipDot: { width: 10, height: 10, borderRadius: 6 },
   chipText: { fontFamily: fonts.sansMedium, fontSize: 14 },
   backdrop: { flex: 1, justifyContent: 'flex-end' },
   sheet: { borderTopLeftRadius: 28, borderTopRightRadius: 28, paddingHorizontal: 20, paddingTop: 10, maxHeight: '92%' },

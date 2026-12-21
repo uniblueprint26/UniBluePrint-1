@@ -176,7 +176,7 @@ function getStyles(colors) {
     rowTitle: { fontFamily: fonts.sansSemiBold, fontSize: 15, color: colors.textPrimary },
     rowHint: { fontFamily: fonts.sans, fontSize: 12.5, lineHeight: 18, color: colors.textSecondary, marginTop: 2 },
     days: { flexDirection: 'row', gap: 6, marginTop: 10 },
-    day: { flex: 1, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+    day: { flex: 1, height: 38, borderRadius: 20, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
     dayOn: { backgroundColor: colors.accentBg, borderColor: colors.accentBg },
     dayText: { fontFamily: fonts.sansSemiBold, fontSize: 11.5, color: colors.textPrimary },
     dayTextOn: { color: colors.accentFg },

@@ -134,7 +134,7 @@ const s = StyleSheet.create({
   body: { paddingHorizontal: 16, paddingTop: 12 },
   item: { flexDirection: 'row', gap: 14 },
   rail: { width: 16, alignItems: 'center', paddingTop: 4 },
-  dot: { width: 14, height: 14, borderRadius: 7 },
+  dot: { width: 14, height: 14, borderRadius: 8 },
   line: { width: 2, flex: 1, marginTop: 4 },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   range: { fontFamily: fonts.sansBold, fontSize: 12, letterSpacing: 1 },

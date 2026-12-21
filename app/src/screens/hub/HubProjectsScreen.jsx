@@ -200,5 +200,5 @@ const st = StyleSheet.create({
   meta: { fontFamily: fonts.sansMedium, fontSize: 12.5 },
   lbl: { fontFamily: fonts.sansSemiBold, fontSize: 12, letterSpacing: 0.4, marginTop: 14, marginBottom: 8 },
   shareRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 16 },
-  box: { width: 22, height: 22, borderRadius: 7, borderWidth: 1.5 },
+  box: { width: 22, height: 22, borderRadius: 8, borderWidth: 1.5 },
 })

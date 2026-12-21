@@ -52,5 +52,5 @@ const s = StyleSheet.create({
   sub: { fontFamily: fonts.sans, fontSize: 13, marginTop: 2 },
   value: { fontFamily: fonts.serif, fontSize: 26 },
   badges: { flexDirection: 'row', gap: 6, marginTop: 8 },
-  badge: { width: 22, height: 22, borderRadius: 11, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  badge: { width: 22, height: 22, borderRadius: 12, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
 })

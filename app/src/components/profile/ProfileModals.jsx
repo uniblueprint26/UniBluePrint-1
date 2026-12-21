@@ -394,7 +394,7 @@ const ep = StyleSheet.create({
   headerTitle: { fontFamily: fonts.serif, fontSize: 30, lineHeight: 34 },
   headerSub:   { fontFamily: fonts.sans, fontSize: 14, marginTop: 4 },
   closeBtn: {
-    width: 34, height: 34, borderRadius: 17,
+    width: 34, height: 34, borderRadius: 18,
     alignItems: 'center', justifyContent: 'center',
     marginTop: 2, flexShrink: 0,
   },
@@ -548,7 +548,7 @@ const at = StyleSheet.create({
   optionLabel:  { fontFamily: fonts.sansSemiBold, fontSize: 14, marginBottom: 2 },
   optionSub:    { fontFamily: fonts.sans, fontSize: 12, lineHeight: 17 },
   radio: {
-    width: 22, height: 22, borderRadius: 11,
+    width: 22, height: 22, borderRadius: 12,
     borderWidth: 2,
     alignItems: 'center', justifyContent: 'center', flexShrink: 0,
   },
@@ -639,7 +639,7 @@ export function AppearanceModal({ visible, onClose }) {
 
 const am = StyleSheet.create({
   iconWrap: {
-    width: 36, height: 36, borderRadius: 9,
+    width: 36, height: 36, borderRadius: 10,
     alignItems: 'center', justifyContent: 'center', flexShrink: 0,
   },
 })

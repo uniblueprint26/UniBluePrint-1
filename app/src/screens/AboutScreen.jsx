@@ -247,12 +247,12 @@ const styles = StyleSheet.create({
   timelineTitle: { fontFamily: fonts.serifItalic, fontSize: 15, marginTop: 2 },
 
   diffCard: { padding: 18 },
-  diffIconWrap: { width: 44, height: 44, borderRadius: 11, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
+  diffIconWrap: { width: 44, height: 44, borderRadius: 12, alignItems: 'center', justifyContent: 'center', marginBottom: 12 },
   diffTitle: { fontFamily: fonts.serif, fontSize: 16, marginBottom: 6 },
   diffDesc: { fontFamily: fonts.sans, fontSize: 13, lineHeight: 19 },
 
   teamCard: { flexDirection: 'row', gap: 14, padding: 16 },
-  avatar: { width: 46, height: 46, borderRadius: 23, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+  avatar: { width: 46, height: 46, borderRadius: 24, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
   avatarText: { fontFamily: fonts.sansSemiBold, fontSize: 15, color: '#FFFFFF' },
   teamName: { fontFamily: fonts.serif, fontSize: 16 },
   teamRole: { fontFamily: fonts.sansSemiBold, fontSize: 11, letterSpacing: 0.5, marginTop: 2 },

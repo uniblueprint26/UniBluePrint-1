@@ -346,7 +346,7 @@ function __gs_styles(colors) {
     borderWidth: 1, borderColor: colors.border, ...shadows.card,
   },
   seal: {
-    position: 'absolute', top: -22, left: 20, width: 46, height: 46, borderRadius: 23,
+    position: 'absolute', top: -22, left: 20, width: 46, height: 46, borderRadius: 24,
     backgroundColor: colors.accentBg, alignItems: 'center', justifyContent: 'center',
     borderWidth: 4, borderColor: colors.background,
   },
@@ -366,7 +366,7 @@ function __gs_styles(colors) {
   tierCardActive: { borderColor: colors.accentBg, backgroundColor: colors.tabFill },
   tierTop: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   tierName: { flex: 1, fontFamily: fonts.sansSemiBold, fontSize: 16, color: colors.textPrimary },
-  tierTick: { width: 22, height: 22, borderRadius: 11, backgroundColor: colors.accentBg, alignItems: 'center', justifyContent: 'center' },
+  tierTick: { width: 22, height: 22, borderRadius: 12, backgroundColor: colors.accentBg, alignItems: 'center', justifyContent: 'center' },
   tierWhen: { fontFamily: fonts.sans, fontSize: 14, color: colors.textSecondary, marginTop: 8 },
   secureRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: colors.background, paddingTop: 2 },
   secureText: { fontFamily: fonts.sans, fontSize: 13.5, color: colors.textSecondary },

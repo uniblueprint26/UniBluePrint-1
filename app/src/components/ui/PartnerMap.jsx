@@ -315,7 +315,7 @@ const styles = StyleSheet.create({
   pinDotPartnerSoon:  { backgroundColor: 'rgba(139,155,181,0.5)', borderColor: '#8B9BB5' },
   pinDotCoach:        { backgroundColor: BLUE, borderColor: NAVY },
   pinDotLocked:       { width: 16, height: 16, borderRadius: 8, backgroundColor: 'rgba(139,155,181,0.15)', borderWidth: 1.2, borderColor: '#8B9BB5', alignItems: 'center', justifyContent: 'center' },
-  userDot: { width: 14, height: 14, borderRadius: 7, backgroundColor: '#2563EB', borderWidth: 2, borderColor: '#fff' },
+  userDot: { width: 14, height: 14, borderRadius: 8, backgroundColor: '#2563EB', borderWidth: 2, borderColor: '#fff' },
 
   card: {
     width: '100%', backgroundColor: colors.white, borderRadius: radius.card,
@@ -344,7 +344,7 @@ const styles = StyleSheet.create({
   cardBody: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, lineHeight: 18 },
 
   mysteryRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  lockBadge: { width: 30, height: 30, borderRadius: 15, backgroundColor: 'rgba(139,155,181,0.15)', alignItems: 'center', justifyContent: 'center' },
+  lockBadge: { width: 30, height: 30, borderRadius: 16, backgroundColor: 'rgba(139,155,181,0.15)', alignItems: 'center', justifyContent: 'center' },
 
   nearTitle: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted, textTransform: 'uppercase', letterSpacing: 0.6, marginBottom: 2 },
   nearRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 4 },

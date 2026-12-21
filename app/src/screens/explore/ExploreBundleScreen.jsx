@@ -92,7 +92,7 @@ const s = StyleSheet.create({
   name: { fontFamily: fonts.sansSemiBold, fontSize: 15.5 },
   hint: { fontFamily: fonts.sans, fontSize: 13, lineHeight: 18, marginTop: 2 },
   right: { fontFamily: fonts.sans, fontSize: 13 },
-  pill: { paddingHorizontal: 12, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center' },
+  pill: { paddingHorizontal: 12, height: 30, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   pillText: { fontFamily: fonts.sansSemiBold, fontSize: 12 },
   empty: { fontFamily: fonts.sans, fontSize: 15, paddingHorizontal: 4 },
 })

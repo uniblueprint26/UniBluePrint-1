@@ -112,7 +112,7 @@ export function studentProfileStyles(colors) {
     paddingHorizontal: 16, paddingVertical: 14,
   },
   contactDivider: { borderBottomWidth: 1, borderBottomColor: 'rgba(30,58,95,0.06)' },
-  contactIcon: { width: 38, height: 38, borderRadius: 9, backgroundColor: colors.surfaceAlt, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+  contactIcon: { width: 38, height: 38, borderRadius: 10, backgroundColor: colors.surfaceAlt, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
   contactPlatform: { fontFamily: fonts.sans, fontSize: 11, color: colors.muted, marginBottom: 2 },
   contactHandle: { fontFamily: fonts.sansSemiBold, fontSize: 14, color: colors.textPrimary },
 

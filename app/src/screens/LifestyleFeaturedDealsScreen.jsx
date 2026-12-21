@@ -110,7 +110,7 @@ const dealStyles = StyleSheet.create({
   codeBox: { flexShrink: 1, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, height: 34, borderRadius: 10, borderWidth: StyleSheet.hairlineWidth },
   codeLabel: { fontFamily: fonts.sansMedium, fontSize: 11.5 },
   codeText: { flexShrink: 1, fontFamily: fonts.sansSemiBold, fontSize: 13, letterSpacing: 0.3 },
-  copyBtn: { flexDirection: 'row', alignItems: 'center', gap: 5, height: 34, paddingHorizontal: 12, borderRadius: 17 },
+  copyBtn: { flexDirection: 'row', alignItems: 'center', gap: 5, height: 34, paddingHorizontal: 12, borderRadius: 18 },
   copyText: { fontFamily: fonts.sansSemiBold, fontSize: 12.5 },
   view: { fontFamily: fonts.sansMedium, fontSize: 12.5, marginTop: 10 },
 })

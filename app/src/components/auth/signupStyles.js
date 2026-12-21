@@ -146,7 +146,7 @@ export function signupStyles(colors) {
   situationSub: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, lineHeight: 17 },
   situationSubActive: { color: colors.muted },
   situationRadio: {
-    width: 22, height: 22, borderRadius: 11,
+    width: 22, height: 22, borderRadius: 12,
     borderWidth: 1.5, borderColor: colors.light,
     alignItems: 'center', justifyContent: 'center', flexShrink: 0,
   },
@@ -154,7 +154,7 @@ export function signupStyles(colors) {
 
   termsRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, marginTop: spacing.lg },
   termsCheckbox: {
-    width: 20, height: 20, borderRadius: 5, marginTop: 1,
+    width: 20, height: 20, borderRadius: 6, marginTop: 1,
     borderWidth: 1.5, borderColor: 'rgba(30,58,95,0.25)',
     alignItems: 'center', justifyContent: 'center', flexShrink: 0,
   },

@@ -158,7 +158,7 @@ function getStyles(colors, isDark) {
     },
     goalsTitle: { fontFamily: fonts.serif, fontSize: 20, color: colors.textPrimary, flex: 1 },
     editBtn: {
-      flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, height: 34, borderRadius: 17,
+      flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, height: 34, borderRadius: 18,
       borderWidth: 1, borderColor: colors.border,
     },
     editText: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.textPrimary },
