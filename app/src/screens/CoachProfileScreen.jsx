@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Linking, ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
+import { ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useFocusEffect } from '@react-navigation/native'
-import { CalendarClock, ChevronRight, ExternalLink, Heart, Lock, MessageCircle, Share2, Star } from 'lucide-react-native'
+import { CalendarClock, ChevronRight, Heart, Lock, MessageCircle, Share2, Star } from 'lucide-react-native'
 import { fonts } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
-import { SITE_URL, coachBookingUrl } from '../constants/site'
+import { SITE_URL } from '../constants/site'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import { coachSlug } from './ElevationScreen'
@@ -24,7 +24,7 @@ import { useComingSoonEnabled } from '../constants/comingSoon'
 import { useSafeGoBack } from '../hooks/useSafeGoBack'
 import { fetchActiveIntroCallOffer, introCallLabel } from '../lib/introCallOffers'
 import { formatEuro } from '../lib/coachPricing'
-import { NATIVE_BOOKING_LINK, openLink } from '../components/coachProfile/coachProfileData'
+import { openLink } from '../components/coachProfile/coachProfileData'
 import { EnquiryModal, RateCoachModal } from '../components/coachProfile/coachProfileParts'
 import { coachProfileStyles, pb } from '../components/coachProfile/coachProfileStyles'
 
@@ -219,7 +219,6 @@ export default function CoachProfileScreen({ route, navigation }) {
   const sections = (coach.sections || [])
 
   function onBook() {
-    if (NATIVE_BOOKING_LINK) { Linking.openURL(coachBookingUrl(coach)); return }
     navigation.navigate('CoachBooking', { coach })
   }
 
@@ -255,7 +254,7 @@ export default function CoachProfileScreen({ route, navigation }) {
               {showBooking && (
                 <ProfileButton
                   label="Book a session"
-                  Icon={NATIVE_BOOKING_LINK ? ExternalLink : CalendarClock}
+                  Icon={CalendarClock}
                   onPress={onBook}
                   style={{ flexBasis: '100%' }}
                 />
