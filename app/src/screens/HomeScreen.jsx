@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
-import { View, Text, TouchableOpacity, ScrollView, FlatList, Linking, Platform, useWindowDimensions, Share, ActivityIndicator } from 'react-native'
+import { View, Text, TouchableOpacity, ScrollView, FlatList, Linking, Platform, useWindowDimensions, Share, ActivityIndicator, Alert } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { CheckCircle2 } from 'lucide-react-native'
 import { useFocusEffect } from '@react-navigation/native'
@@ -52,7 +52,7 @@ export default function HomeScreen({ navigation }) {
   const { width: windowWidth } = useWindowDimensions()
   const showSidebar = Platform.OS === 'web' && windowWidth >= 900
   const {
-    user, isAnyPortalEligible, isHandler, isFounder, isOperations, isBusiness, isFinance,
+    user, isAnyPortalEligible, isHandler, isCoach, isFounder, isOperations, isBusiness, isFinance,
     studioLabel, portalMode, setPortalMode,
   } = useAuth()
 
@@ -71,24 +71,37 @@ export default function HomeScreen({ navigation }) {
   const firstName = getFirstName(fullName)
 
   // Dual portal — one tap in the top nav switches My Blueprint <-> the
-  // internal-team professional workspace. Landing screen depends on role;
-  // a user can only hold one of these at a time in practice, so the first
-  // match wins.
+  // internal-team professional workspace. Landing screen depends on role.
+  // Everyone with more than one professional role gets a choice of workspace
+  // (for example a coach who also owns a partner business). First match used
+  // to win; now each role is offered.
+  function portalChoices() {
+    const list = []
+    if (isFounder)    list.push({ label: 'Founder Dashboard',    route: 'FounderPortal' })
+    if (isOperations) list.push({ label: 'Operations Dashboard', route: 'OperationsPortal' })
+    if (isFinance)    list.push({ label: 'Finance Dashboard',    route: 'FinancePortal' })
+    if (isHandler)    list.push({ label: 'The Blueprint Studio', route: 'StudioQueue' })
+    if (isCoach)      list.push({ label: 'The Elevation Studio', route: 'CoachStudio' })
+    if (isBusiness)   list.push({ label: 'Partner Portal',       route: 'PartnerPortalApp' })
+    return list
+  }
+
   function handlePortalSwitch(mode) {
     setPortalMode(mode)
     if (mode === 'studio') {
-      const landing = isHandler ? 'StudioQueue'
-        : isFounder ? 'FounderPortal'
-        : isOperations ? 'OperationsPortal'
-        : isBusiness ? 'PartnerPortalApp'
-        : isFinance ? 'FinancePortal'
-        : 'CoachStudio'
+      const choices = portalChoices()
       // popTo, not navigate: React Navigation v7's navigate() pushes a new
-      // instance even if the landing screen is already in the stack (e.g.
-      // switching to Studio, back to My Blueprint, then to Studio again),
-      // growing the stack every time. popTo pops back to it when present,
-      // and pushes it when it isn't — the pre-v7 navigate() behaviour.
-      navigation.popTo(landing)
+      // instance even if the landing screen is already in the stack, growing
+      // the stack every time. popTo pops back to it when present and pushes
+      // it when it isn't.
+      if (choices.length > 1) {
+        Alert.alert('Choose a workspace', undefined, [
+          ...choices.slice(0, 4).map(c => ({ text: c.label, onPress: () => navigation.popTo(c.route) })),
+          { text: 'Cancel', style: 'cancel', onPress: () => setPortalMode('personal') },
+        ])
+        return
+      }
+      navigation.popTo(choices[0]?.route || 'CoachStudio')
     }
   }
 
