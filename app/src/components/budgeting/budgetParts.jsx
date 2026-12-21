@@ -160,7 +160,7 @@ export function GoalCard({ goal, onAddPress, onRemove }) {
 
       <TouchableOpacity accessibilityRole="button"
         style={[styles.addToGoalBtn, reached && styles.addToGoalBtnReached]}
-        activeOpacity={0.85}
+        activeOpacity={0.8}
         onPress={() => onAddPress(goal)}
       >
         <Plus size={14} color={reached ? colors.success : colors.accentFg} />
@@ -224,7 +224,7 @@ export function AddToGoalSheet({ visible, goal, onClose, onAdded }) {
           </View>
           <Text style={sheet.hint}>This is added to your goal and taken off your available balance above.</Text>
           {!!error && <Text style={sheet.error}>{error}</Text>}
-          <TouchableOpacity accessibilityRole="button" style={[sheet.submitBtn, saving && { opacity: 0.7 }]} activeOpacity={0.85} onPress={submit} disabled={saving}>
+          <TouchableOpacity accessibilityRole="button" style={[sheet.submitBtn, saving && { opacity: 0.7 }]} activeOpacity={0.8} onPress={submit} disabled={saving}>
             {saving ? <ActivityIndicator color={colors.accentFg} /> : <Text style={sheet.submitBtnText}>Add to Goal</Text>}
           </TouchableOpacity>
         </View>
@@ -270,7 +270,7 @@ export function AddExpenseSheet({ visible, onClose, categories, onAdd }) {
                 <TouchableOpacity
                   key={c}
                   style={[sheet.chip, on && sheet.chipActive]}
-                  activeOpacity={0.85}
+                  activeOpacity={0.8}
                   onPress={() => setLabel(c)}
                   accessibilityRole="button"
                   accessibilityState={{ selected: on }}
@@ -301,7 +301,7 @@ export function AddExpenseSheet({ visible, onClose, categories, onAdd }) {
             />
           </View>
           {!!error && <Text style={sheet.error}>{error}</Text>}
-          <TouchableOpacity style={sheet.submitBtn} activeOpacity={0.85} onPress={submit} accessibilityRole="button">
+          <TouchableOpacity style={sheet.submitBtn} activeOpacity={0.8} onPress={submit} accessibilityRole="button">
             <Text style={sheet.submitBtnText}>Add expense</Text>
           </TouchableOpacity>
         </View>
@@ -390,7 +390,7 @@ export function AddGoalSheet({ visible, onClose, onCreate }) {
             </View>
 
             {!!error && <Text style={sheet.error}>{error}</Text>}
-            <TouchableOpacity accessibilityRole="button" style={[sheet.submitBtn, saving && { opacity: 0.7 }]} activeOpacity={0.85} onPress={submit} disabled={saving}>
+            <TouchableOpacity accessibilityRole="button" style={[sheet.submitBtn, saving && { opacity: 0.7 }]} activeOpacity={0.8} onPress={submit} disabled={saving}>
               {saving ? <ActivityIndicator color={colors.accentFg} /> : <Text style={sheet.submitBtnText}>Create Goal</Text>}
             </TouchableOpacity>
           </ScrollView>

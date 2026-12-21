@@ -335,7 +335,7 @@ export default function WeeklyIssueEditorScreen({ navigation }) {
         <ActivityIndicator size="small" color={colors.textPrimary} style={{ marginTop: 40 }} />
       ) : !activeIssue ? (
         <ScrollView style={s.scrollView} contentContainerStyle={[s.scroll, { paddingBottom: insets.bottom + 40 }]} showsVerticalScrollIndicator={false}>
-          <TouchableOpacity accessibilityRole="button" style={s.newIssueBtn} activeOpacity={0.85} onPress={createIssue}>
+          <TouchableOpacity accessibilityRole="button" style={s.newIssueBtn} activeOpacity={0.8} onPress={createIssue}>
             <Plus size={16} color={colors.accentFg} strokeWidth={2.5} />
             <Text style={s.newIssueBtnText}>New Issue</Text>
           </TouchableOpacity>
@@ -374,7 +374,7 @@ export default function WeeklyIssueEditorScreen({ navigation }) {
               placeholder="e.g. Back to Campus"
               placeholderTextColor={colors.light}
             />
-            <TouchableOpacity style={[s.saveBtn, { marginTop: 14 }]} activeOpacity={0.85} onPress={() => openAsReader(activeIssue)} accessibilityRole="button">
+            <TouchableOpacity style={[s.saveBtn, { marginTop: 14 }]} activeOpacity={0.8} onPress={() => openAsReader(activeIssue)} accessibilityRole="button">
               <Text style={s.saveBtnText}>Open as a reader</Text>
             </TouchableOpacity>
             <Text style={[s.fieldHint, { marginTop: 8 }]}>
@@ -407,7 +407,7 @@ export default function WeeklyIssueEditorScreen({ navigation }) {
               ))}
               <TouchableOpacity accessibilityRole="button"
                 style={[s.saveBtn, saving === pageKey && { opacity: 0.7 }]}
-                activeOpacity={0.85}
+                activeOpacity={0.8}
                 onPress={() => savePage(pageKey)}
                 disabled={saving === pageKey}
               >
@@ -440,7 +440,7 @@ export default function WeeklyIssueEditorScreen({ navigation }) {
             {!!wrappedError && <Text style={s.errorText} accessibilityLiveRegion="polite">{wrappedError}</Text>}
             <TouchableOpacity accessibilityRole="button"
               style={[s.saveBtn, saving === 'wrapped' && { opacity: 0.7 }]}
-              activeOpacity={0.85}
+              activeOpacity={0.8}
               onPress={saveWrapped}
               disabled={saving === 'wrapped'}
             >

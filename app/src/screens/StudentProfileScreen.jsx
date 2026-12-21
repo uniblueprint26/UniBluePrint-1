@@ -345,7 +345,7 @@ export default function StudentProfileScreen({ route, navigation }) {
                     key={f.key}
                     style={[styles.contactRow, i < arr.length - 1 && styles.contactDivider]}
                     onPress={() => openSocialLink(f.key, socialLinks[f.key])}
-                    activeOpacity={0.75}
+                    activeOpacity={0.7}
                   >
                     <View style={styles.contactIcon}><Icon size={16} color={colors.textPrimary} strokeWidth={1.8} /></View>
                     <View style={{ flex: 1 }}>
@@ -408,7 +408,7 @@ export default function StudentProfileScreen({ route, navigation }) {
           {canEndorse && !endorsementsLoading && (
             <TouchableOpacity accessibilityRole="button"
               style={styles.addEndorseBtn}
-              activeOpacity={0.75}
+              activeOpacity={0.7}
               onPress={() => setAddOpen(true)}
             >
               <ThumbsUp size={14} color={colors.textPrimary} strokeWidth={1.8} />

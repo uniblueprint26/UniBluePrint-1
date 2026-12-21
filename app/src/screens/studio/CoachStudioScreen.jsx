@@ -60,7 +60,7 @@ export default function CoachStudioScreen({ navigation }) {
         <Card style={{ marginBottom: spacing.lg }}>
           <Text style={styles.sectionEyebrow}>COACH TOOLS</Text>
           <Text style={[styles.editUnlinkedText, { marginTop: 6, marginBottom: 12 }]}>Bookings, your hours, clients, check-ins, packages and exercises.</Text>
-          <TouchableOpacity accessibilityRole="button" activeOpacity={0.85} onPress={() => navigation.navigate('CoachTools')}>
+          <TouchableOpacity accessibilityRole="button" activeOpacity={0.8} onPress={() => navigation.navigate('CoachTools')}>
             <Text style={[styles.editUnlinkedText, { fontWeight: '700' }]}>Open coach tools</Text>
           </TouchableOpacity>
         </Card>

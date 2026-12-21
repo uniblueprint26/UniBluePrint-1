@@ -83,7 +83,7 @@ export default function WeeklyArchiveScreen({ navigation }) {
           : issues.map(it => (
             <TouchableOpacity
               key={it.id}
-              activeOpacity={0.85}
+              activeOpacity={0.8}
               onPress={() => open(it.id)}
               accessibilityRole="button"
               accessibilityLabel={`Open issue ${it.issue_number ?? ''}${it.theme ? `, ${it.theme}` : ''}`}
@@ -117,7 +117,7 @@ export default function WeeklyArchiveScreen({ navigation }) {
           ) : saved.map(it => (
             <TouchableOpacity
               key={`${it.issue_id}-${it.page_id}`}
-              activeOpacity={0.85}
+              activeOpacity={0.8}
               onPress={() => open(it.issue_id, it.page_index)}
               accessibilityRole="button"
               accessibilityLabel={`Open saved page ${it.title || ''}`}

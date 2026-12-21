@@ -149,7 +149,7 @@ export default function DirectoryBrowser({ data, follows, onOpenProfile, bottomP
             return (
               <TouchableOpacity
                 key={f}
-                activeOpacity={0.75}
+                activeOpacity={0.7}
                 onPress={() => setFilter(f)}
                 accessibilityRole="button"
                 accessibilityState={{ selected: active }}

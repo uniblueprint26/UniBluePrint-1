@@ -48,7 +48,7 @@ export default function MarketplaceScreen({ navigation }) {
           return (
             <TouchableOpacity accessibilityRole="button"
               key={board.key}
-              activeOpacity={0.85}
+              activeOpacity={0.8}
               onPress={() => navigation.navigate('BoardDetail', { boardKey: board.key, registry: 'marketplace' })}
               style={{ marginBottom: spacing.md }}
             >

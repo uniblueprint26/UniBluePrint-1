@@ -71,7 +71,7 @@ export default function EditHomeSheet({ visible, layout, onChange, onClose }) {
             <TouchableOpacity onPress={() => onChange(DEFAULT_HOME_LAYOUT)} hitSlop={8} accessibilityRole="button" accessibilityLabel="Reset Home to the default layout">
               <Text style={s.reset}>Reset to default</Text>
             </TouchableOpacity>
-            <TouchableOpacity style={s.done} activeOpacity={0.85} onPress={onClose} accessibilityRole="button" accessibilityLabel="Done">
+            <TouchableOpacity style={s.done} activeOpacity={0.8} onPress={onClose} accessibilityRole="button" accessibilityLabel="Done">
               <Text style={s.doneText}>Done</Text>
             </TouchableOpacity>
           </View>

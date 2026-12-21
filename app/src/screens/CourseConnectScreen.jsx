@@ -234,7 +234,7 @@ export default function CourseConnectScreen({ navigation }) {
                 key={type}
                 style={[s.shareBtn, { backgroundColor: colors.surface, borderColor: colors.border }]}
                 onPress={() => share(type)}
-                activeOpacity={0.85}
+                activeOpacity={0.8}
                 accessibilityRole="button"
                 accessibilityLabel={type === 'live' ? 'Live. Open the camera' : `${label} to Course Connect`}
               >

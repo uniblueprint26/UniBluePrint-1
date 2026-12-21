@@ -40,7 +40,7 @@ function Enter({ index, reduced, children, style }) {
 function ShortcutTile({ item, onPress, onLong }) {
   return (
     <TouchableOpacity
-      activeOpacity={0.75}
+      activeOpacity={0.7}
       onPress={onPress}
       onLongPress={onLong}
       accessibilityRole="button"
@@ -172,7 +172,7 @@ export default function GlassMenu({ sections, shortcuts, onOpen, onClose, full =
                 ))}
                 {!full_ && (
                   <TouchableOpacity
-                    activeOpacity={0.75}
+                    activeOpacity={0.7}
                     onPress={() => { tap(); setPicking(p => !p) }}
                     accessibilityRole="button"
                     accessibilityLabel="Add a shortcut"

@@ -200,7 +200,7 @@ export default function PricingScreen({ navigation }) {
             ) : IS_IOS ? null : (
               <TouchableOpacity
                 style={[styles.ctaBtn, !checkout.open && styles.ctaOff]}
-                activeOpacity={0.85}
+                activeOpacity={0.8}
                 disabled={!checkout.open}
                 accessibilityRole="button"
                 accessibilityState={{ disabled: !checkout.open }}
@@ -238,7 +238,7 @@ export default function PricingScreen({ navigation }) {
             ) : IS_IOS ? null : (
               <TouchableOpacity
                 style={[styles.ctaBtnLight, !checkout.open && styles.ctaOff]}
-                activeOpacity={0.85}
+                activeOpacity={0.8}
                 disabled={!checkout.open}
                 accessibilityRole="button"
                 accessibilityState={{ disabled: !checkout.open }}

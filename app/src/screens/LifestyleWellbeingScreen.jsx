@@ -97,7 +97,7 @@ function CategoryTile({ category, onPress }) {
   const base = CAT_META[category.key] || { Icon: Heart, accent: colors.navy }
   const meta = { ...base, accent: accentFor(base.accent, isDark) }
   return (
-    <TouchableOpacity accessibilityRole="button" style={styles.catTile} activeOpacity={0.85} onPress={onPress}>
+    <TouchableOpacity accessibilityRole="button" style={styles.catTile} activeOpacity={0.8} onPress={onPress}>
       <View style={[styles.catTileIcon, { backgroundColor: `${meta.accent}16` }]}>
         <meta.Icon size={20} color={meta.accent} strokeWidth={2} />
       </View>
@@ -124,7 +124,7 @@ function CategorySheet({ category, visible, onClose }) {
       <Pressable accessibilityRole="button" accessibilityLabel="Close" style={styles.sheetBackdrop} onPress={onClose}>
         <Pressable accessible={false} style={styles.sheet} onPress={e => e.stopPropagation?.()}>
           <View style={styles.sheetHandle} />
-          <TouchableOpacity hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }} accessibilityRole="button" style={styles.sheetCloseBtn} onPress={onClose} activeOpacity={0.75} accessibilityLabel="Close">
+          <TouchableOpacity hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }} accessibilityRole="button" style={styles.sheetCloseBtn} onPress={onClose} activeOpacity={0.7} accessibilityLabel="Close">
             <X size={16} color={colors.muted} />
           </TouchableOpacity>
 
@@ -197,7 +197,7 @@ export default function LifestyleWellbeingScreen({ navigation }) {
           <SectionHeader eyebrow="Resources" title="Wellbeing Reads" style={{ marginTop: spacing.xl }} />
           <View style={styles.readsGrid}>
             {WELLBEING_RESOURCES.map((r, i) => (
-              <TouchableOpacity accessibilityRole="button" key={i} activeOpacity={0.85} onPress={() => Linking.openURL('https://spunout.ie')} style={styles.readTile}>
+              <TouchableOpacity accessibilityRole="button" key={i} activeOpacity={0.8} onPress={() => Linking.openURL('https://spunout.ie')} style={styles.readTile}>
                 <View style={[styles.readIconWrap, { backgroundColor: `${r.accent}16` }]}>
                   <r.Icon size={16} color={accentFor(r.accent, isDark)} strokeWidth={2} />
                 </View>

@@ -69,7 +69,7 @@ export default function ListingDetailModal({ item, visible, isOwn, onClose, onMe
 
             <View style={s.actions}>
               {!!item.link && (
-                <TouchableOpacity accessibilityRole="button" style={[s.btn, primary]} activeOpacity={0.85} onPress={() => onOpenLink(item.link)}>
+                <TouchableOpacity accessibilityRole="button" style={[s.btn, primary]} activeOpacity={0.8} onPress={() => onOpenLink(item.link)}>
                   <ExternalLink size={16} color={t.accentInk} strokeWidth={2} />
                   <Text style={[s.btnText, primaryText]}>Open the link</Text>
                 </TouchableOpacity>
@@ -77,7 +77,7 @@ export default function ListingDetailModal({ item, visible, isOwn, onClose, onMe
               {!isOwn && item.source !== 'ads' && (
                 <TouchableOpacity accessibilityRole="button"
                   style={[s.btn, item.link ? s.btnOutline : primary, item.link && { borderColor: colors.border }]}
-                  activeOpacity={0.85}
+                  activeOpacity={0.8}
                   onPress={() => onMessage(item)}
                 >
                   <MessageSquare size={16} color={item.link ? colors.textPrimary : t.accentInk} strokeWidth={2} />

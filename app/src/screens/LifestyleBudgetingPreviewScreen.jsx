@@ -126,7 +126,7 @@ export default function LifestyleBudgetingPreviewScreen({ navigation }) {
                 Add your income and expenses in the full Budgeting tool, then come back here for a
                 quick snapshot any time.
               </Text>
-              <TouchableOpacity accessibilityRole="button" style={styles.primaryBtn} activeOpacity={0.85} onPress={() => openTool({ tab: 'budget' })}>
+              <TouchableOpacity accessibilityRole="button" style={styles.primaryBtn} activeOpacity={0.8} onPress={() => openTool({ tab: 'budget' })}>
                 <Text style={styles.primaryBtnText}>Start Budgeting</Text>
                 <ArrowRight size={15} color={colors.accentFg} />
               </TouchableOpacity>
@@ -174,7 +174,7 @@ export default function LifestyleBudgetingPreviewScreen({ navigation }) {
                 </Card>
               )}
 
-              <TouchableOpacity accessibilityRole="button" style={styles.primaryBtn} activeOpacity={0.85} onPress={() => openTool({ tab: 'budget' })}>
+              <TouchableOpacity accessibilityRole="button" style={styles.primaryBtn} activeOpacity={0.8} onPress={() => openTool({ tab: 'budget' })}>
                 <Text style={styles.primaryBtnText}>Open Full Budgeting Tool</Text>
                 <ArrowRight size={15} color={colors.accentFg} />
               </TouchableOpacity>

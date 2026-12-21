@@ -128,7 +128,7 @@ export default function DayView({ day, events = [], customCalendars, onDay: setD
                 <TouchableOpacity
                   key={ev.id}
                   onPress={() => onOpen(o)}
-                  activeOpacity={0.85}
+                  activeOpacity={0.8}
                   accessibilityRole="button"
                   accessibilityLabel={`${ev.title}, ${fmtTime(o.start)} to ${fmtTime(o.end)}. ${sub}`}
                   style={[s.block, {

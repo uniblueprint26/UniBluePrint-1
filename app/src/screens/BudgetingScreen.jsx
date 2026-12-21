@@ -37,7 +37,7 @@ export default function BudgetingScreen({ navigation, route }) {
               key={k}
               style={[styles.switchBtn, tab === k && { backgroundColor: colors.surface }]}
               onPress={() => setTab(k)}
-              activeOpacity={0.85}
+              activeOpacity={0.8}
               accessibilityRole="button"
               accessibilityState={{ selected: tab === k }}
             >

@@ -27,7 +27,7 @@ export default function PinnedJobCard({ item, onApply }) {
       <Text style={[s.summary, { color: colors.textSecondary }]}>{item.summary}</Text>
       <TouchableOpacity hitSlop={{ top: 3, bottom: 3, left: 0, right: 0 }}
         onPress={() => onApply(item)}
-        activeOpacity={0.85}
+        activeOpacity={0.8}
         style={[s.apply, { backgroundColor: t.accent }]}
         accessibilityRole="button"
         accessibilityLabel={`Apply for the ${item.team} placement`}

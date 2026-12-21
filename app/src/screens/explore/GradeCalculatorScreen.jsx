@@ -184,7 +184,7 @@ export default function GradeCalculatorScreen({ navigation }) {
               {calc.modules.map((m, i) => (
                 <TouchableOpacity
                   key={m.id}
-                  activeOpacity={0.75}
+                  activeOpacity={0.7}
                   onPress={() => setModuleDraft({ ...m, credits: String(m.credits), grade: m.grade == null ? '' : String(m.grade), cwWeight: m.cwWeight == null ? '' : String(m.cwWeight), cwScore: m.cwScore == null ? '' : String(m.cwScore) })}
                   accessibilityRole="button"
                   accessibilityLabel={`Edit ${m.name}`}

@@ -302,7 +302,7 @@ export default function FoundationScreen({ navigation, route }) {
           <View style={styles.topRow}>
             <TouchableOpacity
               style={styles.topCard}
-              activeOpacity={0.85}
+              activeOpacity={0.8}
               onPress={() => navigation.navigate('EvidenceBank')}
               accessibilityRole="button"
               accessibilityLabel="Evidence Bank"
@@ -315,7 +315,7 @@ export default function FoundationScreen({ navigation, route }) {
             </TouchableOpacity>
             <TouchableOpacity
               style={styles.topCard}
-              activeOpacity={0.85}
+              activeOpacity={0.8}
               onPress={() => navigation.navigate('MyOutputs')}
               accessibilityRole="button"
               accessibilityLabel="Outputs"
@@ -350,7 +350,7 @@ export default function FoundationScreen({ navigation, route }) {
           {/* Also in Foundation */}
           <Text style={[styles.sectionTitle, { marginTop: spacing.xl }]}>Keep going</Text>
           <View style={styles.list}>
-            <TouchableOpacity style={styles.rowCard} activeOpacity={0.85} onPress={() => navigation.navigate('CareerReadiness')} accessibilityRole="button">
+            <TouchableOpacity style={styles.rowCard} activeOpacity={0.8} onPress={() => navigation.navigate('CareerReadiness')} accessibilityRole="button">
               <View style={styles.rowIcon}><Target size={18} color={colors.textPrimary} strokeWidth={1.8} /></View>
               <View style={styles.rowText}>
                 <Text style={styles.rowTitle}>Career Readiness</Text>
@@ -358,7 +358,7 @@ export default function FoundationScreen({ navigation, route }) {
               </View>
               <ChevronRight size={16} color={colors.textSecondary} />
             </TouchableOpacity>
-            <TouchableOpacity style={styles.rowCard} activeOpacity={0.85} onPress={() => navigation.navigate('ApplicationTracker')} accessibilityRole="button">
+            <TouchableOpacity style={styles.rowCard} activeOpacity={0.8} onPress={() => navigation.navigate('ApplicationTracker')} accessibilityRole="button">
               <View style={styles.rowIcon}><ClipboardList size={18} color={colors.textPrimary} strokeWidth={1.8} /></View>
               <View style={styles.rowText}>
                 <Text style={styles.rowTitle}>Application Tracker</Text>
@@ -366,7 +366,7 @@ export default function FoundationScreen({ navigation, route }) {
               </View>
               <ChevronRight size={16} color={colors.textSecondary} />
             </TouchableOpacity>
-            <TouchableOpacity style={styles.rowCard} activeOpacity={0.85} onPress={() => navigation.navigate('ExampleLibrary')} accessibilityRole="button">
+            <TouchableOpacity style={styles.rowCard} activeOpacity={0.8} onPress={() => navigation.navigate('ExampleLibrary')} accessibilityRole="button">
               <View style={styles.rowIcon}><BookOpen size={18} color={colors.textPrimary} strokeWidth={1.8} /></View>
               <View style={styles.rowText}>
                 <Text style={styles.rowTitle}>Example library</Text>
@@ -374,7 +374,7 @@ export default function FoundationScreen({ navigation, route }) {
               </View>
               <ChevronRight size={16} color={colors.textSecondary} />
             </TouchableOpacity>
-            <TouchableOpacity style={styles.rowCard} activeOpacity={0.85} onPress={() => navigation.navigate('IndustryGuide')} accessibilityRole="button">
+            <TouchableOpacity style={styles.rowCard} activeOpacity={0.8} onPress={() => navigation.navigate('IndustryGuide')} accessibilityRole="button">
               <View style={styles.rowIcon}><Building2 size={18} color={colors.textPrimary} strokeWidth={1.8} /></View>
               <View style={styles.rowText}>
                 <Text style={styles.rowTitle}>Industry guides</Text>
@@ -395,7 +395,7 @@ export default function FoundationScreen({ navigation, route }) {
               <TouchableOpacity
                 key={name}
                 style={styles.rowCard}
-                activeOpacity={0.85}
+                activeOpacity={0.8}
                 onPress={() => (screen ? navigation.navigate(screen) : Linking.openURL(url))}
                 accessibilityRole="button"
               >

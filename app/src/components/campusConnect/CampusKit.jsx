@@ -75,7 +75,7 @@ export function Card({ children, style, onPress, accessibilityLabel }) {
   const base = [k.card, { backgroundColor: colors.surface }, isDark ? { borderWidth: 1, borderColor: colors.border } : shadows.card, style]
   if (onPress) {
     return (
-      <TouchableOpacity activeOpacity={0.86} onPress={onPress} style={base} accessibilityRole="button" accessibilityLabel={accessibilityLabel}>
+      <TouchableOpacity activeOpacity={0.8} onPress={onPress} style={base} accessibilityRole="button" accessibilityLabel={accessibilityLabel}>
         {children}
       </TouchableOpacity>
     )
@@ -109,7 +109,7 @@ export function TileGrid({ items, onPress, kind = 'campus' }) {
       {items.map(t => (
         <TouchableOpacity
           key={t.key}
-          activeOpacity={0.86}
+          activeOpacity={0.8}
           onPress={() => onPress(t)}
           accessibilityRole="button"
           accessibilityLabel={t.sub ? `${t.title}. ${t.sub}` : t.title}
@@ -152,7 +152,7 @@ export function PrimaryButton({ label, onPress, Icon, disabled, style }) {
     <TouchableOpacity
       onPress={onPress}
       disabled={disabled}
-      activeOpacity={0.85}
+      activeOpacity={0.8}
       accessibilityRole="button"
       style={[k.btn, { backgroundColor: colors.accentBg, opacity: disabled ? 0.5 : 1 }, style]}
     >

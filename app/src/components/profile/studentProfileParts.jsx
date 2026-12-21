@@ -44,7 +44,7 @@ export function AddEndorsementModal({
                 <TouchableOpacity
                   key={tag}
                   style={m.tagRow}
-                  activeOpacity={0.75}
+                  activeOpacity={0.7}
                   disabled={saving}
                   onPress={() => onPick(tag)}
                   accessibilityRole="button"
@@ -76,7 +76,7 @@ export function AddEndorsementModal({
             <Text style={m.customCount}>{trimmedCustom.length}/{MAX_CUSTOM_ENDORSEMENT_LENGTH}</Text>
             <TouchableOpacity
               style={[m.customSubmitBtn, !canSubmitCustom && m.customSubmitBtnDisabled]}
-              activeOpacity={0.75}
+              activeOpacity={0.7}
               disabled={!canSubmitCustom}
               onPress={() => onSubmitCustom(customDraft)}
               accessibilityRole="button"

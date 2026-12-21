@@ -346,7 +346,7 @@ export default function AvailabilityScreen({ navigation }) {
         <Card style={styles.clockCard}>
           <TouchableOpacity
             style={[styles.clockBtn, clockedIn ? styles.clockBtnOn : styles.clockBtnOff, busy && { opacity: 0.7 }]}
-            activeOpacity={0.85}
+            activeOpacity={0.8}
             onPress={handleClockToggle}
             disabled={busy}
             accessibilityRole="button"

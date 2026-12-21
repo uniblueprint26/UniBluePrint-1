@@ -19,7 +19,7 @@ export default function ComingSoonSheet({ visible, onClose, title = 'Coming soon
           <TouchableOpacity hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             style={styles.closeBtn}
             onPress={onClose}
-            activeOpacity={0.75}
+            activeOpacity={0.7}
             accessibilityRole="button"
             accessibilityLabel="Close"
           >
@@ -27,7 +27,7 @@ export default function ComingSoonSheet({ visible, onClose, title = 'Coming soon
           </TouchableOpacity>
           <Text style={styles.title}>{title}</Text>
           <Text style={styles.body}>{message}</Text>
-          <TouchableOpacity accessibilityRole="button" style={styles.doneBtn} onPress={onClose} activeOpacity={0.85}>
+          <TouchableOpacity accessibilityRole="button" style={styles.doneBtn} onPress={onClose} activeOpacity={0.8}>
             <Text style={styles.doneBtnText}>Got it</Text>
           </TouchableOpacity>
         </Pressable>

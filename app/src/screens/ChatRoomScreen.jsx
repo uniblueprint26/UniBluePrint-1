@@ -315,7 +315,7 @@ export default function ChatRoomScreen({ navigation, route }) {
         <View style={s.moreSheet}>
           <View style={s.moreHandle} />
 
-          <TouchableOpacity accessibilityRole="button" style={s.moreRow} onPress={handleReport} activeOpacity={0.75}>
+          <TouchableOpacity accessibilityRole="button" style={s.moreRow} onPress={handleReport} activeOpacity={0.7}>
             <View style={[s.moreIcon, { backgroundColor: '#FEF3C7' }]}>
               <Flag size={16} color="#92400E" strokeWidth={1.8} />
             </View>
@@ -329,7 +329,7 @@ export default function ChatRoomScreen({ navigation, route }) {
 
           <View style={s.moreDivider} />
 
-          <TouchableOpacity accessibilityRole="button" style={s.moreRow} onPress={handleBlock} activeOpacity={0.75}>
+          <TouchableOpacity accessibilityRole="button" style={s.moreRow} onPress={handleBlock} activeOpacity={0.7}>
             <View style={[s.moreIcon, { backgroundColor: '#FEF2F2' }]}>
               <UserX size={16} color="#DC2626" strokeWidth={1.8} />
             </View>

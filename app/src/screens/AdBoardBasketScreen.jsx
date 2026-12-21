@@ -144,7 +144,7 @@ export default function AdBoardBasketScreen({ navigation, route, basketKey, onCl
         right={key === 'ubp' ? null : (
           <TouchableOpacity
             style={[s.postBtn, { backgroundColor: t.accent }]}
-            activeOpacity={0.85}
+            activeOpacity={0.8}
             onPress={openPost}
             accessibilityRole="button"
             accessibilityLabel="Post a listing"

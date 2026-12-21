@@ -103,7 +103,7 @@ export default function AdBoardScreen({ navigation }) {
         <View style={[s.pad, s.gapTop]}>
           <TouchableOpacity
             style={[s.postBtn, { backgroundColor: t.accent }]}
-            activeOpacity={0.85}
+            activeOpacity={0.8}
             onPress={openPost}
             accessibilityRole="button"
             accessibilityLabel="Post a listing"

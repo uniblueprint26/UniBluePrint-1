@@ -259,7 +259,7 @@ export function LostFoundView({ rows, user, onPost, onReport, onBlock, onRemove,
 
   const Tile = ({ r, example }) => (
     <TouchableOpacity
-      activeOpacity={0.88}
+      activeOpacity={0.8}
       onPress={() => setOpen(r.id)}
       accessibilityRole="button"
       accessibilityLabel={`${r.status}: ${r.item_description}`}

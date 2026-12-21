@@ -52,7 +52,7 @@ export default function UnverifiedEmailBanner() {
     <View style={[styles.banner, { paddingTop: insets.top + 8 }]}>
       <AlertTriangle size={14} color="#92400E" strokeWidth={2} />
       <Text style={styles.text} numberOfLines={2}>{bannerCopy()}</Text>
-      <TouchableOpacity accessibilityRole="button" onPress={handleResend} activeOpacity={0.75} style={styles.resendBtn} disabled={status === 'sending'}>
+      <TouchableOpacity accessibilityRole="button" onPress={handleResend} activeOpacity={0.7} style={styles.resendBtn} disabled={status === 'sending'}>
         <Text style={styles.resendText}>{resendLabel}</Text>
       </TouchableOpacity>
     </View>

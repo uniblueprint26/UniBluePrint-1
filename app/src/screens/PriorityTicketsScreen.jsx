@@ -52,7 +52,7 @@ function TicketCard({ ticket }) {
       <Text style={styles.code} selectable accessibilityLabel={`Ticket code ${ticket.code}`}>{ticket.code}</Text>
       {ticket.status === 'valid' && !!event?.starts_at && (
         <TouchableOpacity
-          style={styles.calBtn} activeOpacity={0.85} accessibilityRole="button"
+          style={styles.calBtn} activeOpacity={0.8} accessibilityRole="button"
           onPress={() => openCalendarLink({
             title: event.title,
             startsAt: event.doors_at || event.starts_at,
@@ -119,7 +119,7 @@ export default function PriorityTicketsScreen({ navigation }) {
         <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
           style={styles.backBtn}
           onPress={safeGoBack}
-          activeOpacity={0.75}
+          activeOpacity={0.7}
           accessibilityRole="button"
           accessibilityLabel="Back"
         >
@@ -141,7 +141,7 @@ export default function PriorityTicketsScreen({ navigation }) {
           <View style={styles.emptyCard}>
             <Text style={styles.emptyTitle}>We could not load your tickets.</Text>
             <Text style={styles.emptySub}>Check your connection and try again.</Text>
-            <TouchableOpacity style={styles.retryBtn} onPress={load} activeOpacity={0.85} accessibilityRole="button">
+            <TouchableOpacity style={styles.retryBtn} onPress={load} activeOpacity={0.8} accessibilityRole="button">
               <Text style={styles.retryBtnText}>Try again</Text>
             </TouchableOpacity>
           </View>
@@ -158,7 +158,7 @@ export default function PriorityTicketsScreen({ navigation }) {
         )}
 
         {!!tickets?.some(t => t.status === 'valid') && (
-          <TouchableOpacity style={[styles.webBtn, { marginTop: 20 }]} onPress={toggleRemind} activeOpacity={0.85} accessibilityRole="switch" accessibilityState={{ checked: remind }}>
+          <TouchableOpacity style={[styles.webBtn, { marginTop: 20 }]} onPress={toggleRemind} activeOpacity={0.8} accessibilityRole="switch" accessibilityState={{ checked: remind }}>
             {remind ? <Bell size={15} color={pc.gold} strokeWidth={2.2} /> : <BellOff size={15} color={pc.textPrimary} strokeWidth={2.2} />}
             <Text style={styles.webBtnText}>{remind ? 'Reminder on: two hours before doors' : 'Remind me before doors'}</Text>
           </TouchableOpacity>
@@ -178,7 +178,7 @@ export default function PriorityTicketsScreen({ navigation }) {
           ))}
         </View>
 
-        <TouchableOpacity style={styles.webBtn} onPress={openWebsite} activeOpacity={0.85} accessibilityRole="link">
+        <TouchableOpacity style={styles.webBtn} onPress={openWebsite} activeOpacity={0.8} accessibilityRole="link">
           <Text style={styles.webBtnText}>Open my tickets on the website</Text>
           <ExternalLink size={15} color={pc.textPrimary} strokeWidth={2.2} />
         </TouchableOpacity>

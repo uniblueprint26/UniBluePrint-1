@@ -170,7 +170,7 @@ export default function CampusPulseCard({ navigation }) {
         <Text style={styles.charCount}>{draft.length}/{MAX_LENGTH}</Text>
         <TouchableOpacity accessibilityRole="button"
           style={[styles.submitBtn, (!draft.trim() || saving) && { opacity: 0.6 }]}
-          activeOpacity={0.85}
+          activeOpacity={0.8}
           disabled={!draft.trim() || saving}
           onPress={submit}
         >
@@ -203,7 +203,7 @@ export default function CampusPulseCard({ navigation }) {
 
       <TouchableOpacity
         style={styles.pastWeeksLink}
-        activeOpacity={0.75}
+        activeOpacity={0.7}
         onPress={() => navigation.navigate('CampusPulseArchive')}
         accessibilityRole="button"
         accessibilityLabel="Browse past weeks"

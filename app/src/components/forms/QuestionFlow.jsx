@@ -258,7 +258,7 @@ export default function QuestionFlow({ steps: stepsProp, values, onChange, onCom
                     <TouchableOpacity
                       key={val}
                       onPress={() => onChange('tier', val)}
-                      activeOpacity={0.85}
+                      activeOpacity={0.8}
                       style={[styles.tierCard, active && styles.tierCardActive]}
                       accessibilityRole="radio"
                       accessibilityState={{ selected: active }}

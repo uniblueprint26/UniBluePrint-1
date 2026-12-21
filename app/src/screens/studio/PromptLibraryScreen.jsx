@@ -27,7 +27,7 @@ function PromptCard({ item }) {
   }
 
   return (
-    <TouchableOpacity accessibilityRole="button" activeOpacity={0.85} onPress={handleCopy}>
+    <TouchableOpacity accessibilityRole="button" activeOpacity={0.8} onPress={handleCopy}>
       <Card style={styles.promptCard}>
         <View style={{ flex: 1 }}>
           <Text style={styles.promptTitle}>{item.title}</Text>

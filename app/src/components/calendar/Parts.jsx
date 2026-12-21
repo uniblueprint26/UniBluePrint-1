@@ -81,7 +81,7 @@ export function PrimaryButton({ label, onPress, disabled, Icon, style }) {
     <TouchableOpacity
       onPress={onPress}
       disabled={disabled}
-      activeOpacity={0.85}
+      activeOpacity={0.8}
       accessibilityRole="button"
       style={[s.primary, { backgroundColor: colors.accentBg, opacity: disabled ? 0.5 : 1 }, style]}
     >
@@ -97,7 +97,7 @@ export function SecondaryButton({ label, onPress, disabled, style }) {
     <TouchableOpacity
       onPress={onPress}
       disabled={disabled}
-      activeOpacity={0.85}
+      activeOpacity={0.8}
       accessibilityRole="button"
       style={[s.secondary, { backgroundColor: colors.tabFill, opacity: disabled ? 0.5 : 1 }, style]}
     >
@@ -122,7 +122,7 @@ export function EventRow({ ev, customCalendars, onPress, showDate, dateText }) {
     <TouchableOpacity
       style={s.row}
       onPress={onPress}
-      activeOpacity={0.75}
+      activeOpacity={0.7}
       accessibilityRole="button"
       accessibilityLabel={`${ev.title}, ${showDate ? `${dateText}, ` : ''}${time}. ${sub}`}
     >

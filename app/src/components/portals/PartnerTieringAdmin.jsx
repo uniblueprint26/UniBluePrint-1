@@ -145,7 +145,7 @@ export default function PartnerTieringAdmin() {
           <TouchableOpacity
             key={`${row.entity_type}-${row.entity_id}`}
             style={[styles.row, i < arr.length - 1 && styles.divider]}
-            activeOpacity={0.75}
+            activeOpacity={0.7}
             onPress={() => setManageEntity(row)}
             accessibilityRole="button"
             accessibilityLabel={`Manage tiering for ${row.display_name}`}
@@ -326,7 +326,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
                 <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: entity.tier === opt.value }}
                   key={opt.value}
                   style={[styles.pill, entity.tier === opt.value && styles.pillActive]}
-                  activeOpacity={0.75}
+                  activeOpacity={0.7}
                   disabled={savingTier}
                   onPress={() => pickTier(opt.value)}
                 >
@@ -336,7 +336,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
               {!!entity.tier && (
                 <TouchableOpacity accessibilityRole="button"
                   style={styles.pillClear}
-                  activeOpacity={0.75}
+                  activeOpacity={0.7}
                   disabled={savingTier}
                   onPress={() => pickTier(null)}
                 >
@@ -352,7 +352,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
                 <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: entity.payment_option === opt.value }}
                   key={opt.value}
                   style={[styles.pill, entity.payment_option === opt.value && styles.pillActive]}
-                  activeOpacity={0.75}
+                  activeOpacity={0.7}
                   disabled={savingPayment}
                   onPress={() => pickPayment(opt.value)}
                 >
@@ -362,7 +362,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
               {!!entity.payment_option && (
                 <TouchableOpacity accessibilityRole="button"
                   style={styles.pillClear}
-                  activeOpacity={0.75}
+                  activeOpacity={0.7}
                   disabled={savingPayment}
                   onPress={() => pickPayment(null)}
                 >
@@ -378,7 +378,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
             </Text>
             <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: !!entity.founding_badge }}
               style={[styles.pill, entity.founding_badge && styles.pillActive, { alignSelf: 'flex-start' }]}
-              activeOpacity={0.75}
+              activeOpacity={0.7}
               disabled={savingBadge}
               onPress={toggleBadge}
             >
@@ -398,7 +398,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
                 unlike the negotiated rate below. */}
             <TouchableOpacity accessibilityRole="button"
               style={styles.historyLinkRow}
-              activeOpacity={0.75}
+              activeOpacity={0.7}
               onPress={() => onViewChangeLog(entity)}
             >
               <History size={14} color={colors.textPrimary} />
@@ -448,7 +448,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
                 {rateSaved && <Text style={styles.rateSavedText}>Recorded.</Text>}
                 <TouchableOpacity accessibilityRole="button"
                   style={[styles.recordBtn, recordingRate && { opacity: 0.7 }]}
-                  activeOpacity={0.85}
+                  activeOpacity={0.8}
                   disabled={recordingRate}
                   onPress={submitRate}
                 >
@@ -457,7 +457,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
 
                 <TouchableOpacity accessibilityRole="button"
                   style={styles.historyLinkRow}
-                  activeOpacity={0.75}
+                  activeOpacity={0.7}
                   onPress={() => onViewHistory(entity)}
                 >
                   <History size={14} color={colors.textPrimary} />

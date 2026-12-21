@@ -26,7 +26,7 @@ export default function PostTypeTiles({ value, onChange }) {
             key={type}
             style={[s.tile, selected && s.tileSelected]}
             onPress={() => onChange(type)}
-            activeOpacity={0.85}
+            activeOpacity={0.8}
             accessibilityRole="radio"
             accessibilityState={{ selected }}
             accessibilityLabel={`${label}. ${hint}`}

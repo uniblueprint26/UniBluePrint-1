@@ -135,7 +135,7 @@ export default function ScreenHeader({
           {!!eyebrow && <Text style={[styles.eyebrow, { color: fgMuted }]}>{eyebrow}</Text>}
           <TouchableOpacity
             style={styles.exitLink}
-            activeOpacity={0.75}
+            activeOpacity={0.7}
             onPress={exitTo.onPress}
             hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }}
             accessibilityRole="button"

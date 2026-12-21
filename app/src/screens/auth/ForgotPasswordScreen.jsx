@@ -105,7 +105,7 @@ export default function ForgotPasswordScreen({ navigation }) {
 
               <TouchableOpacity accessibilityRole="button"
                 style={[styles.primaryBtn, loading && { opacity: 0.7 }]}
-                activeOpacity={0.85}
+                activeOpacity={0.8}
                 onPress={handleReset}
                 disabled={loading}
               >

@@ -456,7 +456,7 @@ function ClipTile({ post, k, colors }) {
     <TouchableOpacity
       style={[k.photo, k.clipTile]}
       onPress={open}
-      activeOpacity={0.85}
+      activeOpacity={0.8}
       accessibilityRole="button"
       accessibilityLabel={phase === 'error' ? 'Clip could not load. Try again' : 'Play clip'}
     >
@@ -564,7 +564,7 @@ export function AdCard({ placement }) {
         <Image source={{ uri: placement.image_url }} style={k.adImage} resizeMode="cover" />
       )}
       {hasCta && (
-        <TouchableOpacity accessibilityRole="button" style={k.adCtaBtn} onPress={() => Linking.openURL(placement.cta_url)} activeOpacity={0.85}>
+        <TouchableOpacity accessibilityRole="button" style={k.adCtaBtn} onPress={() => Linking.openURL(placement.cta_url)} activeOpacity={0.8}>
           <Text style={k.adCtaText}>{placement.cta_label}</Text>
           <ExternalLink size={13} color={colors.accentFg} strokeWidth={2} />
         </TouchableOpacity>
@@ -594,7 +594,7 @@ export function SuggestedProfilesCard({ profiles, connectingId, onConnect, onVie
       <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={k.suggestedRow}>
         {profiles.map(p => (
           <View key={p.id} style={k.suggestedChip}>
-            <TouchableOpacity accessibilityRole="button" activeOpacity={0.75} onPress={() => onViewProfile?.(p)}>
+            <TouchableOpacity accessibilityRole="button" activeOpacity={0.7} onPress={() => onViewProfile?.(p)}>
               <AvatarRing size={44}>
                 <View style={[k.suggestedAvatar, { backgroundColor: avatarColorFor(p.id) }]}>
                   <Text style={k.suggestedAvatarText}>{initialsFor(p.full_name)}</Text>
@@ -605,7 +605,7 @@ export function SuggestedProfilesCard({ profiles, connectingId, onConnect, onVie
             </TouchableOpacity>
             <TouchableOpacity accessibilityRole="button"
               style={k.suggestedConnectBtn}
-              activeOpacity={0.85}
+              activeOpacity={0.8}
               disabled={connectingId === p.id}
               onPress={() => onConnect?.(p)}
             >

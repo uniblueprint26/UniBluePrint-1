@@ -42,7 +42,7 @@ export function FreeToolRow({ tool }) {
   function open() { Linking.openURL(tool.url) }
 
   return (
-    <TouchableOpacity accessibilityRole="button" style={s.freeRow} onPress={open} activeOpacity={0.75}>
+    <TouchableOpacity accessibilityRole="button" style={s.freeRow} onPress={open} activeOpacity={0.7}>
       <View style={s.freeIconBox}>
         <tool.Icon size={18} color={colors.textPrimary} strokeWidth={1.8} />
       </View>

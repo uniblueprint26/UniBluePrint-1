@@ -27,7 +27,7 @@ export default function SearchResults({ query, results, onOpen, compact = false 
         return (
           <TouchableOpacity
             key={r.id}
-            activeOpacity={0.75}
+            activeOpacity={0.7}
             onPress={() => onOpen(r)}
             accessibilityRole="button"
             accessibilityLabel={`${r.title}. ${r.trail.join(', ')}`}

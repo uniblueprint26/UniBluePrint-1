@@ -204,7 +204,7 @@ export default function AddResourceSheet({ visible, onClose, scope = 'course', s
               </TouchableOpacity>
             </View>
           ) : (
-            <TouchableOpacity onPress={pick} activeOpacity={0.85} accessibilityRole="button" style={[s.pick, { borderColor: colors.border, backgroundColor: colors.surface }]}>
+            <TouchableOpacity onPress={pick} activeOpacity={0.8} accessibilityRole="button" style={[s.pick, { borderColor: colors.border, backgroundColor: colors.surface }]}>
               <Upload size={18} color={accent} strokeWidth={1.8} />
               <Text style={[s.pickText, { color: colors.textPrimary }]}>Choose a file</Text>
             </TouchableOpacity>

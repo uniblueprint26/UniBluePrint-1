@@ -334,7 +334,7 @@ export default function CareerReadinessScreen({ navigation }) {
                   <TouchableOpacity
                     key={b.key}
                     style={styles.builderTile}
-                    activeOpacity={0.85}
+                    activeOpacity={0.8}
                     onPress={() => openBuilder(b)}
                     accessibilityRole="button"
                     accessibilityLabel={`${b.fullLabel}: ${statusText}`}

@@ -267,7 +267,7 @@ export default function FounderPortalScreen({ navigation }) {
             />
             <TouchableOpacity
               style={[styles.lookupBtn, !ticketLookupId.trim() && { opacity: 0.5 }]}
-              activeOpacity={0.85}
+              activeOpacity={0.8}
               onPress={openTicketLookup}
               disabled={!ticketLookupId.trim()}
               accessibilityRole="button"
@@ -355,7 +355,7 @@ export default function FounderPortalScreen({ navigation }) {
             <TouchableOpacity accessibilityRole="button"
               key={c.id}
               style={styles.photoPill}
-              activeOpacity={0.75}
+              activeOpacity={0.7}
               onPress={() => setPhotoEntity({ kind: 'coach', slug: coachSlug(c.id), name: c.name })}
             >
               <Text style={styles.photoPillText}>{c.name}</Text>
@@ -369,7 +369,7 @@ export default function FounderPortalScreen({ navigation }) {
             <TouchableOpacity accessibilityRole="button"
               key={p.id}
               style={styles.photoPill}
-              activeOpacity={0.75}
+              activeOpacity={0.7}
               onPress={() => setPhotoEntity({ kind: 'partner', slug: p.id, name: p.brand })}
             >
               <Text style={styles.photoPillText}>{p.brand}</Text>
@@ -407,7 +407,7 @@ export default function FounderPortalScreen({ navigation }) {
                   <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: addType === t.type }}
                     key={t.type}
                     style={[styles.typePill, addType === t.type && styles.typePillActive]}
-                    activeOpacity={0.75}
+                    activeOpacity={0.7}
                     onPress={() => { setAddType(t.type); setAddRefId(null) }}
                   >
                     <Text style={[styles.typePillText, addType === t.type && styles.typePillTextActive]}>{t.label}</Text>
@@ -421,7 +421,7 @@ export default function FounderPortalScreen({ navigation }) {
                   <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: addRefId === o.refId }}
                     key={o.refId}
                     style={[styles.typePill, addRefId === o.refId && styles.typePillActive]}
-                    activeOpacity={0.75}
+                    activeOpacity={0.7}
                     onPress={() => setAddRefId(o.refId)}
                   >
                     <Text style={[styles.typePillText, addRefId === o.refId && styles.typePillTextActive]} numberOfLines={1}>{o.name}</Text>
@@ -442,7 +442,7 @@ export default function FounderPortalScreen({ navigation }) {
 
               <TouchableOpacity accessibilityRole="button"
                 style={[styles.confirmAddBtn, !addRefId && { opacity: 0.4 }]}
-                activeOpacity={0.85}
+                activeOpacity={0.8}
                 disabled={!addRefId || saving}
                 onPress={confirmAdd}
               >

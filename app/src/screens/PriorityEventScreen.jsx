@@ -110,7 +110,7 @@ export default function PriorityEventScreen({ route, navigation }) {
           <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
             style={styles.backBtn}
             onPress={safeGoBack}
-            activeOpacity={0.75}
+            activeOpacity={0.7}
             accessibilityRole="button"
             accessibilityLabel="Back"
           >
@@ -207,7 +207,7 @@ export default function PriorityEventScreen({ route, navigation }) {
           <>
             <TouchableOpacity
               style={styles.footerCta}
-              activeOpacity={0.88}
+              activeOpacity={0.8}
               onPress={getTickets}
               accessibilityRole="link"
               accessibilityLabel="Get tickets on the UniBlueprint website"

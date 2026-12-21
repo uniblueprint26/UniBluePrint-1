@@ -32,7 +32,7 @@ export default function BlogScreen({ navigation }) {
         ) : (
           <>
             <TouchableOpacity
-              activeOpacity={0.9}
+              activeOpacity={0.8}
               onPress={() => open(feature)}
               style={[s.feature, { backgroundColor: colors.chromeBg }]}
               accessibilityRole="button"

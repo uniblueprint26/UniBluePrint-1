@@ -22,7 +22,7 @@ function ErrorFallback({ onReload }) {
         UniBlueprint ran into a problem and couldn't show this screen. Reloading usually
         fixes it, your data is safe.
       </Text>
-      <TouchableOpacity accessibilityRole="button" style={styles.reloadBtn} activeOpacity={0.85} onPress={onReload}>
+      <TouchableOpacity accessibilityRole="button" style={styles.reloadBtn} activeOpacity={0.8} onPress={onReload}>
         <Text style={styles.reloadBtnText}>Reload</Text>
       </TouchableOpacity>
     </View>

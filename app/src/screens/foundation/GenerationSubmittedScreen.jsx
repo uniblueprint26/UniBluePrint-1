@@ -132,7 +132,7 @@ export default function GenerationSubmittedScreen({ navigation, route }) {
             variant="primary"
             style={styles.primaryBtn}
           />
-          <TouchableOpacity style={styles.secondaryBtn} activeOpacity={0.85} onPress={() => navigation.navigate('MyOutputs')} accessibilityRole="button">
+          <TouchableOpacity style={styles.secondaryBtn} activeOpacity={0.8} onPress={() => navigation.navigate('MyOutputs')} accessibilityRole="button">
             <Text style={styles.secondaryBtnText}>Go to Outputs</Text>
           </TouchableOpacity>
         </View>

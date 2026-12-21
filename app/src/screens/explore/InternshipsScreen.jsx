@@ -38,7 +38,7 @@ export default function InternshipsScreen({ navigation }) {
 
       {/* ScoutByRohi headline card */}
       <TouchableOpacity
-        activeOpacity={0.9}
+        activeOpacity={0.8}
         onPress={() => navigation.navigate('ScoutPartner')}
         accessibilityRole="button"
         accessibilityLabel="ScoutByRohi. Irish internship and graduate scheme tracker. Open"
@@ -62,7 +62,7 @@ export default function InternshipsScreen({ navigation }) {
 
       {/* Orbits: student jobs and placements */}
       <TouchableOpacity
-        activeOpacity={0.9}
+        activeOpacity={0.8}
         onPress={() => navigation.navigate('OrbitsPartner')}
         accessibilityRole="button"
         accessibilityLabel="Orbits. Jobs for students. Open"

@@ -50,7 +50,7 @@ export default function PersonCardModal({ person, viewerInterests, follows, onCl
           <View style={s.actions}>
             <TouchableOpacity
               style={[s.primary, { backgroundColor: colors.accentBg }]}
-              activeOpacity={0.85}
+              activeOpacity={0.8}
               onPress={() => onViewProfile(person)}
               accessibilityRole="button"
               accessibilityLabel={`View full profile of ${name}`}

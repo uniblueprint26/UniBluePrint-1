@@ -382,7 +382,7 @@ export default function ComposerScreen({ navigation, route }) {
         </ScrollView>
 
         <View style={[s.continueBar, { paddingBottom: insets.bottom + 16 }]}>
-          <TouchableOpacity style={[s.postBtn, s.postBtnRow]} onPress={onContinue} activeOpacity={0.85} accessibilityRole="button">
+          <TouchableOpacity style={[s.postBtn, s.postBtnRow]} onPress={onContinue} activeOpacity={0.8} accessibilityRole="button">
             {isLive && <Camera size={18} color={colors.accentFg} strokeWidth={1.9} />}
             <Text style={s.postBtnText}>{isLive ? 'Open camera' : 'Continue'}</Text>
           </TouchableOpacity>
@@ -505,7 +505,7 @@ export default function ComposerScreen({ navigation, route }) {
                     </View>
                     <Text style={s.clipPreviewText}>Clip selected</Text>
                   </View>
-                  <TouchableOpacity accessibilityRole="button" style={s.changePhotoBtn} onPress={pickVideo} activeOpacity={0.85}>
+                  <TouchableOpacity accessibilityRole="button" style={s.changePhotoBtn} onPress={pickVideo} activeOpacity={0.8}>
                     <RefreshCw size={12} color={colors.textPrimary} strokeWidth={2} />
                     <Text style={s.changePhotoBtnText}>Change clip</Text>
                   </TouchableOpacity>
@@ -541,7 +541,7 @@ export default function ComposerScreen({ navigation, route }) {
             style={[s.postBtn, !canPost && s.postBtnDisabled]}
             onPress={submit}
             disabled={!canPost || posting}
-            activeOpacity={0.85}
+            activeOpacity={0.8}
           >
             {posting
               ? (

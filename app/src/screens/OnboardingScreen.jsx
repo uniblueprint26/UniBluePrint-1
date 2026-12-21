@@ -123,7 +123,7 @@ export default function OnboardingScreen({ onFinish }) {
                 return (
                   <TouchableOpacity
                     key={o.key}
-                    activeOpacity={0.85}
+                    activeOpacity={0.8}
                     onPress={() => saveFocus(o.key)}
                     accessibilityRole="button"
                     accessibilityState={{ selected: on }}
@@ -255,7 +255,7 @@ export default function OnboardingScreen({ onFinish }) {
       <View style={[s.footer, { paddingBottom: insets.bottom + 16 }]}>
         <TouchableOpacity
           style={[s.cta, { backgroundColor: fg }]}
-          activeOpacity={0.9}
+          activeOpacity={0.8}
           onPress={() => (last ? finish() : setI(v => v + 1))}
           accessibilityRole="button"
         >

@@ -52,7 +52,7 @@ export default function FoundationSavedScreen({ navigation, route }) {
           style={styles.primary}
         />
 
-        <TouchableOpacity style={styles.row} activeOpacity={0.85} onPress={() => navigation.navigate('ExampleLibrary')} accessibilityRole="button">
+        <TouchableOpacity style={styles.row} activeOpacity={0.8} onPress={() => navigation.navigate('ExampleLibrary')} accessibilityRole="button">
           <View style={styles.rowIcon}><BookOpen size={18} color={colors.textPrimary} strokeWidth={1.8} /></View>
           <View style={styles.rowText}>
             <Text style={styles.rowTitle}>Open the example library</Text>
@@ -61,7 +61,7 @@ export default function FoundationSavedScreen({ navigation, route }) {
           <ChevronRight size={16} color={colors.textSecondary} />
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.row} activeOpacity={0.85} onPress={() => navigation.navigate('IndustryGuide')} accessibilityRole="button">
+        <TouchableOpacity style={styles.row} activeOpacity={0.8} onPress={() => navigation.navigate('IndustryGuide')} accessibilityRole="button">
           <View style={styles.rowIcon}><Building2 size={18} color={colors.textPrimary} strokeWidth={1.8} /></View>
           <View style={styles.rowText}>
             <Text style={styles.rowTitle}>Read an industry guide</Text>

@@ -124,7 +124,7 @@ export function EditProfileSection({ userId }) {
             />
             <TouchableOpacity accessibilityRole="button"
               style={[styles.editSaveBtn, saving && { opacity: 0.7 }]}
-              activeOpacity={0.85}
+              activeOpacity={0.8}
               onPress={save}
               disabled={saving}
             >
@@ -395,7 +395,7 @@ export function IntroCallOfferSection({ userId }) {
 
             <TouchableOpacity accessibilityRole="button"
               style={[styles.editSaveBtn, saving && { opacity: 0.7 }]}
-              activeOpacity={0.85}
+              activeOpacity={0.8}
               onPress={save}
               disabled={saving}
             >
@@ -562,7 +562,7 @@ export function PayoutAccountSection({ userId }) {
             {!verified && (
               <TouchableOpacity accessibilityRole="button"
                 style={[styles.editSaveBtn, starting && { opacity: 0.7 }]}
-                activeOpacity={0.85}
+                activeOpacity={0.8}
                 onPress={startOnboarding}
                 disabled={starting}
               >

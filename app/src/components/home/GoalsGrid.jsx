@@ -349,7 +349,7 @@ function GoalSheet({ target, name, onClose, onSave, onOpenFoundation, onRemove, 
 
               <TouchableOpacity
                 style={[s.saveBtn, !canSave && { opacity: 0.4 }]}
-                activeOpacity={0.85}
+                activeOpacity={0.8}
                 disabled={!canSave}
                 onPress={save}
                 accessibilityRole="button"

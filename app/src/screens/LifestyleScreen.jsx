@@ -176,7 +176,7 @@ export default function LifestyleScreen({ navigation, route }) {
           {/* Crisis support never waits behind a tap. Kept slim. */}
           <TouchableOpacity
             style={styles.crisisStrip}
-            activeOpacity={0.85}
+            activeOpacity={0.8}
             onPress={() => Linking.openURL('tel:116123')}
             accessibilityRole="button"
             accessibilityLabel="Call Samaritans on 116 123"
@@ -199,7 +199,7 @@ export default function LifestyleScreen({ navigation, route }) {
               <TouchableOpacity
                 key={f.key}
                 onPress={() => setFilter(f.key)}
-                activeOpacity={0.85}
+                activeOpacity={0.8}
                 style={[styles.filterChip, on && { backgroundColor: colors.accentBg, borderColor: colors.accentBg }]}
                 accessibilityRole="button"
                 accessibilityState={{ selected: on }}
@@ -210,7 +210,7 @@ export default function LifestyleScreen({ navigation, route }) {
             )
           })}
           {comingSoonOn && (
-            <TouchableOpacity onPress={() => setSoonOpen(true)} activeOpacity={0.85} style={styles.filterChip} accessibilityRole="button" accessibilityLabel="Near me, coming soon">
+            <TouchableOpacity onPress={() => setSoonOpen(true)} activeOpacity={0.8} style={styles.filterChip} accessibilityRole="button" accessibilityLabel="Near me, coming soon">
               <Navigation size={14} color={colors.textPrimary} strokeWidth={1.9} />
               <Text style={styles.filterLabel}>Near me</Text>
             </TouchableOpacity>
@@ -237,7 +237,7 @@ export default function LifestyleScreen({ navigation, route }) {
             )}
           </View>
           {comingSoonOn && (
-            <TouchableOpacity onPress={() => setSoonOpen(true)} activeOpacity={0.85} style={styles.mapBtn} accessibilityRole="button" accessibilityLabel="Map, coming soon">
+            <TouchableOpacity onPress={() => setSoonOpen(true)} activeOpacity={0.8} style={styles.mapBtn} accessibilityRole="button" accessibilityLabel="Map, coming soon">
               <MapIcon size={18} color={colors.textPrimary} strokeWidth={1.8} />
               <Text style={styles.filterLabel}>Map</Text>
             </TouchableOpacity>
@@ -245,7 +245,7 @@ export default function LifestyleScreen({ navigation, route }) {
         </View>
 
         {comingSoonOn && (
-          <TouchableOpacity onPress={() => setSoonOpen(true)} activeOpacity={0.9} style={styles.teaser} accessibilityRole="button" accessibilityLabel="Find partners near you. The map is coming soon.">
+          <TouchableOpacity onPress={() => setSoonOpen(true)} activeOpacity={0.8} style={styles.teaser} accessibilityRole="button" accessibilityLabel="Find partners near you. The map is coming soon.">
             <MapIcon size={20} color={accent} strokeWidth={1.8} />
             <View style={{ flex: 1 }}>
               <Text style={styles.teaserTitle}>Find partners near you.</Text>

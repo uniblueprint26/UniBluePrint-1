@@ -113,7 +113,7 @@ export default function PartnerContactModal({ ad, visible, onClose }) {
           <TouchableOpacity hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             style={styles.closeBtn}
             onPress={onClose}
-            activeOpacity={0.75}
+            activeOpacity={0.7}
             accessibilityRole="button"
             accessibilityLabel="Close"
           >
@@ -153,7 +153,7 @@ export default function PartnerContactModal({ ad, visible, onClose }) {
                   <TouchableOpacity accessibilityRole="button"
                     key={m.key}
                     style={styles.methodRow}
-                    activeOpacity={0.75}
+                    activeOpacity={0.7}
                     onPress={m.onPress}
                   >
                     <View style={styles.methodIconWrap}>
@@ -179,7 +179,7 @@ export default function PartnerContactModal({ ad, visible, onClose }) {
                   ? `${name} hasn't added a direct contact yet. Message the UniBlueprint team and we'll connect you.`
                   : `Message the UniBlueprint team and we'll connect you with ${name}.`}
               </Text>
-              <TouchableOpacity accessibilityRole="button" style={styles.teamBtn} activeOpacity={0.85} onPress={messageTeam}>
+              <TouchableOpacity accessibilityRole="button" style={styles.teamBtn} activeOpacity={0.8} onPress={messageTeam}>
                 <Mail size={14} color={colors.accentFg} strokeWidth={2} />
                 <Text style={styles.teamBtnText}>Message the UniBlueprint team</Text>
               </TouchableOpacity>

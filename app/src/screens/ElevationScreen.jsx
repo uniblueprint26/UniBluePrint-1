@@ -454,7 +454,7 @@ export default function ElevationScreen({ navigation }) {
               <TouchableOpacity
                 key={filter}
                 style={[styles.filterPill, active === filter && styles.filterPillActive]}
-                activeOpacity={0.85}
+                activeOpacity={0.8}
                 onPress={() => setActive(filter)}
                 accessibilityRole="button"
                 accessibilityLabel={`${label} coaches`}
@@ -476,7 +476,7 @@ export default function ElevationScreen({ navigation }) {
           <View style={[styles.findCard, { marginTop: spacing.xl + 8 }]}>
             <Text style={styles.findTitle}>Find me a coach</Text>
             <Text style={styles.findSub}>Tell us what you need and we will match you with a coach.</Text>
-            <TouchableOpacity style={styles.findBtn} activeOpacity={0.85} onPress={() => setFindCoachOpen(true)} accessibilityRole="button" accessibilityLabel="Send a request">
+            <TouchableOpacity style={styles.findBtn} activeOpacity={0.8} onPress={() => setFindCoachOpen(true)} accessibilityRole="button" accessibilityLabel="Send a request">
               <Send size={16} color={colors.accentFg} />
               <Text style={styles.findBtnText}>Send a request</Text>
             </TouchableOpacity>

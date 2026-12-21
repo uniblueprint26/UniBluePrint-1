@@ -67,7 +67,7 @@ export function FindCoachModal({ visible, onClose, userId }) {
               <Text style={fm.sentText}>
                 Your request has gone straight to the UniBlueprint team. They'll match you with a coach and follow up directly.
               </Text>
-              <TouchableOpacity accessibilityRole="button" style={fm.doneBtn} activeOpacity={0.85} onPress={handleClose}>
+              <TouchableOpacity accessibilityRole="button" style={fm.doneBtn} activeOpacity={0.8} onPress={handleClose}>
                 <Text style={fm.doneBtnText}>Done</Text>
               </TouchableOpacity>
             </View>

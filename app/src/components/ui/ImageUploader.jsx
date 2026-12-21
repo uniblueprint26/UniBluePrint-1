@@ -215,7 +215,7 @@ export default function ImageUploader({
       <TouchableOpacity
         style={[s.circle, { width: size, height: size, borderRadius: size / 2 }]}
         onPress={!localUri && !uploading ? pickImage : undefined}
-        activeOpacity={0.75}
+        activeOpacity={0.7}
         accessibilityRole="button"
         accessibilityLabel={previewUri ? 'Change photo' : 'Choose photo'}
       >

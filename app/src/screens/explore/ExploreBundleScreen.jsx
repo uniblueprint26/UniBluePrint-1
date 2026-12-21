@@ -50,7 +50,7 @@ export default function ExploreBundleScreen({ navigation, route }) {
             <View key={row.key}>
               {i > 0 && <RowDivider />}
               <TouchableOpacity
-                activeOpacity={0.75}
+                activeOpacity={0.7}
                 onPress={() => press(row)}
                 accessibilityRole="button"
                 accessibilityLabel={`${row.name}. ${row.hint}`}

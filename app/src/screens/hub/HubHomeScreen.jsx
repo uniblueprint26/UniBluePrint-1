@@ -67,7 +67,7 @@ export default function HubHomeScreen({ navigation }) {
 
       {/* The green button */}
       <Card style={{ alignItems: 'center', paddingVertical: 22 }}>
-        <TouchableOpacity activeOpacity={0.85} onPress={toggleOnline} accessibilityRole="button" accessibilityState={{ selected: online }}
+        <TouchableOpacity activeOpacity={0.8} onPress={toggleOnline} accessibilityRole="button" accessibilityState={{ selected: online }}
           accessibilityLabel={online ? 'You are online today. Tap to undo.' : 'Tap to show you are online today'}
           style={[st2.green, online ? { backgroundColor: GREEN } : { backgroundColor: 'transparent', borderColor: GREEN, borderWidth: 2.5 }]}>
           {online ? <Check size={30} color="#fff" strokeWidth={3} /> : <View style={st2.dot} />}

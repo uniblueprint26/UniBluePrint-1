@@ -92,7 +92,7 @@ export default function TabCoachMark({ onDismiss }) {
 
           <Text style={styles.footnote}>Find both from Home.</Text>
 
-          <TouchableOpacity accessibilityRole="button" style={styles.ctaBtn} activeOpacity={0.85} onPress={onDismiss}>
+          <TouchableOpacity accessibilityRole="button" style={styles.ctaBtn} activeOpacity={0.8} onPress={onDismiss}>
             <Text style={styles.ctaBtnText}>Got it</Text>
           </TouchableOpacity>
         </View>

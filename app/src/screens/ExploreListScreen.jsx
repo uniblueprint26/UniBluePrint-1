@@ -213,7 +213,7 @@ function SocietyRow({ item, onPress }) {
   const { colors } = useTheme()
   return (
     <TouchableOpacity
-      activeOpacity={0.75}
+      activeOpacity={0.7}
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`${item.name}${item.example ? ', example' : ''}. How to join and message`}
@@ -289,7 +289,7 @@ function ContentRow({ row }) {
         <View style={s.bodyWrap}>
           <Text style={[s.body, { color: colors.textPrimary }]}>{row.body}</Text>
           {!!row.url && (
-            <TouchableOpacity onPress={() => openUrl(row.url)} activeOpacity={0.75} style={s.linkBtn} accessibilityRole="link">
+            <TouchableOpacity onPress={() => openUrl(row.url)} activeOpacity={0.7} style={s.linkBtn} accessibilityRole="link">
               <Text style={[s.linkText, { color: colors.textPrimary }]}>Open link</Text>
               <ExternalLink size={14} color={colors.textPrimary} strokeWidth={2} />
             </TouchableOpacity>
@@ -354,7 +354,7 @@ function FreshersChecklist({ rows, userId }) {
                 <View key={r.id}>
                   {i > 0 && <RowDivider inset={54} />}
                   <TouchableOpacity
-                    activeOpacity={0.75}
+                    activeOpacity={0.7}
                     onPress={() => toggle(r.id)}
                     accessibilityRole="checkbox"
                     accessibilityState={{ checked }}
@@ -437,7 +437,7 @@ function SuggestSheet({ visible, kind, userId, onClose }) {
               <View style={s.doneWrap}>
                 <Text style={[s.sheetTitle, { color: colors.textPrimary }]}>Thanks, we'll review it</Text>
                 <Text style={[s.sheetSub, { color: colors.textSecondary }]}>If it fits, it will show up here soon.</Text>
-                <TouchableOpacity accessibilityRole="button" onPress={onClose} style={[s.primary, { backgroundColor: colors.accentBg }]} activeOpacity={0.85}>
+                <TouchableOpacity accessibilityRole="button" onPress={onClose} style={[s.primary, { backgroundColor: colors.accentBg }]} activeOpacity={0.8}>
                   <Text style={[s.primaryText, { color: colors.accentFg }]}>Done</Text>
                 </TouchableOpacity>
               </View>
@@ -452,7 +452,7 @@ function SuggestSheet({ visible, kind, userId, onClose }) {
                 <TouchableOpacity
                   onPress={send}
                   disabled={!title.trim() || sending}
-                  activeOpacity={0.85}
+                  activeOpacity={0.8}
                   style={[s.primary, { backgroundColor: colors.accentBg, opacity: !title.trim() || sending ? 0.45 : 1 }]}
                   accessibilityRole="button"
                 >

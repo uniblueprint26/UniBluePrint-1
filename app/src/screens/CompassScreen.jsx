@@ -77,7 +77,7 @@ export default function CompassScreen({ navigation, route }) {
           {/* Opened from Explore, Study, Course swap: point at the free first step. */}
           {route?.params?.from === 'course-swap' && (
             <TouchableOpacity
-              activeOpacity={0.85}
+              activeOpacity={0.8}
               onPress={() => Linking.openURL('https://coursecompass.ie/courses')}
               accessibilityRole="link"
               accessibilityLabel="From Course swap. Start with CAO Course Search, it is free"
@@ -105,7 +105,7 @@ export default function CompassScreen({ navigation, route }) {
                 {[BUNDLE, BUNDLE_TWO].map(bundle => (
                   <TouchableOpacity accessibilityRole="button"
                     key={bundle.name}
-                    activeOpacity={0.88}
+                    activeOpacity={0.8}
                     style={s.bundleCard}
                     onPress={() => Linking.openURL(bundle.url)}
                   >

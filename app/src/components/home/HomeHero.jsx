@@ -243,7 +243,7 @@ export default function HomeHero({
             <TouchableOpacity
               style={[styles.row, { marginTop: 12 }]}
               disabled={!canBudget}
-              activeOpacity={0.75}
+              activeOpacity={0.7}
               onPress={() => navigation.navigate('Budgeting')}
               accessibilityRole="button"
               accessibilityLabel={budgetText ? `Budget left this month ${budgetText}. Open Budgeting` : 'Set a monthly budget. Open Budgeting'}
@@ -256,7 +256,7 @@ export default function HomeHero({
           {nextUp?.title ? (
             <TouchableOpacity
               style={[styles.fromRow, { borderTopColor: hair }]}
-              activeOpacity={0.75}
+              activeOpacity={0.7}
               onPress={() => openInHomeStack(navigation, 'Calendar')}
               accessibilityRole="button"
               accessibilityLabel="Open Calendar"
@@ -277,7 +277,7 @@ export default function HomeHero({
             <TouchableOpacity
               style={styles.editRow}
               onPress={onEdit}
-              activeOpacity={0.75}
+              activeOpacity={0.7}
               hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
               accessibilityRole="button"
               accessibilityLabel="Edit Home"

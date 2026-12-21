@@ -381,7 +381,7 @@ export default function ApplicationTrackerScreen({ navigation }) {
                 <TouchableOpacity
                   key={app.id}
                   onPress={() => startEdit(app)}
-                  activeOpacity={0.85}
+                  activeOpacity={0.8}
                   style={styles.appCard}
                   accessibilityRole="button"
                   accessibilityLabel={`${app.role_title} at ${app.company_name}`}
@@ -421,7 +421,7 @@ export default function ApplicationTrackerScreen({ navigation }) {
       </ScrollView>
       {applications.length > 0 && (
         <View style={[styles.pinFooter, { paddingBottom: insets.bottom + 12, backgroundColor: colors.surface, borderTopColor: colors.border }]}>
-          <TouchableOpacity onPress={startAdd} activeOpacity={0.85} style={styles.pinBtn} accessibilityRole="button" accessibilityLabel="Add another application">
+          <TouchableOpacity onPress={startAdd} activeOpacity={0.8} style={styles.pinBtn} accessibilityRole="button" accessibilityLabel="Add another application">
             <Plus size={18} color={colors.accentFg} />
             <Text style={styles.pinBtnText}>Add another application</Text>
           </TouchableOpacity>

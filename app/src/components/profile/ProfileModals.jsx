@@ -248,7 +248,7 @@ export function EditProfileModal({ visible, onClose, userId, currentName, curren
                         key={inst.id}
                         style={[ep.dropdownItem, i < instResults.length - 1 && { borderBottomWidth: 1, borderBottomColor: colors.border }]}
                         onPress={() => { setSelectedInstitution(inst); setInstitutionQuery(inst.name); setShowInstList(false) }}
-                        activeOpacity={0.75}
+                        activeOpacity={0.7}
                       >
                         <Text style={[ep.dropdownItemText, { color: colors.textPrimary }]} numberOfLines={1}>{inst.name}</Text>
                         {inst.city ? <Text style={[ep.dropdownItemSub, { color: colors.textTertiary }]}>{inst.city}</Text> : null}
@@ -296,7 +296,7 @@ export function EditProfileModal({ visible, onClose, userId, currentName, curren
                         key={t.id}
                         style={[ep.dropdownItem, i < tradeResults.length - 1 && { borderBottomWidth: 1, borderBottomColor: colors.border }]}
                         onPress={() => { setSelectedTrade(t); setTradeQuery(t.name); setShowTradeList(false) }}
-                        activeOpacity={0.75}
+                        activeOpacity={0.7}
                       >
                         <Text style={[ep.dropdownItemText, { color: colors.textPrimary, flex: 1 }]} numberOfLines={1}>{t.name}</Text>
                         <Text style={[ep.dropdownItemSub, { color: colors.textTertiary }]}>{t.category}</Text>
@@ -330,7 +330,7 @@ export function EditProfileModal({ visible, onClose, userId, currentName, curren
                         key={p.id}
                         style={[ep.dropdownItem, i < providerResults.length - 1 && { borderBottomWidth: 1, borderBottomColor: colors.border }]}
                         onPress={() => { setSelectedProvider(p); setProviderQuery(p.name); setShowProviderList(false) }}
-                        activeOpacity={0.75}
+                        activeOpacity={0.7}
                       >
                         <Text style={[ep.dropdownItemText, { color: colors.textPrimary }]} numberOfLines={1}>{p.name}</Text>
                         {p.city ? <Text style={[ep.dropdownItemSub, { color: colors.textTertiary }]}>{p.city}</Text> : null}

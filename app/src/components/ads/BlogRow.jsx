@@ -29,7 +29,7 @@ export default function BlogRow({ onOpenPost, onSeeAll }) {
         {LATEST.map(post => (
           <TouchableOpacity
             key={post.slug}
-            activeOpacity={0.85}
+            activeOpacity={0.8}
             onPress={() => onOpenPost(post.slug)}
             accessibilityRole="button"
             accessibilityLabel={`Blog: ${post.title}`}

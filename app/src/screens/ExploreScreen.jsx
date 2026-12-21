@@ -183,7 +183,7 @@ function SearchRow({ row, count, onPress }) {
   const iconColor = row.money ? GOLD : colors.textPrimary
   const tile = row.money ? 'rgba(180,146,58,0.16)' : colors.tabFill
   return (
-    <TouchableOpacity activeOpacity={0.75} onPress={onPress} accessibilityRole="button" accessibilityLabel={`${row.name}, in ${row.bundle}`} style={s.row}>
+    <TouchableOpacity activeOpacity={0.7} onPress={onPress} accessibilityRole="button" accessibilityLabel={`${row.name}, in ${row.bundle}`} style={s.row}>
       <View style={[s.rowIcon, { backgroundColor: tile }]}>
         <row.Icon size={18} color={iconColor} strokeWidth={1.7} />
       </View>

@@ -142,7 +142,7 @@ export default function LiveComposeScreen({ navigation, route }) {
                 style={[s.chip, on && s.chipOn]}
                 onPress={() => chooseAudience(key)}
                 disabled={posting}
-                activeOpacity={0.85}
+                activeOpacity={0.8}
                 accessibilityRole="radio"
                 accessibilityState={{ selected: on }}
                 accessibilityLabel={AUDIENCES[key].label}
@@ -183,7 +183,7 @@ export default function LiveComposeScreen({ navigation, route }) {
           style={[s.postBtn, (posting || !backUri) && { opacity: 0.6 }]}
           onPress={post}
           disabled={posting || !backUri}
-          activeOpacity={0.85}
+          activeOpacity={0.8}
           accessibilityRole="button"
         >
           {posting

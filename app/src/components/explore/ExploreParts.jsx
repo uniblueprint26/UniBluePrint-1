@@ -99,7 +99,7 @@ export function PartnerCard({ partner: p, onPress }) {
   ]
   return (
     <TouchableOpacity
-      activeOpacity={0.88}
+      activeOpacity={0.8}
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`${p.name}. ${p.blurb}`}

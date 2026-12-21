@@ -95,7 +95,7 @@ function BrandSlide({ slide, width, onPress }) {
   const coach = slide.cardCoach
   return (
     <TouchableOpacity
-      activeOpacity={0.92}
+      activeOpacity={0.8}
       onPress={onPress}
       style={[styles.slideOuter, { width }]}
       accessible
@@ -126,7 +126,7 @@ function Slide({ slide, width, onPress }) {
   if (slide.cardPartner || slide.cardCoach) return <BrandSlide slide={slide} width={width} onPress={onPress} />
   return (
     <TouchableOpacity
-      activeOpacity={0.92}
+      activeOpacity={0.8}
       onPress={onPress}
       style={[styles.slideOuter, { width }]}
       accessibilityRole="button"

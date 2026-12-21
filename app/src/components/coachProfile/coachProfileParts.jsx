@@ -99,7 +99,7 @@ export function EnquiryModal({ visible, onClose, coach, userId, onSent, navigati
                 onShare={(prefill) => { handleClose(); navigation.navigate('Composer', prefill) }}
                 onDismiss={() => setSharePromptDismissed(true)}
               />
-              <TouchableOpacity accessibilityRole="button" style={m.doneBtn} activeOpacity={0.85} onPress={handleClose}>
+              <TouchableOpacity accessibilityRole="button" style={m.doneBtn} activeOpacity={0.8} onPress={handleClose}>
                 <Text style={m.doneBtnText}>Done</Text>
               </TouchableOpacity>
             </View>
@@ -202,7 +202,7 @@ export function RateCoachModal({ visible, onClose, coach, userId, onRated }) {
               <Text style={m.sentText}>
                 Your rating helps other members choose the right coach.
               </Text>
-              <TouchableOpacity accessibilityRole="button" style={m.doneBtn} activeOpacity={0.85} onPress={handleClose}>
+              <TouchableOpacity accessibilityRole="button" style={m.doneBtn} activeOpacity={0.8} onPress={handleClose}>
                 <Text style={m.doneBtnText}>Done</Text>
               </TouchableOpacity>
             </View>

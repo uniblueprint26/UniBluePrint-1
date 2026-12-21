@@ -237,7 +237,7 @@ export default function OperationsPortalScreen({ navigation }) {
             />
             <TouchableOpacity
               style={[styles.lookupBtn, !ticketLookupId.trim() && { opacity: 0.5 }]}
-              activeOpacity={0.85}
+              activeOpacity={0.8}
               onPress={openTicketLookup}
               disabled={!ticketLookupId.trim()}
               accessibilityRole="button"
@@ -363,7 +363,7 @@ export default function OperationsPortalScreen({ navigation }) {
             />
             <TouchableOpacity accessibilityRole="button"
               style={[styles.modalSaveBtn, savingDone && { opacity: 0.7 }]}
-              activeOpacity={0.85}
+              activeOpacity={0.8}
               onPress={confirmMarkDone}
               disabled={savingDone}
             >

@@ -239,7 +239,7 @@ export default function EvidenceBankScreen({ navigation }) {
         <View style={[styles.flowFooter, { paddingBottom: insets.bottom + 12 }]}>
           <TouchableOpacity
             onPress={addStepNext}
-            activeOpacity={0.85}
+            activeOpacity={0.8}
             disabled={saving}
             style={[styles.nextBtn, saving && { opacity: 0.7 }]}
             accessibilityRole="button"
@@ -394,7 +394,7 @@ export default function EvidenceBankScreen({ navigation }) {
                 <TouchableOpacity
                   key={story.id}
                   onPress={() => openDetail(story)}
-                  activeOpacity={0.85}
+                  activeOpacity={0.8}
                   style={styles.storyCard}
                   accessibilityRole="button"
                   accessibilityLabel={`View story: ${story.title}`}
@@ -421,7 +421,7 @@ export default function EvidenceBankScreen({ navigation }) {
       </ScrollView>
 
       <View style={[styles.pinFooter, { paddingBottom: insets.bottom + 12, backgroundColor: colors.surface, borderTopColor: colors.border }]}>
-        <TouchableOpacity onPress={() => startAdd(null)} activeOpacity={0.85} style={styles.pinBtn} accessibilityRole="button" accessibilityLabel="Add a story">
+        <TouchableOpacity onPress={() => startAdd(null)} activeOpacity={0.8} style={styles.pinBtn} accessibilityRole="button" accessibilityLabel="Add a story">
           <Plus size={18} color={colors.accentFg} />
           <Text style={styles.pinBtnText}>Add a story</Text>
         </TouchableOpacity>

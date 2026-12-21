@@ -112,7 +112,7 @@ export default function FAQsScreen({ navigation }) {
           {faqs.map(({ q, a, link }, i) => (
             <TouchableOpacity
               key={i}
-              activeOpacity={0.85}
+              activeOpacity={0.8}
               onPress={() => setOpen(open === i ? null : i)}
               accessibilityRole="button"
               accessibilityState={{ expanded: open === i }}

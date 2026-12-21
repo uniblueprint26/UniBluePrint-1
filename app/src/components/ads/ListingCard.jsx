@@ -118,7 +118,7 @@ export default function ListingCard({ item, onPress }) {
   if (!tappable) return <View style={cardStyle} accessibilityLabel={`${item.typeLabel}: ${item.title}`}>{body}</View>
   return (
     <TouchableOpacity
-      activeOpacity={0.85}
+      activeOpacity={0.8}
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`${item.typeLabel}: ${item.title}`}

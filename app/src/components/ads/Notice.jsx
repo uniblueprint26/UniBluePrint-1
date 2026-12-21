@@ -21,7 +21,7 @@ export default function Notice({ Icon, title, sub, ctaLabel, onCta, dashed = tru
         {!!ctaLabel && (
           <TouchableOpacity hitSlop={{ top: 3, bottom: 3, left: 0, right: 0 }}
             onPress={onCta}
-            activeOpacity={0.85}
+            activeOpacity={0.8}
             style={[s.cta, { backgroundColor: t.accent }]}
             accessibilityRole="button"
             accessibilityLabel={ctaLabel}

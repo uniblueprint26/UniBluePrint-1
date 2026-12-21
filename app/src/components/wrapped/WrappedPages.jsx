@@ -59,7 +59,7 @@ function Btn({ label, Icon, onPress, variant = 'primary', colors, accessibilityL
   const primary = variant === 'primary'
   return (
     <TouchableOpacity
-      activeOpacity={0.85}
+      activeOpacity={0.8}
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel || label}
@@ -756,7 +756,7 @@ function FinalePage({ page, section, allPages, onJump }) {
           return jump ? (
             <TouchableOpacity
               key={i}
-              activeOpacity={0.85}
+              activeOpacity={0.8}
               onPress={jump}
               accessibilityRole="button"
               accessibilityLabel={`${it.section ? `${it.section}. ` : ''}${it.title} ${it.text}. Go to page ${it.page}`.replace(/\s+/g, ' ').trim()}

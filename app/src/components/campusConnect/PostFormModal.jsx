@@ -440,7 +440,7 @@ export default function PostFormModal({
 
             {!!errorMsg && <Text style={f.error}>{errorMsg}</Text>}
 
-            <TouchableOpacity accessibilityRole="button" style={[f.submitBtn, saving && { opacity: 0.7 }]} activeOpacity={0.85} onPress={submit} disabled={saving}>
+            <TouchableOpacity accessibilityRole="button" style={[f.submitBtn, saving && { opacity: 0.7 }]} activeOpacity={0.8} onPress={submit} disabled={saving}>
               {saving ? <ActivityIndicator color={colors.accentFg} /> : <Check size={15} color={colors.accentFg} strokeWidth={2.4} />}
               <Text style={f.submitBtnText}>{saving ? 'Posting…' : 'Post'}</Text>
             </TouchableOpacity>

@@ -133,7 +133,7 @@ export default function PrivacyDataScreen({ navigation }) {
 
         <TouchableOpacity accessibilityRole="button"
           style={styles.policyLink}
-          activeOpacity={0.75}
+          activeOpacity={0.7}
           onPress={() => Linking.openURL(WEBSITE_LINKS.privacy)}
         >
           <Text style={styles.policyLinkText}>Read the full Privacy Policy</Text>
@@ -148,7 +148,7 @@ export default function PrivacyDataScreen({ navigation }) {
           </View>
           <TouchableOpacity
             style={styles.actionBtn}
-            activeOpacity={0.85}
+            activeOpacity={0.8}
             onPress={() => Linking.openURL(`mailto:${MODERATION_EMAIL}?subject=${encodeURIComponent('UniBlueprint moderation')}`)}
             accessibilityRole="button"
             accessibilityLabel={`Email moderation at ${MODERATION_EMAIL}`}
@@ -165,7 +165,7 @@ export default function PrivacyDataScreen({ navigation }) {
           </View>
           <TouchableOpacity accessibilityRole="button"
             style={styles.actionBtn}
-            activeOpacity={0.85}
+            activeOpacity={0.8}
             onPress={handleExport}
             disabled={!!submitting}
           >
@@ -185,7 +185,7 @@ export default function PrivacyDataScreen({ navigation }) {
           </View>
           <TouchableOpacity accessibilityRole="button"
             style={[styles.actionBtn, styles.actionBtnDanger]}
-            activeOpacity={0.85}
+            activeOpacity={0.8}
             onPress={confirmDeletion}
             disabled={!!submitting}
           >

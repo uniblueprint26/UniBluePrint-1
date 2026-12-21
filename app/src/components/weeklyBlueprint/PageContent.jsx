@@ -214,7 +214,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
           </Text>
           {/* iOS and Android: no purchase CTA in the app, status only (neutral billing). */}
           {!isPro && !NATIVE_NEUTRAL_BILLING && (
-            <TouchableOpacity accessibilityRole="button" style={styles.postPageCta} activeOpacity={0.85} onPress={() => Linking.openURL(WEBSITE_LINKS.pricing)}>
+            <TouchableOpacity accessibilityRole="button" style={styles.postPageCta} activeOpacity={0.8} onPress={() => Linking.openURL(WEBSITE_LINKS.pricing)}>
               <Text style={styles.postPageCtaText}>Upgrade to Pro</Text>
             </TouchableOpacity>
           )}
@@ -239,7 +239,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
           </ScrollView>
           <TouchableOpacity accessibilityRole="button"
             style={styles.adRightCta}
-            activeOpacity={0.85}
+            activeOpacity={0.8}
             onPress={() => navigation.getParent()?.navigate('Home', { screen: 'CoachProfile', params: { coach } })}
           >
             <Text style={styles.adRightCtaText}>View Coach Profile</Text>
@@ -262,7 +262,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
           <Text style={styles.needHelpLabel}>Need help with yours?</Text>
           <TouchableOpacity accessibilityRole="button"
             style={styles.adRightCta}
-            activeOpacity={0.85}
+            activeOpacity={0.8}
             onPress={() => navigation.getParent()?.navigate('Home', { screen: 'Foundation' })}
           >
             <Text style={styles.adRightCtaText}>Explore This Foundation Blueprint</Text>
@@ -387,7 +387,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
               <Text style={styles.needHelpLabel}>Want to read the rest?</Text>
               <TouchableOpacity accessibilityRole="button"
                 style={styles.adRightCta}
-                activeOpacity={0.85}
+                activeOpacity={0.8}
                 onPress={() => Linking.openURL(s.featuredSlug ? `${WEBSITE_LINKS.blog}/${s.featuredSlug}` : WEBSITE_LINKS.blog)}
               >
                 <Text style={styles.adRightCtaText}>Read the Full Story</Text>
@@ -414,7 +414,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
               <Text style={styles.needHelpLabel}>There's more to this guide…</Text>
               <TouchableOpacity accessibilityRole="button"
                 style={styles.adRightCta}
-                activeOpacity={0.85}
+                activeOpacity={0.8}
                 onPress={() => navigation.getParent()?.navigate('Home', { screen: 'CampusConnect' })}
               >
                 <Text style={styles.adRightCtaText}>Find out more in Campus Connect</Text>
@@ -472,7 +472,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
               </View>
             ))}
           </ScrollView>
-          <TouchableOpacity accessibilityRole="button" style={styles.secondaryCta} activeOpacity={0.85} onPress={() => navigation.navigate('Marketplace')}>
+          <TouchableOpacity accessibilityRole="button" style={styles.secondaryCta} activeOpacity={0.8} onPress={() => navigation.navigate('Marketplace')}>
             <ShoppingBag size={14} color={colors.textPrimary} strokeWidth={2.5} />
             <Text style={styles.secondaryCtaText}>Open the Marketplace</Text>
           </TouchableOpacity>
@@ -501,7 +501,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
               </TouchableOpacity>
             ))}
           </ScrollView>
-          <TouchableOpacity accessibilityRole="button" style={styles.secondaryCta} activeOpacity={0.85} onPress={() => navigation.navigate('Blog')}>
+          <TouchableOpacity accessibilityRole="button" style={styles.secondaryCta} activeOpacity={0.8} onPress={() => navigation.navigate('Blog')}>
             <BookOpen size={14} color={colors.textPrimary} strokeWidth={2.5} />
             <Text style={styles.secondaryCtaText}>Read the Full Blog</Text>
           </TouchableOpacity>
@@ -526,7 +526,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
           )}
           <View style={{ flex: 1 }} />
           <Text style={styles.needHelpLabel}>Think you could contribute to UBP?</Text>
-          <TouchableOpacity accessibilityRole="button" style={styles.adRightCta} activeOpacity={0.85} onPress={() => Linking.openURL('mailto:' + SUPPORT_EMAIL + '?subject=' + encodeURIComponent('Join the UniBlueprint Team'))}>
+          <TouchableOpacity accessibilityRole="button" style={styles.adRightCta} activeOpacity={0.8} onPress={() => Linking.openURL('mailto:' + SUPPORT_EMAIL + '?subject=' + encodeURIComponent('Join the UniBlueprint Team'))}>
             <Text style={styles.adRightCtaText}>Join the Team</Text>
             <ChevronRight size={14} color={colors.accentFg} />
           </TouchableOpacity>
@@ -550,7 +550,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
             </>
           )}
           <View style={{ flex: 1 }} />
-          <TouchableOpacity accessibilityRole="button" style={styles.secondaryCta} activeOpacity={0.85} onPress={() => navigation.getParent()?.navigate('Home', { screen: 'Budgeting' })}>
+          <TouchableOpacity accessibilityRole="button" style={styles.secondaryCta} activeOpacity={0.8} onPress={() => navigation.getParent()?.navigate('Home', { screen: 'Budgeting' })}>
             <Wallet size={14} color={colors.textPrimary} strokeWidth={2} />
             <Text style={styles.secondaryCtaText}>Open the Budgeting Tool</Text>
           </TouchableOpacity>
@@ -658,7 +658,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
               )
             })}
           </ScrollView>
-          <TouchableOpacity accessibilityRole="button" style={styles.secondaryCta} activeOpacity={0.85} onPress={onOpenPost}>
+          <TouchableOpacity accessibilityRole="button" style={styles.secondaryCta} activeOpacity={0.8} onPress={onOpenPost}>
             <Plus size={14} color={colors.textPrimary} strokeWidth={2.5} />
             <Text style={styles.secondaryCtaText}>Advertise With Us</Text>
           </TouchableOpacity>

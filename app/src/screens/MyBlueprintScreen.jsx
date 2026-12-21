@@ -177,7 +177,7 @@ function ToolRow({ label, Icon, onPress, gold, soon }) {
   const tile = gold ? 'rgba(180,146,58,0.16)' : colors.tabFill
   return (
     <TouchableOpacity
-      activeOpacity={0.75}
+      activeOpacity={0.7}
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={soon ? `${label}, coming soon` : label}

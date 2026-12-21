@@ -106,7 +106,7 @@ function ReportSheet({ target, mode, userId, onClose }) {
     return (
       <TouchableOpacity
         style={[s.row, !last && s.rowDivider]}
-        activeOpacity={0.75}
+        activeOpacity={0.7}
         onPress={onPress}
         accessibilityRole="button"
         accessibilityLabel={label}

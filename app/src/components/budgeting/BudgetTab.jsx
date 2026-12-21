@@ -246,7 +246,7 @@ export default function BudgetTab({ navigation }) {
         </View>
       )}
 
-      <TouchableOpacity style={styles.addExpenseBig} activeOpacity={0.85} onPress={addExpense} accessibilityRole="button" accessibilityLabel="Add expense">
+      <TouchableOpacity style={styles.addExpenseBig} activeOpacity={0.8} onPress={addExpense} accessibilityRole="button" accessibilityLabel="Add expense">
         <Plus size={18} color={colors.accentFg} />
         <Text style={styles.addExpenseBigText}>Add expense</Text>
       </TouchableOpacity>

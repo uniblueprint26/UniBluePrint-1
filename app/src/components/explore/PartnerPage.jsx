@@ -65,7 +65,7 @@ export default function PartnerPage({
 
       {!!primary && (
         <TouchableOpacity
-          activeOpacity={0.88}
+          activeOpacity={0.8}
           onPress={() => openLink(primary.url)}
           accessibilityRole="link"
           accessibilityLabel={primary.label}

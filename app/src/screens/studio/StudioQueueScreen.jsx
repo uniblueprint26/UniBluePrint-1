@@ -63,7 +63,7 @@ function TicketCard({ ticket, navigation }) {
   const displayName = getTicketDisplayName(ticket)
   return (
     <TouchableOpacity accessibilityRole="button"
-      activeOpacity={0.85}
+      activeOpacity={0.8}
       onPress={() => navigation.navigate('TicketDetail', { ticketId: ticket.id })}
     >
       <Card style={styles.ticketCard}>

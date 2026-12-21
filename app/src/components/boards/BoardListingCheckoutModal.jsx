@@ -175,10 +175,10 @@ const BoardListingCheckoutModal = forwardRef(function BoardListingCheckoutModal(
               <ActivityIndicator size="small" color={colors.textPrimary} style={{ marginTop: 18 }} />
               {phase === 'awaiting_payment' && (
                 <>
-                  <TouchableOpacity accessibilityRole="button" style={styles.primaryBtn} activeOpacity={0.85} onPress={checkOnce}>
+                  <TouchableOpacity accessibilityRole="button" style={styles.primaryBtn} activeOpacity={0.8} onPress={checkOnce}>
                     <Text style={styles.primaryBtnText}>I've paid, check again</Text>
                   </TouchableOpacity>
-                  <TouchableOpacity accessibilityRole="button" style={styles.cancelBtn} activeOpacity={0.75} onPress={handleCancel}>
+                  <TouchableOpacity accessibilityRole="button" style={styles.cancelBtn} activeOpacity={0.7} onPress={handleCancel}>
                     <Text style={styles.cancelBtnText}>Cancel</Text>
                   </TouchableOpacity>
                 </>
@@ -193,13 +193,13 @@ const BoardListingCheckoutModal = forwardRef(function BoardListingCheckoutModal(
               </View>
               <Text style={styles.title}>Payment not confirmed</Text>
               <Text style={styles.body}>{error}</Text>
-              <TouchableOpacity accessibilityRole="button" style={styles.primaryBtn} activeOpacity={0.85} onPress={checkOnce}>
+              <TouchableOpacity accessibilityRole="button" style={styles.primaryBtn} activeOpacity={0.8} onPress={checkOnce}>
                 <Text style={styles.primaryBtnText}>I've paid, check again</Text>
               </TouchableOpacity>
               <TouchableOpacity accessibilityRole="button" style={styles.retryBtn} activeOpacity={0.8} onPress={handleRetry}>
                 <Text style={styles.retryBtnText}>Start checkout again</Text>
               </TouchableOpacity>
-              <TouchableOpacity accessibilityRole="button" style={styles.cancelBtn} activeOpacity={0.75} onPress={handleCancel}>
+              <TouchableOpacity accessibilityRole="button" style={styles.cancelBtn} activeOpacity={0.7} onPress={handleCancel}>
                 <Text style={styles.cancelBtnText}>Cancel</Text>
               </TouchableOpacity>
             </>

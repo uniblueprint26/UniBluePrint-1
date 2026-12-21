@@ -47,7 +47,7 @@ function RequestCard({ request, person, busy, onAccept, onDecline, onOpenProfile
       <View style={s.actions}>
         <TouchableOpacity
           style={[s.action, { backgroundColor: colors.accentBg }]}
-          activeOpacity={0.85}
+          activeOpacity={0.8}
           disabled={busy}
           onPress={() => onAccept(request, person)}
           accessibilityRole="button"
@@ -57,7 +57,7 @@ function RequestCard({ request, person, busy, onAccept, onDecline, onOpenProfile
         </TouchableOpacity>
         <TouchableOpacity
           style={[s.action, { backgroundColor: colors.tabFill }]}
-          activeOpacity={0.85}
+          activeOpacity={0.8}
           disabled={busy}
           onPress={() => onDecline(request)}
           accessibilityRole="button"

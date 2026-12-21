@@ -340,7 +340,7 @@ export default function CoachBookingScreen({ route, navigation }) {
                 <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: !!active }}
                   key={isoDate(d)}
                   style={[styles.dayChip, active && styles.dayChipActive]}
-                  activeOpacity={0.85}
+                  activeOpacity={0.8}
                   onPress={() => { setSelectedDay(d); setSelectedTime(null) }}
                 >
                   <Text style={[styles.dayChipWeekday, active && styles.dayChipTextActive]}>{WEEKDAY_LABELS[d.getDay()]}</Text>
@@ -372,7 +372,7 @@ export default function CoachBookingScreen({ route, navigation }) {
                     <TouchableOpacity accessibilityRole="button" accessibilityState={{ selected: !!active }}
                       key={t}
                       style={[styles.timeChip, active && styles.timeChipActive]}
-                      activeOpacity={0.85}
+                      activeOpacity={0.8}
                       onPress={() => setSelectedTime(t)}
                     >
                       <Text style={[styles.timeChipText, active && styles.timeChipTextActive]}>{t}</Text>
@@ -401,7 +401,7 @@ export default function CoachBookingScreen({ route, navigation }) {
                     <TouchableOpacity
                       key={item.label}
                       style={[styles.pricelistRow, active && styles.pricelistRowActive]}
-                      activeOpacity={0.85}
+                      activeOpacity={0.8}
                       onPress={() => setSelectedItem(item)}
                       accessibilityRole="radio"
                      
@@ -472,7 +472,7 @@ export default function CoachBookingScreen({ route, navigation }) {
 
             <TouchableOpacity accessibilityRole="button"
               style={[styles.confirmCta, (!ready || sending) && { opacity: 0.5 }]}
-              activeOpacity={0.85}
+              activeOpacity={0.8}
               onPress={confirm}
               disabled={!ready || sending}
             >

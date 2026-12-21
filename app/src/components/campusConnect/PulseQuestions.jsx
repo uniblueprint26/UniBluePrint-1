@@ -198,7 +198,7 @@ export default function PulseQuestions({ navigation, audience = 'campus' }) {
           <TouchableOpacity
             onPress={submit}
             disabled={!draft.trim() || saving}
-            activeOpacity={0.85}
+            activeOpacity={0.8}
             accessibilityRole="button"
             style={[s.share, { backgroundColor: colors.accentBg, opacity: !draft.trim() || saving ? 0.5 : 1 }]}
           >

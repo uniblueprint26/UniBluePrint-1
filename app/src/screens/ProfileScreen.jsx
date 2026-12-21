@@ -200,7 +200,7 @@ export default function ProfileScreen({ navigation }) {
           </View>
           <TouchableOpacity
             style={[styles.planBtn, { backgroundColor: colors.chromeFg }]}
-            activeOpacity={0.85}
+            activeOpacity={0.8}
             onPress={() => navigation.navigate('Pricing')}
             accessibilityRole="button"
             accessibilityLabel="See plans"

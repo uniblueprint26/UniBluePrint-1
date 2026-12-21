@@ -210,7 +210,7 @@ function InfoCard({ Icon, title, body, primary, secondary, colors }) {
       <Text style={s.cardTitle}>{title}</Text>
       <Text style={s.cardBody}>{body}</Text>
       {!!primary && (
-        <TouchableOpacity style={s.primary} onPress={primary.onPress} activeOpacity={0.85} accessibilityRole="button">
+        <TouchableOpacity style={s.primary} onPress={primary.onPress} activeOpacity={0.8} accessibilityRole="button">
           {primary.Icon ? <primary.Icon size={18} color="#0B0F18" strokeWidth={2} /> : null}
           <Text style={s.primaryText}>{primary.label}</Text>
         </TouchableOpacity>

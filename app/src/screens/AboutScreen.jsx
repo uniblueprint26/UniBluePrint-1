@@ -198,7 +198,7 @@ export default function AboutScreen({ navigation }) {
           <Text style={styles.joinBody}>
             We are building the founding team across every function, tech, marketing, outreach, finance, legal, and partnerships. If you care about what we are building, we want to hear from you.
           </Text>
-          <TouchableOpacity accessibilityRole="button" style={[styles.joinBtn, { backgroundColor: colors.chromeFg }]} activeOpacity={0.85} onPress={() => Linking.openURL(`${WEBSITE_LINKS.contact}`)}>
+          <TouchableOpacity accessibilityRole="button" style={[styles.joinBtn, { backgroundColor: colors.chromeFg }]} activeOpacity={0.8} onPress={() => Linking.openURL(`${WEBSITE_LINKS.contact}`)}>
             <Text style={styles.joinBtnText}>Join the Team</Text>
           </TouchableOpacity>
         </Card>

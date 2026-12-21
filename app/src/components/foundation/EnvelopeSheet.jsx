@@ -249,7 +249,7 @@ export default function EnvelopeSheet({
                 {primary ? (
                   <TouchableOpacity
                     style={[s.cta, { backgroundColor: colors.accentBg }]}
-                    activeOpacity={0.85}
+                    activeOpacity={0.8}
                     onPress={primary.onPress}
                     accessibilityRole="button"
                   >

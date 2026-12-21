@@ -17,7 +17,7 @@ export default function BasketShape({ visual, Icon: IconOverride, title, line, c
 
   return (
     <TouchableOpacity
-      activeOpacity={0.85}
+      activeOpacity={0.8}
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel || (count ? `${title}, ${count}` : title)}

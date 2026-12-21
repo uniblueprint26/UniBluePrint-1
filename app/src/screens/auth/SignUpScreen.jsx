@@ -493,7 +493,7 @@ export default function SignUpScreen({ navigation }) {
 
               <TouchableOpacity accessibilityRole="button"
                 style={styles.termsRow}
-                activeOpacity={0.75}
+                activeOpacity={0.7}
                 onPress={() => setAgreedToTerms(v => !v)}
               >
                 <View style={[styles.termsCheckbox, agreedToTerms && styles.termsCheckboxOn]}>
@@ -513,7 +513,7 @@ export default function SignUpScreen({ navigation }) {
 
               <TouchableOpacity accessibilityRole="button"
                 style={styles.primaryBtn}
-                activeOpacity={0.85}
+                activeOpacity={0.8}
                 onPress={handleStep1Continue}
               >
                 <Text style={styles.primaryBtnText}>Continue</Text>
@@ -575,7 +575,7 @@ export default function SignUpScreen({ navigation }) {
 
               <TouchableOpacity accessibilityRole="button"
                 style={[styles.primaryBtn, { marginTop: spacing.xl }]}
-                activeOpacity={0.85}
+                activeOpacity={0.8}
                 onPress={handleStep2Continue}
                 disabled={loading}
               >
@@ -649,7 +649,7 @@ export default function SignUpScreen({ navigation }) {
                               selectedInstitution?.id === inst.id && styles.instItemSelected,
                             ]}
                             onPress={() => selectInstitution(inst)}
-                            activeOpacity={0.75}
+                            activeOpacity={0.7}
                           >
                             <View style={styles.instItemShort}>
                               <Text style={styles.instItemShortText}>{inst.short}</Text>
@@ -750,7 +750,7 @@ export default function SignUpScreen({ navigation }) {
                               selectedInstitution?.id === inst.id && styles.instItemSelected,
                             ]}
                             onPress={() => selectInstitution(inst)}
-                            activeOpacity={0.75}
+                            activeOpacity={0.7}
                           >
                             <View style={styles.instItemShort}>
                               <Text style={styles.instItemShortText} numberOfLines={1}>{inst.short}</Text>
@@ -860,7 +860,7 @@ export default function SignUpScreen({ navigation }) {
                               setTradeQuery(t.name)
                               setShowTradeList(false)
                             }}
-                            activeOpacity={0.75}
+                            activeOpacity={0.7}
                           >
                             <View style={[styles.instItemShort, styles.tradeCategoryBadge,
                               t.category === 'Craft' ? styles.tradeCraft : styles.tradeConsortium,
@@ -930,7 +930,7 @@ export default function SignUpScreen({ navigation }) {
                               setProviderQuery(p.name)
                               setShowProviderList(false)
                             }}
-                            activeOpacity={0.75}
+                            activeOpacity={0.7}
                           >
                             <View style={styles.instItemShort}>
                               <Text style={styles.instItemShortText} numberOfLines={1}>{p.short}</Text>
@@ -1044,7 +1044,7 @@ export default function SignUpScreen({ navigation }) {
                       key={interest.id}
                       style={[styles.chip, isSelected && styles.chipActive, atMax && styles.chipDisabled]}
                       onPress={() => toggleInterest(interest.id)}
-                      activeOpacity={0.75}
+                      activeOpacity={0.7}
                     >
                       <Text style={[styles.chipText, isSelected && styles.chipTextActive]}>
                         {interest.label}
@@ -1088,7 +1088,7 @@ export default function SignUpScreen({ navigation }) {
                       key={label}
                       style={[styles.chip, styles.chipActive]}
                       onPress={() => removeCustomInterest(label)}
-                      activeOpacity={0.75}
+                      activeOpacity={0.7}
                     >
                       <Text style={styles.chipTextActive}>{label} ✕</Text>
                     </TouchableOpacity>
@@ -1130,7 +1130,7 @@ export default function SignUpScreen({ navigation }) {
 
               <TouchableOpacity accessibilityRole="button"
                 style={[styles.primaryBtn, { marginTop: spacing.xl }, loading && { opacity: 0.7 }]}
-                activeOpacity={0.85}
+                activeOpacity={0.8}
                 onPress={doSignUp}
                 disabled={loading}
               >

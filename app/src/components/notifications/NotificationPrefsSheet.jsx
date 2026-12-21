@@ -135,7 +135,7 @@ export default function NotificationPrefsSheet({ visible, onClose, userId, prefs
             {failed && <Text style={s.note}>Could not save that just now. Check your connection and try again.</Text>}
           </ScrollView>
 
-          <TouchableOpacity style={s.done} activeOpacity={0.85} onPress={onClose} accessibilityRole="button" accessibilityLabel="Done">
+          <TouchableOpacity style={s.done} activeOpacity={0.8} onPress={onClose} accessibilityRole="button" accessibilityLabel="Done">
             <Text style={s.doneText}>Done</Text>
           </TouchableOpacity>
         </Pressable>

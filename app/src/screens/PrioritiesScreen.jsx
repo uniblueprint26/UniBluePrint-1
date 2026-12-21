@@ -40,7 +40,7 @@ function EventCard({ event, onPress }) {
 
   return (
     <TouchableOpacity
-      activeOpacity={0.88}
+      activeOpacity={0.8}
       onPress={onPress}
       style={styles.card}
       accessibilityRole="button"
@@ -129,7 +129,7 @@ export default function PrioritiesScreen({ navigation }) {
         <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
           style={styles.backBtn}
           onPress={safeGoBack}
-          activeOpacity={0.75}
+          activeOpacity={0.7}
           accessibilityRole="button"
           accessibilityLabel="Back"
         >
@@ -169,7 +169,7 @@ export default function PrioritiesScreen({ navigation }) {
           <View style={styles.emptyCard}>
             <Text style={styles.emptyTitle}>We could not load events.</Text>
             <Text style={styles.emptySub}>Check your connection and try again.</Text>
-            <TouchableOpacity style={styles.retryBtn} onPress={load} activeOpacity={0.85} accessibilityRole="button">
+            <TouchableOpacity style={styles.retryBtn} onPress={load} activeOpacity={0.8} accessibilityRole="button">
               <Text style={styles.retryBtnText}>Try again</Text>
             </TouchableOpacity>
           </View>

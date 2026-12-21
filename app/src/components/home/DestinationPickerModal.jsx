@@ -46,7 +46,7 @@ export default function DestinationPickerModal({ visible, options, slotsLeft, on
                 key={item.key}
                 style={s.row}
                 onPress={() => onPick(item.key)}
-                activeOpacity={0.75}
+                activeOpacity={0.7}
               >
                 <View style={[s.rowIcon, { backgroundColor: item.bg }]}>
                   <item.Icon size={16} color={colors.textPrimary} strokeWidth={1.8} />

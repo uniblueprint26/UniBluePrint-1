@@ -145,7 +145,7 @@ export default function RedemptionCodeSheet({ partner, visible, onClose }) {
           <TouchableOpacity hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             style={styles.closeBtn}
             onPress={onClose}
-            activeOpacity={0.75}
+            activeOpacity={0.7}
             accessibilityRole="button"
             accessibilityLabel="Close"
           >

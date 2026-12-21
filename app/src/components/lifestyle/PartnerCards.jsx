@@ -330,7 +330,7 @@ export function PartnerListRow({ partner, onPress, highlighted }) {
   return (
     <TouchableOpacity accessibilityRole="button"
       style={[styles.listRow, highlighted && styles.listRowHighlighted]}
-      activeOpacity={0.75}
+      activeOpacity={0.7}
       onPress={onPress}
     >
       <PartnerLogo partner={partner} size={40} />
@@ -361,7 +361,7 @@ export function CategoryAccordion({ filterKey, items, expanded, onToggle, onPres
     <View style={styles.accordionSection}>
       <TouchableOpacity
         style={styles.accordionHeader}
-        activeOpacity={0.75}
+        activeOpacity={0.7}
         onPress={onToggle}
         accessibilityRole="button"
         accessibilityState={{ expanded }}
@@ -430,7 +430,7 @@ export function PartnerExpandCard({ partner, visible, onClose, onViewFull }) {
           <TouchableOpacity hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             style={styles.detailCloseBtn}
             onPress={onClose}
-            activeOpacity={0.75}
+            activeOpacity={0.7}
             accessibilityRole="button"
             accessibilityLabel="Close"
           >
@@ -450,7 +450,7 @@ export function PartnerExpandCard({ partner, visible, onClose, onViewFull }) {
           {social && (
             <TouchableOpacity accessibilityRole="button"
               style={styles.expandSocialRow}
-              activeOpacity={0.75}
+              activeOpacity={0.7}
               onPress={() => Linking.openURL(
                 social.type === 'instagram'
                   ? `https://instagram.com/${social.handle}`
@@ -559,7 +559,7 @@ export function PartnerDetailSheet({ partner, visible, onClose, navigation, onSh
           <TouchableOpacity hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             style={styles.detailCloseBtn}
             onPress={onClose}
-            activeOpacity={0.75}
+            activeOpacity={0.7}
             accessibilityRole="button"
             accessibilityLabel="Close"
           >
@@ -693,7 +693,7 @@ export function PartnerDetailSheet({ partner, visible, onClose, navigation, onSh
               {partner.crossLink && (
                 <TouchableOpacity accessibilityRole="button"
                   style={styles.crossLinkCard}
-                  activeOpacity={0.75}
+                  activeOpacity={0.7}
                   onPress={() => {
                     const coach = COACHES.find(c => c.id === partner.crossLink.coachId)
                     if (coach) {
@@ -711,7 +711,7 @@ export function PartnerDetailSheet({ partner, visible, onClose, navigation, onSh
           {partner.deal && onShowCode && (
             <TouchableOpacity
               style={styles.showCodeBar}
-              activeOpacity={0.85}
+              activeOpacity={0.8}
               onPress={() => { onClose(); onShowCode(partner.id) }}
               accessibilityRole="button"
               accessibilityLabel="Show code"

@@ -22,7 +22,7 @@ export default function InvestmentPartnerPlaceholder() {
   return (
     <View style={s.wrap}>
       <TouchableOpacity
-        activeOpacity={0.85}
+        activeOpacity={0.8}
         onPress={() => navigation.navigate('CoachProfile', { coach })}
         accessibilityRole="button"
         accessibilityLabel={`Open ${coach.name}`}

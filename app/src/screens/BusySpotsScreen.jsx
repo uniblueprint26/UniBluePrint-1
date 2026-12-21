@@ -243,7 +243,7 @@ export default function BusySpotsScreen({ navigation }) {
                   key={l}
                   onPress={() => sendReport(openSpot, l)}
                   disabled={busy}
-                  activeOpacity={0.85}
+                  activeOpacity={0.8}
                   accessibilityRole="button"
                   accessibilityLabel={`Report ${STATUS[l].label}`}
                   style={[s.levelBtn, { backgroundColor: colors.surface, borderColor: colors.border }]}

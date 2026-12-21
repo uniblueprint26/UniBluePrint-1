@@ -25,7 +25,7 @@ export function Row({ Icon, label, sub, value, onPress, last, danger, rightNode 
   const ink = danger ? colors.destructive : colors.textPrimary
   return (
     <TouchableOpacity
-      activeOpacity={0.75}
+      activeOpacity={0.7}
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={label}

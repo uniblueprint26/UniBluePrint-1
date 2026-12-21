@@ -74,7 +74,7 @@ export default function LiveArchiveScreen({ navigation }) {
         ) : (
           <>
             {!!current && (
-              <TouchableOpacity style={s.currentCard} onPress={() => open(current)} activeOpacity={0.85} accessibilityRole="button" accessibilityLabel="Open your Live that is on now">
+              <TouchableOpacity style={s.currentCard} onPress={() => open(current)} activeOpacity={0.8} accessibilityRole="button" accessibilityLabel="Open your Live that is on now">
                 <View style={s.currentThumb}>
                   {urls[current.live_path] ? <Image accessibilityLabel="Live preview" source={{ uri: urls[current.live_path] }} style={StyleSheet.absoluteFill} resizeMode="cover" /> : null}
                 </View>
@@ -97,7 +97,7 @@ export default function LiveArchiveScreen({ navigation }) {
                       key={p.id}
                       style={s.cell}
                       onPress={() => open(p)}
-                      activeOpacity={0.85}
+                      activeOpacity={0.8}
                       accessibilityRole="button"
                       accessibilityLabel={`Live from ${dayLabel(p.created_at)}`}
                     >

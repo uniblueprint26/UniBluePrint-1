@@ -67,7 +67,7 @@ function PartnerDealRow({ deal, partner, onPress, colors }) {
   }
   return (
     <TouchableOpacity
-      activeOpacity={0.85}
+      activeOpacity={0.8}
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={`${deal.brand}: ${deal.text}. View partner`}
@@ -175,7 +175,7 @@ export default function LifestyleFeaturedDealsScreen({ navigation }) {
             <View style={styles.content}>
               {/* Hero product spot */}
               {HERO.partner ? (
-              <TouchableOpacity accessibilityRole="button" activeOpacity={0.9} onPress={() => setExpandPartnerId(HERO.id)}>
+              <TouchableOpacity accessibilityRole="button" activeOpacity={0.8} onPress={() => setExpandPartnerId(HERO.id)}>
                 <View style={collectionStyles.heroCard}>
                   <ProductPlaceholder partner={HERO.partner} hero />
                   <View style={collectionStyles.heroCaption}>
@@ -220,7 +220,7 @@ export default function LifestyleFeaturedDealsScreen({ navigation }) {
             </View>
             <TouchableOpacity accessibilityRole="button"
               style={styles.exploreMoreBtn}
-              activeOpacity={0.75}
+              activeOpacity={0.7}
               onPress={() => navigation.navigate('LifestylePartners')}
             >
               <Text style={styles.exploreMoreText}>Browse every partner on Explore</Text>

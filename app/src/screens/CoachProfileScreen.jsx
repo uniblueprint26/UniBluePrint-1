@@ -347,7 +347,7 @@ export default function CoachProfileScreen({ route, navigation }) {
             <ProfileSection>
               <TouchableOpacity
                 style={[styles.crossLink, { borderColor: colors.border, backgroundColor: colors.surface }]}
-                activeOpacity={0.75}
+                activeOpacity={0.7}
                 onPress={() => navigation.navigate(coach.crossLink.screen, coach.crossLink.params)}
                 accessibilityRole="button"
                 accessibilityLabel={cleanCopy(coach.crossLink.label)}

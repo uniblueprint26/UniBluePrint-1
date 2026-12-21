@@ -157,7 +157,7 @@ export default function WelcomeScreen({ navigation }) {
       <View style={[styles.actions, { paddingBottom: insets.bottom + 24 }]}>
         <TouchableOpacity
           style={styles.primaryBtn}
-          activeOpacity={0.85}
+          activeOpacity={0.8}
           onPress={() => navigation.navigate('SignUp')}
           accessibilityRole="button"
         >

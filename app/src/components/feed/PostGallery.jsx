@@ -41,7 +41,7 @@ export default function PostGallery({ images, style, height = HEIGHT }) {
     return (
       <TouchableOpacity
         key={uri + index}
-        activeOpacity={0.9}
+        activeOpacity={0.8}
         style={[s.tile, tileStyle]}
         onPress={() => setViewerAt(index)}
         accessibilityRole="imagebutton"

@@ -226,7 +226,7 @@ export default function StudyResourcesScreen({ navigation, route }) {
 
           <View style={[s.actions]}>
             <PrimaryButton label="Add a file or link" Icon={Plus} onPress={() => openAdd(false)} style={s.actionBtn} />
-            <TouchableOpacity onPress={() => openAdd(true)} activeOpacity={0.85} accessibilityRole="button" accessibilityLabel="Suggest a resource"
+            <TouchableOpacity onPress={() => openAdd(true)} activeOpacity={0.8} accessibilityRole="button" accessibilityLabel="Suggest a resource"
               style={[s.ghostBtn, { borderColor: colors.border, backgroundColor: colors.surface }]}>
               <Lightbulb size={16} color={accent} strokeWidth={1.8} />
               <Text style={[s.ghostText, { color: colors.textPrimary }]}>Suggest a link</Text>

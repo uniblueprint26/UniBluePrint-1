@@ -23,7 +23,7 @@ function Pill({ ctx, children }) {
 function ActionButton({ label, onPress, ctx, ghost }) {
   return (
     <TouchableOpacity
-      activeOpacity={0.85}
+      activeOpacity={0.8}
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={label}

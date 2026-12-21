@@ -66,7 +66,7 @@ export function Btn({ label, onPress, kind = 'primary', Icon, disabled, style, c
   const fg = textColor || colors.accentFg
   return (
     <TouchableOpacity
-      activeOpacity={0.85}
+      activeOpacity={0.8}
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
@@ -137,7 +137,7 @@ export function LinkRow({ Icon, title, sub, url, onPress, last }) {
   const { colors } = useTheme()
   return (
     <TouchableOpacity
-      activeOpacity={0.75}
+      activeOpacity={0.7}
       onPress={onPress || (() => openLink(url))}
       accessibilityRole="link"
       accessibilityLabel={`${title}${sub ? `, ${sub}` : ''}`}

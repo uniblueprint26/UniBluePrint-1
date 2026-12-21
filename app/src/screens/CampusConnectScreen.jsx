@@ -216,7 +216,7 @@ export default function CampusConnectScreen({ navigation }) {
           {priorityOn && (
           <TouchableOpacity
             style={pc.card}
-            activeOpacity={0.9}
+            activeOpacity={0.8}
             onPress={() => navigation.navigate('Priorities')}
             accessibilityRole="button"
             accessibilityLabel="Open Priority events"
