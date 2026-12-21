@@ -206,7 +206,9 @@ module.exports = {
     [
       'expo-splash-screen',
       {
-        image: './assets/splash.png',
+        // Plain navy, no logo. The app's own opening animation (src/components/ui/LoadingScreen.jsx)
+        // draws everything, so the phone's small splash logo never shows before it.
+        image: './assets/splash-navy.png',
         backgroundColor: '#10213A',
         resizeMode: 'contain',
       },
