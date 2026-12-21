@@ -70,7 +70,9 @@ module.exports = {
   runtimeVersion: { policy: 'appVersion' },
   updates: {
     url: 'https://u.expo.dev/69a062e2-f045-44c6-aeed-81e557ab3575',
-    fallbackToCacheTimeout: 0,
+    // Wait up to 3 seconds at launch for a new update, so a first open already runs the latest code.
+    // This is baked into the store build, so it only takes effect in a new build.
+    fallbackToCacheTimeout: 3000,
   },
   sdkVersion: '58.0.0',
   orientation: 'portrait',
