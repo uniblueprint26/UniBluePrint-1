@@ -10,7 +10,7 @@
 
 insert into public.app_flag_defs (key, kind, label, help, grp, sort_order) values
   ('kobo_visible', 'bool', 'Kobo card on Explore',
-   'On shows the Kobo waitlist card on the Explore partner strip. Kobo has its own switch and is not part of the coming soon switch. The card says it is a waitlist and test money only, as Kobo's own site does.', 'App', 40),
+   'On shows the Kobo waitlist card on the Explore partner strip. Kobo has its own switch and is not part of the coming soon switch. The card says it is a waitlist and test money only, as Kobo''s own site does.', 'App', 40),
   ('example_tutors_visible', 'bool', 'Example tutors on the Ad Board',
    'On shows the labelled example tutors under the real ones. Turn off once there are enough real tutors.', 'App', 50),
   ('example_listings_visible', 'bool', 'Example listings on the Ad Board',
