@@ -1,6 +1,6 @@
 import { View, Text, StyleSheet, Linking, Platform } from 'react-native'
 import { Crown } from 'lucide-react-native'
-import { fonts, spacing, radius, shadows } from '../../constants/theme'
+import { fonts, spacing, radius, shadows, smooth } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { WEBSITE_LINKS } from '../../constants/site'
 import { NATIVE_NEUTRAL_BILLING } from '../../constants/platformPolicy'
@@ -80,6 +80,7 @@ function getStyles(colors) {
     alignItems: 'center',
     backgroundColor: colors.surface,
     borderRadius: radius.card,
+    ...smooth,
     paddingHorizontal: spacing.lg,
     paddingVertical: spacing.xl,
     marginHorizontal: spacing.md,

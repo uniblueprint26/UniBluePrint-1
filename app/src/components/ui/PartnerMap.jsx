@@ -1,7 +1,7 @@
 import { useState, useMemo, useRef } from 'react'
 import { View, Text, StyleSheet, TouchableOpacity, Platform, ActivityIndicator } from 'react-native'
 import { Lock, Navigation, X } from 'lucide-react-native'
-import { colors, fonts, spacing, radius } from '../../constants/theme'
+import { colors, fonts, spacing, radius, smooth } from '../../constants/theme'
 import { PARTNERS, MYSTERY_MAP_COUNTIES } from '../../data/lifestylePartners'
 import { COACHES } from '../../screens/ElevationScreen'
 import { useComingSoonEnabled } from '../../constants/comingSoon'
@@ -289,7 +289,7 @@ export default function PartnerMap({ onViewListing, navigation }) {
 
 const styles = StyleSheet.create({
   wrap: { alignItems: 'center', gap: spacing.sm },
-  stage: { width: '100%', height: 340, borderRadius: radius.card, overflow: 'hidden', position: 'relative' },
+  stage: { width: '100%', height: 340, borderRadius: radius.card, ...smooth, overflow: 'hidden', position: 'relative' },
   map: { width: '100%', height: '100%' },
 
   webFallbackText: { fontFamily: fonts.sans, fontSize: 13, color: 'rgba(245,240,232,0.75)', textAlign: 'center' },

@@ -1,6 +1,6 @@
 import { View, Text, StyleSheet } from 'react-native'
 import { WifiOff, AlertCircle, SearchX, Lock } from 'lucide-react-native'
-import { fonts, radius, shadows } from '../../constants/theme'
+import { fonts, radius, shadows, smooth } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { useOnline } from '../../lib/connectivity'
 import Button from './Button'
@@ -39,7 +39,7 @@ export default function ErrorState({ kind = 'error', title, body, onRetry, retry
 
 const styles = StyleSheet.create({
   wrap: { alignItems: 'center', paddingHorizontal: 32, paddingVertical: 48 },
-  box: { width: 76, height: 76, borderRadius: radius.card, alignItems: 'center', justifyContent: 'center', marginBottom: 20 },
+  box: { width: 76, height: 76, borderRadius: radius.card, ...smooth, alignItems: 'center', justifyContent: 'center', marginBottom: 20 },
   title: { fontFamily: fonts.serif, fontSize: 22, textAlign: 'center' },
   body: { fontFamily: fonts.sans, fontSize: 15, lineHeight: 22, textAlign: 'center', marginTop: 8 },
   cta: { marginTop: 22, alignSelf: 'stretch' },

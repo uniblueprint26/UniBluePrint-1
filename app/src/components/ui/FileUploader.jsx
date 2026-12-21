@@ -18,7 +18,7 @@ import { View, Text, TouchableOpacity, StyleSheet, ActivityIndicator } from 'rea
 import * as DocumentPicker from 'expo-document-picker'
 import { FileText, Image as ImageIcon, Upload, X, CheckCircle2 } from 'lucide-react-native'
 import { supabase } from '../../lib/supabase'
-import { fonts, radius } from '../../constants/theme'
+import { fonts, radius, smooth } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 
 const MAX_BYTES = 15 * 1024 * 1024 // 15 MB — notes/papers are often scanned PDFs
@@ -146,11 +146,11 @@ function __gs_s(colors) {
   label: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted, textTransform: 'uppercase', letterSpacing: 0.5 },
   pickBtn: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,
-    backgroundColor: colors.surfaceAlt, borderRadius: radius.card, borderWidth: 1, borderColor: 'rgba(30,58,95,0.15)',
+    backgroundColor: colors.surfaceAlt, borderRadius: radius.card, ...smooth, borderWidth: 1, borderColor: 'rgba(30,58,95,0.15)',
     paddingVertical: 14,
   },
   pickBtnText: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.textPrimary },
-  pickedBox: { backgroundColor: colors.surfaceAlt, borderRadius: radius.card, padding: 12, gap: 10 },
+  pickedBox: { backgroundColor: colors.surfaceAlt, borderRadius: radius.card, ...smooth, padding: 12, gap: 10 },
   pickedRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   pickedName: { flex: 1, fontFamily: fonts.sans, fontSize: 13, color: colors.textPrimary },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10 },
@@ -159,7 +159,7 @@ function __gs_s(colors) {
   cancelBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, borderRadius: radius.pill, borderWidth: 1, borderColor: 'rgba(30,58,95,0.15)', paddingHorizontal: 14, paddingVertical: 9 },
   cancelBtnText: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.muted },
   statusText: { fontFamily: fonts.sans, fontSize: 13, color: colors.muted },
-  doneRow: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.surfaceAlt, borderRadius: radius.card, padding: 12 },
+  doneRow: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.surfaceAlt, borderRadius: radius.card, ...smooth, padding: 12 },
   doneText: { flex: 1, fontFamily: fonts.sans, fontSize: 13, color: colors.textPrimary },
   changeText: { fontFamily: fonts.sansSemiBold, fontSize: 12, color: colors.textPrimary },
   errorText: { fontFamily: fonts.sans, fontSize: 12, color: colors.destructive },

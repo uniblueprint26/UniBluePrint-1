@@ -3,19 +3,21 @@ import {
   Text,
 } from 'react-native'
 import Image from '../ui/Img'
-import { fonts } from '../../constants/theme'
+import { fonts, photoEdge } from '../../constants/theme'
+import { useTheme } from '../../context/ThemeContext'
 import { avatarColorFor, initialsFor } from './helpers'
 
 // Round avatar: the person's photo when they have one, otherwise initials on
 // a colour that is stable for that person.
 export default function Avatar({ person, size = 48, style }) {
+  const { isDark } = useTheme()
   const name = person?.full_name || person?.name
   const radius = size / 2
   if (person?.avatar_url) {
     return (
       <Image
         source={{ uri: person.avatar_url }}
-        style={[{ width: size, height: size, borderRadius: radius }, style]}
+        style={[{ width: size, height: size, borderRadius: radius }, photoEdge(isDark), style]}
         accessibilityIgnoresInvertColors
         accessibilityLabel={name ? `${name}, profile photo` : 'Profile photo'}
       />
