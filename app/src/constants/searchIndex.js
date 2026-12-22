@@ -30,6 +30,11 @@ const FOUNDATION_SERVICES = [
 ]
 
 const BASE = [
+  // Partners
+  { path: ['Our partners'], words: 'partners partner brands businesses priority compass scout orbits roomy', nav: H('PartnersHub'), about: 'Every UBP partner in one place' },
+  { path: ['Our partners', 'Priority events'], words: 'priority events tickets nights out', nav: H('Priorities'), about: 'Student events and nights out' },
+  { path: ['Our partners', 'Course Compass'], words: 'course compass cao courses points', nav: H('Compass'), pillar: 'compass', about: 'Find the course that fits you' },
+  { path: ['Our partners', 'ScoutByRohi'], words: 'scout rohi internships graduate schemes', nav: H('ScoutPartner'), about: 'Irish internships and graduate schemes' },
   // Foundation
   { path: ['Foundation Blueprint'], words: 'foundation documents career envelope', nav: H('Foundation'), pillar: 'foundation', about: 'Documents and career help' },
   ...FOUNDATION_SERVICES.map(([name, words]) => ({

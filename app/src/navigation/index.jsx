@@ -43,6 +43,7 @@ import CampusToolkitScreen from '../screens/CampusToolkitScreen'
 import CampusRankedScreen from '../screens/CampusRankedScreen'
 import LifestyleScreen     from '../screens/LifestyleScreen'
 import LifestylePartnersScreen from '../screens/LifestylePartnersScreen'
+import PartnersHubScreen from '../screens/PartnersHubScreen'
 import LifestyleFeaturedDealsScreen from '../screens/LifestyleFeaturedDealsScreen'
 import PartnerProfileScreen from '../screens/PartnerProfileScreen'
 import LifestyleWellbeingScreen from '../screens/LifestyleWellbeingScreen'
@@ -247,6 +248,7 @@ function HomeStack() {
       <Stack.Screen name="RoomyPartner" component={RoomyPartnerScreen} />
       <Stack.Screen name="Lifestyle"     component={LifestyleScreen}     />
       <Stack.Screen name="LifestylePartners" component={LifestylePartnersScreen} />
+      <Stack.Screen name="PartnersHub" component={PartnersHubScreen} />
       <Stack.Screen name="LifestyleFeaturedDeals" component={LifestyleFeaturedDealsScreen} />
       <Stack.Screen name="PartnerProfile" component={PartnerProfileScreen} />
       {/* The UBP card in the Lifestyle wallet opens Pricing, Course Compass links to For parents,

@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
+import { tap } from '../lib/haptics'
 import {
-  ScrollView, View, Text, TouchableOpacity,
+  ScrollView, View, Text, TouchableOpacity, RefreshControl,
   StyleSheet,
 } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -131,10 +132,14 @@ export default function CourseConnectScreen({ navigation }) {
   const [moodPulse, setMoodPulse] = useState({ total: 0, counts: {} })
   const [pulseState, setPulseState] = useState('loading')
   const [pulseTries, setPulseTries] = useState(0)
+  // Pull down to reload everything on this screen.
+  const [tick, setTick] = useState(0)
+  const [pulling, setPulling] = useState(false)
+  function onPull() { tap(); setPulling(true); setTick(t => t + 1); setTimeout(() => setPulling(false), 900) }
   useEffect(() => {
     setPulseState('loading')
     fetchMoodPulse(DEFAULT_BUZZ_WINDOW).then(v => { setMoodPulse(v); setPulseState('ok') }).catch(() => setPulseState('failed'))
-  }, [pulseTries])
+  }, [pulseTries, tick])
   const { interests } = useInterests()
   const { userType } = useUserType()
   const rightNow = useMemo(() => rightNowFor(userType), [userType])
@@ -150,7 +155,7 @@ export default function CourseConnectScreen({ navigation }) {
       if (!cancelled) setFeatureCounts(Object.fromEntries(results))
     })()
     return () => { cancelled = true }
-  }, [])
+  }, [tick])
 
   // Busiest right now: real post counts per course over 30 days.
   const [popularCourses, setPopularCourses] = useState([])
@@ -164,7 +169,7 @@ export default function CourseConnectScreen({ navigation }) {
       } catch { /* optional */ }
     })()
     return () => { cancelled = true }
-  }, [])
+  }, [tick])
 
   // Popular notes: real downloads.
   const [popularNotes, setPopularNotes] = useState([])
@@ -177,7 +182,7 @@ export default function CourseConnectScreen({ navigation }) {
       } catch { /* optional */ }
     })()
     return () => { cancelled = true }
-  }, [])
+  }, [tick])
 
   // Recent questions: the latest real questions, with how many answers each has.
   const [recent, setRecent] = useState([])
@@ -194,7 +199,7 @@ export default function CourseConnectScreen({ navigation }) {
       } catch { /* optional */ }
     })()
     return () => { cancelled = true }
-  }, [])
+  }, [tick])
 
   const groupTiles = useMemo(() => GROUPS.map(g => ({
     ...g,
@@ -213,7 +218,7 @@ export default function CourseConnectScreen({ navigation }) {
     <View style={[s.screen, { backgroundColor: colors.background }]}>
       <AppHeader navigation={navigation} showBack />
       <SlowLoad loading={pulseState === 'loading'} />
-      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 120 }} showsVerticalScrollIndicator={false}>
+      <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 120 }} showsVerticalScrollIndicator={false} refreshControl={<RefreshControl refreshing={pulling} onRefresh={onPull} tintColor={colors.textPrimary} />}>
         <PageTitle title="Course Connect" />
 
         {pulseState === 'failed' && (

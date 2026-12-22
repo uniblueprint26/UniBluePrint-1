@@ -97,6 +97,9 @@ export default function ExploreScreen({ navigation }) {
             <View style={s.block}>
               <SectionTitle>Our partners</SectionTitle>
               <PartnerStrip onOpen={openPartner} />
+              <TouchableOpacity onPress={() => navigation.navigate('PartnersHub')} accessibilityRole="button" accessibilityLabel="See all partners" style={{ paddingHorizontal: 16, paddingTop: 10 }}>
+                <Text style={{ fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.textSecondary }}>See all partners</Text>
+              </TouchableOpacity>
             </View>
 
             {/* Bundles */}

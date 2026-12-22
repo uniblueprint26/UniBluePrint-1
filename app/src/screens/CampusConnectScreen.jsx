@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
-import { ScrollView, View, Text, TouchableOpacity, StyleSheet } from 'react-native'
+import { ScrollView, View, Text, TouchableOpacity, StyleSheet, RefreshControl } from 'react-native'
+import { tap } from '../lib/haptics'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import {
   Armchair, Car, CalendarDays, GraduationCap, Search, Users, Plus, Ticket, ChevronRight,
@@ -81,6 +82,7 @@ export default function CampusConnectScreen({ navigation }) {
   const { userType } = useUserType()
   const { user } = useAuth()
   const counts = useBoardCounts()
+  const [pulling, setPulling] = useState(false)
   const members = useCampusMemberCount(campus.institution)
   const [pickerOpen, setPickerOpen] = useState(false)
   const [moodPulse, setMoodPulse] = useState({ total: 0, counts: {} })
@@ -133,6 +135,7 @@ export default function CampusConnectScreen({ navigation }) {
         contentContainerStyle={{ paddingBottom: insets.bottom + 120 }}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
+        refreshControl={<RefreshControl refreshing={pulling} tintColor={colors.textPrimary} onRefresh={async () => { tap(); setPulling(true); try { await counts.__reload?.() } finally { setPulling(false) } }} />}
       >
         <PageTitle title="Campus Connect" subtitle="Everyone in the same situation as you." />
 

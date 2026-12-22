@@ -54,12 +54,12 @@ function sectionsFor(audience, roles = {}) {
       key: 'partners',
       title: 'Our partners',
       items: [
+        { key: 'partner-priority', label: 'Priority events', Icon: Ticket, ...H('Priorities') },
         { key: 'partner-compass', label: 'Course Compass', Icon: Compass, color: PILLARS.compass.color, ...H('Compass'), pillar: 'compass' },
-        { key: 'partner-priority', label: 'Priority', Icon: Ticket, ...H('Priorities') },
         { key: 'partner-scout', label: 'ScoutByRohi', Icon: Briefcase, ...H('ScoutPartner') },
         { key: 'partner-orbits', label: 'Orbits', Icon: Orbit, ...H('OrbitsPartner') },
         { key: 'partner-roomy', label: 'Roomy.ie', Icon: HomeIcon, ...H('RoomyPartner') },
-        { key: 'partner-all', label: 'All partners', Icon: Handshake, ...H('Explore') },
+        { key: 'partner-all', label: 'All partners', Icon: Handshake, ...H('PartnersHub') },
       ],
     },
     {
@@ -203,7 +203,7 @@ export function flattenMenu(sections) {
 }
 
 // Three to start with, as chosen. People add more from the plus tiles.
-export const DEFAULT_SHORTCUTS = ['course', 'campus', 'row-budgeting']
+export const DEFAULT_SHORTCUTS = ['course', 'campus', 'partner-all', 'row-budgeting']
 export const MAX_SHORTCUTS = 6
 
 // Menu search reuses the app wide search so every screen can be found.
