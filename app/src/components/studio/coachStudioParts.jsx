@@ -33,7 +33,7 @@ const parsePriceLines = (t) => splitLines(t).map(l => {
 
 // ── Pick, add and remove ─────────────────────────────────────────────────────
 // Ideas a coach can tap to add. They are only ideas: anything can be typed too.
-const CATEGORY_IDEAS = ['Personal Training', 'Online Fitness Coaching', 'Sports Coaching', 'Physique Development', 'Yoga', 'Nutrition', 'Mental Health Coaching', 'Photography & Video', 'Digital Marketing', 'Finance and Investing', 'Career Coaching', 'Study Coaching']
+export const CATEGORY_IDEAS = ['Personal Training', 'Online Fitness Coaching', 'Sports Coaching', 'Physique Development', 'Yoga', 'Nutrition', 'Mental Health Coaching', 'Photography & Video', 'Digital Marketing', 'Finance and Investing', 'Career Coaching', 'Study Coaching']
 const SERVICE_IDEAS = {
   fitness: ['Fat loss', 'Muscle gain', 'Strength training', 'Nutrition plan', 'Online coaching', 'In-person sessions', 'Home workouts', 'Mobility', 'Beginner programme', 'Check-ins and accountability', 'Photoshoot or contest prep'],
   yoga: ['Vinyasa', 'Yin', 'Breathwork', 'Stress relief', 'Flexibility', 'Beginner classes', 'One-to-one sessions', 'Group classes'],
@@ -43,7 +43,7 @@ const SERVICE_IDEAS = {
   career: ['CV review', 'Interview practice', 'Career plan', 'LinkedIn', 'Mock interviews'],
   general: ['One-to-one sessions', 'Group sessions', 'Online calls', 'Free intro call', 'Packages'],
 }
-function ideasFor(category) {
+export function ideasFor(category) {
   const c = String(category || '').toLowerCase()
   if (/yoga|pilates|wellbeing|mindful/.test(c)) return SERVICE_IDEAS.yoga
   if (/photo|video|film|media/.test(c)) return SERVICE_IDEAS.media
@@ -56,7 +56,7 @@ function ideasFor(category) {
 
 // A list of short items shown as chips. Tap the x to remove one, type to add one,
 // or tap an idea underneath. The value is kept as one item per line.
-function TagField({ label, hint, value, onChange, ideas, placeholder, max = 40, colors, styles }) {
+export function TagField({ label, hint, value, onChange, ideas, placeholder, max = 40, colors, styles }) {
   const [draft, setDraft] = useState('')
   const items = splitLines(value)
   const write = (next) => onChange(next.join('\n'))

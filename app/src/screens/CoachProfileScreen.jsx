@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useFocusEffect } from '@react-navigation/native'
-import { CalendarClock, ChevronRight, Heart, Lock, MessageCircle, Pencil, Share2, Star, UserRound, Wallet } from 'lucide-react-native'
+import { CalendarClock, ChevronRight, Heart, Lock, MessageCircle, Share2, Star, UserRound, Wallet } from 'lucide-react-native'
 import { openInHomeStack } from '../navigation/helpers'
 import { fonts } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
@@ -11,7 +11,8 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from '../context/AuthContext'
 import { coachSlug } from './ElevationScreen'
 import AppHeader from '../components/ui/AppHeader'
-import BrandProfile, { Chip, ProfileButton, ProfileSection } from '../components/profile/BrandProfile'
+import BrandProfile, { Chip, Editable, ProfileButton, ProfileSection } from '../components/profile/BrandProfile'
+import CoachInlineEdit from '../components/coachProfile/CoachInlineEdit'
 import { coachDisplayName } from '../lib/coachDisplay'
 import AvailabilityBadge from '../components/elevation/AvailabilityBadge'
 import { cleanCopy } from '../lib/plainCopy'
@@ -70,6 +71,8 @@ export default function CoachProfileScreen({ route, navigation }) {
   // row with a coach_slug matching this listing. Falls back to the static
   // listing data when no override exists yet.
   const [override, setOverride] = useState(null)
+  const [editField, setEditField] = useState(null)
+  const [tick, setTick] = useState(0)
   // The coach's own self-set intro call offer (Desmond-approved, migration
   // 20261015150000_coach_intro_call_offers.sql), if they've turned one on —
   // null until fetched, and stays null for coaches with none active (the
@@ -96,7 +99,7 @@ export default function CoachProfileScreen({ route, navigation }) {
       .maybeSingle()
       .then(({ data }) => { if (!cancelled && data) setOverride(data) })
     return () => { cancelled = true }
-  }, [baseCoach?.id]))
+  }, [baseCoach?.id, tick]))
 
   useEffect(() => {
     if (!baseCoach) return
@@ -256,6 +259,11 @@ export default function CoachProfileScreen({ route, navigation }) {
         contentContainerStyle={{ paddingBottom: insets.bottom + 40 }}
         showsVerticalScrollIndicator={false}
       >
+        {owner && (
+          <View style={{ paddingHorizontal: 16, paddingVertical: 10, backgroundColor: colors.accentBg }}>
+            <Text style={{ fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.accentFg, textAlign: 'center' }}>This is your page. Tap any part to change it.</Text>
+          </View>
+        )}
         <BrandProfile
           banner={{ image: bannerImage, color: coach.bannerBg || accent, fit: coach.bannerFit }}
           avatar={avatarSrc ? { image: avatarSrc } : { initials: name.slice(0, 1), bg: accent, fg: '#FFFFFF' }}
@@ -270,8 +278,7 @@ export default function CoachProfileScreen({ route, navigation }) {
           ].filter(Boolean)}
           actions={owner ? (
             <>
-              <ProfileButton label="Edit profile" Icon={Pencil} onPress={() => navigation.navigate('CoachEditProfile')} style={{ flexBasis: '100%' }} />
-              <ProfileButton label="Bookings and hours" Icon={CalendarClock} variant="secondary" onPress={() => openInHomeStack(navigation, 'CoachTools')} />
+              <ProfileButton label="Bookings and hours" Icon={CalendarClock} onPress={() => openInHomeStack(navigation, 'CoachTools')} style={{ flexBasis: '100%' }} />
               <ProfileButton label="Earnings" Icon={Wallet} variant="secondary" onPress={() => openInHomeStack(navigation, 'CoachStudio')} />
               <ProfileButton label="My account" Icon={UserRound} variant="secondary" onPress={() => navigation.navigate('ProfileAccount')} style={{ flexBasis: '100%' }} />
             </>
@@ -307,6 +314,14 @@ export default function CoachProfileScreen({ route, navigation }) {
           tagline={coach.tagline ? cleanCopy(coach.tagline) : null}
           bio={cleanCopy(coach.bio)}
           gallery={coach.gallery}
+          edit={owner ? {
+            banner: () => setEditField('cover'),
+            avatar: () => setEditField('avatar'),
+            name: () => setEditField('name'),
+            tagline: () => setEditField('tagline'),
+            bio: () => setEditField('bio'),
+            gallery: () => setEditField('gallery'),
+          } : undefined}
         >
           {coach.shell && coach.shellMessage && (
             <ProfileSection>
@@ -314,9 +329,11 @@ export default function CoachProfileScreen({ route, navigation }) {
             </ProfileSection>
           )}
 
-          {services.length > 0 && (
+          {(services.length > 0 || owner) && (
             <ProfileSection title="Services">
-              <View style={styles.chipWrap}>{services.map(sv => <Chip key={sv} label={cleanCopy(sv)} accent={accent} />)}</View>
+              <Editable onPress={owner ? () => setEditField('services') : undefined} label="Edit specialities and services" empty={services.length === 0 ? 'Add what you offer' : null}>
+                <View style={styles.chipWrap}>{services.map(sv => <Chip key={sv} label={cleanCopy(sv)} accent={accent} />)}</View>
+              </Editable>
             </ProfileSection>
           )}
 
@@ -419,6 +436,27 @@ export default function CoachProfileScreen({ route, navigation }) {
         onSent={() => setHasEngaged(true)}
         navigation={navigation}
       />
+      {owner && (
+        <CoachInlineEdit
+          field={editField}
+          userId={user?.id}
+          slug={coachSlug(baseCoach.id)}
+          current={{
+            name: override?.display_name || baseCoach.name,
+            category: override?.category || baseCoach.category,
+            location: override?.location || baseCoach.location,
+            from: override?.from_price || baseCoach.from,
+            tagline: override?.tagline || baseCoach.tagline,
+            bio: override?.bio || baseCoach.bio,
+            services: override?.services?.length ? override.services : (baseCoach.services || []),
+            photoUrl: override?.photo_url || null,
+            coverUrl: override?.hero_url || null,
+            galleryUrls: override?.gallery_urls || [],
+          }}
+          onClose={() => setEditField(null)}
+          onSaved={() => setTick(t => t + 1)}
+        />
+      )}
       <RateCoachModal
         visible={rateOpen}
         onClose={() => setRateOpen(false)}
