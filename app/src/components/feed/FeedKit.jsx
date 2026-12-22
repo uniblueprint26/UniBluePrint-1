@@ -10,7 +10,7 @@ import {
 } from 'react-native'
 import Image from '../ui/Img'
 import { LinearGradient } from 'expo-linear-gradient'
-import { Smile, ExternalLink, Users, MessageCircle, Send, Bookmark, Play, Plus, Video, Image as ImageIcon, Flame, WifiOff, RotateCcw, MessageSquareQuote } from 'lucide-react-native'
+import { Smile, ExternalLink, Users, MessageCircle, Send, Bookmark, Play, Plus, Video, Image as ImageIcon, Flame, WifiOff, RotateCcw, MessageSquareQuote, Pin, Trash2 } from 'lucide-react-native'
 import { fonts, radius, spacing, shadows, sheen, smooth } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { MOODS, moodDef } from '../../constants/moods'
@@ -21,6 +21,7 @@ import { PILLARS, AUDIENCES } from '../../constants/pillars'
 import { avatarColorFor, initialsFor } from '../../screens/DirectoryScreen'
 import UbpLoader from '../brand/UbpLoader'
 import ReportButton from '../safety/ReportButton'
+import { useAuth } from '../../context/AuthContext'
 
 // ── shared helpers ───────────────────────────────────────────────────────────
 
@@ -322,6 +323,9 @@ function PostChips({ post, highlight, colors, k }) {
   const mood = post.mood ? moodDef(post.mood) : null
   return (
     <View style={k.chipsRow}>
+      {!!post.pinned && (
+        <Chip label="Pinned" k={k} colors={colors} icon={<Pin size={14} color={colors.textPrimary} strokeWidth={1.9} />} />
+      )}
       {highlight && (
         <Chip label="Buzzing" k={k} colors={colors} icon={<Flame size={14} color={colors.textPrimary} strokeWidth={1.9} />} />
       )}
@@ -339,8 +343,11 @@ function PostChips({ post, highlight, colors, k }) {
 
 // ── Post header (avatar, name, handle, timestamp) ───────────────────────────
 
-function PostHeader({ post, k }) {
+function PostHeader({ post, k, onDelete }) {
+  const { colors } = useTheme()
+  const { user } = useAuth()
   const ubp = isFromUBP(post)
+  const mine = !!user?.id && post.user_id === user.id
   const name = post.author_name || (ubp ? 'UniBlueprint' : 'UniBlueprint member')
   const handle = post.author_handle ? `@${String(post.author_handle).replace(/^@/, '')}` : null
   return (
@@ -356,7 +363,12 @@ function PostHeader({ post, k }) {
       {ubp && (
         <UbpStamp />
       )}
-      {!ubp && (
+      {mine && !!onDelete && (
+        <TouchableOpacity onPress={() => onDelete(post)} hitSlop={10} accessibilityRole="button" accessibilityLabel="Delete post">
+          <Trash2 size={18} color={colors.textSecondary} strokeWidth={1.8} />
+        </TouchableOpacity>
+      )}
+      {!ubp && !mine && (
         <ReportButton
           target={{
             contentType: 'feed_post',
@@ -506,13 +518,13 @@ function ClipTile({ post, k, colors }) {
 // Avatar, name and time; a row of chips (mood, where it goes, post type); the
 // words; a photo or clip; then the engagement row.
 
-function PostCardBody({ post, myMood, onReact, commentCount, saved, onComment, onShare, onToggleSave, highlight }) {
+function PostCardBody({ post, myMood, onReact, commentCount, saved, onComment, onShare, onToggleSave, onDelete, highlight }) {
   const { colors, isDark } = useTheme()
   const k = getStyles(colors, isDark)
   const hasMedia = post.post_type === 'post' ? getPostImages(post).length > 0 : !!post.video_url
   return (
     <View style={k.postCard}>
-      <PostHeader post={post} k={k} />
+      <PostHeader post={post} k={k} onDelete={onDelete} />
       <PostChips post={post} highlight={highlight} colors={colors} k={k} />
       {/* A Take is words only, so the words lead. A Post or Clip shows the picture first and the caption below it. */}
       {!hasMedia && !!post.body && <Text style={k.bodyText}>{post.body}</Text>}

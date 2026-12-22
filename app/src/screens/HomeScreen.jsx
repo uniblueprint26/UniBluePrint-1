@@ -14,7 +14,7 @@ import GoalsGrid from '../components/home/GoalsGrid'
 import EditHomeSheet from '../components/home/EditHomeSheet'
 import { useHomeLayout, splitLayout, POSTS_BEFORE_INLINE } from '../components/home/homeLayout'
 import { BuzzStrip, FeedPostCard, BuzzingHighlightCard, AdCard, SuggestedProfilesCard } from '../components/feed/FeedKit'
-import { mixRealAndUbp, fetchFeedPage, fetchBuzzingHighlight, fetchActivePlacement, fetchMyReactions, setReaction, clearReaction, buildFeedRenderList, fetchSuggestedProfiles, fetchSavedPostIds, savePost, unsavePost, DEFAULT_BUZZ_WINDOW } from '../lib/feed'
+import { mixRealAndUbp, fetchFeedPage, fetchBuzzingHighlight, fetchActivePlacement, fetchMyReactions, setReaction, clearReaction, buildFeedRenderList, deleteOwnPost, fetchSuggestedProfiles, fetchSavedPostIds, savePost, unsavePost, DEFAULT_BUZZ_WINDOW } from '../lib/feed'
 import { spacing } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
@@ -161,7 +161,7 @@ export default function HomeScreen({ navigation }) {
       const posts = await fetchFeedPage({ limit: FEED_PAGE_SIZE })
       setFeedPosts(posts)
       hasPostsRef.current = posts.length > 0
-      setHasMoreFeed(posts.length === FEED_PAGE_SIZE)
+      setHasMoreFeed(posts.length >= FEED_PAGE_SIZE)
       const [reactions, savedIds] = await Promise.all([
         fetchMyReactions(posts.map(p => p.id), user.id),
         fetchSavedPostIds(user.id),
@@ -244,6 +244,24 @@ export default function HomeScreen({ navigation }) {
       const text = post.body || 'Check this out on UniBlueprint'
       await Share.share({ message: `${text}\n\nShared from UniBlueprint` })
     } catch { /* cancelled or unavailable, nothing to recover from */ }
+  }
+
+  // Delete your own Take, Post or Clip, after a check.
+  function handleDeletePost(post) {
+    Alert.alert('Delete this post?', 'It is removed for everyone.', [
+      { text: 'Keep it', style: 'cancel' },
+      {
+        text: 'Delete', style: 'destructive',
+        onPress: async () => {
+          try {
+            await deleteOwnPost(post)
+            setFeedPosts(posts => posts.filter(p => p.id !== post.id))
+          } catch {
+            Alert.alert('Could not delete', 'Please try again.')
+          }
+        },
+      },
+    ])
   }
 
   async function handleToggleSave(postId) {
@@ -414,6 +432,7 @@ export default function HomeScreen({ navigation }) {
           onComment={handleCommentPost}
           onShare={handleSharePost}
           onToggleSave={handleToggleSave}
+          onDelete={handleDeletePost}
         />
       )
     }

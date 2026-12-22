@@ -51,12 +51,39 @@ export async function fetchFeedPage({ before = null, limit = 20 } = {}) {
     .from('feed_posts')
     .select('*')
     .in('post_type', MAIN_FEED_KINDS)
+    .eq('pinned', false)
     .order('created_at', { ascending: false })
     .limit(limit)
   if (before) q = q.lt('created_at', before)
   const { data, error } = await q
   if (error) throw error
-  return data || []
+  // The first page also carries the pinned posts, newest first, above everything else.
+  if (before) return data || []
+  const pinned = await supabase
+    .from('feed_posts')
+    .select('*')
+    .in('post_type', MAIN_FEED_KINDS)
+    .eq('pinned', true)
+    .order('created_at', { ascending: false })
+    .limit(3)
+  return [...(pinned.data || []), ...(data || [])]
+}
+
+// Deletes your own Take, Post or Clip: the row, then its pictures or clip from storage.
+// Storage clean-up is best effort, so a leftover file never blocks the delete.
+export async function deleteOwnPost(post) {
+  if (!post?.id || !post.user_id) throw new Error('Cannot delete this post.')
+  const { error } = await supabase.from('feed_posts').delete().eq('id', post.id).eq('user_id', post.user_id)
+  if (error) throw error
+  const byBucket = {}
+  const urls = [...(Array.isArray(post.image_urls) ? post.image_urls : []), post.photo_url, post.video_url].filter(Boolean)
+  for (const u of urls) {
+    const m = String(u).match(/\/object\/public\/([^/]+)\/(.+?)(?:\?.*)?$/)
+    if (m) (byBucket[m[1]] ||= []).push(decodeURIComponent(m[2]))
+  }
+  for (const [bucket, paths] of Object.entries(byBucket)) {
+    try { await supabase.storage.from(bucket).remove([...new Set(paths)]) } catch { /* best effort */ }
+  }
 }
 
 // Today = newest first. Week/Month/Year = most-reacted first within the
