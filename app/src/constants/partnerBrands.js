@@ -21,6 +21,9 @@ export const COURSE_COMPASS = {
   cream: '#F7F9FB',
   muted: '#64748B',
   white: '#FFFFFF',
+  // The real CourseCompass emblem (cap and compass) and full logo, from coursecompass.ie.
+  logo: require('../../assets/partners/compass/mark.png'),
+  wordmark: require('../../assets/partners/compass/logo.png'),
   fonts: {
     // Crimson Pro for headlines (600/700), Outfit for body — CourseCompass's
     // real type pairing, loaded globally in App.jsx so any partner-branded

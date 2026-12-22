@@ -105,7 +105,7 @@ export const EXPLORE_KINDS = {
 export const PARTNERS = [
   {
     key: 'course-compass', name: 'Course Compass', blurb: 'Find the course that fits you',
-    mark: 'compass', action: { route: 'Compass' }, cta: 'Open',
+    mark: 'image', logo: COURSE_COMPASS.logo, logoTile: COURSE_COMPASS.white, action: { route: 'Compass' }, cta: 'Open',
     bg: COURSE_COMPASS.navy, fg: COURSE_COMPASS.cream, accent: COURSE_COMPASS.sky,
     ctaBg: COURSE_COMPASS.orange, ctaFg: COURSE_COMPASS.navy,
     markBg: 'rgba(61,169,224,0.16)',

@@ -1,4 +1,5 @@
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native'
+import Image from '../ui/Img'
 import { ChevronLeft } from 'lucide-react-native'
 
 // ─── Reusable partner-brand header ─────────────────────────────────────────────
@@ -20,6 +21,12 @@ export default function PartnerBrandedHeader({ brand, eyebrow, title, sub, inset
           <Text style={[styles.brandPillText, { fontFamily: brand.fonts.bodySemiBold, color: brand.navy }]}>{brand.name}</Text>
         </View>
       </View>
+
+      {!!brand.logo && (
+        <View style={styles.logoTile}>
+          <Image source={brand.logo} resizeMode="contain" style={{ width: 62, height: 62 }} accessibilityLabel={`${brand.name} logo`} />
+        </View>
+      )}
 
       {!!eyebrow && (
         <Text style={[styles.eyebrow, { fontFamily: brand.fonts.bodySemiBold, color: brand.sky }]}>{eyebrow}</Text>
@@ -44,6 +51,7 @@ const styles = StyleSheet.create({
   navRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 24 },
   backBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 6, paddingRight: 10 },
   backBtnText: { fontSize: 14 },
+  logoTile: { width: 78, height: 78, borderRadius: 22, backgroundColor: '#FFFFFF', alignItems: 'center', justifyContent: 'center', marginBottom: 16 },
   brandPill: { borderRadius: 20, paddingHorizontal: 12, paddingVertical: 5 },
   brandPillText: { fontSize: 11, letterSpacing: 0.3 },
   eyebrow: { fontSize: 11, letterSpacing: 1.4, textTransform: 'uppercase', marginBottom: 6 },
