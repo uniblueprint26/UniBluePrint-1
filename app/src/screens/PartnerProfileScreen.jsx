@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
+import { supabase } from '../lib/supabase'
 import { View, Text, ScrollView, Pressable, Platform, StyleSheet, useWindowDimensions } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Heart, MessageCircle, Clock } from 'lucide-react-native'
@@ -26,7 +27,28 @@ import { pillarTint } from '../constants/pillarTints'
 // card (tap it to open the wallet card), a photo gallery and, when the partner has
 // them, opening hours. The menu or price list shows on the website build only.
 
-export function PartnerProfileView({ partner, onOpenCard, forceFollow }) {
+export function PartnerProfileView({ partner: basePartner, onOpenCard, forceFollow }) {
+  // What the business saved in its own portal wins over the listing.
+  const [ov, setOv] = useState(null)
+  useEffect(() => {
+    let off = false
+    supabase.from('partners')
+      .select('logo_url, display_name, tagline, description, category, county, services, pricelist')
+      .eq('partner_slug', basePartner.id).maybeSingle()
+      .then(({ data }) => { if (!off && data) setOv(data) })
+      .catch(() => {})
+    return () => { off = true }
+  }, [basePartner.id])
+  const partner = useMemo(() => !ov ? basePartner : {
+    ...basePartner,
+    brand: ov.display_name || basePartner.brand,
+    tagline: ov.tagline || basePartner.tagline,
+    description: ov.description || basePartner.description,
+    category: ov.category || basePartner.category,
+    county: ov.county || basePartner.county,
+    services: ov.services?.length ? ov.services : basePartner.services,
+    pricelist: ov.pricelist?.length ? ov.pricelist : basePartner.pricelist,
+  }, [basePartner, ov])
   const { colors, isDark } = useTheme()
   const cfg = useMemo(() => getCardConfig(partner), [partner])
   const wallet = useWallet()
@@ -51,7 +73,9 @@ export function PartnerProfileView({ partner, onOpenCard, forceFollow }) {
   return (
     <BrandProfile
       banner={{ color: cfg.brandColor }}
-      avatar={cfg.logo
+      avatar={ov?.logo_url
+        ? { image: { uri: ov.logo_url }, fit: 'contain', tileBg: cfg.logoBg }
+        : cfg.logo
         ? { image: cfg.logo, fit: 'contain', tileBg: cfg.logoBg }
         : { initials: cfg.initials, bg: cfg.brandColor, fg: cfg.textColor }}
       name={partner.brand}

@@ -12,6 +12,7 @@ import { fonts, spacing, radius } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../lib/supabase'
+import PartnerEditProfile from '../../components/portals/PartnerEditProfile'
 
 // Option A/B payment-option labels — see docs/business/partner-tiering-framework.md.
 // The actual rent/commission figures per tier are locked numbers in that doc,
@@ -342,6 +343,8 @@ export default function PartnerPortalScreen({ navigation }) {
             </Text>
           </>
         )}
+
+        {!loading && <PartnerEditProfile userId={user?.id} />}
       </ScrollView>
     </View>
   )

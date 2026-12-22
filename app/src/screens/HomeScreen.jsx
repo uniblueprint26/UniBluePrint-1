@@ -1,6 +1,7 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import { View, Text, TouchableOpacity, ScrollView, FlatList, Linking, Platform, useWindowDimensions, Share, ActivityIndicator, Alert } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { SITE_URL } from '../constants/site'
 import { CheckCircle2 } from 'lucide-react-native'
 import { useFocusEffect } from '@react-navigation/native'
 import PortalSwitcher from '../components/ui/PortalSwitcher'
@@ -53,6 +54,7 @@ export default function HomeScreen({ navigation }) {
   const showSidebar = Platform.OS === 'web' && windowWidth >= 900
   const {
     user, isAnyPortalEligible, isHandler, isCoach, isFounder, isOperations, isBusiness, isFinance,
+    isOutreach, isMarketing, isTech, isLegal, isCoDirector,
     studioLabel, portalMode, setPortalMode,
   } = useAuth()
 
@@ -83,7 +85,22 @@ export default function HomeScreen({ navigation }) {
     if (isHandler)    list.push({ label: 'The Blueprint Studio', route: 'StudioQueue' })
     if (isCoach)      list.push({ label: 'The Elevation Studio', route: 'CoachStudio' })
     if (isBusiness)   list.push({ label: 'Partner Portal',       route: 'PartnerPortalApp' })
+    // Same dashboards as the website. They open in the browser.
+    if (isOutreach)   list.push({ label: 'Outreach Dashboard',   url: `${SITE_URL}/admin/outreach` })
+    if (isMarketing)  list.push({ label: 'Marketing Dashboard',  url: `${SITE_URL}/admin/marketing` })
+    if (isTech)       list.push({ label: 'Tech Dashboard',       url: `${SITE_URL}/admin/tech` })
+    if (isLegal)      list.push({ label: 'Legal Dashboard',      url: `${SITE_URL}/admin/legal` })
+    if (isCoDirector) list.push({ label: 'Co-Director Dashboard', url: `${SITE_URL}/admin/co-director` })
     return list
+  }
+
+  function openChoice(c) {
+    if (c.url) {
+      setPortalMode('personal')
+      Linking.openURL(c.url).catch(() => {})
+      return
+    }
+    navigation.popTo(c.route)
   }
 
   function handlePortalSwitch(mode) {
@@ -96,12 +113,13 @@ export default function HomeScreen({ navigation }) {
       // it when it isn't.
       if (choices.length > 1) {
         Alert.alert('Choose a workspace', undefined, [
-          ...choices.slice(0, 4).map(c => ({ text: c.label, onPress: () => navigation.popTo(c.route) })),
+          ...choices.slice(0, 8).map(c => ({ text: c.label, onPress: () => openChoice(c) })),
           { text: 'Cancel', style: 'cancel', onPress: () => setPortalMode('personal') },
         ])
         return
       }
-      navigation.popTo(choices[0]?.route || 'CoachStudio')
+      if (choices[0]) openChoice(choices[0])
+      else navigation.popTo('CoachStudio')
     }
   }
 

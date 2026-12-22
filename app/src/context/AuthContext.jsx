@@ -465,13 +465,26 @@ export function AuthProvider({ children }) {
   const isStudioEligible = isHandler || isCoach
   // Any of the six internal-team roles that get a second, professional-side
   // interface in addition to their personal "My Blueprint" experience.
+  // Outreach, Marketing, Tech, Legal and Co-Director use the same dashboards
+  // as the website. The app opens them in the browser.
+  const isOutreach = hasRole('outreach')
+  const isMarketing = hasRole('marketing')
+  const isTech = hasRole('tech')
+  const isLegal = hasRole('legal')
+  const isCoDirector = hasRole('co_director')
   const isAnyPortalEligible = isHandler || isCoach || isFounder || isOperations || isBusiness || isFinance
+    || isOutreach || isMarketing || isTech || isLegal || isCoDirector
   const studioLabel = isHandler ? 'The Blueprint Studio'
     : isCoach ? 'The Elevation Studio'
     : isFounder ? 'Founder Dashboard'
     : isOperations ? 'Operations Dashboard'
     : isBusiness ? 'Partner Portal'
     : isFinance ? 'Finance Dashboard'
+    : isOutreach ? 'Outreach Dashboard'
+    : isMarketing ? 'Marketing Dashboard'
+    : isTech ? 'Tech Dashboard'
+    : isLegal ? 'Legal Dashboard'
+    : isCoDirector ? 'Co-Director Dashboard'
     : 'The Studio'
   const portalRole = roles.find(r => PORTAL_ROLES.includes(r)) || null
 
@@ -519,6 +532,7 @@ export function AuthProvider({ children }) {
       isComplimentaryPro: !!subscription?.is_complimentary,
       signIn, signUp, signOut, resetPassword, resendVerification,
       isHandler, isCoach, isFounder, isOperations, isBusiness, isFinance,
+      isOutreach, isMarketing, isTech, isLegal, isCoDirector,
       isStudioEligible, isAnyPortalEligible, studioLabel,
       portalMode, setPortalMode,
       profile, profileLoading, userType, updateUserType, updateEducationDetails,
