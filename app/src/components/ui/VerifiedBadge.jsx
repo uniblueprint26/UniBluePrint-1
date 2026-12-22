@@ -1,6 +1,7 @@
 import { View, Text, StyleSheet } from 'react-native'
 import { BadgeCheck } from 'lucide-react-native'
 import { fonts, radius } from '../../constants/theme'
+import { useTheme } from '../../context/ThemeContext'
 
 // Small "✓ Verified" pill, shared across every place the app claims something
 // is verified — Elevation coaches, Lifestyle partners, and anywhere else that
@@ -20,11 +21,13 @@ import { fonts, radius } from '../../constants/theme'
 // what's otherwise identical markup/styling.
 
 export default function VerifiedBadge({ verified = false, style, compact = false, label = 'Verified' }) {
+  const { colors } = useTheme()
   if (!verified) return null
+  const tint = colors.infoText
   return (
-    <View style={[styles.badge, compact && styles.badgeCompact, style]}>
-      <BadgeCheck size={compact ? 11 : 13} color="#3B82F6" />
-      <Text style={[styles.text, compact && styles.textCompact]}>{label}</Text>
+    <View style={[styles.badge, { backgroundColor: colors.infoTint }, compact && styles.badgeCompact, style]}>
+      <BadgeCheck size={compact ? 11 : 13} color={tint} />
+      <Text style={[styles.text, { color: tint }, compact && styles.textCompact]}>{label}</Text>
     </View>
   )
 }
@@ -35,7 +38,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     alignSelf: 'flex-start',
     gap: 4,
-    backgroundColor: '#EFF6FF',
     borderRadius: radius.pill,
     paddingHorizontal: 10,
     paddingVertical: 5,
@@ -48,7 +50,6 @@ const styles = StyleSheet.create({
   text: {
     fontFamily: fonts.sansSemiBold,
     fontSize: 11,
-    color: '#3B82F6',
     letterSpacing: 0.2,
   },
   textCompact: {

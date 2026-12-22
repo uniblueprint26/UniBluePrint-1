@@ -68,7 +68,7 @@ export default function HubLockersScreen({ navigation }) {
                   <Press key={ind} style={st.cell} onPress={() => (claimed ? setOpen(ind) : setOpen(`claim:${ind}`))}>
                     <Card style={[{ padding: 12 }, claimed && { borderColor: CHART.teal }]}>
                       <Text style={[st.ind, { color: colors.textPrimary }]}>{ind}</Text>
-                      <Meter value={p} color={p >= 100 ? '#22A55B' : CHART.teal} style={{ marginTop: 8 }} />
+                      <Meter value={p} color={p >= 100 ? colors.success : CHART.teal} style={{ marginTop: 8 }} />
                       <Text style={[st.small, { color: colors.textSecondary }]}>{claimed ? `You, ${pct(lockers[ind])}%` : p > 0 ? `Team, ${p}%` : 'Not started'}</Text>
                     </Card>
                   </Press>

@@ -97,11 +97,11 @@ export function boardDetailStyles(colors) {
 
   // Carpool
   safetyBanner: {
-    backgroundColor: '#FEF3C7', borderRadius: 8,
+    backgroundColor: colors.warningBg, borderRadius: 8,
     flexDirection: 'row', alignItems: 'flex-start', gap: 10, padding: 12,
     borderLeftWidth: 4, borderLeftColor: '#D97706', marginBottom: spacing.sm,
   },
-  safetyBannerText: { fontFamily: fonts.sans, fontSize: 12, color: '#92400E', flex: 1, lineHeight: 18 },
+  safetyBannerText: { fontFamily: fonts.sans, fontSize: 12, color: colors.warningText, flex: 1, lineHeight: 18 },
   routeRow: { flexDirection: 'row', alignItems: 'center', gap: 7 },
   routeDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.textPrimary },
   routeFrom: { fontFamily: fonts.sansSemiBold, fontSize: 14, color: colors.textPrimary },

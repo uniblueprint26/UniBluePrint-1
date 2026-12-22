@@ -212,7 +212,7 @@ function makeStyles(colors) {
     divider: { borderTopWidth: 1, borderTopColor: 'rgba(30,58,95,0.08)' },
     label: { fontFamily: fonts.sansSemiBold, fontSize: 14, color: colors.textPrimary },
     help: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, lineHeight: 17, marginTop: 3 },
-    err: { fontFamily: fonts.sansMedium, fontSize: 12.5, color: '#DC2626', marginBottom: 10 },
+    err: { fontFamily: fonts.sansMedium, fontSize: 12.5, color: colors.destructive, marginBottom: 10 },
     inputRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 10 },
     input: {
       flex: 1, minHeight: 44, borderRadius: radius.button, borderWidth: 1, borderColor: 'rgba(30,58,95,0.15)',

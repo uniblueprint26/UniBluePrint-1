@@ -25,7 +25,7 @@ function __gs_BOARDS(colors) {
   return [
   { key: 'course',        label: 'Course Connect',  Icon: Globe,       color: '#4FA3AC'   },
   { key: 'cross-ireland', label: 'Across Ireland', Icon: Globe,       color: colors.navy },
-  { key: 'marketplace',   label: 'Marketplace',     Icon: ShoppingBag, color: '#6D28D9'   },
+  { key: 'marketplace',   label: 'Marketplace',     Icon: ShoppingBag, color: colors.purple   },
   ]
 }
 

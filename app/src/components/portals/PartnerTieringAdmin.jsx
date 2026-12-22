@@ -705,7 +705,7 @@ function __gs_styles(colors) {
   pillClear: { paddingHorizontal: 10, paddingVertical: 8 },
   pillClearText: { fontFamily: fonts.sansMedium, fontSize: 12, color: colors.muted, textDecorationLine: 'underline' },
 
-  currentRateBox: { backgroundColor: '#FFFBEB', borderRadius: radius.button, padding: 12, marginBottom: 10 },
+  currentRateBox: { backgroundColor: colors.noticeBg, borderRadius: radius.button, padding: 12, marginBottom: 10 },
   currentRateHeaderRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   currentRateValue: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.goldDeep },
   // currentRateBox's background is a fixed pale amber in both modes —

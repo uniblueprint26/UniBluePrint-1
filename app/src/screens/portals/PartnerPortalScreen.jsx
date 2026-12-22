@@ -23,7 +23,7 @@ const PAYMENT_OPTION_LABEL = {
   negotiated: 'Negotiated (Option B)',
 }
 
-export default function PartnerPortalScreen({ navigation }) {
+export default function PartnerPortalScreen({ navigation, embedded }) {
   const { colors } = useTheme()
   const styles = __gs_styles(colors)
   const insets = useSafeAreaInsets()
@@ -148,7 +148,9 @@ export default function PartnerPortalScreen({ navigation }) {
       <ScreenHeader
         variant="navy"
         eyebrow="PARTNER PORTAL"
-        exitTo={{ label: 'My Blueprint', onPress: backToMyBlueprint }}
+        {...(embedded
+          ? { exitTo: { label: 'My account', onPress: () => navigation.navigate('ProfileAccount') } }
+          : { onBack: backToMyBlueprint, backLabel: 'My Blueprint' })}
         title={stats?.partner_name || 'Your Performance'}
         style={styles.header}
         titleStyle={styles.headerTitle}
@@ -195,7 +197,7 @@ export default function PartnerPortalScreen({ navigation }) {
               <Text style={styles.sectionEyebrow}>THIS PERIOD</Text>
             </View>
             <StatTileRow>
-              <StatTile icon={Eye} iconBg="#EFF6FF" iconColor={colors.textPrimary} value={stats.views ?? 0} label="Deal Views" border />
+              <StatTile icon={Eye} iconBg={colors.infoTint} iconColor={colors.textPrimary} value={stats.views ?? 0} label="Deal Views" border />
               <StatTile icon={Tag} iconBg="#FEF9C3" iconColor={colors.goldDeep} value={stats.claims ?? 0} label="Deal Claims" />
             </StatTileRow>
 
@@ -415,7 +417,7 @@ function __gs_styles(colors) {
   tierRowValue: { fontFamily: fonts.sansSemiBold, fontSize: 12.5, color: colors.textPrimary },
   negotiatedBox: {
     marginTop: 12, padding: 12, borderRadius: radius.button,
-    backgroundColor: '#FFFBEB',
+    backgroundColor: colors.noticeBg,
   },
   negotiatedHeaderRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   negotiatedRate: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.goldDeep },
@@ -451,7 +453,7 @@ function __gs_styles(colors) {
     paddingHorizontal: 7, paddingVertical: 2, borderRadius: radius.pill,
     backgroundColor: 'rgba(21,128,61,0.12)',
   },
-  redemptionActivePillText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: '#15803D', letterSpacing: 0.4, textTransform: 'uppercase' },
+  redemptionActivePillText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.success, letterSpacing: 0.4, textTransform: 'uppercase' },
   redemptionCounts: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, marginTop: 3 },
   redemptionRate: { fontFamily: fonts.serif, fontSize: 18, color: colors.textPrimary },
 

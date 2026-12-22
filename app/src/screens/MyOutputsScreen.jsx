@@ -28,14 +28,6 @@ const STAGE_LABEL = {
   in_review:  'In Review',
   delivered:  'Delivered',
 }
-const STAGE_COLOR = {
-  submitted:  { fg: '#B45309', bg: '#FEF3C7' },
-  in_queue:   { fg: '#B45309', bg: '#FEF3C7' },
-  assigned:   { fg: '#1d4ed8', bg: '#EFF6FF' },
-  in_review:  { fg: '#1d4ed8', bg: '#EFF6FF' },
-  delivered:  { fg: '#15803D', bg: '#F0FDF4' },
-}
-
 function formatDate(dateStr) {
   if (!dateStr) return ''
   return new Date(dateStr).toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' })
@@ -62,10 +54,6 @@ const VIEWABLE_DOCUMENT_TABLES = new Set([
   'linkedin_documents', 'personal_statements', 'portfolio_plans', 'job_search_sessions',
 ])
 
-// Muted grey pill for an expired row — distinct from every real STAGE_COLOR
-// (which are all warm/blue/green) so "Expired" never reads as just another
-// stage on the way to delivery.
-const EXPIRED_COLOR = { fg: '#6B7280', bg: 'rgba(107,114,128,0.12)' }
 
 function OutputRow({ row, onPress }) {
   const { colors, isDark } = useTheme()

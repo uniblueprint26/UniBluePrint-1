@@ -125,7 +125,7 @@ export function compassScreenS(colors) {
     paddingHorizontal: 7, paddingVertical: 2,
   },
   freePillText: {
-    fontFamily: fonts.sansSemiBold, fontSize: 11, color: '#145A3E', letterSpacing: 0.4,
+    fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.successText, letterSpacing: 0.4,
   },
   freeSub: {
     fontFamily: fonts.sans, fontSize: 12, color: colors.muted,

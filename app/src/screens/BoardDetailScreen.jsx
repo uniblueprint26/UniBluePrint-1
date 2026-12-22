@@ -1002,7 +1002,7 @@ function BoardDetailInner({ navigation, route }) {
           {!customView && board.special === 'accommodation' && renderRoomyPanel()}
           {!customView && board.special === 'carpool' && (
             <View style={styles.safetyBanner}>
-              <AlertCircle size={15} color="#92400E" />
+              <AlertCircle size={15} color={colors.warningText} />
               <Text style={styles.safetyBannerText}>
                 Always meet in a public place first. Share your plans with someone you trust.
               </Text>
@@ -1011,7 +1011,7 @@ function BoardDetailInner({ navigation, route }) {
 
           {!!(route.params?.note || board.note) && (
             <View style={styles.safetyBanner} accessibilityRole="text">
-              <AlertCircle size={15} color="#92400E" />
+              <AlertCircle size={15} color={colors.warningText} />
               <Text style={styles.safetyBannerText}>{route.params?.note || board.note}</Text>
             </View>
           )}

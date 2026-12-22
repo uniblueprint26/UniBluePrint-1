@@ -177,7 +177,7 @@ export default function PrivacyDataScreen({ navigation }) {
 
         <Card style={[styles.actionCard, { borderColor: 'rgba(220,38,38,0.15)' }]}>
           <View style={[styles.actionIconWrap, { backgroundColor: 'rgba(220,38,38,0.08)' }]}>
-            <Trash2 size={16} color="#DC2626" />
+            <Trash2 size={16} color={colors.destructive} />
           </View>
           <View style={{ flex: 1 }}>
             <Text style={styles.actionTitle}>Delete your account</Text>
@@ -190,7 +190,7 @@ export default function PrivacyDataScreen({ navigation }) {
             disabled={!!submitting}
           >
             {submitting === 'deletion'
-              ? <ActivityIndicator size="small" color="#DC2626" />
+              ? <ActivityIndicator size="small" color={colors.destructive} />
               : <Text style={styles.actionBtnDangerText}>Delete</Text>}
           </TouchableOpacity>
         </Card>
@@ -258,7 +258,7 @@ function getStyles(colors) {
   actionBtn: { backgroundColor: colors.accentBg, borderRadius: radius.button, paddingHorizontal: 16, paddingVertical: 9, minWidth: 78, alignItems: 'center' },
   actionBtnText: { fontFamily: fonts.sansSemiBold, fontSize: 12, color: colors.accentFg },
   actionBtnDanger: { backgroundColor: 'rgba(220,38,38,0.08)' },
-  actionBtnDangerText: { fontFamily: fonts.sansSemiBold, fontSize: 12, color: '#DC2626' },
+  actionBtnDangerText: { fontFamily: fonts.sansSemiBold, fontSize: 12, color: colors.destructive },
 
   sectionEyebrow: {
     fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted,
@@ -282,8 +282,8 @@ function getStyles(colors) {
   reqTitle: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.textPrimary },
   reqSub: { fontFamily: fonts.sans, fontSize: 11, color: colors.muted, marginTop: 2 },
   statusChip: { backgroundColor: 'rgba(30,58,95,0.06)', borderRadius: radius.badge, paddingHorizontal: 9, paddingVertical: 4 },
-  statusChipDone: { backgroundColor: '#F0FDF4' },
+  statusChipDone: { backgroundColor: colors.successBg },
   statusChipText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted, textTransform: 'capitalize' },
-  statusChipTextDone: { color: '#15803D' },
+  statusChipTextDone: { color: colors.success },
   })
 }

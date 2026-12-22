@@ -479,9 +479,9 @@ function __gs_s(colors) {
   issueTitle: { fontFamily: fonts.sansSemiBold, fontSize: 14, color: colors.textPrimary },
   issueSub: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, marginTop: 2 },
   statusBadge: { backgroundColor: 'rgba(30,58,95,0.08)', borderRadius: radius.badge, paddingHorizontal: 10, paddingVertical: 4 },
-  statusBadgeLive: { backgroundColor: '#F0FDF4' },
+  statusBadgeLive: { backgroundColor: colors.successBg },
   statusBadgeText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted },
-  statusBadgeTextLive: { color: '#15803D' },
+  statusBadgeTextLive: { color: colors.success },
 
   pageLabel: { fontFamily: fonts.sansSemiBold, fontSize: 14, color: colors.textPrimary },
   fieldLabel: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted, textTransform: 'uppercase', letterSpacing: 0.6, marginBottom: 6 },

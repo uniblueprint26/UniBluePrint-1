@@ -317,7 +317,7 @@ export default function AvailabilityScreen({ navigation }) {
         {DEMO_SHOW_GHOST_WARNING && (
           <Card style={styles.ghostCard}>
             <View style={styles.ghostIconWrap}>
-              <AlertTriangle size={16} color="#B45309" />
+              <AlertTriangle size={16} color={colors.warning} />
             </View>
             <View style={{ flex: 1 }}>
               <Text style={styles.ghostText}>
@@ -352,7 +352,7 @@ export default function AvailabilityScreen({ navigation }) {
             accessibilityRole="button"
             accessibilityState={{ selected: clockedIn }}
           >
-            <View style={[styles.clockDot, { backgroundColor: clockedIn ? '#16A34A' : colors.light }]} />
+            <View style={[styles.clockDot, { backgroundColor: clockedIn ? colors.success : colors.light }]} />
             <Text style={[styles.clockBtnText, clockedIn && styles.clockBtnTextOn]}>
               {clockedIn ? 'Clocked In' : 'Clocked Out'}
             </Text>
@@ -451,14 +451,14 @@ function __gs_styles(colors) {
   // Ghost handler
   ghostCard: {
     flexDirection: 'row', alignItems: 'flex-start', gap: 12,
-    backgroundColor: '#FFFBEB', borderWidth: 1, borderColor: '#FDE68A',
+    backgroundColor: colors.noticeBg, borderWidth: 1, borderColor: colors.noticeBorder,
   },
   ghostIconWrap: {
     width: 32, height: 32, borderRadius: 16,
-    backgroundColor: '#FEF3C7',
+    backgroundColor: colors.warningBg,
     alignItems: 'center', justifyContent: 'center', flexShrink: 0,
   },
-  ghostText: { fontFamily: fonts.sans, fontSize: 13, color: '#92400E', lineHeight: 19, marginBottom: 10 },
+  ghostText: { fontFamily: fonts.sans, fontSize: 13, color: colors.warningText, lineHeight: 19, marginBottom: 10 },
   ghostBtn: {
     flexDirection: 'row', alignItems: 'center', gap: 6,
     alignSelf: 'flex-start', backgroundColor: colors.surface,
@@ -474,11 +474,11 @@ function __gs_styles(colors) {
     borderRadius: radius.pill, paddingHorizontal: 24, paddingVertical: 14,
     marginBottom: 10,
   },
-  clockBtnOn: { backgroundColor: '#F0FDF4', borderWidth: 1.5, borderColor: '#86EFAC' },
+  clockBtnOn: { backgroundColor: colors.successBg, borderWidth: 1.5, borderColor: colors.successBorder },
   clockBtnOff: { backgroundColor: colors.surfaceAlt, borderWidth: 1.5, borderColor: 'rgba(30,58,95,0.1)' },
   clockDot: { width: 9, height: 9, borderRadius: 4.5 },
   clockBtnText: { fontFamily: fonts.sansSemiBold, fontSize: 15, color: colors.muted },
-  clockBtnTextOn: { color: '#15803D' },
+  clockBtnTextOn: { color: colors.success },
   clockHint: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, textAlign: 'center', lineHeight: 18 },
 
   // Rota
@@ -495,7 +495,7 @@ function __gs_styles(colors) {
     marginTop: 14, paddingTop: 14,
     borderTopWidth: 1, borderTopColor: 'rgba(30,58,95,0.08)',
   },
-  rotaNoteText: { fontFamily: fonts.sans, fontSize: 12, color: '#B45309', lineHeight: 18, fontStyle: 'italic' },
+  rotaNoteText: { fontFamily: fonts.sans, fontSize: 12, color: colors.warning, lineHeight: 18, fontStyle: 'italic' },
 
   // Toggle switch
   toggle: {

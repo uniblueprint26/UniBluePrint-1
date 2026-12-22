@@ -97,7 +97,7 @@ export default function HubProjectsScreen({ navigation }) {
                         <Text style={[st.meta, { color: colors.textSecondary }]}>{STATUS.find(x => x.key === p.status)?.label || 'Doing'}</Text>
                         <Text style={[st.meta, { color: colors.textSecondary }]}>{pct}%</Text>
                       </View>
-                      <Meter value={pct} color={p.status === 'done' ? '#22A55B' : CHART.blue} style={{ marginTop: 6 }} />
+                      <Meter value={pct} color={p.status === 'done' ? colors.success : CHART.blue} style={{ marginTop: 6 }} />
                     </Card>
                   </Press>
                 )

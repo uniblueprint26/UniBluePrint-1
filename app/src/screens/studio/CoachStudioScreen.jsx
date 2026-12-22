@@ -1,25 +1,26 @@
+import { useState } from 'react'
 import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { BarChart3, Calendar, Clock, MessageSquare, Ticket, TrendingUp, Users } from 'lucide-react-native'
+import { BarChart3, Calendar, ChevronDown, ChevronUp, Clock, Ticket, TrendingUp } from 'lucide-react-native'
 import Card from '../../components/ui/Card'
 import ScreenHeader from '../../components/ui/ScreenHeader'
 import { spacing } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { useAuth } from '../../context/AuthContext'
-import { TREND_DAYS, formatEuros, parseSpecialisms, useCoachBookingBreakdown, useCoachBookingTrend, useCoachBookings, useCoachEarnings } from '../../components/studio/coachStudioData'
+import { TREND_DAYS, formatEuros, useCoachBookingBreakdown, useCoachBookingTrend, useCoachBookings, useCoachEarnings } from '../../components/studio/coachStudioData'
 import { BookingTrendChart, EditProfileSection, IntroCallOfferSection, PayoutAccountSection, TierTermsSection, TransferHistorySection } from '../../components/studio/coachStudioParts'
 import { coachStudioStyles } from '../../components/studio/coachStudioStyles'
 
-export default function CoachStudioScreen({ navigation }) {
+export default function CoachStudioScreen({ navigation, embedded }) {
   const { colors } = useTheme()
   const styles = coachStudioStyles(colors)
   const insets = useSafeAreaInsets()
   const { setPortalMode, user } = useAuth()
-  const { loading: bookingsLoading, loadError: bookingsError, upcoming, activeClientCount, monthlyBookings, specialisation } = useCoachBookings(user?.id)
+  const { loading: bookingsLoading, loadError: bookingsError, upcoming, activeClientCount, monthlyBookings } = useCoachBookings(user?.id)
   const { loading: earningsLoading, loadError: earningsError, earnings } = useCoachEarnings(user?.id)
   const { loading: trendLoading, loadError: trendError, trend } = useCoachBookingTrend(user?.id)
   const { loading: breakdownLoading, loadError: breakdownError, breakdown } = useCoachBookingBreakdown(user?.id)
-  const specialisms = parseSpecialisms(specialisation)
+  const [showMoney, setShowMoney] = useState(false)
 
   function backToMyBlueprint() {
     setPortalMode('personal')
@@ -32,9 +33,11 @@ export default function CoachStudioScreen({ navigation }) {
     <View style={styles.screen}>
       <ScreenHeader
         variant="navy"
-        eyebrow="THE ELEVATION STUDIO"
-        exitTo={{ label: 'My Blueprint', onPress: backToMyBlueprint }}
-        title="Your Workspace"
+        eyebrow="ELEVATION STUDIO"
+        {...(embedded
+          ? { exitTo: { label: 'My account', onPress: () => navigation.navigate('ProfileAccount') } }
+          : { onBack: backToMyBlueprint, backLabel: 'My Blueprint' })}
+        title="Your profile"
         style={styles.header}
         titleStyle={styles.headerTitle}
       >
@@ -58,8 +61,11 @@ export default function CoachStudioScreen({ navigation }) {
         showsVerticalScrollIndicator={false}
       >
 
+        {/* Your Elevation profile: what students see, editable */}
+        <EditProfileSection userId={user?.id} />
+
         {/* Coach tools: bookings, hours, clients, check-ins, packages, exercises */}
-        <Card style={{ marginBottom: spacing.lg }}>
+        <Card style={{ marginTop: spacing.xl, marginBottom: spacing.sm }}>
           <Text style={styles.sectionEyebrow}>COACH TOOLS</Text>
           <Text style={[styles.editUnlinkedText, { marginTop: 6, marginBottom: 12 }]}>Bookings, your hours, clients, check-ins, packages and exercises.</Text>
           <TouchableOpacity accessibilityRole="button" activeOpacity={0.8} onPress={() => navigation.navigate('CoachTools')}>
@@ -103,20 +109,13 @@ export default function CoachStudioScreen({ navigation }) {
           </View>
         )}
 
-        {/* Client activity — no chat room is ever created from a booking and
-            there is no goals/milestone table anywhere, so there is nothing
-            real to show that is actually scoped to a coaching relationship.
-            Honest placeholder rather than fabricated activity. */}
-        <View style={[styles.sectionRow, { marginTop: spacing.xl }]}>
-          <MessageSquare size={14} color={colors.textPrimary} />
-          <Text style={styles.sectionEyebrow}>CLIENT ACTIVITY</Text>
-        </View>
-        <Card>
-          <Text style={styles.editUnlinkedText}>
-            Not built yet, there's no messaging or milestone tracking tied to your coaching clients today.
-          </Text>
-        </Card>
-
+        {/* Money and numbers sit behind one tap */}
+        <TouchableOpacity accessibilityRole="button" activeOpacity={0.8} onPress={() => setShowMoney(v => !v)} style={[styles.sectionRow, { marginTop: spacing.xl, justifyContent: 'space-between' }]}>
+          <Text style={styles.sectionEyebrow}>EARNINGS, PAYOUTS AND TERMS</Text>
+          {showMoney ? <ChevronUp size={16} color={colors.textPrimary} /> : <ChevronDown size={16} color={colors.textPrimary} />}
+        </TouchableOpacity>
+        {showMoney && (
+          <>
         {/* Earnings — real money now. Gross collected and paid-booking count
             come straight from coach_payments (actual confirmed Stripe
             charges). The coach's share is only ever shown when a tier +
@@ -238,25 +237,6 @@ export default function CoachStudioScreen({ navigation }) {
           </Card>
         )}
 
-        {/* Specialisms */}
-        <View style={[styles.sectionRow, { marginTop: spacing.xl }]}>
-          <Users size={14} color={colors.textPrimary} />
-          <Text style={styles.sectionEyebrow}>YOUR SPECIALISMS</Text>
-        </View>
-        {specialisms.length === 0 ? (
-          <Card>
-            <Text style={styles.editUnlinkedText}>No specialism on file yet. Operations can add one to your coach profile.</Text>
-          </Card>
-        ) : (
-          <View style={styles.pillWrap}>
-            {specialisms.map(label => (
-              <View key={label} style={styles.specialismPill}>
-                <Text style={styles.specialismPillText}>{label}</Text>
-              </View>
-            ))}
-          </View>
-        )}
-
         {/* Tier & Terms — read-only self-view */}
         <TierTermsSection userId={user?.id} />
 
@@ -266,8 +246,8 @@ export default function CoachStudioScreen({ navigation }) {
         {/* Payout History — past coach_payment_transfers attempts */}
         <TransferHistorySection userId={user?.id} />
 
-        {/* Edit My Profile — self-serve bio + photo */}
-        <EditProfileSection userId={user?.id} />
+          </>
+        )}
 
         {/* Intro Call Offer — self-serve toggle + price + duration */}
         <IntroCallOfferSection userId={user?.id} />

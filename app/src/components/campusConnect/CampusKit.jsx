@@ -42,7 +42,7 @@ export function Pill({ label, tone = 'neutral', kind = 'campus', style }) {
   let bg = colors.tabFill
   let fg = colors.textPrimary
   if (tone === 'accent') { bg = tint; fg = accent }
-  if (tone === 'good') { bg = isDark ? 'rgba(74,222,128,0.16)' : '#DCFCE7'; fg = isDark ? '#4ADE80' : '#15803D' }
+  if (tone === 'good') { bg = isDark ? 'rgba(74,222,128,0.16)' : '#DCFCE7'; fg = isDark ? '#4ADE80' : colors.success }
   return (
     <View style={[k.pill, { backgroundColor: bg }, style]}>
       <Text style={[k.pillText, { color: fg }]} numberOfLines={1}>{label}</Text>

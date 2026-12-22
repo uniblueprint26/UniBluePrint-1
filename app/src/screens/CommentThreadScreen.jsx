@@ -25,11 +25,11 @@ function initialsOf(name) {
 
 // Deterministic avatar tint — same idea as FeedKit's avatarBgFor, duplicated
 // here rather than exported since it's purely a cosmetic, non-shared detail.
-const AVATAR_BG = ['#FFF7ED', '#F0F9FF', '#FDF4FF', '#F0FDF4', '#EFF6FF', '#FEF2F2']
-function avatarBgFor(seed) {
+const AVATAR_BG = ['noticeBg', 'infoTint', 'purpleBg', 'successBg', 'infoTint', 'errorBg']
+function avatarBgFor(seed, colors) {
   let hash = 0
   for (const ch of String(seed || '')) hash = (hash * 31 + ch.charCodeAt(0)) % AVATAR_BG.length
-  return AVATAR_BG[Math.abs(hash)]
+  return colors[AVATAR_BG[Math.abs(hash)]]
 }
 
 // ── Post preview (read-only, compact) ───────────────────────────────────────
@@ -47,7 +47,7 @@ function PostPreview({ post, colors }) {
   return (
     <View style={styles.wrap}>
       <View style={styles.headerRow}>
-        <View style={[styles.avatar, { backgroundColor: avatarBgFor(post.user_id) }]}>
+        <View style={[styles.avatar, { backgroundColor: avatarBgFor(post.user_id, colors) }]}>
           <Text style={styles.avatarText}>{initialsOf(name)}</Text>
         </View>
         <View style={{ flex: 1, minWidth: 0 }}>
@@ -106,7 +106,7 @@ function CommentRow({ comment, isOwn, onDelete, colors }) {
   const name = comment.author_name || 'UniBlueprint member'
   return (
     <View style={styles.row}>
-      <View style={[styles.avatar, { backgroundColor: avatarBgFor(comment.user_id) }]}>
+      <View style={[styles.avatar, { backgroundColor: avatarBgFor(comment.user_id, colors) }]}>
         <Text style={styles.avatarText}>{initialsOf(name)}</Text>
       </View>
       <View style={{ flex: 1, minWidth: 0 }}>

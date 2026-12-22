@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { AlertTriangle } from 'lucide-react-native'
 import { fonts } from '../../constants/theme'
 import { useAuth } from '../../context/AuthContext'
+import { useTheme } from '../../context/ThemeContext'
 
 // Neutral copy — this used to reference a "free trial ends September 30th"
 // that doesn't exist (there is no free trial; Pricing offers a permanent
@@ -23,6 +24,8 @@ function bannerCopy() {
 export default function UnverifiedEmailBanner() {
   const { user, resendVerification } = useAuth()
   const insets = useSafeAreaInsets()
+  const { colors } = useTheme()
+  const styles = makeStyles(colors)
   const [status, setStatus] = useState('idle') // 'idle' | 'sending' | 'sent' | 'error'
 
   if (!user) return null
@@ -50,7 +53,7 @@ export default function UnverifiedEmailBanner() {
     // extra whitespace under the banner for not having to touch every
     // screen's own layout individually.
     <View style={[styles.banner, { paddingTop: insets.top + 8 }]}>
-      <AlertTriangle size={14} color="#92400E" strokeWidth={2} />
+      <AlertTriangle size={14} color={colors.warningText} strokeWidth={2} />
       <Text style={styles.text} numberOfLines={2}>{bannerCopy()}</Text>
       <TouchableOpacity accessibilityRole="button" onPress={handleResend} activeOpacity={0.7} style={styles.resendBtn} disabled={status === 'sending'}>
         <Text style={styles.resendText}>{resendLabel}</Text>
@@ -59,13 +62,13 @@ export default function UnverifiedEmailBanner() {
   )
 }
 
-const styles = StyleSheet.create({
+const makeStyles = (colors) => StyleSheet.create({
   banner: {
     flexDirection: 'row', alignItems: 'center', gap: 8,
-    backgroundColor: '#FEF3C7', borderBottomWidth: 1, borderBottomColor: '#FDE68A',
+    backgroundColor: colors.warningBg, borderBottomWidth: 1, borderBottomColor: colors.noticeBorder,
     paddingHorizontal: 14, paddingVertical: 8,
   },
-  text: { flex: 1, fontFamily: fonts.sans, fontSize: 11.5, color: '#92400E', lineHeight: 15 },
-  resendBtn: { paddingHorizontal: 10, paddingVertical: 5, backgroundColor: '#92400E', borderRadius: 6, flexShrink: 0 },
-  resendText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: '#FEF3C7' },
+  text: { flex: 1, fontFamily: fonts.sans, fontSize: 11.5, color: colors.warningText, lineHeight: 15 },
+  resendBtn: { paddingHorizontal: 10, paddingVertical: 5, backgroundColor: colors.warningText, borderRadius: 6, flexShrink: 0 },
+  resendText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.warningBg },
 })

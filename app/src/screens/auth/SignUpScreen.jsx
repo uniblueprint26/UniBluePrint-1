@@ -340,7 +340,7 @@ export default function SignUpScreen({ navigation }) {
 
           {!!error && (
             <View style={styles.errorBanner}>
-              <AlertCircle size={15} color="#B91C1C" />
+              <AlertCircle size={15} color={colors.errorText} />
               <Text style={styles.errorText}>{error}</Text>
             </View>
           )}

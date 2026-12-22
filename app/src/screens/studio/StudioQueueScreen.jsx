@@ -44,7 +44,7 @@ function StatusChip({ online }) {
   const styles = __gs_styles(colors)
   return (
     <View style={[styles.statusChip, online ? styles.statusChipOn : styles.statusChipOff]}>
-      <View style={[styles.statusDot, { backgroundColor: online ? '#16A34A' : colors.light }]} />
+      <View style={[styles.statusDot, { backgroundColor: online ? colors.success : colors.light }]} />
       <Text style={[styles.statusChipText, online && styles.statusChipTextOn]}>
         {online ? 'Online' : 'Offline'}
       </Text>

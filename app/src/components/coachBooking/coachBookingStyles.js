@@ -91,7 +91,7 @@ export function coachBookingStyles(colors) {
   summaryText: { fontFamily: fonts.sans, fontSize: 13, color: colors.textPrimary, lineHeight: 20 },
   summaryStrong: { fontFamily: fonts.sansSemiBold },
 
-  error: { fontFamily: fonts.sans, fontSize: 12, color: '#DC2626', marginTop: 12, textAlign: 'center' },
+  error: { fontFamily: fonts.sans, fontSize: 12, color: colors.destructive, marginTop: 12, textAlign: 'center' },
 
   confirmCta: {
     backgroundColor: colors.accentBg, borderRadius: radius.button, height: 54,

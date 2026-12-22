@@ -19,7 +19,7 @@ export function elevationScreenFm(colors) {
     fontFamily: fonts.sans, fontSize: 14, color: colors.textPrimary,
     marginBottom: 12,
   },
-  error: { fontFamily: fonts.sans, fontSize: 12, color: '#DC2626', marginBottom: 10 },
+  error: { fontFamily: fonts.sans, fontSize: 12, color: colors.destructive, marginBottom: 10 },
   sentText: { fontFamily: fonts.sans, fontSize: 14, color: colors.textPrimary, lineHeight: 21, marginBottom: 20 },
   doneBtn: { backgroundColor: colors.accentBg, borderRadius: radius.button, paddingVertical: 14, alignItems: 'center' },
   doneBtnText: { fontFamily: fonts.sansSemiBold, fontSize: 14, color: colors.accentFg },
@@ -131,7 +131,7 @@ export function elevationScreenStyles(colors) {
   // — closer to 3:4/4:5 than 1:1 — never gets cropped to fit a round slot.
   coachAvatarPhotoFrame: { width: 52, height: 68, borderRadius: 12, backgroundColor: colors.surfaceAlt, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: 'rgba(30,58,95,0.08)', overflow: 'hidden' },
   coachAvatarPhoto: { width: '100%', height: '100%' },
-  coachOnlineDot:  { position: 'absolute', bottom: 1, right: 1, width: 12, height: 12, borderRadius: 6, backgroundColor: '#16A34A', borderWidth: 2, borderColor: colors.white },
+  coachOnlineDot:  { position: 'absolute', bottom: 1, right: 1, width: 12, height: 12, borderRadius: 6, backgroundColor: colors.success, borderWidth: 2, borderColor: colors.white },
 
   coachName:     { fontFamily: fonts.sansSemiBold, fontSize: 15, color: colors.textPrimary },
   coachTitle:    { fontFamily: fonts.sans, fontSize: 11, color: colors.muted, lineHeight: 16, marginTop: 2 },
@@ -144,8 +144,8 @@ export function elevationScreenStyles(colors) {
   taglineQuoteText: { flex: 1, fontFamily: fonts.serifItalic, fontSize: 14.5, color: colors.textPrimary, lineHeight: 20 },
   coachBio:      { fontFamily: fonts.sans, fontSize: 13, color: colors.muted, lineHeight: 20, marginTop: 10 },
 
-  mentorPill:     { backgroundColor: '#F0FDF4', borderRadius: radius.badge, paddingHorizontal: 8, paddingVertical: 2, marginTop: 5, alignSelf: 'flex-start' },
-  mentorPillText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: '#15803D', letterSpacing: 0.3, textTransform: 'uppercase' },
+  mentorPill:     { backgroundColor: colors.successBg, borderRadius: radius.badge, paddingHorizontal: 8, paddingVertical: 2, marginTop: 5, alignSelf: 'flex-start' },
+  mentorPillText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.success, letterSpacing: 0.3, textTransform: 'uppercase' },
 
   photoStrip:     { borderRadius: radius.card, overflow: 'hidden', backgroundColor: colors.surfaceAlt },
   photoFrame:     { aspectRatio: 1, backgroundColor: colors.surfaceAlt, alignItems: 'center', justifyContent: 'center' },

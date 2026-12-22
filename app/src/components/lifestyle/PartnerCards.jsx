@@ -702,7 +702,7 @@ export function PartnerDetailSheet({ partner, visible, onClose, navigation, onSh
                   }}
                 >
                   <Text style={styles.crossLinkText}>{partner.crossLink.label}</Text>
-                  <ChevronRight size={14} color="#6D28D9" strokeWidth={2} />
+                  <ChevronRight size={14} color={colors.purple} strokeWidth={2} />
                 </TouchableOpacity>
               )}
             </ScrollView>
@@ -796,7 +796,7 @@ export function getPartnerStyles(colors) {
     backgroundColor: 'rgba(20,90,62,0.1)', borderRadius: radius.badge,
     paddingHorizontal: 8, paddingVertical: 3,
   },
-  gridDealPillText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: '#145A3E', lineHeight: 14 },
+  gridDealPillText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.successText, lineHeight: 14 },
   // Reserves the same vertical rhythm a deal pill would take up, so a
   // no-deal card doesn't read as visually "cut short" against its neighbours.
   gridCardSpacer: { height: 4, marginTop: 8 },
@@ -838,7 +838,7 @@ export function getPartnerStyles(colors) {
     backgroundColor: 'rgba(20,90,62,0.1)', borderRadius: radius.badge,
     paddingHorizontal: 9, paddingVertical: 3,
   },
-  dealPillText: { fontFamily: fonts.sansSemiBold, fontSize: 11.5, color: '#145A3E' },
+  dealPillText: { fontFamily: fonts.sansSemiBold, fontSize: 11.5, color: colors.successText },
 
   // Follow toggle — PartnerDetailSheet's header row, next to the brand name.
   followBtn: {
@@ -869,8 +869,8 @@ export function getPartnerStyles(colors) {
   // exception (matches the map's gold = live / grey = incoming language).
   soonCard: {
     width: '47%',
-    backgroundColor: '#FFFFFF', borderRadius: radius.card,
-    borderWidth: 1, borderColor: '#000000',
+    backgroundColor: colors.surface, borderRadius: radius.card,
+    borderWidth: 1, borderColor: colors.textPrimary,
     padding: 12, ...shadows.card,
   },
   soonIconWrap: {
@@ -878,9 +878,9 @@ export function getPartnerStyles(colors) {
     backgroundColor: colors.gold,
     alignItems: 'center', justifyContent: 'center',
   },
-  soonBrand:    { fontFamily: fonts.sansSemiBold, fontSize: 13, color: '#000000', marginTop: 10, lineHeight: 17, letterSpacing: 1 },
-  soonLocation: { fontFamily: fonts.sans, fontSize: 11, color: '#000000', marginTop: 4 },
-  soonCategory: { fontFamily: fonts.sans, fontSize: 11, color: '#4B5563', marginTop: 2 },
+  soonBrand:    { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.textPrimary, marginTop: 10, lineHeight: 17, letterSpacing: 1 },
+  soonLocation: { fontFamily: fonts.sans, fontSize: 11, color: colors.textPrimary, marginTop: 4 },
+  soonCategory: { fontFamily: fonts.sans, fontSize: 11, color: colors.textSecondary, marginTop: 2 },
 
   // Partner List Row — Explore's collapsible category → list → card pattern
   listRow: {
@@ -896,7 +896,7 @@ export function getPartnerStyles(colors) {
     backgroundColor: 'rgba(20,90,62,0.1)', borderRadius: radius.badge,
     paddingHorizontal: 8, paddingVertical: 3, marginRight: 8, maxWidth: 100,
   },
-  listRowDealText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: '#145A3E' },
+  listRowDealText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.successText },
 
   // Category Accordion — collapsible section wrapping a category's list rows
   accordionSection: { marginBottom: 10 },
@@ -1054,9 +1054,9 @@ export function getPartnerStyles(colors) {
   // Cross-link (partner ↔ coach profile)
   crossLinkCard: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10,
-    backgroundColor: '#F5F3FF', borderRadius: 8, padding: 14,
+    backgroundColor: colors.purpleBg, borderRadius: 8, padding: 14,
     borderWidth: 1, borderColor: '#DDD6FE', marginTop: 16,
   },
-  crossLinkText: { fontFamily: fonts.sansMedium, fontSize: 13, color: '#6D28D9', lineHeight: 19, flex: 1 },
+  crossLinkText: { fontFamily: fonts.sansMedium, fontSize: 13, color: colors.purple, lineHeight: 19, flex: 1 },
   })
 }

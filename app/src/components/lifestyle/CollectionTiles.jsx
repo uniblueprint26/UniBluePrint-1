@@ -230,7 +230,7 @@ export function getCollectionStyles(colors) {
   },
   tileBrand:    { fontFamily: fonts.serif, fontSize: 13.5, color: colors.textPrimary },
   tileProduct:  { fontFamily: fonts.sans, fontSize: 11, color: colors.muted, marginTop: 2, lineHeight: 14 },
-  tileDeal:     { fontFamily: fonts.sansSemiBold, fontSize: 11, color: '#145A3E', marginTop: 4 },
+  tileDeal:     { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.successText, marginTop: 4 },
   tileCategory: { fontFamily: fonts.sans, fontSize: 11, color: colors.light, marginTop: 4 },
 
   // Branded placeholder — hero and grid share the same recipe at two sizes.

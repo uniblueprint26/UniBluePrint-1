@@ -35,11 +35,11 @@ export function signupStyles(colors) {
 
   errorBanner: {
     flexDirection: 'row', alignItems: 'flex-start', gap: 10,
-    backgroundColor: '#FEF2F2', borderRadius: radius.button,
+    backgroundColor: colors.errorBg, borderRadius: radius.button,
     borderWidth: 1, borderColor: '#FCA5A5',
     padding: 12, marginBottom: spacing.md,
   },
-  errorText: { fontFamily: fonts.sans, fontSize: 13, color: '#B91C1C', flex: 1, lineHeight: 19 },
+  errorText: { fontFamily: fonts.sans, fontSize: 13, color: colors.errorText, flex: 1, lineHeight: 19 },
 
   field: { marginTop: spacing.lg },
   label: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.textPrimary, marginBottom: 8 },
@@ -106,7 +106,7 @@ export function signupStyles(colors) {
 
   // Info card (PLC note)
   infoCard: {
-    backgroundColor: '#EFF6FF', borderRadius: radius.card,
+    backgroundColor: colors.infoTint, borderRadius: radius.card,
     padding: 14, marginTop: spacing.md,
     borderWidth: 1, borderColor: colors.border,
   },
@@ -177,8 +177,8 @@ export function signupStyles(colors) {
 
   // Trade category badges in apprenticeship dropdown
   tradeCategoryBadge: { flexShrink: 0, borderRadius: 6, paddingHorizontal: 8, paddingVertical: 4, alignItems: 'center', minWidth: 52 },
-  tradeCraft:         { backgroundColor: '#EFF6FF' },
-  tradeConsortium:    { backgroundColor: '#F0FDF4' },
+  tradeCraft:         { backgroundColor: colors.infoTint },
+  tradeConsortium:    { backgroundColor: colors.successBg },
   // tradeCraft/tradeConsortium are both fixed pale backgrounds — this text
   // needs a fixed dark color too, not textPrimary.
   tradeCategoryText:  { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.navy },

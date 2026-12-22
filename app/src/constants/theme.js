@@ -41,6 +41,19 @@ export const lightColors = {
   infoBg: 'rgba(30,58,95,0.06)',
   successBg: '#F0FDF4',
   newBadge: '#7C3AED',
+  // Status tints (2026-12-22): banners, chips and notes that used to carry their own typed-in hex.
+  errorBg: '#FEF2F2',
+  errorText: '#B91C1C',
+  warningText: '#92400E',
+  noticeBg: '#FFFBEB',
+  noticeBorder: '#FDE68A',
+  successText: '#166534',
+  successBorder: '#86EFAC',
+  infoTint: '#EFF6FF',
+  infoText: '#1D4ED8',
+  infoBorder: '#BFDBFE',
+  purple: '#6D28D9',
+  purpleBg: '#F5F3FF',
 
   // Semantic roles (mode-aware) — prefer these in any screen/component
   // that's been migrated to useTheme() over the brand swatches above.
@@ -95,6 +108,18 @@ export const darkColors = {
   infoBg: 'rgba(245,240,232,0.06)',
   successBg: 'rgba(74,222,128,0.12)',
   newBadge: '#A78BFA',
+  errorBg: 'rgba(252,165,165,0.12)',
+  errorText: '#FCA5A5',
+  warningText: '#FCD34D',
+  noticeBg: 'rgba(251,191,36,0.10)',
+  noticeBorder: 'rgba(251,191,36,0.28)',
+  successText: '#86EFAC',
+  successBorder: 'rgba(74,222,128,0.35)',
+  infoTint: 'rgba(147,197,253,0.12)',
+  infoText: '#93C5FD',
+  infoBorder: 'rgba(147,197,253,0.30)',
+  purple: '#C4B5FD',
+  purpleBg: 'rgba(167,139,250,0.14)',
 
   // Founder decision (2026-10-14): direct swap of the brand's own navy/
   // cream, not a separate muted near-black palette — background IS the

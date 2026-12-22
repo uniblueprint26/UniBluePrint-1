@@ -59,7 +59,7 @@ export default function HubBuddyScreen({ navigation, route }) {
             <View style={st.pills}>
               <Pill label={b.name || 'Buddy'} color={colors.textPrimary} solid={false} />
               {!!b.team && <Pill label={teamOf(b.team).label} color={teamOf(b.team).color} />}
-              <Pill label={(bd?.online || []).includes(dayKey()) ? 'Online today' : 'Not on yet'} color={(bd?.online || []).includes(dayKey()) ? '#22A55B' : colors.textSecondary} />
+              <Pill label={(bd?.online || []).includes(dayKey()) ? 'Online today' : 'Not on yet'} color={(bd?.online || []).includes(dayKey()) ? colors.success : colors.textSecondary} />
             </View>
             <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
               <StatTile value={streak(bd?.online || [])} label="Their streak" />

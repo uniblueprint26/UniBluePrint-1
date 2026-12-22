@@ -313,7 +313,7 @@ function getStyles(colors) {
 
   errorWrap: { alignItems: 'center', gap: 6 },
   errorText: {
-    fontFamily: fonts.sans, fontSize: 13, color: '#DC2626',
+    fontFamily: fonts.sans, fontSize: 13, color: colors.destructive,
     textAlign: 'center', lineHeight: 19,
   },
   retryText: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.textPrimary },

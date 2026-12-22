@@ -19,7 +19,7 @@ export function coachProfileM(colors) {
     fontFamily: fonts.sans, fontSize: 14, color: colors.textPrimary,
     marginBottom: 12,
   },
-  error: { fontFamily: fonts.sans, fontSize: 12, color: '#DC2626', marginBottom: 10 },
+  error: { fontFamily: fonts.sans, fontSize: 12, color: colors.destructive, marginBottom: 10 },
   sentText: { fontFamily: fonts.sans, fontSize: 14, color: colors.textPrimary, lineHeight: 21, marginBottom: 20 },
   doneBtn: { backgroundColor: colors.accentBg, borderRadius: radius.button, paddingVertical: 14, alignItems: 'center' },
   doneBtnText: { fontFamily: fonts.sansSemiBold, fontSize: 14, color: colors.accentFg },
@@ -126,8 +126,8 @@ export function coachProfileStyles(colors) {
   locationText:  { fontFamily: fonts.sans, fontSize: 13, color: colors.muted },
 
   // Mentor badge
-  mentorBadge:     { backgroundColor: '#F0FDF4', borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 5, marginTop: 10 },
-  mentorBadgeText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: '#15803D', letterSpacing: 0.4, textTransform: 'uppercase' },
+  mentorBadge:     { backgroundColor: colors.successBg, borderRadius: radius.pill, paddingHorizontal: 12, paddingVertical: 5, marginTop: 10 },
+  mentorBadgeText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.success, letterSpacing: 0.4, textTransform: 'uppercase' },
 
   // Tagline — gold left accent (rather than a plain tinted box) for a
   // warmer, more premium editorial feel.
@@ -199,24 +199,24 @@ export function coachProfileStyles(colors) {
   pricelistPrice:   { fontFamily: fonts.serif, fontSize: 18, color: colors.goldDeep },
 
   // Notes
-  noteCard:    { backgroundColor: '#FFFBEB', borderRadius: 8, padding: 14, borderWidth: 1, borderColor: '#FDE68A', marginTop: 12 },
-  noteText:    { fontFamily: fonts.sans, fontSize: 13, color: '#92400E', lineHeight: 20 },
-  bookingCard: { backgroundColor: '#EFF6FF', borderRadius: 8, padding: 14, borderWidth: 1, borderColor: 'rgba(30,58,95,0.12)' },
+  noteCard:    { backgroundColor: colors.noticeBg, borderRadius: 8, padding: 14, borderWidth: 1, borderColor: colors.noticeBorder, marginTop: 12 },
+  noteText:    { fontFamily: fonts.sans, fontSize: 13, color: colors.warningText, lineHeight: 20 },
+  bookingCard: { backgroundColor: colors.infoTint, borderRadius: 8, padding: 14, borderWidth: 1, borderColor: 'rgba(30,58,95,0.12)' },
   bookingText: { fontFamily: fonts.sans, fontSize: 13, color: colors.navy, lineHeight: 20 },
 
   // Cross-link (coach ↔ partner listing)
   crossLinkCard: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10,
-    backgroundColor: '#F5F3FF', borderRadius: 8, padding: 14,
+    backgroundColor: colors.purpleBg, borderRadius: 8, padding: 14,
     borderWidth: 1, borderColor: '#DDD6FE',
   },
-  crossLinkText: { fontFamily: fonts.sansMedium, fontSize: 13, color: '#6D28D9', lineHeight: 19, flex: 1 },
+  crossLinkText: { fontFamily: fonts.sansMedium, fontSize: 13, color: colors.purple, lineHeight: 19, flex: 1 },
 
   // Package
-  packageCard: { backgroundColor: '#F0FDF4', borderRadius: radius.card, padding: 18, gap: 10 },
+  packageCard: { backgroundColor: colors.successBg, borderRadius: radius.card, padding: 18, gap: 10 },
   packageRow:  { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
-  packageDot:  { width: 6, height: 6, borderRadius: 3, backgroundColor: '#15803D', marginTop: 7, flexShrink: 0 },
-  packageText: { fontFamily: fonts.sans, fontSize: 14, color: '#166534', lineHeight: 21, flex: 1 },
+  packageDot:  { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.success, marginTop: 7, flexShrink: 0 },
+  packageText: { fontFamily: fonts.sans, fontSize: 14, color: colors.successText, lineHeight: 21, flex: 1 },
 
   // Contact
   contactList: { backgroundColor: colors.surface, borderRadius: radius.card, overflow: 'hidden', ...shadows.card },

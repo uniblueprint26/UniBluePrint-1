@@ -44,7 +44,7 @@ export default function HubTeamScreen({ navigation }) {
         <>
           <ChipRow options={[{ key: 'all', label: 'Everyone' }, ...TEAMS.map(t => ({ key: t.key, label: t.label }))]} value={pod} onChange={setPod} />
           <View style={{ flexDirection: 'row', gap: 10, marginTop: 14 }}>
-            <StatTile value={`${online}/${rows.length}`} label="Online today" color="#22A55B" />
+            <StatTile value={`${online}/${rows.length}`} label="Online today" color={colors.success} />
             <StatTile value={hours} label="Hours this week" color={CHART.blue} />
           </View>
           <View style={{ flexDirection: 'row', gap: 10, marginTop: 10 }}>

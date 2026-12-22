@@ -201,7 +201,7 @@ export default function FounderPortalScreen({ navigation }) {
         </View>
         <StatTileRow>
           <StatTile
-            icon={Users} iconBg="#EFF6FF" iconColor={colors.textPrimary}
+            icon={Users} iconBg={colors.infoTint} iconColor={colors.textPrimary}
             value={userCount != null ? formatNumber(userCount) : 'n/a'} label="Total Users" border
           />
           <StatTile
@@ -227,7 +227,7 @@ export default function FounderPortalScreen({ navigation }) {
         <Card style={styles.queueCard}>
           <View style={styles.queueRow}>
             <StatTile
-              icon={Inbox} iconBg="#EFF6FF" iconColor={colors.textPrimary}
+              icon={Inbox} iconBg={colors.infoTint} iconColor={colors.textPrimary}
               value={queue?.queued != null ? formatNumber(queue.queued) : 'n/a'} label="Queued" border
             />
             <StatTile
@@ -235,16 +235,16 @@ export default function FounderPortalScreen({ navigation }) {
               value={queue?.in_progress != null ? formatNumber(queue.in_progress) : 'n/a'} label="In Progress" border
             />
             <StatTile
-              icon={CheckCircle2} iconBg="#F0FDF4" iconColor={colors.success}
+              icon={CheckCircle2} iconBg={colors.successBg} iconColor={colors.success}
               value={queue?.completed_today != null ? formatNumber(queue.completed_today) : 'n/a'} label="Completed Today"
             />
           </View>
           <View style={styles.urgencyRow}>
-            <View style={[styles.urgencyDot, { backgroundColor: '#DC2626' }]} />
+            <View style={[styles.urgencyDot, { backgroundColor: colors.destructive }]} />
             <Text style={styles.urgencyText}>{formatNumber(queue?.red_count ?? 0)} red</Text>
             <View style={[styles.urgencyDot, { backgroundColor: '#F59E0B' }]} />
             <Text style={styles.urgencyText}>{formatNumber(queue?.amber_count ?? 0)} amber</Text>
-            <View style={[styles.urgencyDot, { backgroundColor: '#16A34A' }]} />
+            <View style={[styles.urgencyDot, { backgroundColor: colors.success }]} />
             <Text style={styles.urgencyText}>{formatNumber(queue?.green_count ?? 0)} green</Text>
           </View>
         </Card>

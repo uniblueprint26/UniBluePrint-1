@@ -88,7 +88,8 @@ export default function HomeScreen({ navigation }) {
     if (isFinance)    list.push({ label: 'Finance Dashboard',    route: 'FinancePortal' })
     if (isHandler)    list.push({ label: 'The Blueprint Studio', route: 'StudioQueue' })
     if (isCoach)      list.push({ label: 'The Elevation Studio', route: 'CoachStudio' })
-    if (isBusiness)   list.push({ label: 'Partner Portal',       route: 'PartnerPortalApp' })
+    // A coach only ever sees the Elevation Studio. Their listing is edited there.
+    if (isBusiness && !isCoach) list.push({ label: 'Partner Portal',       route: 'PartnerPortalApp' })
     // Same dashboards as the website. They open in the browser.
     if (isOutreach)   list.push({ label: 'Outreach Dashboard',   url: `${SITE_URL}/admin/outreach` })
     if (isMarketing)  list.push({ label: 'Marketing Dashboard',  url: `${SITE_URL}/admin/marketing` })

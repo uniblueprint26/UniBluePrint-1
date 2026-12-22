@@ -68,14 +68,14 @@ export default function ForgotPasswordScreen({ navigation }) {
 
           {!!error && (
             <View style={styles.errorBanner}>
-              <AlertCircle size={15} color="#B91C1C" />
+              <AlertCircle size={15} color={colors.errorText} />
               <Text style={styles.errorText}>{error}</Text>
             </View>
           )}
 
           {sent ? (
             <View style={styles.successBanner}>
-              <CheckCircle size={20} color="#16A34A" />
+              <CheckCircle size={20} color={colors.success} />
               <View style={{ flex: 1 }}>
                 <Text style={styles.successTitle}>Email sent</Text>
                 <Text style={styles.successSub}>
@@ -153,20 +153,20 @@ function __gs_styles(colors) {
 
   errorBanner: {
     flexDirection: 'row', alignItems: 'flex-start', gap: 10,
-    backgroundColor: '#FEF2F2', borderRadius: radius.button,
+    backgroundColor: colors.errorBg, borderRadius: radius.button,
     borderWidth: 1, borderColor: '#FCA5A5',
     padding: 12, marginTop: spacing.md,
   },
-  errorText: { fontFamily: fonts.sans, fontSize: 13, color: '#B91C1C', flex: 1, lineHeight: 19 },
+  errorText: { fontFamily: fonts.sans, fontSize: 13, color: colors.errorText, flex: 1, lineHeight: 19 },
 
   successBanner: {
     flexDirection: 'row', alignItems: 'flex-start', gap: 14,
-    backgroundColor: '#F0FDF4', borderRadius: radius.card,
-    borderWidth: 1, borderColor: '#86EFAC',
+    backgroundColor: colors.successBg, borderRadius: radius.card,
+    borderWidth: 1, borderColor: colors.successBorder,
     padding: 16, marginTop: spacing.xl,
   },
-  successTitle: { fontFamily: fonts.sansSemiBold, fontSize: 15, color: '#15803D', marginBottom: 4 },
-  successSub: { fontFamily: fonts.sans, fontSize: 13, color: '#166534', lineHeight: 19 },
+  successTitle: { fontFamily: fonts.sansSemiBold, fontSize: 15, color: colors.success, marginBottom: 4 },
+  successSub: { fontFamily: fonts.sans, fontSize: 13, color: colors.successText, lineHeight: 19 },
 
   field: { marginTop: spacing.lg },
   label: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.textPrimary, marginBottom: 8 },

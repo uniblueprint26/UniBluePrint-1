@@ -30,7 +30,7 @@ function __gs_styles(colors) {
     alignItems: 'center',
     alignSelf: 'flex-start',
     gap: 4,
-    backgroundColor: '#FEF9C3',
+    backgroundColor: colors.noticeBg,
     borderRadius: radius.pill,
     paddingHorizontal: 10,
     paddingVertical: 5,

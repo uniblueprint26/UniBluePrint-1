@@ -69,7 +69,7 @@ export default function HubToolkitScreen({ navigation }) {
             {AI_SHELF.tools.map(t => (
               <Card key={t.name}>
                 <Text style={[st.title, { color: colors.textPrimary }]}>{t.name}</Text>
-                <Text style={[st.k, { color: '#22A55B' }]}>Good for</Text><Text style={[st.small, { color: colors.textPrimary }]}>{t.good}</Text>
+                <Text style={[st.k, { color: colors.success }]}>Good for</Text><Text style={[st.small, { color: colors.textPrimary }]}>{t.good}</Text>
                 <Text style={[st.k, { color: '#D2833A' }]}>Be careful</Text><Text style={[st.small, { color: colors.textPrimary }]}>{t.careful}</Text>
                 <Text style={[st.k, { color: CHART.blue }]}>Try this</Text><Text style={[st.small, { color: colors.textPrimary }]}>{t.example}</Text>
               </Card>
@@ -90,7 +90,7 @@ export default function HubToolkitScreen({ navigation }) {
                 <Card key={p.id}>
                   <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                     <Text style={[st.title, { color: colors.textPrimary, flex: 1 }]}>{p.text}</Text>
-                    {on !== null && <Pill label={on ? 'On track' : 'Not yet'} color={on ? '#22A55B' : '#D2833A'} />}
+                    {on !== null && <Pill label={on ? 'On track' : 'Not yet'} color={on ? colors.success : '#D2833A'} />}
                   </View>
                   <Text style={[st.small, { color: colors.textSecondary }]}>{p.metric}. Target {p.lowerIsBetter ? 'under' : 'at least'} {p.target} {p.unit}</Text>
                   {vals.length > 1 ? <View style={{ marginTop: 8 }}><AreaChart values={vals} labels={vals.map((_, i) => `W${i + 1}`)} color={on === false ? '#D2833A' : CHART.teal} height={90} /></View> : <Meter value={vals[0] || 0} max={p.target || 1} color={CHART.teal} style={{ marginTop: 10 }} />}

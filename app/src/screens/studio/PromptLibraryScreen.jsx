@@ -35,7 +35,7 @@ function PromptCard({ item }) {
         </View>
         <View style={[styles.copyIconWrap, copied && styles.copyIconWrapDone]}>
           {copied
-            ? <Check size={14} color="#15803D" strokeWidth={2.5} />
+            ? <Check size={14} color={colors.success} strokeWidth={2.5} />
             : <Copy size={14} color={colors.muted} strokeWidth={2} />}
         </View>
       </Card>
@@ -183,7 +183,7 @@ function __gs_styles(colors) {
     backgroundColor: colors.surfaceAlt,
     alignItems: 'center', justifyContent: 'center', flexShrink: 0,
   },
-  copyIconWrapDone: { backgroundColor: '#F0FDF4' },
+  copyIconWrapDone: { backgroundColor: colors.successBg },
 
   emptyText: { fontFamily: fonts.sans, fontSize: 13, color: colors.muted, textAlign: 'center', marginTop: 40 },
   })

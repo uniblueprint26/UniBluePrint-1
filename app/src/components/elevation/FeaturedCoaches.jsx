@@ -100,7 +100,6 @@ export default function FeaturedCoaches({ coaches, onOpen }) {
   const ref = useRef(null)
   if (!coaches || coaches.length === 0) return null
   const current = coaches[Math.min(index, coaches.length - 1)]
-  const first = index === 0 && current.id === coaches[0].id
 
   return (
     <View>
@@ -138,10 +137,10 @@ export default function FeaturedCoaches({ coaches, onOpen }) {
       <Pressable
         onPress={() => onOpen(current)}
         accessibilityRole="button"
-        accessibilityLabel={first ? `Meet ${coachFirstName(current)}` : `View profile of ${coachDisplayName(current)}`}
+        accessibilityLabel={`Meet ${coachFirstName(current)}`}
         style={[styles.btn, { width: cardW, backgroundColor: colors.accentBg }]}
       >
-        <Text style={{ fontFamily: fonts.sansBold, fontSize: 16, color: colors.accentFg }}>{first ? `Meet ${coachFirstName(current)}` : 'View profile'}</Text>
+        <Text style={{ fontFamily: fonts.sansBold, fontSize: 16, color: colors.accentFg }}>{`Meet ${coachFirstName(current)}`}</Text>
       </Pressable>
     </View>
   )

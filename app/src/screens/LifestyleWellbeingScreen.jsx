@@ -178,7 +178,7 @@ export default function LifestyleWellbeingScreen({ navigation }) {
           </View>
           <Card style={[styles.sheetListCard, { marginTop: 12 }]}>
             {CRISIS.items.map((line, i) => (
-              <SupportLineRow key={line.name} line={line} accent="#DC2626" last={i === CRISIS.items.length - 1} />
+              <SupportLineRow key={line.name} line={line} accent={colors.destructive} last={i === CRISIS.items.length - 1} />
             ))}
           </Card>
 
@@ -246,7 +246,7 @@ function __gs_styles(colors) {
   content: { paddingHorizontal: spacing.md, paddingTop: spacing.lg },
 
   crisisBanner: {
-    backgroundColor: '#DC2626', borderRadius: radius.button,
+    backgroundColor: colors.destructive, borderRadius: radius.button,
     flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14,
   },
   crisisBannerText: { fontFamily: fonts.sansMedium, fontSize: 13, color: colors.white, flex: 1, lineHeight: 19 },

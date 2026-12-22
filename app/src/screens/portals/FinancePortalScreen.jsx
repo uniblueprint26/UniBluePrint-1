@@ -153,7 +153,7 @@ export default function FinancePortalScreen({ navigation }) {
             value={revenue ? formatCents(revenue.estimated_mrr_cents) : 'n/a'} label="Est. MRR" border
           />
           <StatTile
-            icon={TrendingUp} iconBg="#F0FDF4" iconColor={colors.success}
+            icon={TrendingUp} iconBg={colors.successBg} iconColor={colors.success}
             value={revenue ? formatCents(revenue.estimated_arr_cents) : 'n/a'} label="Est. ARR"
           />
         </StatTileRow>
@@ -189,7 +189,7 @@ export default function FinancePortalScreen({ navigation }) {
         </Text>
         <StatTileRow>
           <StatTile
-            icon={GraduationCap} iconBg="#EFF6FF" iconColor="#2563EB"
+            icon={GraduationCap} iconBg={colors.infoTint} iconColor="#2563EB"
             value={oneTimeRevenue ? formatCents(oneTimeRevenue.foundation_revenue_cents) : 'n/a'}
             label={`Foundation (${formatNumber(oneTimeRevenue?.foundation_payments_count ?? 0)})`} border
           />
@@ -201,7 +201,7 @@ export default function FinancePortalScreen({ navigation }) {
         </StatTileRow>
         <StatTileRow style={{ marginTop: 10 }}>
           <StatTile
-            icon={Megaphone} iconBg="#F0FDF4" iconColor={colors.success}
+            icon={Megaphone} iconBg={colors.successBg} iconColor={colors.success}
             value={oneTimeRevenue ? formatCents(oneTimeRevenue.board_listing_revenue_cents) : 'n/a'}
             label={`Board listings (${formatNumber(oneTimeRevenue?.board_listing_payments_count ?? 0)})`} border
           />
@@ -225,7 +225,7 @@ export default function FinancePortalScreen({ navigation }) {
               label={`Pending (${formatNumber(commissions?.pending_count ?? 0)})`} border
             />
             <StatTile
-              icon={Receipt} iconBg="#F0FDF4" iconColor={colors.success}
+              icon={Receipt} iconBg={colors.successBg} iconColor={colors.success}
               value={commissions ? formatCents(commissions.paid_amount_cents) : 'n/a'}
               label={`Paid (${formatNumber(commissions?.paid_count ?? 0)})`}
             />
@@ -251,7 +251,7 @@ export default function FinancePortalScreen({ navigation }) {
               label={`Pending (${formatNumber(payouts?.pending_count ?? 0)})`} border
             />
             <StatTile
-              icon={Receipt} iconBg="#F0FDF4" iconColor={colors.success}
+              icon={Receipt} iconBg={colors.successBg} iconColor={colors.success}
               value={payouts ? formatCents(payouts.paid_amount_cents) : 'n/a'}
               label={`Paid (${formatNumber(payouts?.paid_count ?? 0)})`}
             />
@@ -278,7 +278,7 @@ export default function FinancePortalScreen({ navigation }) {
               label={`Pending (${formatNumber(coachPayouts?.pending_count ?? 0)})`} border
             />
             <StatTile
-              icon={Receipt} iconBg="#F0FDF4" iconColor={colors.success}
+              icon={Receipt} iconBg={colors.successBg} iconColor={colors.success}
               value={coachPayouts ? formatCents(coachPayouts.transferred_amount_cents) : 'n/a'}
               label={`Transferred (${formatNumber(coachPayouts?.transferred_count ?? 0)})`}
             />

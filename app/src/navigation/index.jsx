@@ -395,10 +395,22 @@ function BlueprintTourReplay({ navigation }) {
   return <BlueprintTourScreen mode="replay" onFinish={safeGoBack} />
 }
 
+// The Profile tab shows the right profile for the account. A coach lands on their
+// Elevation profile, a partner on their business profile, everyone else on the
+// personal profile. Team roles keep the personal profile.
+function ProfileTab(props) {
+  const { isCoach, isBusiness, isFounder, isOperations, isFinance, isHandler } = useAuth()
+  const team = isFounder || isOperations || isFinance || isHandler
+  if (isCoach && !team) return <CoachStudioScreen {...props} embedded />
+  if (isBusiness && !team) return <PartnerPortalScreen {...props} embedded />
+  return <ProfileScreen {...props} />
+}
+
 function ProfileStack() {
   return (
     <Stack.Navigator screenOptions={noHeader}>
-      <Stack.Screen name="ProfileMain"  component={ProfileScreen}     />
+      <Stack.Screen name="ProfileMain"  component={ProfileTab}        />
+      <Stack.Screen name="ProfileAccount" component={ProfileScreen}    />
       <Stack.Screen name="About"        component={AboutScreen}       />
       <Stack.Screen name="Pricing"      component={PricingScreen}     />
       <Stack.Screen name="FAQs"         component={FAQsScreen}        />

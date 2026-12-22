@@ -195,7 +195,7 @@ export default function OperationsPortalScreen({ navigation }) {
             <>
               <View style={styles.queueRow}>
                 <StatTile
-                  icon={Inbox} iconBg="#EFF6FF" iconColor={colors.textPrimary}
+                  icon={Inbox} iconBg={colors.infoTint} iconColor={colors.textPrimary}
                   value={queue?.queued != null ? formatNumber(queue.queued) : 'n/a'} label="Queued" border
                 />
                 <StatTile
@@ -203,16 +203,16 @@ export default function OperationsPortalScreen({ navigation }) {
                   value={queue?.in_progress != null ? formatNumber(queue.in_progress) : 'n/a'} label="In Progress" border
                 />
                 <StatTile
-                  icon={CheckCircle2} iconBg="#F0FDF4" iconColor={colors.success}
+                  icon={CheckCircle2} iconBg={colors.successBg} iconColor={colors.success}
                   value={queue?.completed_today != null ? formatNumber(queue.completed_today) : 'n/a'} label="Completed Today"
                 />
               </View>
               <View style={styles.urgencyRow}>
-                <View style={[styles.urgencyDot, { backgroundColor: '#DC2626' }]} />
+                <View style={[styles.urgencyDot, { backgroundColor: colors.destructive }]} />
                 <Text style={styles.urgencyText}>{formatNumber(queue?.red_count ?? 0)} red</Text>
                 <View style={[styles.urgencyDot, { backgroundColor: '#F59E0B' }]} />
                 <Text style={styles.urgencyText}>{formatNumber(queue?.amber_count ?? 0)} amber</Text>
-                <View style={[styles.urgencyDot, { backgroundColor: '#16A34A' }]} />
+                <View style={[styles.urgencyDot, { backgroundColor: colors.success }]} />
                 <Text style={styles.urgencyText}>{formatNumber(queue?.green_count ?? 0)} green</Text>
               </View>
             </>
@@ -412,7 +412,7 @@ function __gs_styles(colors) {
   listRow: { padding: 14 },
   gdprRow: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14 },
   dueText: { fontFamily: fonts.sans, fontSize: 11, color: colors.muted, marginTop: 3 },
-  dueTextOverdue: { color: '#DC2626', fontFamily: fonts.sansSemiBold },
+  dueTextOverdue: { color: colors.destructive, fontFamily: fonts.sansSemiBold },
   markDoneBtn: {
     flexDirection: 'row', alignItems: 'center', gap: 5, flexShrink: 0,
     backgroundColor: 'rgba(30,58,95,0.06)', borderRadius: radius.pill,
@@ -425,7 +425,7 @@ function __gs_styles(colors) {
   emptyRow: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, fontStyle: 'italic', padding: 14 },
   gdprStateRow: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14 },
   gdprStateText: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted },
-  gdprErrorText: { fontFamily: fonts.sansMedium, fontSize: 12.5, color: '#DC2626', lineHeight: 18 },
+  gdprErrorText: { fontFamily: fonts.sansMedium, fontSize: 12.5, color: colors.destructive, lineHeight: 18 },
   retryBtn: {
     flexDirection: 'row', alignItems: 'center', gap: 5, flexShrink: 0,
     backgroundColor: 'rgba(30,58,95,0.06)', borderRadius: radius.pill,

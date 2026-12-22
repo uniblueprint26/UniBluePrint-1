@@ -15,7 +15,7 @@ function Rater({ name, value, onChange, colors }) {
     <View style={st.rater}>
       <View style={st.raterHead}>
         <Text style={[st.name, { color: colors.textPrimary }]}>{name}</Text>
-        <Text style={[st.lvl, { color: value >= 4 ? '#22A55B' : colors.textSecondary }]}>{LEVELS[value || 0]}</Text>
+        <Text style={[st.lvl, { color: value >= 4 ? colors.success : colors.textSecondary }]}>{LEVELS[value || 0]}</Text>
       </View>
       <View style={st.dots}>
         {LEVELS.map((l, i) => (
@@ -67,7 +67,7 @@ export default function HubSkillsScreen({ navigation }) {
       <Section title="Your two projects start here">
         <Card>
           <Text style={[st.h, { color: colors.textPrimary }]}>Comfortable with</Text>
-          <View style={st.pills}>{strong.length ? strong.map(n => <Pill key={n} label={n} color="#22A55B" />) : <Body secondary>Rate yourself above. Anything at Confident shows here.</Body>}</View>
+          <View style={st.pills}>{strong.length ? strong.map(n => <Pill key={n} label={n} color={colors.success} />) : <Body secondary>Rate yourself above. Anything at Confident shows here.</Body>}</View>
           <Text style={[st.h, { color: colors.textPrimary, marginTop: 16 }]}>Want to build</Text>
           <View style={st.pills}>{grow.length ? grow.map(n => <Pill key={n} label={n} color="#D2833A" />) : <Body secondary>Nothing at New or Learning yet.</Body>}</View>
           <Body secondary style={{ marginTop: 12 }}>One project should lean on the first list. The other should push you on the second.</Body>

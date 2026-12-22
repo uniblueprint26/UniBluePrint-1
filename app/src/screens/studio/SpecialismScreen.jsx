@@ -18,9 +18,9 @@ import { useAuth } from '../../context/AuthContext'
 // trigger already computes it server-side.
 const CONFIDENCE_LABEL = { developing: 'Developing', comfortable: 'Comfortable', strong: 'Strong' }
 const CONFIDENCE_STYLE = {
-  Strong:      { bg: '#F0FDF4', text: '#15803D' },
-  Comfortable: { bg: '#EFF6FF', text: '#1d4ed8' },
-  Developing:  { bg: '#FFFBEB', text: '#B45309' },
+  Strong:      { bg: 'successBg', text: 'success' },
+  Comfortable: { bg: 'infoTint', text: 'infoText' },
+  Developing:  { bg: 'noticeBg', text: 'warning' },
 }
 
 function ConfidenceChip({ level }) {
@@ -28,8 +28,8 @@ function ConfidenceChip({ level }) {
   const styles = __gs_styles(colors)
   const style = CONFIDENCE_STYLE[level] || CONFIDENCE_STYLE.Developing
   return (
-    <View style={[styles.chip, { backgroundColor: style.bg }]}>
-      <Text style={[styles.chipText, { color: style.text }]}>{level}</Text>
+    <View style={[styles.chip, { backgroundColor: colors[style.bg] }]}>
+      <Text style={[styles.chipText, { color: colors[style.text] }]}>{level}</Text>
     </View>
   )
 }
@@ -171,7 +171,7 @@ function __gs_styles(colors) {
 
   infoCard: {
     flexDirection: 'row', alignItems: 'flex-start', gap: 12,
-    backgroundColor: '#EFF6FF', borderWidth: 1, borderColor: '#BFDBFE',
+    backgroundColor: colors.infoTint, borderWidth: 1, borderColor: colors.infoBorder,
   },
   infoIconWrap: {
     width: 28, height: 28, borderRadius: 14,

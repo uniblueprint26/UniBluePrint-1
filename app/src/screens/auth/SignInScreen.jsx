@@ -69,7 +69,7 @@ export default function SignInScreen({ navigation }) {
 
           {!!error && (
             <View style={styles.errorBanner}>
-              <AlertCircle size={15} color="#B91C1C" />
+              <AlertCircle size={15} color={colors.errorText} />
               <Text style={styles.errorText}>{error}</Text>
             </View>
           )}
@@ -188,11 +188,11 @@ function __gs_styles(colors) {
 
   errorBanner: {
     flexDirection: 'row', alignItems: 'flex-start', gap: 10,
-    backgroundColor: '#FEF2F2', borderRadius: radius.button,
+    backgroundColor: colors.errorBg, borderRadius: radius.button,
     borderWidth: 1, borderColor: '#FCA5A5',
     padding: 12, marginTop: spacing.md,
   },
-  errorText: { fontFamily: fonts.sans, fontSize: 13, color: '#B91C1C', flex: 1, lineHeight: 19 },
+  errorText: { fontFamily: fonts.sans, fontSize: 13, color: colors.errorText, flex: 1, lineHeight: 19 },
 
   field: { marginTop: spacing.lg },
   label: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.textPrimary, marginBottom: 8 },

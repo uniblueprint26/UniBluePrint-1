@@ -43,11 +43,11 @@ const STAGE_LABEL = Object.fromEntries(STAGES.map(s => [s.value, s.label]))
 // two closed-and-done stages, mirroring that screen's own EXPIRED_COLOR
 // convention for "nothing left to track here".
 const STAGE_COLOR = {
-  applied:   { fg: '#1d4ed8', bg: '#EFF6FF' },
-  interview: { fg: '#B45309', bg: '#FEF3C7' },
-  offer:     { fg: '#15803D', bg: '#F0FDF4' },
-  rejected:  { fg: '#6B7280', bg: 'rgba(107,114,128,0.12)' },
-  withdrawn: { fg: '#6B7280', bg: 'rgba(107,114,128,0.12)' },
+  applied:   { fg: 'infoText' },
+  interview: { fg: 'warning' },
+  offer:     { fg: 'success' },
+  rejected:  { fg: 'textTertiary' },
+  withdrawn: { fg: 'textTertiary' },
 }
 const CLOSED_STAGES = new Set(['rejected', 'withdrawn'])
 
@@ -388,7 +388,7 @@ export default function ApplicationTrackerScreen({ navigation }) {
                     <View style={styles.appTopRow}>
                       <Text style={styles.appRole} numberOfLines={1}>{app.role_title}</Text>
                       <View style={styles.stagePill}>
-                        <View style={[styles.stageDot, { backgroundColor: stageColor.fg }]} />
+                        <View style={[styles.stageDot, { backgroundColor: colors[stageColor.fg] }]} />
                         <Text style={styles.stagePillText}>{STAGE_LABEL[app.stage] || app.stage}</Text>
                       </View>
                     </View>

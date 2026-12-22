@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
+import { Image } from 'react-native'
+import { useNavigation } from '@react-navigation/native'
 import { ActivityIndicator, Linking, Switch, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { Award, CreditCard, Percent, Plus, Receipt, Save, UserCog, Wallet, X } from 'lucide-react-native'
+import { Award, CreditCard, ExternalLink, Pencil, Percent, Plus, Receipt, Save, UserCog, Wallet, X } from 'lucide-react-native'
 import Card from '../ui/Card'
 import ImageUploader from '../ui/ImageUploader'
 import PartnerTierBadge from '../ui/PartnerTierBadge'
@@ -124,7 +126,10 @@ export function EditProfileSection({ userId }) {
   const [saving, setSaving]     = useState(false)
   const [saved, setSaved]       = useState(false)
   const [saveError, setSaveError] = useState(false)
+  const [editing, setEditing]   = useState(false)
+  const navigation = useNavigation()
   const set = (k) => (v) => { setF(prev => ({ ...prev, [k]: v })); setSaved(false) }
+  const publicCoach = profile ? COACHES.find(c => coachSlug(c.id) === profile.coach_slug) : null
 
   useEffect(() => {
     if (!userId) return
@@ -185,6 +190,7 @@ export function EditProfileSection({ userId }) {
         .eq('user_id', userId)
       if (error) throw error
       setSaved(true)
+      setEditing(false)
     } catch {
       setSaveError(true)
     } finally {
@@ -214,7 +220,7 @@ export function EditProfileSection({ userId }) {
     <>
       <View style={[styles.sectionRow, { marginTop: spacing.xl }]}>
         <UserCog size={14} color={colors.textPrimary} />
-        <Text style={styles.sectionEyebrow}>EDIT MY PROFILE</Text>
+        <Text style={styles.sectionEyebrow}>YOUR ELEVATION PROFILE</Text>
       </View>
 
       <Card style={styles.editCard}>
@@ -227,6 +233,44 @@ export function EditProfileSection({ userId }) {
             Your coach profile hasn't been linked yet. Contact Operations to get it
             connected to your live listing, once that's done you can edit it here anytime.
           </Text>
+        ) : !editing ? (
+          <>
+            <View style={{ flexDirection: 'row', gap: 14, alignItems: 'center' }}>
+              {photoUrl
+                ? <Image source={{ uri: photoUrl }} style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: colors.surfaceSunk }} />
+                : <View style={{ width: 72, height: 72, borderRadius: 36, backgroundColor: colors.surfaceSunk, alignItems: 'center', justifyContent: 'center' }}><UserCog size={26} color={colors.textTertiary} /></View>}
+              <View style={{ flex: 1 }}>
+                <Text style={{ color: colors.textPrimary, fontSize: 18, fontWeight: '700' }} numberOfLines={2}>{f.display_name || 'Add your name'}</Text>
+                {!!f.category && <Text style={{ color: colors.textSecondary, fontSize: 13, marginTop: 2 }}>{f.category}</Text>}
+                {!!(f.location || f.from_price) && <Text style={{ color: colors.textTertiary, fontSize: 12, marginTop: 2 }}>{[f.location, f.from_price && `From ${f.from_price}`].filter(Boolean).join(' · ')}</Text>}
+              </View>
+            </View>
+            {!!f.tagline && <Text style={{ color: colors.textPrimary, fontSize: 15, marginTop: 14, lineHeight: 21 }}>{f.tagline}</Text>}
+            {!!f.bio && <Text style={{ color: colors.textSecondary, fontSize: 14, marginTop: 10, lineHeight: 21 }} numberOfLines={5}>{f.bio}</Text>}
+            {splitLines(f.services).length > 0 && (
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 }}>
+                {splitLines(f.services).map(x => (
+                  <View key={x} style={{ paddingHorizontal: 11, paddingVertical: 6, borderRadius: 999, borderWidth: 1, borderColor: colors.border }}>
+                    <Text style={{ color: colors.textSecondary, fontSize: 13 }}>{x}</Text>
+                  </View>
+                ))}
+              </View>
+            )}
+            {!f.bio && splitLines(f.services).length === 0 && (
+              <Text style={styles.editUnlinkedText}>Your profile is nearly empty. Tap Edit to add a bio and your specialities.</Text>
+            )}
+            <TouchableOpacity accessibilityRole="button" style={[styles.editSaveBtn, { marginTop: 18 }]} activeOpacity={0.8} onPress={() => { setSaved(false); setEditing(true) }}>
+              <Pencil size={14} color={colors.accentFg} strokeWidth={2} />
+              <Text style={styles.editSaveBtnText}>Edit profile</Text>
+            </TouchableOpacity>
+            {!!publicCoach && (
+              <TouchableOpacity accessibilityRole="button" activeOpacity={0.7} onPress={() => navigation.navigate('CoachProfile', { coach: publicCoach })} style={{ flexDirection: 'row', gap: 6, alignItems: 'center', justifyContent: 'center', marginTop: 14 }}>
+                <ExternalLink size={13} color={colors.textSecondary} />
+                <Text style={{ color: colors.textSecondary, fontSize: 13 }}>See it as students do</Text>
+              </TouchableOpacity>
+            )}
+            {saved && <Text style={styles.editSavedText}>Saved. Operations has been notified.</Text>}
+          </>
         ) : (
           <>
             <ImageUploader
@@ -275,7 +319,9 @@ export function EditProfileSection({ userId }) {
                   </>
               }
             </TouchableOpacity>
-            {saved && <Text style={styles.editSavedText}>Saved. Operations has been notified.</Text>}
+            <TouchableOpacity accessibilityRole="button" onPress={() => setEditing(false)} style={{ alignItems: 'center', marginTop: 12 }}>
+              <Text style={{ color: colors.textSecondary, fontSize: 13 }}>Cancel</Text>
+            </TouchableOpacity>
             {saveError && <Text style={styles.editSavedText}>Could not save. Check your connection and try again.</Text>}
           </>
         )}

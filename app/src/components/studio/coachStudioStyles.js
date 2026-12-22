@@ -44,7 +44,7 @@ export function coachStudioStyles(colors) {
   },
   tierTermLabel: { fontFamily: fonts.sans, fontSize: 12.5, color: colors.muted },
   tierTermValue: { fontFamily: fonts.sansSemiBold, fontSize: 12.5, color: colors.textPrimary },
-  tierNegotiatedBox: { marginTop: 12, padding: 12, borderRadius: radius.button, backgroundColor: '#FFFBEB' },
+  tierNegotiatedBox: { marginTop: 12, padding: 12, borderRadius: radius.button, backgroundColor: colors.noticeBg },
   tierNegotiatedHeaderRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   tierNegotiatedRate: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.goldDeep },
   // tierNegotiatedBox's background is a fixed pale amber in both modes —
@@ -132,7 +132,7 @@ export function coachStudioStyles(colors) {
   },
   editSaveBtnText: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.accentFg },
   editSavedText: {
-    fontFamily: fonts.sans, fontSize: 12, color: '#15803D',
+    fontFamily: fonts.sans, fontSize: 12, color: colors.success,
     textAlign: 'center', marginTop: 10,
   },
 
@@ -151,11 +151,11 @@ export function coachStudioStyles(colors) {
     padding: 12, marginTop: 8, marginBottom: 16,
     fontFamily: fonts.sans, fontSize: 14, color: colors.textPrimary,
   },
-  introCallError: { fontFamily: fonts.sans, fontSize: 12, color: '#DC2626', marginBottom: 10 },
+  introCallError: { fontFamily: fonts.sans, fontSize: 12, color: colors.destructive, marginBottom: 10 },
 
   payoutStatusRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 14 },
   payoutStatusDot: { width: 8, height: 8, borderRadius: 4 },
-  payoutStatusDotVerified: { backgroundColor: '#15803D' },
+  payoutStatusDotVerified: { backgroundColor: colors.success },
   payoutStatusDotPending: { backgroundColor: colors.goldDeep },
   payoutStatusDotNotStarted: { backgroundColor: colors.muted },
   payoutStatusText: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.textPrimary },
@@ -166,7 +166,7 @@ export function coachStudioStyles(colors) {
   transferAmount: { fontFamily: fonts.serif, fontSize: 16, color: colors.textPrimary },
   transferStatusRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 8 },
   transferStatusDot: { width: 7, height: 7, borderRadius: 3.5 },
-  transferStatusDotTransferred: { backgroundColor: '#15803D' },
+  transferStatusDotTransferred: { backgroundColor: colors.success },
   transferStatusDotPending: { backgroundColor: colors.goldDeep },
   transferStatusDotFailed: { backgroundColor: colors.destructive },
   transferStatusText: { fontFamily: fonts.sansSemiBold, fontSize: 12, color: colors.textPrimary },

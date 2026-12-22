@@ -75,14 +75,14 @@ export default function VerifyEmailScreen({ route, navigation }) {
 
         {!!error && (
           <View style={styles.errorBanner}>
-            <AlertCircle size={15} color="#B91C1C" />
+            <AlertCircle size={15} color={colors.errorText} />
             <Text style={styles.errorText}>{error}</Text>
           </View>
         )}
 
         {resent && (
           <View style={styles.successBanner}>
-            <CheckCircle size={15} color="#16A34A" />
+            <CheckCircle size={15} color={colors.success} />
             <Text style={styles.successText}>Verification email resent successfully.</Text>
           </View>
         )}
@@ -137,7 +137,7 @@ function __gs_styles(colors) {
 
   iconWrap: {
     width: 80, height: 80, borderRadius: 40,
-    backgroundColor: '#EFF6FF',
+    backgroundColor: colors.infoTint,
     alignItems: 'center', justifyContent: 'center',
     marginBottom: spacing.lg,
   },
@@ -151,19 +151,19 @@ function __gs_styles(colors) {
 
   errorBanner: {
     flexDirection: 'row', alignItems: 'flex-start', gap: 10,
-    backgroundColor: '#FEF2F2', borderRadius: radius.button,
+    backgroundColor: colors.errorBg, borderRadius: radius.button,
     borderWidth: 1, borderColor: '#FCA5A5',
     padding: 12, marginTop: spacing.lg, alignSelf: 'stretch',
   },
-  errorText: { fontFamily: fonts.sans, fontSize: 13, color: '#B91C1C', flex: 1, lineHeight: 19 },
+  errorText: { fontFamily: fonts.sans, fontSize: 13, color: colors.errorText, flex: 1, lineHeight: 19 },
 
   successBanner: {
     flexDirection: 'row', alignItems: 'center', gap: 10,
-    backgroundColor: '#F0FDF4', borderRadius: radius.button,
-    borderWidth: 1, borderColor: '#86EFAC',
+    backgroundColor: colors.successBg, borderRadius: radius.button,
+    borderWidth: 1, borderColor: colors.successBorder,
     padding: 12, marginTop: spacing.lg, alignSelf: 'stretch',
   },
-  successText: { fontFamily: fonts.sansMedium, fontSize: 13, color: '#16A34A', flex: 1 },
+  successText: { fontFamily: fonts.sansMedium, fontSize: 13, color: colors.success, flex: 1 },
 
   resendBtn: {
     borderWidth: 1.5, borderColor: colors.accentBg, borderRadius: radius.button,

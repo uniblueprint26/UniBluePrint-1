@@ -71,7 +71,7 @@ export default function TabCoachMark({ onDismiss }) {
           <Text style={styles.title}>Two things worth knowing</Text>
 
           <View style={styles.row}>
-            <View style={[styles.iconWrap, { backgroundColor: '#EFF6FF' }]}>
+            <View style={[styles.iconWrap, { backgroundColor: colors.infoTint }]}>
               <FileText size={15} color="#2563EB" strokeWidth={2} />
             </View>
             <Text style={styles.rowText}>
@@ -81,8 +81,8 @@ export default function TabCoachMark({ onDismiss }) {
           </View>
 
           <View style={styles.row}>
-            <View style={[styles.iconWrap, { backgroundColor: '#F0FDF4' }]}>
-              <TrendingUp size={15} color="#16A34A" strokeWidth={2} />
+            <View style={[styles.iconWrap, { backgroundColor: colors.successBg }]}>
+              <TrendingUp size={15} color={colors.success} strokeWidth={2} />
             </View>
             <Text style={styles.rowText}>
               <Text style={styles.rowLabel}>Elevation Blueprint </Text>
