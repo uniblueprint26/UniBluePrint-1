@@ -1,3 +1,4 @@
+import DragSheet from '../ui/DragSheet'
 import { View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet, Modal, Pressable, KeyboardAvoidingView, Platform, Linking } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { ExternalLink, X } from 'lucide-react-native'
@@ -170,12 +171,12 @@ export function FormSheet({ visible, onClose, title, children }) {
             onPress={e => e.stopPropagation?.()}
           >
             <View style={[s.handle, { backgroundColor: colors.border }]} />
-            <View style={s.sheetHead}>
+            <DragSheet onClose={onClose} style={s.sheetHead}>
               <Text style={[s.sheetTitle, { color: colors.textPrimary }]}>{title}</Text>
               <TouchableOpacity onPress={onClose} hitSlop={14} accessibilityRole="button" accessibilityLabel="Close">
                 <X size={20} color={colors.textSecondary} strokeWidth={2} />
               </TouchableOpacity>
-            </View>
+            </DragSheet>
             <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} style={{ maxHeight: 560 }}>
               {children}
             </ScrollView>

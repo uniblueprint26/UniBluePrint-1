@@ -1,3 +1,4 @@
+import DragSheet from '../ui/DragSheet'
 import { useState, useEffect } from 'react'
 import { ScrollView, View, Text, TextInput, TouchableOpacity, KeyboardAvoidingView, Platform, Linking, Modal, ActivityIndicator } from 'react-native'
 import { Target, Plus, Minus, ChevronDown, ChevronUp, ExternalLink, CheckCircle, X } from 'lucide-react-native'
@@ -202,7 +203,7 @@ export function AddToGoalSheet({ visible, goal, onClose, onAdded }) {
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={sheet.backdrop}>
-        <View style={sheet.sheet}>
+        <DragSheet onClose={onClose} style={sheet.sheet}>
           <View style={sheet.headerRow}>
             <Text style={sheet.title}>Add to {goal.name}</Text>
             <TouchableOpacity onPress={onClose} hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }} accessibilityRole="button" accessibilityLabel="Close">
@@ -227,7 +228,7 @@ export function AddToGoalSheet({ visible, goal, onClose, onAdded }) {
           <TouchableOpacity accessibilityRole="button" style={[sheet.submitBtn, saving && { opacity: 0.7 }]} activeOpacity={0.8} onPress={submit} disabled={saving}>
             {saving ? <ActivityIndicator color={colors.accentFg} /> : <Text style={sheet.submitBtnText}>Add to Goal</Text>}
           </TouchableOpacity>
-        </View>
+        </DragSheet>
       </KeyboardAvoidingView>
     </Modal>
   )
@@ -255,7 +256,7 @@ export function AddExpenseSheet({ visible, onClose, categories, onAdd }) {
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={sheet.backdrop}>
-        <View style={sheet.sheet}>
+        <DragSheet onClose={onClose} style={sheet.sheet}>
           <View style={sheet.headerRow}>
             <Text style={sheet.title}>Add expense</Text>
             <TouchableOpacity onPress={onClose} hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }} accessibilityRole="button" accessibilityLabel="Close">
@@ -304,7 +305,7 @@ export function AddExpenseSheet({ visible, onClose, categories, onAdd }) {
           <TouchableOpacity style={sheet.submitBtn} activeOpacity={0.8} onPress={submit} accessibilityRole="button">
             <Text style={sheet.submitBtnText}>Add expense</Text>
           </TouchableOpacity>
-        </View>
+        </DragSheet>
       </KeyboardAvoidingView>
     </Modal>
   )
@@ -341,7 +342,7 @@ export function AddGoalSheet({ visible, onClose, onCreate }) {
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={sheet.backdrop}>
-        <View style={sheet.sheet}>
+        <DragSheet onClose={onClose} style={sheet.sheet}>
           <View style={sheet.headerRow}>
             <Text style={sheet.title}>New Goal</Text>
             <TouchableOpacity onPress={onClose} hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }} accessibilityRole="button" accessibilityLabel="Close">
@@ -394,7 +395,7 @@ export function AddGoalSheet({ visible, onClose, onCreate }) {
               {saving ? <ActivityIndicator color={colors.accentFg} /> : <Text style={sheet.submitBtnText}>Create Goal</Text>}
             </TouchableOpacity>
           </ScrollView>
-        </View>
+        </DragSheet>
       </KeyboardAvoidingView>
     </Modal>
   )

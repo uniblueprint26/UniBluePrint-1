@@ -1,3 +1,4 @@
+import DragSheet from '../components/ui/DragSheet'
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import StarterPosts from '../components/boards/StarterPosts'
 import { starterExploreFor } from '../constants/starterExplore'
@@ -429,7 +430,7 @@ function SuggestSheet({ visible, kind, userId, onClose }) {
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <Pressable accessibilityRole="button" accessibilityLabel="Close" style={[s.backdrop, { backgroundColor: colors.overlay }]} onPress={onClose}>
-          <Pressable accessible={false} style={[s.sheet, { backgroundColor: colors.surface }]} onPress={e => e.stopPropagation?.()}>
+          <DragSheet onClose={onClose} style={[s.sheet, { backgroundColor: colors.surface }]}>
             <TouchableOpacity hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }} onPress={onClose} style={[s.close, { backgroundColor: colors.background }]} accessibilityRole="button" accessibilityLabel="Close">
               <X size={16} color={colors.textSecondary} />
             </TouchableOpacity>
@@ -460,7 +461,7 @@ function SuggestSheet({ visible, kind, userId, onClose }) {
                 </TouchableOpacity>
               </>
             )}
-          </Pressable>
+          </DragSheet>
         </Pressable>
       </KeyboardAvoidingView>
     </Modal>

@@ -1,3 +1,4 @@
+import DragSheet from '../ui/DragSheet'
 import { Modal, View, Text, TouchableOpacity, ScrollView, Pressable, StyleSheet } from 'react-native'
 import { X, MessageSquare, ExternalLink, Flag, ChevronRight } from 'lucide-react-native'
 import { fonts, shadows } from '../../constants/theme'
@@ -23,7 +24,7 @@ export default function ListingDetailModal({ item, visible, isOwn, onClose, onMe
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <Pressable accessibilityRole="button" accessibilityLabel="Close" style={[s.backdrop, { backgroundColor: colors.overlay }]} onPress={onClose}>
-        <Pressable accessible={false} style={[s.sheet, { backgroundColor: colors.surface }, t.isDark ? t.cardBorder : shadows.elevated]} onPress={e => e.stopPropagation?.()}>
+        <DragSheet onClose={onClose} style={[s.sheet, { backgroundColor: colors.surface }, t.isDark ? t.cardBorder : shadows.elevated]}>
           <View style={[s.grabber, { backgroundColor: colors.border }]} />
           <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={{ paddingBottom: 6 }}>
             <View style={s.head}>
@@ -98,7 +99,7 @@ export default function ListingDetailModal({ item, visible, isOwn, onClose, onMe
               )}
             </View>
           </ScrollView>
-        </Pressable>
+        </DragSheet>
       </Pressable>
     </Modal>
   )

@@ -33,6 +33,7 @@
  * already makes for the contact-chip flow, reused here rather than
  * re-derived, so this shows the same upgrade prompt instead of a code.
  */
+import DragSheet from '../ui/DragSheet'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import {
   View,
@@ -137,9 +138,8 @@ export default function RedemptionCodeSheet({ partner, visible, onClose }) {
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable accessibilityRole="button" accessibilityLabel="Close" style={styles.backdrop} onPress={onClose}>
-        <Pressable accessible={false}
+        <DragSheet onClose={onClose}
           style={[styles.sheet, { paddingBottom: insets.bottom + 20 }]}
-          onPress={e => e.stopPropagation?.()}
         >
           <View style={styles.handle} />
           <TouchableOpacity hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
@@ -229,7 +229,7 @@ export default function RedemptionCodeSheet({ partner, visible, onClose }) {
               </TouchableOpacity>
             </>
           )}
-        </Pressable>
+        </DragSheet>
       </Pressable>
     </Modal>
   )

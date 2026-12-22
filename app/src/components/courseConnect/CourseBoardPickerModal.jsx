@@ -6,6 +6,7 @@
  * threaded question→answers shape, not a flat board — see ModuleQAScreen).
  * A separate instance from Campus Connect's picker, per the Phase 5 brief.
  */
+import DragSheet from '../ui/DragSheet'
 import { Modal, View, Text, TouchableOpacity, ScrollView, StyleSheet } from 'react-native'
 import { X } from 'lucide-react-native'
 import { COURSE_BOARDS } from '../../constants/courseConnectBoards'
@@ -21,7 +22,7 @@ export default function CourseBoardPickerModal({ visible, onClose, onPick }) {
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <View style={s.backdrop}>
-        <View style={s.sheet}>
+        <DragSheet onClose={onClose} style={s.sheet}>
           <View style={s.headerRow}>
             <Text style={s.title}>Post to which board?</Text>
             <TouchableOpacity onPress={onClose} hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }} accessibilityRole="button" accessibilityLabel="Close">
@@ -47,7 +48,7 @@ export default function CourseBoardPickerModal({ visible, onClose, onPick }) {
               ))}
             </View>
           </ScrollView>
-        </View>
+        </DragSheet>
       </View>
     </Modal>
   )

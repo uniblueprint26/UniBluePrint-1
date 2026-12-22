@@ -13,6 +13,7 @@
  * colour, name, how many services — opening a sheet with that category's
  * full list, rather than one more chunk of an already-long page.
  */
+import DragSheet from '../components/ui/DragSheet'
 import { useState } from 'react'
 import {
   ScrollView, View, Text, TouchableOpacity, StyleSheet, Linking, Modal, Pressable,
@@ -121,7 +122,7 @@ function CategorySheet({ category, visible, onClose }) {
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <Pressable accessibilityRole="button" accessibilityLabel="Close" style={styles.sheetBackdrop} onPress={onClose}>
+      <DragSheet onClose={onClose} accessibilityRole="button" accessibilityLabel="Close" style={styles.sheetBackdrop} onPress={onClose}>
         <Pressable accessible={false} style={styles.sheet} onPress={e => e.stopPropagation?.()}>
           <View style={styles.sheetHandle} />
           <TouchableOpacity hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }} accessibilityRole="button" style={styles.sheetCloseBtn} onPress={onClose} activeOpacity={0.7} accessibilityLabel="Close">
@@ -147,7 +148,7 @@ function CategorySheet({ category, visible, onClose }) {
             </Card>
           </ScrollView>
         </Pressable>
-      </Pressable>
+      </DragSheet>
     </Modal>
   )
 }

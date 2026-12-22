@@ -1,3 +1,4 @@
+import DragSheet from '../ui/DragSheet'
 import { View, Text, TouchableOpacity, StyleSheet, Modal, Pressable, ScrollView, KeyboardAvoidingView, Platform } from 'react-native'
 import { X, ChevronRight } from 'lucide-react-native'
 import { fonts, radius } from '../../constants/theme'
@@ -56,7 +57,7 @@ export function Sheet({ visible, onClose, title, children, footer, bodyRef }) {
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
         <Pressable accessibilityRole="button" accessibilityLabel="Close" style={[s.backdrop, { backgroundColor: colors.overlay }]} onPress={onClose}>
-          <Pressable accessible={false} style={[s.sheet, { backgroundColor: colors.surface }]} onPress={e => e.stopPropagation?.()}>
+          <DragSheet onClose={onClose} style={[s.sheet, { backgroundColor: colors.surface }]}>
             <View style={[s.handle, { backgroundColor: colors.border }]} />
             <View style={s.sheetHead}>
               <Text style={[s.sheetTitle, { color: colors.textPrimary }]} numberOfLines={1}>{title}</Text>
@@ -68,7 +69,7 @@ export function Sheet({ visible, onClose, title, children, footer, bodyRef }) {
               {children}
             </ScrollView>
             {!!footer && <View style={s.sheetFoot}>{footer}</View>}
-          </Pressable>
+          </DragSheet>
         </Pressable>
       </KeyboardAvoidingView>
     </Modal>

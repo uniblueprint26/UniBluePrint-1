@@ -1,3 +1,4 @@
+import DragSheet from './DragSheet'
 import { Modal, View, Text, TouchableOpacity, StyleSheet, Pressable } from 'react-native'
 import { X } from 'lucide-react-native'
 import { fonts, radius } from '../../constants/theme'
@@ -14,7 +15,7 @@ export default function ComingSoonSheet({ visible, onClose, title = 'Coming soon
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable accessibilityRole="button" accessibilityLabel="Close" style={styles.backdrop} onPress={onClose}>
-        <Pressable accessible={false} style={styles.sheet} onPress={e => e.stopPropagation?.()}>
+        <DragSheet onClose={onClose} style={styles.sheet}>
           <View style={styles.handle} />
           <TouchableOpacity hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             style={styles.closeBtn}
@@ -30,7 +31,7 @@ export default function ComingSoonSheet({ visible, onClose, title = 'Coming soon
           <TouchableOpacity accessibilityRole="button" style={styles.doneBtn} onPress={onClose} activeOpacity={0.8}>
             <Text style={styles.doneBtnText}>Got it</Text>
           </TouchableOpacity>
-        </Pressable>
+        </DragSheet>
       </Pressable>
     </Modal>
   )

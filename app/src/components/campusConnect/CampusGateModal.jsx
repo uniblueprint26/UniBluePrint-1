@@ -10,6 +10,7 @@
  * Apprentices are asked for their training provider and workers for their
  * industry. Everything is saved to profiles (see updateEducationDetails).
  */
+import DragSheet from '../ui/DragSheet'
 import { useState } from 'react'
 import {
   Modal, View, Text, TextInput, TouchableOpacity, ScrollView,
@@ -99,7 +100,7 @@ export default function CampusGateModal({ visible, onClose, onSelected }) {
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 24}
       >
-        <View style={s.sheet}>
+        <DragSheet onClose={onClose} style={s.sheet}>
           <View style={s.headerRow}>
             <Text style={s.title}>{copy.title}</Text>
             <TouchableOpacity onPress={onClose} hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }} accessibilityRole="button" accessibilityLabel="Close">
@@ -148,7 +149,7 @@ export default function CampusGateModal({ visible, onClose, onSelected }) {
               </>
             )}
           </ScrollView>
-        </View>
+        </DragSheet>
       </KeyboardAvoidingView>
     </Modal>
   )

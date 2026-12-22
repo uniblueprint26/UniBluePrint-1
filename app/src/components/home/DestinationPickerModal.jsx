@@ -1,3 +1,4 @@
+import DragSheet from '../ui/DragSheet'
 import { View, Text, Modal, ScrollView, TouchableOpacity, StyleSheet } from 'react-native'
 import { X } from 'lucide-react-native'
 import { fonts, radius } from '../../constants/theme'
@@ -20,7 +21,7 @@ export default function DestinationPickerModal({ visible, options, slotsLeft, on
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <View style={s.backdrop}>
-        <View style={s.sheet}>
+        <DragSheet onClose={onClose} style={s.sheet}>
           <View style={s.header}>
             <View style={{ flex: 1 }}>
               <Text style={s.title}>Add a Shortcut</Text>
@@ -58,7 +59,7 @@ export default function DestinationPickerModal({ visible, options, slotsLeft, on
               <Text style={s.emptyText}>Every destination is already on your board.</Text>
             )}
           </ScrollView>
-        </View>
+        </DragSheet>
       </View>
     </Modal>
   )

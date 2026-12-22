@@ -1,3 +1,4 @@
+import DragSheet from '../ui/DragSheet'
 import { Modal, View, Text, Pressable, ScrollView, TouchableOpacity, StyleSheet } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { X, Mail, ExternalLink } from 'lucide-react-native'
@@ -26,7 +27,7 @@ export default function SocietySheet({ item, onClose }) {
   return (
     <Modal visible transparent animationType="slide" onRequestClose={onClose}>
       <Pressable accessibilityRole="button" accessibilityLabel="Close" style={[s.backdrop, { backgroundColor: colors.overlay }]} onPress={onClose}>
-        <Pressable accessible={false} style={[s.sheet, { backgroundColor: colors.surface, paddingBottom: insets.bottom + 20 }]} onPress={e => e.stopPropagation?.()}>
+        <DragSheet onClose={onClose} style={[s.sheet, { backgroundColor: colors.surface, paddingBottom: insets.bottom + 20 }]}>
           <View style={[s.handle, { backgroundColor: colors.border }]} />
           <View style={s.head}>
             <View style={{ flex: 1, minWidth: 0 }}>
@@ -65,7 +66,7 @@ export default function SocietySheet({ item, onClose }) {
               </Text>
             )}
           </ScrollView>
-        </Pressable>
+        </DragSheet>
       </Pressable>
     </Modal>
   )

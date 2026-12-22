@@ -1,3 +1,4 @@
+import DragSheet from '../ui/DragSheet'
 import { useState } from 'react'
 import { KeyboardAvoidingView, Modal, Platform, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { Send, Star, X } from 'lucide-react-native'
@@ -68,7 +69,7 @@ export function EnquiryModal({ visible, onClose, coach, userId, onSent, navigati
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={m.backdrop}
       >
-        <View style={m.sheet}>
+        <DragSheet onClose={handleClose} style={m.sheet}>
           <View style={m.headerRow}>
             <Text style={m.title}>{sent ? 'Enquiry sent' : `Enquire with ${coach.name}`}</Text>
             <TouchableOpacity
@@ -128,7 +129,7 @@ export function EnquiryModal({ visible, onClose, coach, userId, onSent, navigati
               />
             </>
           )}
-        </View>
+        </DragSheet>
       </KeyboardAvoidingView>
     </Modal>
   )
@@ -183,7 +184,7 @@ export function RateCoachModal({ visible, onClose, coach, userId, onRated }) {
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={m.backdrop}
       >
-        <View style={m.sheet}>
+        <DragSheet onClose={handleClose} style={m.sheet}>
           <View style={m.headerRow}>
             <Text style={m.title}>{sent ? 'Thanks for rating' : `Rate ${coach.name}`}</Text>
             <TouchableOpacity
@@ -244,7 +245,7 @@ export function RateCoachModal({ visible, onClose, coach, userId, onRated }) {
               />
             </>
           )}
-        </View>
+        </DragSheet>
       </KeyboardAvoidingView>
     </Modal>
   )

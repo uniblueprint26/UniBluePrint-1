@@ -1,3 +1,4 @@
+import DragSheet from '../ui/DragSheet'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import {
   View, Text, TouchableOpacity, StyleSheet, Modal, TextInput, Pressable,
@@ -268,7 +269,7 @@ function GoalSheet({ target, name, onClose, onSave, onOpenFoundation, onRemove, 
     <Modal visible transparent animationType="fade" onRequestClose={onClose}>
       <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
         <Pressable accessibilityRole="button" accessibilityLabel="Close" style={s.backdrop} onPress={onClose}>
-          <Pressable accessible={false} style={s.sheet} onPress={e => e.stopPropagation?.()}>
+          <DragSheet onClose={onClose} style={s.sheet}>
             <View style={s.grabber} />
             <ScrollView style={{ maxHeight: 620 }} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
               <Text style={s.sheetTitle}>{heading}</Text>
@@ -363,7 +364,7 @@ function GoalSheet({ target, name, onClose, onSave, onOpenFoundation, onRemove, 
                 </TouchableOpacity>
               )}
             </ScrollView>
-          </Pressable>
+          </DragSheet>
         </Pressable>
       </KeyboardAvoidingView>
     </Modal>

@@ -1,3 +1,4 @@
+import DragSheet from '../ui/DragSheet'
 import { useEffect, useState } from 'react'
 import { ActivityIndicator, Modal, Text, TouchableOpacity, View } from 'react-native'
 import { X } from 'lucide-react-native'
@@ -55,7 +56,7 @@ export function PhotoPickerModal({ visible, onClose, entity }) {
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <View style={pm.backdrop}>
-        <View style={pm.sheet}>
+        <DragSheet onClose={onClose} style={pm.sheet}>
           <View style={pm.headerRow}>
             <Text style={pm.title}>{entity.name}</Text>
             <TouchableOpacity
@@ -90,7 +91,7 @@ export function PhotoPickerModal({ visible, onClose, entity }) {
               size={96}
             />
           )}
-        </View>
+        </DragSheet>
       </View>
     </Modal>
   )

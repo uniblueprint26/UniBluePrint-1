@@ -1,3 +1,4 @@
+import DragSheet from '../ui/DragSheet'
 import { View, Text, TouchableOpacity, Modal, Pressable, Switch, StyleSheet } from 'react-native'
 import { ArrowUp, ArrowDown } from 'lucide-react-native'
 import { fonts } from '../../constants/theme'
@@ -24,7 +25,7 @@ export default function EditHomeSheet({ visible, layout, onChange, onClose }) {
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable accessibilityRole="button" accessibilityLabel="Close" style={s.backdrop} onPress={onClose}>
-        <Pressable accessible={false} style={s.sheet} onPress={e => e.stopPropagation?.()}>
+        <DragSheet onClose={onClose} style={s.sheet}>
           <View style={s.grabber} />
           <Text style={s.title}>Edit Home</Text>
           <Text style={s.hint}>Choose what shows on Home and the order it comes in. Your header and stories stay put.</Text>
@@ -75,7 +76,7 @@ export default function EditHomeSheet({ visible, layout, onChange, onClose }) {
               <Text style={s.doneText}>Done</Text>
             </TouchableOpacity>
           </View>
-        </Pressable>
+        </DragSheet>
       </Pressable>
     </Modal>
   )

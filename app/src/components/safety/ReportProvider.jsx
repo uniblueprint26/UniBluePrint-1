@@ -1,3 +1,4 @@
+import DragSheet from '../ui/DragSheet'
 import { createContext, useCallback, useContext, useMemo, useState } from 'react'
 import { Modal, View, Text, TouchableOpacity, StyleSheet, Pressable, ScrollView } from 'react-native'
 import { Flag, UserX, Check, ChevronRight, X } from 'lucide-react-native'
@@ -227,7 +228,7 @@ function ReportSheet({ target, mode, userId, onClose }) {
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable accessibilityRole="button" style={s.backdrop} onPress={onClose} accessibilityLabel="Close">
-        <Pressable accessible={false} style={s.sheet} onPress={e => e.stopPropagation?.()}>
+        <DragSheet onClose={onClose} style={s.sheet}>
           <View style={s.handle} />
           <TouchableOpacity style={s.closeBtn} onPress={onClose} accessibilityRole="button" accessibilityLabel="Close">
             <X size={16} color={colors.textSecondary} />
@@ -235,7 +236,7 @@ function ReportSheet({ target, mode, userId, onClose }) {
           <ScrollView contentContainerStyle={s.content} bounces={false} showsVerticalScrollIndicator={false}>
             {body}
           </ScrollView>
-        </Pressable>
+        </DragSheet>
       </Pressable>
     </Modal>
   )

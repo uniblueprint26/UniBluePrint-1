@@ -7,6 +7,7 @@
  * (after the campus gate, and the carpool safety-terms gate if this is
  * Carpooling) rather than just landing on the browse view.
  */
+import DragSheet from '../ui/DragSheet'
 import { Modal, View, Text, TouchableOpacity, ScrollView, StyleSheet } from 'react-native'
 import { X } from 'lucide-react-native'
 import { CAMPUS_BOARDS } from '../../constants/campusBoards'
@@ -20,7 +21,7 @@ export default function BoardPickerModal({ visible, onClose, onPick }) {
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <View style={s.backdrop}>
-        <View style={s.sheet}>
+        <DragSheet onClose={onClose} style={s.sheet}>
           <View style={s.headerRow}>
             <Text style={s.title}>Post to which board?</Text>
             <TouchableOpacity onPress={onClose} hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }} accessibilityRole="button" accessibilityLabel="Close">
@@ -46,7 +47,7 @@ export default function BoardPickerModal({ visible, onClose, onPick }) {
               ))}
             </View>
           </ScrollView>
-        </View>
+        </DragSheet>
       </View>
     </Modal>
   )

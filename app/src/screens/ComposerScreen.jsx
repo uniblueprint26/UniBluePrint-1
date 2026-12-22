@@ -1,3 +1,4 @@
+import DragSheet from '../components/ui/DragSheet'
 import { useEffect, useState } from 'react'
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -556,14 +557,14 @@ export default function ComposerScreen({ navigation, route }) {
 
       <Modal visible={audienceSheetOpen} transparent animationType="fade" onRequestClose={() => setAudienceSheetOpen(false)}>
         <Pressable accessibilityRole="button" accessibilityLabel="Close" style={s.backdrop} onPress={() => setAudienceSheetOpen(false)}>
-          <Pressable accessible={false} style={[s.audienceSheet, { paddingBottom: insets.bottom + 24 }]} onPress={e => e.stopPropagation?.()}>
+          <DragSheet onClose={() => setAudienceSheetOpen(false)} style={[s.audienceSheet, { paddingBottom: insets.bottom + 24 }]}>
             <View style={s.sheetHandleInline} />
             <Text style={s.audienceSheetTitle}>Post to</Text>
             <AudiencePicker
               value={audience}
               onChange={key => { chooseAudience(key); setAudienceSheetOpen(false) }}
             />
-          </Pressable>
+          </DragSheet>
         </Pressable>
       </Modal>
       {done ? <SuccessTick /> : null}

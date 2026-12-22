@@ -1,3 +1,4 @@
+import DragSheet from '../ui/DragSheet'
 import { useEffect, useState } from 'react'
 import { ActivityIndicator, Modal, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { Check, MessageCircle, Play, X } from 'lucide-react-native'
@@ -20,7 +21,7 @@ export function AddEndorsementModal({
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <View style={m.backdrop}>
-        <View style={m.sheet}>
+        <DragSheet onClose={onClose} style={m.sheet}>
           <View style={m.headerRow}>
             <Text style={m.title}>Give an endorsement</Text>
             <TouchableOpacity
@@ -87,7 +88,7 @@ export function AddEndorsementModal({
                 : <Text style={m.customSubmitBtnText}>Add note</Text>}
             </TouchableOpacity>
           </View>
-        </View>
+        </DragSheet>
       </View>
     </Modal>
   )

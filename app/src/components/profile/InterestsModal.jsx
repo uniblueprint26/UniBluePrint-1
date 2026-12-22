@@ -13,6 +13,7 @@
  * it's set. Selected interests (predefined or custom) surface as removable
  * pills up top so the current set is always visible while browsing more.
  */
+import DragSheet from '../ui/DragSheet'
 import { useEffect, useMemo, useState } from 'react'
 import { Modal, View, Text, TouchableOpacity, ScrollView, TextInput, StyleSheet } from 'react-native'
 import { X, Check, Plus } from 'lucide-react-native'
@@ -94,7 +95,7 @@ export default function InterestsModal({ visible, onClose }) {
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <View style={s.backdrop}>
-        <View style={s.sheet}>
+        <DragSheet onClose={onClose} style={s.sheet}>
           <View style={s.headerRow}>
             <View style={{ flex: 1 }}>
               <Text style={s.title}>What are you into?</Text>
@@ -184,7 +185,7 @@ export default function InterestsModal({ visible, onClose }) {
           >
             <Text style={s.saveBtnText}>{saving ? 'Saving…' : 'Save'}</Text>
           </TouchableOpacity>
-        </View>
+        </DragSheet>
       </View>
     </Modal>
   )

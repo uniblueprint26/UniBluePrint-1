@@ -1,3 +1,4 @@
+import DragSheet from '../ui/DragSheet'
 import { useEffect, useRef, useState } from 'react'
 import { View, Text, Modal, Pressable, StyleSheet, ActivityIndicator } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -83,7 +84,7 @@ function PassSheet({ offer, onClose }) {
   return (
     <Modal visible transparent animationType="fade" onRequestClose={onClose}>
       <Pressable accessibilityRole="button" accessibilityLabel="Close" style={st.backdrop} onPress={onClose}>
-        <Pressable accessible={false} style={[st.sheet, { backgroundColor: colors.surface, paddingBottom: insets.bottom + 20 }]} onPress={e => e.stopPropagation?.()}>
+        <DragSheet onClose={onClose} style={[st.sheet, { backgroundColor: colors.surface, paddingBottom: insets.bottom + 20 }]}>
           <View style={st.top}>
             <Text style={[st.title, { color: colors.textPrimary }]}>{offer.label}</Text>
             <X size={22} color={colors.textSecondary} onPress={onClose} accessibilityLabel="Close" />
@@ -105,7 +106,7 @@ function PassSheet({ offer, onClose }) {
                 <Text style={[st.how, { color: colors.textSecondary }]}>Show this to the team. It works once, and shows your name so a screenshot will not work for anyone else.</Text>
               </View>
             )}
-        </Pressable>
+        </DragSheet>
       </Pressable>
     </Modal>
   )

@@ -6,6 +6,7 @@
  * Societies "request a new society" flow, which shares this form but
  * targets a different subset of fields / a different status value).
  */
+import DragSheet from '../ui/DragSheet'
 import { useState, useRef } from 'react'
 import {
   Modal, View, Text, TextInput, TouchableOpacity, ScrollView,
@@ -340,7 +341,7 @@ export default function PostFormModal({
         style={f.backdrop}
         keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 24}
       >
-        <View style={f.sheet}>
+        <DragSheet onClose={close} style={f.sheet}>
           <View style={f.headerRow}>
             <Text style={f.title}>{titleOverride || board?.postCta || 'New post'}</Text>
             <TouchableOpacity onPress={close} hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }} accessibilityRole="button" accessibilityLabel="Close">
@@ -445,7 +446,7 @@ export default function PostFormModal({
               <Text style={f.submitBtnText}>{saving ? 'Posting…' : 'Post'}</Text>
             </TouchableOpacity>
           </ScrollView>
-        </View>
+        </DragSheet>
       </KeyboardAvoidingView>
 
       {!!effectivePaymentGate && <BoardListingCheckoutModal ref={checkoutRef} />}

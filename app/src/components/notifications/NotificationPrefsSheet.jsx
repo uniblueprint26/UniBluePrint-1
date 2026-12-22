@@ -1,3 +1,4 @@
+import DragSheet from '../ui/DragSheet'
 import { useState } from 'react'
 import { View, Text, TouchableOpacity, Modal, Pressable, Switch, ScrollView, StyleSheet, useWindowDimensions } from 'react-native'
 import { Minus, Plus } from 'lucide-react-native'
@@ -46,7 +47,7 @@ export default function NotificationPrefsSheet({ visible, onClose, userId, prefs
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable accessibilityRole="button" accessibilityLabel="Close" style={s.backdrop} onPress={onClose}>
-        <Pressable accessible={false} style={s.sheet} onPress={e => e.stopPropagation?.()}>
+        <DragSheet onClose={onClose} style={s.sheet}>
           <View style={s.grabber} />
           <Text style={s.title}>Notification choices</Text>
           <Text style={s.hint}>You choose what reaches you. Change it any time.</Text>
@@ -138,7 +139,7 @@ export default function NotificationPrefsSheet({ visible, onClose, userId, prefs
           <TouchableOpacity style={s.done} activeOpacity={0.8} onPress={onClose} accessibilityRole="button" accessibilityLabel="Done">
             <Text style={s.doneText}>Done</Text>
           </TouchableOpacity>
-        </Pressable>
+        </DragSheet>
       </Pressable>
     </Modal>
   )
