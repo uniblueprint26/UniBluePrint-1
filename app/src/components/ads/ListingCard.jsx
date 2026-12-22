@@ -148,7 +148,6 @@ const s = StyleSheet.create({
   from: { fontFamily: fonts.sansMedium, fontSize: 13.5, marginTop: 3 },
   meta: { fontFamily: fonts.sans, fontSize: 13, lineHeight: 18, marginTop: 3 },
   exampleLine: { fontFamily: fonts.sansMedium, fontSize: 12.5, marginTop: 8 },
-  priceTag: { marginTop: 6 },
   hint: { fontFamily: fonts.sansMedium, fontSize: 12.5, marginTop: 8 },
   price: { alignItems: 'flex-end', maxWidth: 96 },
   priceMain: { fontFamily: fonts.serif, fontSize: 20 },

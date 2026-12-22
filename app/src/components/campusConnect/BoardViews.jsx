@@ -415,7 +415,6 @@ const s = StyleSheet.create({
   dot: { width: 12, height: 12, borderRadius: 6 },
   line: { width: 2, flex: 1, minHeight: 12, marginVertical: 2 },
   time: { fontFamily: fonts.sansBold, fontSize: 17 },
-  chat2: {},
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
   tile: { borderRadius: 18, borderWidth: 1, overflow: 'hidden' },
   photo: { height: 110, alignItems: 'center', justifyContent: 'center' },

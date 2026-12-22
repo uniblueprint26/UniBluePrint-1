@@ -52,7 +52,6 @@ const s = StyleSheet.create({
   pillText: { fontFamily: fonts.sansBold, fontSize: 11, letterSpacing: 0.5 },
   chip: { paddingHorizontal: 9, paddingVertical: 3, borderRadius: 10, maxWidth: '100%' },
   chipText: { fontFamily: fonts.sansSemiBold, fontSize: 12 },
-  exampleBorder: { borderWidth: 1, borderStyle: 'dashed' },
   reviewed: { flexDirection: 'row', alignItems: 'center', gap: 3 },
   reviewedText: { fontFamily: fonts.sansSemiBold, fontSize: 12 },
 })

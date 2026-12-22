@@ -475,8 +475,6 @@ const s = StyleSheet.create({
   center: { paddingVertical: 56, alignItems: 'center' },
   listWrap: { marginTop: 18 },
   countLine: { fontFamily: fonts.sansMedium, fontSize: 13, paddingHorizontal: 2, marginBottom: 10 },
-  societyBody: { marginTop: 10 },
-  societyLink: { marginTop: 8 },
 
   contentRow: { paddingVertical: 14, paddingHorizontal: 16 },
   contentHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
