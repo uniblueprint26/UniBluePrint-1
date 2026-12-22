@@ -8,6 +8,7 @@
  * used for PostAdModal / data/adBoardAds.js when Blog and Marketplace were
  * split into their own screens.
  */
+import DragSheet from '../ui/DragSheet'
 import { useState, useEffect, useRef } from 'react'
 import { PictureSwiper } from './PartnerPicture'
 import {
@@ -422,9 +423,8 @@ export function PartnerExpandCard({ partner, visible, onClose, onViewFull }) {
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable accessibilityRole="button" accessibilityLabel="Close" style={styles.detailBackdrop} onPress={onClose}>
-        <Pressable accessible={false}
+        <DragSheet onClose={onClose}
           style={[styles.expandSheet, { paddingBottom: insets.bottom + 20 }]}
-          onPress={e => e.stopPropagation?.()}
         >
           <View style={styles.detailHandle} />
           <TouchableOpacity hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
@@ -472,7 +472,7 @@ export function PartnerExpandCard({ partner, visible, onClose, onViewFull }) {
               <ChevronRight size={14} color={colors.textPrimary} />
             </TouchableOpacity>
           )}
-        </Pressable>
+        </DragSheet>
       </Pressable>
     </Modal>
   )
@@ -552,9 +552,8 @@ export function PartnerDetailSheet({ partner, visible, onClose, navigation, onSh
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <Pressable accessibilityRole="button" accessibilityLabel="Close" style={styles.detailBackdrop} onPress={onClose}>
-        <Pressable accessible={false}
+        <DragSheet onClose={onClose}
           style={[styles.detailSheet, { height: Math.round(winHeight * 0.92), paddingBottom: insets.bottom + 12 }]}
-          onPress={e => e.stopPropagation?.()}
         >
           <TouchableOpacity hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
             style={styles.detailCloseBtn}
@@ -720,7 +719,7 @@ export function PartnerDetailSheet({ partner, visible, onClose, navigation, onSh
               <Text style={styles.showCodeBarText}>Show code</Text>
             </TouchableOpacity>
           )}
-        </Pressable>
+        </DragSheet>
       </Pressable>
     </Modal>
   )

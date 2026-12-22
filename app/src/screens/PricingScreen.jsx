@@ -22,7 +22,7 @@
  * that instead of a dead link to a screen that isn't mounted.
  */
 import { useRef, useState } from 'react'
-import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Dimensions, Linking, Animated, Platform } from 'react-native'
+import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Dimensions, Linking, Animated } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Check, CheckCircle } from 'lucide-react-native'
 import ScreenHeader from '../components/ui/ScreenHeader'

@@ -1,3 +1,4 @@
+import DragSheet from '../../components/ui/DragSheet'
 import { useCallback, useState } from 'react'
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Modal, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { useFocusEffect } from '@react-navigation/native'
@@ -567,7 +568,7 @@ export default function TicketDetailScreen({ navigation, route }) {
           completed" modal shape. */}
       <Modal visible={refundModalOpen} transparent animationType="slide" onRequestClose={() => setRefundModalOpen(false)}>
         <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.modalBackdrop}>
-          <View style={styles.modalSheet}>
+          <DragSheet onClose={() => setRefundModalOpen(false)} style={styles.modalSheet}>
             <View style={styles.modalHeaderRow}>
               <Text style={styles.modalTitle}>Issue refund</Text>
               <TouchableOpacity
@@ -609,7 +610,7 @@ export default function TicketDetailScreen({ navigation, route }) {
               disabled={refunding}
               style={{ marginTop: 4 }}
             />
-          </View>
+          </DragSheet>
         </KeyboardAvoidingView>
       </Modal>
     </View>

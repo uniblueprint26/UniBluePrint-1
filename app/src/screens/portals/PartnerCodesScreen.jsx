@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
 import { View, Text, StyleSheet, Switch, Alert, Share } from 'react-native'
 import { useFocusEffect } from '@react-navigation/native'
-import { ToolScreen, Card, Eyebrow, Body, Btn, Chip, Field, FormSheet } from '../../components/explore/ToolBits'
+import { ToolScreen, Card, Eyebrow, Btn, Chip, Field, FormSheet } from '../../components/explore/ToolBits'
 import { Busy, SwitchingOn, Empty, PerksList, useMyPartner } from '../../components/toolkit/ToolkitBits'
 import { createOfferCode, getOfferStats, setOfferActive, friendly } from '../../lib/coachToolkit'
 import { PARTNER_PERKS } from '../../constants/perks'

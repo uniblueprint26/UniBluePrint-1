@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native'
 import { Plus, CalendarDays, AlertTriangle, Clock, Trash2, Check } from 'lucide-react-native'
-import { ToolScreen, Card, Eyebrow, H2, Body, Btn, Chip, Field } from '../../components/explore/ToolBits'
+import { ToolScreen, Card, Eyebrow, H2, Body, Btn, Field } from '../../components/explore/ToolBits'
 import { useLocalList, newId } from '../../lib/explore/localStore'
 import { parseDate, parseTime, toKey, prettyDate, formatMinutes, keyToLocalDate } from '../../lib/explore/dates'
 import { sortExams, checkSlot, flagAll, toCalendarItems, TIGHT_GAP_MIN } from '../../lib/explore/exams'

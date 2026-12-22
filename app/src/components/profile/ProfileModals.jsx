@@ -1,28 +1,13 @@
 import { useState, useEffect } from 'react'
-import {
-  ScrollView, View, Text, TouchableOpacity, StyleSheet, Alert, Linking, Share,
-  Modal, TextInput, Image, KeyboardAvoidingView, Platform,
-} from 'react-native'
-import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import Constants from 'expo-constants'
-import {
-  User, GraduationCap, Users, HelpCircle, Info,
-  Bell, Lock, LifeBuoy, LogOut, ChevronRight,
-  Star, FileText, Calendar, BookOpen, X, Compass, Menu, Tag, Check, Briefcase, Heart, Eye,
-  Palette, Sun, Moon, Smartphone, Share2, MapPin, Bookmark, Radio,
-} from 'lucide-react-native'
-import Card from '../../components/ui/Card'
+import { ScrollView, View, Text, TouchableOpacity, StyleSheet, Alert, Modal, TextInput, KeyboardAvoidingView, Platform } from 'react-native'
+import { GraduationCap, X, Check, Briefcase, Sun, Moon, Smartphone, MapPin } from 'lucide-react-native'
 import Button from '../../components/ui/Button'
 import ImageUploader from '../../components/ui/ImageUploader'
-import { fonts, spacing, radius, shadows } from '../../constants/theme'
+import { fonts, radius } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
-import { openMenu } from '../../navigation/helpers'
 import { useAuth } from '../../context/AuthContext'
 import { useUserType } from '../../hooks/useUserType'
-import { useInterests } from '../../hooks/useInterests'
 import { useDirectoryProfile } from '../../hooks/useDirectoryProfile'
-import { useReferrals } from '../../hooks/useReferrals'
-import InterestsModal from '../../components/profile/InterestsModal'
 import {
   STATUS_OPTIONS, SOCIAL_LINK_FIELDS, VISIBILITY_OPTIONS, MAX_BIO_LENGTH,
 } from '../../constants/directory'
@@ -30,10 +15,6 @@ import { USER_TYPE_STUDENT, USER_TYPE_APPRENTICE, USER_TYPE_WORKER } from '../..
 import { searchInstitutions } from '../../data/institutions'
 import { searchTrades, searchProviders } from '../../data/apprenticeships'
 import { supabase } from '../../lib/supabase'
-import { WEBSITE_LINKS } from '../../constants/site'
-import { NATIVE_NEUTRAL_BILLING } from '../../constants/platformPolicy'
-import { useFoundationEnabled, useProFree } from '../../hooks/useAppFlags'
-import { LEGAL_ENTITY_LINE } from '../../constants/legal'
 
 
 // ── Edit Profile Modal ─────────────────────────────────────────────────────────

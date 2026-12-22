@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react'
-import { View, Text, StyleSheet, Platform } from 'react-native'
+import { View, StyleSheet, Platform } from 'react-native'
 import { CameraView, useCameraPermissions } from 'expo-camera'
 import { Card, Body, Btn, Field } from '../explore/ToolBits'
 import { useTheme } from '../../context/ThemeContext'

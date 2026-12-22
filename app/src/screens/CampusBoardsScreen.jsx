@@ -1,5 +1,5 @@
 import { useState, useMemo } from 'react'
-import { ScrollView, View, Text, TextInput, StyleSheet } from 'react-native'
+import { ScrollView, View, TextInput, StyleSheet } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Search } from 'lucide-react-native'
 import AppHeader, { PageTitle } from '../components/ui/AppHeader'

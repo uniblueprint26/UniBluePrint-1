@@ -1,4 +1,4 @@
-import { ScrollView, View, Text, TouchableOpacity, StyleSheet, Linking, Platform } from 'react-native'
+import { ScrollView, View, Text, StyleSheet, Linking, Platform } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { ExternalLink, Home, Search, MessageCircle } from 'lucide-react-native'
 import AppHeader, { PageTitle } from '../components/ui/AppHeader'

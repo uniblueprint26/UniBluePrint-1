@@ -1,7 +1,7 @@
 import DragSheet from '../ui/DragSheet'
 import { View, Text, TouchableOpacity, StyleSheet, Modal, Pressable, ScrollView, KeyboardAvoidingView, Platform } from 'react-native'
 import { X, ChevronRight } from 'lucide-react-native'
-import { fonts, radius } from '../../constants/theme'
+import { fonts } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { KIND_META, typeMeta, calendarName, itemColor, withAlpha, fmtTime, sourceLine } from '../../lib/calendar/model'
 

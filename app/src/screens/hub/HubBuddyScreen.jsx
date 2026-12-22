@@ -7,7 +7,7 @@ import { Section, SampleBanner, Pill, ChipRow, Empty, useHubData } from '../../c
 import { AreaChart, StatTile, Meter, CHART } from '../../components/hub/Charts'
 import { setProfile, addTeach, addKudos, addHandover, fetchBuddy, sampleState } from '../../lib/hubStore'
 import { dayKey, weekStart, addDays, streak, hoursByDay, projectProgress, sum, fromKey, shortDate } from '../../lib/hubStats'
-import { BUDDY_RITUALS, TEMPLATES, teamOf } from '../../constants/placementCurriculum'
+import { BUDDY_RITUALS, teamOf } from '../../constants/placementCurriculum'
 import { useTheme } from '../../context/ThemeContext'
 import { fonts } from '../../constants/theme'
 

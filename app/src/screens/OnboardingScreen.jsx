@@ -7,7 +7,7 @@ import {
   CalendarDays, Moon,
 } from 'lucide-react-native'
 import { PILLARS } from '../constants/pillars'
-import { fonts, radius } from '../constants/theme'
+import { fonts } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
 import { useUserType } from '../hooks/useUserType'

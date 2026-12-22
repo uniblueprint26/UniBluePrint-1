@@ -28,6 +28,7 @@
  * campus before posting" gate (Course Connect boards are cross-Ireland and
  * never require a campus on file).
  */
+import DragSheet from '../components/ui/DragSheet'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ActivityIndicator, Alert, KeyboardAvoidingView, Linking, Modal, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import Image from '../components/ui/Img'
@@ -1087,7 +1088,7 @@ function BoardDetailInner({ navigation, route }) {
       {/* Carpool: safety-terms gate, shown before the post form the first time */}
       <Modal visible={carpoolTermsOpen} transparent animationType="slide" onRequestClose={() => setCarpoolTermsOpen(false)}>
         <View style={styles.termsBackdrop}>
-          <View style={styles.termsSheet}>
+          <DragSheet onClose={() => setCarpoolTermsOpen(false)} style={styles.termsSheet}>
             <View style={styles.termsHeaderRow}>
               <Text style={styles.termsTitle}>Carpool Safety Terms</Text>
               <TouchableOpacity
@@ -1122,7 +1123,7 @@ function BoardDetailInner({ navigation, route }) {
             >
               <Text style={styles.termsAcceptBtnText}>{carpoolAcceptingTerms ? 'Saving…' : 'Accept & Continue'}</Text>
             </TouchableOpacity>
-          </View>
+          </DragSheet>
         </View>
       </Modal>
 

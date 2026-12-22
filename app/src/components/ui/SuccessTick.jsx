@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 import { View, StyleSheet } from 'react-native'
-import Animated, { useSharedValue, useAnimatedStyle, withSpring, withDelay, useReducedMotion } from 'react-native-reanimated'
+import Animated, { useSharedValue, useAnimatedStyle, withSpring, useReducedMotion } from 'react-native-reanimated'
 import { Check } from 'lucide-react-native'
 import { motion } from '../../constants/theme'
 

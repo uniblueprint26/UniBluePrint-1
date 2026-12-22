@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { View, Text, TouchableOpacity, StyleSheet, Linking } from 'react-native'
 import { ShieldCheck, Phone, Mail, ChevronDown, ChevronUp } from 'lucide-react-native'
-import { ToolScreen, Card, Eyebrow, H2, Body } from '../components/explore/ToolBits'
+import { ToolScreen, Card, Eyebrow, Body } from '../components/explore/ToolBits'
 import { PILLARS } from '../constants/pillars'
 import { COACHES } from './ElevationScreen'
 import { PARTNERS } from '../data/lifestylePartners'

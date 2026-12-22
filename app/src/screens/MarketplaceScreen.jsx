@@ -12,7 +12,7 @@ import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-nati
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { ChevronLeft, ChevronRight, Sparkles, ShoppingBag } from 'lucide-react-native'
 import Card from '../components/ui/Card'
-import { fonts, spacing, radius, shadows } from '../constants/theme'
+import { fonts, spacing } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
 import { useLightBackgroundStatusBar } from '../hooks/useStatusBarStyle'
 import { MARKETPLACE_BOARDS } from '../constants/marketplaceBoards'

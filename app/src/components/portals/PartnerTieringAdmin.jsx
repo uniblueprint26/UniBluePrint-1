@@ -1,3 +1,4 @@
+import DragSheet from '../ui/DragSheet'
 import { useEffect, useState } from 'react'
 import {
   View, Text, StyleSheet, TouchableOpacity, Modal, TextInput, Alert,
@@ -302,7 +303,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
   return (
     <Modal visible={!!entity} transparent animationType="slide" onRequestClose={onClose}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.modalBackdrop}>
-        <View style={styles.modalSheet}>
+        <DragSheet onClose={onClose} style={styles.modalSheet}>
           <View style={styles.modalHeaderRow}>
             <View style={{ flex: 1, marginRight: 12 }}>
               <Text style={styles.modalTitle} numberOfLines={1}>{entity.display_name}</Text>
@@ -473,7 +474,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
               </View>
             )}
           </ScrollView>
-        </View>
+        </DragSheet>
       </KeyboardAvoidingView>
     </Modal>
   )

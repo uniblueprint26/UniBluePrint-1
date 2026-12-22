@@ -1,3 +1,4 @@
+import DragSheet from '../ui/DragSheet'
 import { memo, useState, useRef, useEffect } from 'react'
 import {
   View,
@@ -10,7 +11,7 @@ import {
 } from 'react-native'
 import Image from '../ui/Img'
 import { LinearGradient } from 'expo-linear-gradient'
-import { Smile, ExternalLink, Users, MessageCircle, Send, Bookmark, Play, Plus, Video, Image as ImageIcon, Flame, WifiOff, RotateCcw, MessageSquareQuote, Pin, Trash2 } from 'lucide-react-native'
+import { Smile, ExternalLink, Users, MessageCircle, Send, Bookmark, Play, Video, Image as ImageIcon, Flame, WifiOff, RotateCcw, MessageSquareQuote, Pin, Trash2 } from 'lucide-react-native'
 import { fonts, radius, spacing, shadows, sheen, smooth } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { MOODS, moodDef } from '../../constants/moods'
@@ -170,7 +171,7 @@ export function MoodPickerSheet({ visible, currentMood, onPick, onClose }) {
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
       <TouchableOpacity accessibilityRole="button" accessibilityLabel="Close" style={k.sheetBackdrop} activeOpacity={1} onPress={onClose}>
-        <TouchableOpacity accessible={false} activeOpacity={1} style={k.sheet} onPress={e => e.stopPropagation?.()}>
+        <DragSheet onClose={onClose} style={k.sheet}>
           <Text style={k.sheetTitle}>React with a mood</Text>
           <View style={k.sheetGrid}>
             {MOODS.map(m => {
@@ -191,7 +192,7 @@ export function MoodPickerSheet({ visible, currentMood, onPick, onClose }) {
               )
             })}
           </View>
-        </TouchableOpacity>
+        </DragSheet>
       </TouchableOpacity>
     </Modal>
   )

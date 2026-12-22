@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { supabase } from '../lib/supabase'
-import { View, Text, ScrollView, Pressable, Platform, StyleSheet, useWindowDimensions } from 'react-native'
+import { View, Text, ScrollView, Pressable, Platform, StyleSheet } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Heart, MessageCircle, Clock } from 'lucide-react-native'
 import AppHeader from '../components/ui/AppHeader'

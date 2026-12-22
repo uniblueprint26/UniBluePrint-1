@@ -11,19 +11,16 @@
  * form here. Every path to actually change a number goes through the "Open
  * full Budgeting Tool" button, which pushes the real screen.
  */
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useCallback } from 'react'
 import { useFocusEffect } from '@react-navigation/native'
 import { ScrollView, View, Text, TouchableOpacity, StyleSheet } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import AsyncStorage from '@react-native-async-storage/async-storage'
-import {
-  ChevronLeft, ChevronRight, PiggyBank, Tag, ShoppingBag,
-  Target, ShieldCheck, Plane, GraduationCap, Heart, Home as HomeIcon, Laptop, ArrowRight,
-} from 'lucide-react-native'
+import { ChevronRight, PiggyBank, Tag, ShoppingBag, Target, ShieldCheck, Plane, GraduationCap, Heart, Home as HomeIcon, Laptop, ArrowRight } from 'lucide-react-native'
 import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import Card from '../components/ui/Card'
 import SectionHeader from '../components/ui/SectionHeader'
-import { fonts, spacing, radius, shadows } from '../constants/theme'
+import { fonts, spacing, radius } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
 import { formatNumber } from '../utils/formatNumber'
 import { useAuth } from '../context/AuthContext'

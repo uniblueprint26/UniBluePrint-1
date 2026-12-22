@@ -1,4 +1,4 @@
-import { View, Text, StyleSheet, Linking, Platform } from 'react-native'
+import { View, Text, StyleSheet, Linking } from 'react-native'
 import { Crown } from 'lucide-react-native'
 import { fonts, spacing, radius, shadows, smooth } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'

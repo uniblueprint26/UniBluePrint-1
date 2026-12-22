@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { View, Text, StyleSheet, TouchableOpacity } from 'react-native'
-import { Flame, FolderOpen, ListChecks, GraduationCap, Sparkles, BookMarked, Users, Wrench, ClipboardCheck, BarChart3, Layers, Video, Check, ArrowRight, Award } from 'lucide-react-native'
+import { FolderOpen, ListChecks, GraduationCap, Sparkles, BookMarked, Users, Wrench, ClipboardCheck, BarChart3, Layers, Video, Check, ArrowRight, Award } from 'lucide-react-native'
 import { ToolScreen, Card, Body, Btn, Eyebrow, openLink } from '../../components/explore/ToolBits'
 import Press from '../../components/ui/Press'
 import { Section, SampleBanner, ChipRow, useHubData } from '../../components/hub/HubBits'

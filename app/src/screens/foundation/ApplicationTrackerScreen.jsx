@@ -1,10 +1,8 @@
-import { useState, useEffect, useCallback } from 'react'
+import { useState, useCallback } from 'react'
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, ActivityIndicator, Alert, Keyboard } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useFocusEffect } from '@react-navigation/native'
-import {
-  Briefcase, Plus, X, Trash2, ChevronRight, FileText, CalendarClock, Link2,
-} from 'lucide-react-native'
+import { Briefcase, Plus, X, Trash2, ChevronRight, FileText, Link2 } from 'lucide-react-native'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../context/AuthContext'
 import { fonts, radius, spacing, shadows } from '../../constants/theme'

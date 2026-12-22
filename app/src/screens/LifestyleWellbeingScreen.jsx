@@ -19,11 +19,7 @@ import {
   ScrollView, View, Text, TouchableOpacity, StyleSheet, Linking, Modal, Pressable,
 } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import {
-  ChevronLeft, ChevronRight, X, Heart, Phone, ExternalLink,
-  Siren, GraduationCap, LifeBuoy, Utensils, CloudRain, ShieldAlert, UserRound, Sun, MessagesSquare,
-  BookOpen, Sparkles, FileText, Clock,
-} from 'lucide-react-native'
+import { ChevronRight, X, Heart, Phone, ExternalLink, Siren, GraduationCap, LifeBuoy, Utensils, CloudRain, ShieldAlert, UserRound, Sun, MessagesSquare, BookOpen, Sparkles, FileText, Clock } from 'lucide-react-native'
 import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import Card from '../components/ui/Card'
 import SectionHeader from '../components/ui/SectionHeader'

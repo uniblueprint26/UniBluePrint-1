@@ -9,7 +9,7 @@ import {
 import Card from '../../components/ui/Card'
 import ScreenHeader from '../../components/ui/ScreenHeader'
 import StudioTabBar from '../../components/ui/StudioTabBar'
-import { fonts, spacing, radius, shadows } from '../../constants/theme'
+import { fonts, spacing, radius } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { useAuth } from '../../context/AuthContext'
 import { useHandlerShift } from '../../hooks/useHandlerShift'

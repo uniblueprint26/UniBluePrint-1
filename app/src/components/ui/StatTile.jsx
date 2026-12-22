@@ -1,5 +1,5 @@
 import { View, Text, StyleSheet } from 'react-native'
-import { fonts, spacing, radius, shadows } from '../../constants/theme'
+import { fonts, radius, shadows } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 
 // The one shared "stat tile" design, promoted from EvidenceBankScreen's

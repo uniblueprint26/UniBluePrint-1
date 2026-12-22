@@ -1,3 +1,4 @@
+import DragSheet from '../../components/ui/DragSheet'
 import { useEffect, useState } from 'react'
 import { ActivityIndicator, Alert, Modal, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -391,7 +392,7 @@ export default function FounderPortalScreen({ navigation }) {
 
       <Modal visible={addOpen} transparent animationType="fade" onRequestClose={() => setAddOpen(false)}>
         <View style={pm.backdrop}>
-          <View style={[pm.sheet, { maxHeight: '80%' }]}>
+          <DragSheet onClose={() => setAddOpen(false)} style={[pm.sheet, { maxHeight: '80%' }]}>
             <View style={pm.headerRow}>
               <Text style={pm.title}>Add to Spotlight</Text>
               <TouchableOpacity onPress={() => setAddOpen(false)} activeOpacity={0.7} hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }} accessibilityRole="button" accessibilityLabel="Close">
@@ -449,7 +450,7 @@ export default function FounderPortalScreen({ navigation }) {
                 <Text style={styles.confirmAddBtnText}>{saving ? 'Adding…' : 'Add to carousel'}</Text>
               </TouchableOpacity>
             </ScrollView>
-          </View>
+          </DragSheet>
         </View>
       </Modal>
     </View>

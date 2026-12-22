@@ -1,9 +1,6 @@
 import { moderationMessage } from '../lib/moderation'
 import { useCallback, useState } from 'react'
-import {
-  View, Text, FlatList, TouchableOpacity, StyleSheet, TextInput,
-  KeyboardAvoidingView, Platform, Image,
-} from 'react-native'
+import { View, Text, FlatList, TouchableOpacity, StyleSheet, TextInput, KeyboardAvoidingView, Platform } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useFocusEffect } from '@react-navigation/native'
 import { Send, Trash2 } from 'lucide-react-native'

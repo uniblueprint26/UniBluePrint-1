@@ -1,8 +1,4 @@
-import {
-  GraduationCap, Users, StickyNote, Calculator, CalendarClock, ArrowRightLeft,
-  Tag, ShieldCheck, Leaf, Search, Bus, Wallet, Briefcase, CheckCheck, Hourglass,
-  Building2, Flag, Sparkles, BookOpen, Radio, CircleHelp, LayoutGrid, Handshake, Receipt, Mail,
-} from 'lucide-react-native'
+import { GraduationCap, Users, StickyNote, Calculator, CalendarClock, ArrowRightLeft, Tag, ShieldCheck, Leaf, Search, Bus, Wallet, Briefcase, CheckCheck, Hourglass, Building2, Flag, Sparkles, Radio, CircleHelp, LayoutGrid, Handshake, Receipt, Mail } from 'lucide-react-native'
 import { COURSE_COMPASS, KOBO, SCOUT, ROOMY, ORBITS } from './partnerBrands'
 import { priorityChrome } from './priorityTheme'
 

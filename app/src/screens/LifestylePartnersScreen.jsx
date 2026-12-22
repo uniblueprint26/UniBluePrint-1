@@ -19,7 +19,7 @@
  * interaction variant.
  */
 import { useMemo, useState } from 'react'
-import { View, Text, TouchableOpacity, ScrollView, StyleSheet } from 'react-native'
+import { View, Text, ScrollView, StyleSheet } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Lock } from 'lucide-react-native'
 import AppHeader, { PageTitle } from '../components/ui/AppHeader'

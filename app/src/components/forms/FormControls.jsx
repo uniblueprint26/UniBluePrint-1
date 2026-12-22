@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { View, Text, TextInput, TouchableOpacity, StyleSheet } from 'react-native'
 import { Plus, X } from 'lucide-react-native'
-import { fonts, radius, spacing } from '../../constants/theme'
+import { fonts, radius } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 
 // Shared, minimal form primitives for native question flows (CV Optimisation and,

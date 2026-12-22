@@ -1,5 +1,5 @@
 import { View, Text, StyleSheet } from 'react-native'
-import { fonts, radius, shadows } from '../../constants/theme'
+import { fonts, shadows } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import Button from './Button'
 

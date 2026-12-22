@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { View, Text, TextInput, TouchableOpacity, Platform, StyleSheet } from 'react-native'
+import { View, Text, TextInput, Platform, StyleSheet } from 'react-native'
 import { Link2, Smartphone, Lock, Check } from 'lucide-react-native'
 import { fonts } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'

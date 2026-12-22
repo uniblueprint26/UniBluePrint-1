@@ -1,7 +1,7 @@
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native'
 import { Plus, Trash2 } from 'lucide-react-native'
 import Card from '../ui/Card'
-import { fonts, radius, spacing } from '../../constants/theme'
+import { fonts, radius } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 
 // A list of repeatable entry cards — education history, work experience, etc.
