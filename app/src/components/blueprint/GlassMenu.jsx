@@ -6,6 +6,8 @@ import { fonts } from '../../constants/theme'
 import { flattenMenu, searchMenu, MAX_SHORTCUTS } from '../../constants/blueprintMenu'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { tap } from '../../lib/haptics'
+import { STRIP_PARTNERS } from '../../constants/exploreCatalog'
+import { PartnerMark } from '../explore/ExploreParts'
 
 const OPEN_BY_DEFAULT = ['blueprints', 'partners']
 
@@ -25,6 +27,9 @@ const GLASS = {
 const TINT = { foundation: '#9DB9E3', elevation: '#C3B4F5', lifestyle: '#F2909F', campus: '#EBA07C', compass: '#9DB9E3' }
 
 function ItemIcon({ item, size = 20 }) {
+  // Partners wear their own logo, not a generic icon.
+  const partner = item.partnerKey ? STRIP_PARTNERS.find(p => p.key === item.partnerKey) : null
+  if (partner) return <PartnerMark partner={partner} size={Math.round(size * 1.8)} />
   const color = (item.pillar && TINT[item.pillar]) || GLASS.text
   const Icon = item.Icon
   return <Icon size={size} color={color} strokeWidth={1.8} />
@@ -249,7 +254,7 @@ const styles = StyleSheet.create({
   sectionBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 6, paddingVertical: 14, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: GLASS.line },
   sectionCount: { fontFamily: fonts.sans, fontSize: 12, color: GLASS.textDim },
   row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 46, paddingVertical: 4 },
-  rowIcon: { width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: GLASS.tile },
+  rowIcon: { width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: GLASS.tile, overflow: 'hidden' },
   rowLabel: { fontFamily: fonts.sansMedium, fontSize: 15, color: GLASS.text },
   rowSub: { fontFamily: fonts.sans, fontSize: 12.5, color: GLASS.textDim, marginTop: 1 },
   star: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
