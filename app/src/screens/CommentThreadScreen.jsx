@@ -44,6 +44,7 @@ function avatarBgFor(seed) {
 function PostPreview({ post, colors }) {
   const styles = previewStyles(colors)
   if (!post) return null
+  const hasPics = post.post_type === 'post' && getPostImages(post).length > 0
   const mood = post.mood ? moodDef(post.mood) : null
   const name = post.author_name || 'UniBlueprint member'
   return (
@@ -72,10 +73,11 @@ function PostPreview({ post, colors }) {
           />
         )}
       </View>
-      {!!post.body && <Text style={styles.bodyText}>{post.body}</Text>}
-      {post.post_type === 'post' && (
+      {!hasPics && !!post.body && <Text style={styles.bodyText}>{post.body}</Text>}
+      {hasPics && (
         <PostGallery images={getPostImages(post)} style={{ marginTop: 12 }} height={240} />
       )}
+      {hasPics && !!post.body && <Text style={[styles.bodyText, { marginTop: 12 }]}>{post.body}</Text>}
     </View>
   )
 }
