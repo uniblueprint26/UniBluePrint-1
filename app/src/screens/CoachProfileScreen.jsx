@@ -2,7 +2,8 @@ import { useCallback, useEffect, useState } from 'react'
 import { ScrollView, Share, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useFocusEffect } from '@react-navigation/native'
-import { CalendarClock, ChevronRight, Heart, Lock, MessageCircle, Share2, Star } from 'lucide-react-native'
+import { CalendarClock, ChevronRight, Heart, Lock, MessageCircle, Pencil, Share2, Star, UserRound, Wallet } from 'lucide-react-native'
+import { openInHomeStack } from '../navigation/helpers'
 import { fonts } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
 import { SITE_URL } from '../constants/site'
@@ -55,7 +56,7 @@ export default function CoachProfileScreen({ route, navigation }) {
   // other params-driven screen in this app already uses (OutputDetailScreen,
   // StudentProfileScreen, TicketDetailScreen, etc.). The `if (!baseCoach)`
   // guard below renders a plain "not found" state instead.
-  const { coach: baseCoach } = route.params || {}
+  const { coach: baseCoach, owner } = route.params || {}
   // Elevation is a Pro-only surface (see ElevationScreen.jsx's own comment
   // and docs/business/subscription-pricing-model.md) — gated again here,
   // not just on the ElevationScreen directory, because this screen is also
@@ -85,8 +86,8 @@ export default function CoachProfileScreen({ route, navigation }) {
   const [hasEngaged, setHasEngaged] = useState(null)
   const follow = useBrandFollow('coach', coachSlug(baseCoach?.id ?? 0))
 
-  useEffect(() => {
-    if (!baseCoach) return
+  useFocusEffect(useCallback(() => {
+    if (!baseCoach) return undefined
     let cancelled = false
     supabase
       .from('coach_profiles')
@@ -95,7 +96,7 @@ export default function CoachProfileScreen({ route, navigation }) {
       .maybeSingle()
       .then(({ data }) => { if (!cancelled && data) setOverride(data) })
     return () => { cancelled = true }
-  }, [baseCoach?.id])
+  }, [baseCoach?.id]))
 
   useEffect(() => {
     if (!baseCoach) return
@@ -210,7 +211,7 @@ export default function CoachProfileScreen({ route, navigation }) {
 
   if (proLoading) return null
 
-  if (!hasProAccess) {
+  if (!hasProAccess && !owner) {
     return (
       <View style={styles.screen}>
         <AppHeader navigation={navigation} showBack />
@@ -248,7 +249,7 @@ export default function CoachProfileScreen({ route, navigation }) {
 
   return (
     <View style={styles.screen}>
-      <AppHeader navigation={navigation} showBack />
+      <AppHeader navigation={navigation} showBack={!owner} />
       <ScrollView
         testID="profile-scroll"
         style={styles.scrollView}
@@ -267,7 +268,14 @@ export default function CoachProfileScreen({ route, navigation }) {
             coach.badge ? <Chip key="b" label={cleanCopy(coach.badge)} accent={accent} /> : null,
             coach.availability ? <AvailabilityBadge key="a" coach={coach} variant="profile" style={{ paddingVertical: 4.5 }} /> : null,
           ].filter(Boolean)}
-          actions={!coach.shell ? (
+          actions={owner ? (
+            <>
+              <ProfileButton label="Edit profile" Icon={Pencil} onPress={() => navigation.navigate('CoachEditProfile')} style={{ flexBasis: '100%' }} />
+              <ProfileButton label="Bookings and hours" Icon={CalendarClock} variant="secondary" onPress={() => openInHomeStack(navigation, 'CoachTools')} />
+              <ProfileButton label="Earnings" Icon={Wallet} variant="secondary" onPress={() => openInHomeStack(navigation, 'CoachStudio')} />
+              <ProfileButton label="My account" Icon={UserRound} variant="secondary" onPress={() => navigation.navigate('ProfileAccount')} style={{ flexBasis: '100%' }} />
+            </>
+          ) : !coach.shell ? (
             <>
               {showBooking && (
                 <ProfileButton
@@ -375,7 +383,7 @@ export default function CoachProfileScreen({ route, navigation }) {
             </ProfileSection>
           )}
 
-          {!coach.shell && (
+          {!coach.shell && !owner && (
             <ProfileSection>
               {user?.id && myRating ? (
                 <View style={[pb.rateRow, { backgroundColor: colors.surface, borderColor: colors.border, marginTop: 0 }]}>

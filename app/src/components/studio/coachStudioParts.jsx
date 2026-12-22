@@ -115,7 +115,7 @@ function TagField({ label, hint, value, onChange, ideas, placeholder, max = 40, 
   )
 }
 
-export function EditProfileSection({ userId }) {
+export function EditProfileSection({ userId, startEditing = false, onSaved, onCancel }) {
   const { colors } = useTheme()
   const styles = coachStudioStyles(colors)
   const [loading, setLoading]     = useState(true)
@@ -128,7 +128,7 @@ export function EditProfileSection({ userId }) {
   const [saving, setSaving]     = useState(false)
   const [saved, setSaved]       = useState(false)
   const [saveError, setSaveError] = useState(false)
-  const [editing, setEditing]   = useState(false)
+  const [editing, setEditing]   = useState(startEditing)
   const navigation = useNavigation()
   const set = (k) => (v) => { setF(prev => ({ ...prev, [k]: v })); setSaved(false) }
   const publicCoach = profile ? COACHES.find(c => coachSlug(c.id) === profile.coach_slug) : null
@@ -197,6 +197,7 @@ export function EditProfileSection({ userId }) {
       if (error) throw error
       setSaved(true)
       setEditing(false)
+      if (onSaved) onSaved()
     } catch {
       setSaveError(true)
     } finally {
@@ -358,7 +359,7 @@ export function EditProfileSection({ userId }) {
                   </>
               }
             </TouchableOpacity>
-            <TouchableOpacity accessibilityRole="button" onPress={() => setEditing(false)} style={{ alignItems: 'center', marginTop: 12 }}>
+            <TouchableOpacity accessibilityRole="button" onPress={() => { setEditing(false); if (onCancel) onCancel() }} style={{ alignItems: 'center', marginTop: 12 }}>
               <Text style={{ color: colors.textSecondary, fontSize: 13 }}>Cancel</Text>
             </TouchableOpacity>
             {saveError && <Text style={styles.editSavedText}>Could not save. Check your connection and try again.</Text>}

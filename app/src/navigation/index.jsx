@@ -27,7 +27,9 @@ import TabCoachMark from '../components/onboarding/TabCoachMark'
 // Main screens
 import HomeScreen          from '../screens/HomeScreen'
 import FoundationScreen    from '../screens/FoundationScreen'
-import ElevationScreen     from '../screens/ElevationScreen'
+import ElevationScreen, { COACHES, coachSlug } from '../screens/ElevationScreen'
+import { useRoster } from '../lib/rosterStore'
+import { supabase } from '../lib/supabase'
 import CampusConnectScreen from '../screens/CampusConnectScreen'
 import BoardDetailScreen   from '../screens/BoardDetailScreen'
 import CampusPulseArchiveScreen from '../screens/CampusPulseArchiveScreen'
@@ -127,6 +129,7 @@ import PromptLibraryScreen  from '../screens/studio/PromptLibraryScreen'
 import AvailabilityScreen   from '../screens/studio/AvailabilityScreen'
 import SpecialismScreen     from '../screens/studio/SpecialismScreen'
 import CoachStudioScreen    from '../screens/studio/CoachStudioScreen'
+import CoachEditProfileScreen from '../screens/studio/CoachEditProfileScreen'
 import CoachToolsScreen     from '../screens/studio/CoachToolsScreen'
 import CoachPackagesScreen  from '../screens/studio/CoachPackagesScreen'
 import CoachExercisesScreen from '../screens/studio/CoachExercisesScreen'
@@ -398,10 +401,29 @@ function BlueprintTourReplay({ navigation }) {
 // The Profile tab shows the right profile for the account. A coach lands on their
 // Elevation profile, a partner on their business profile, everyone else on the
 // personal profile. Team roles keep the personal profile.
+// A coach's own page is the same page students see, with an Edit profile button.
+function OwnCoachProfile(props) {
+  const { user } = useAuth()
+  useRoster() // redraw when the live coach list arrives
+  const [slug, setSlug] = useState(undefined) // undefined = loading, null = not linked
+  useEffect(() => {
+    if (!user?.id) return
+    let alive = true
+    supabase.from('coach_profiles').select('coach_slug').eq('user_id', user.id).maybeSingle()
+      .then(({ data }) => { if (alive) setSlug(data?.coach_slug || null) })
+      .catch(() => { if (alive) setSlug(null) })
+    return () => { alive = false }
+  }, [user?.id])
+  const coach = slug ? COACHES.find(c => coachSlug(c.id) === slug) : null
+  if (slug === undefined) return null
+  if (!coach) return <CoachStudioScreen {...props} embedded />
+  return <CoachProfileScreen {...props} route={{ params: { coach, owner: true } }} />
+}
+
 function ProfileTab(props) {
   const { isCoach, isBusiness, isFounder, isOperations, isFinance, isHandler } = useAuth()
   const team = isFounder || isOperations || isFinance || isHandler
-  if (isCoach && !team) return <CoachStudioScreen {...props} embedded />
+  if (isCoach && !team) return <OwnCoachProfile {...props} />
   if (isBusiness && !team) return <PartnerPortalScreen {...props} embedded />
   return <ProfileScreen {...props} />
 }
@@ -411,6 +433,7 @@ function ProfileStack() {
     <Stack.Navigator screenOptions={noHeader}>
       <Stack.Screen name="ProfileMain"  component={ProfileTab}        />
       <Stack.Screen name="ProfileAccount" component={ProfileScreen}    />
+      <Stack.Screen name="CoachEditProfile" component={CoachEditProfileScreen} />
       <Stack.Screen name="About"        component={AboutScreen}       />
       <Stack.Screen name="Pricing"      component={PricingScreen}     />
       <Stack.Screen name="FAQs"         component={FAQsScreen}        />
