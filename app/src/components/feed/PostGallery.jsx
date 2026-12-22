@@ -14,16 +14,9 @@ import { X } from 'lucide-react-native'
 import { fonts, radius } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 
-// The pictures of one post, laid out by how many there are (1 to 6):
-//
-//   1  one wide picture
-//   2  two side by side
-//   3  one tall on the left, two stacked on the right
-//   4  two by two
-//   5  two on top, three below
-//   6  two rows of three
-//
-// Tap any picture to open them full screen and swipe through. Old posts with a
+// The pictures of one post. One picture sits wide. Two to six swipe left and right
+// one at a time, with dots and a count, like Instagram. Tap a picture to open them
+// full screen. Old posts with a
 // single photo_url come in as a list of one, so they look as they always did.
 
 const GAP = 3
@@ -32,6 +25,8 @@ const HEIGHT = 280
 export default function PostGallery({ images, style, height = HEIGHT }) {
   const { colors } = useTheme()
   const [viewerAt, setViewerAt] = useState(null)
+  const [w, setW] = useState(0)
+  const [page, setPage] = useState(0)
   const list = (images || []).filter(Boolean).slice(0, 6)
   if (list.length === 0) return null
 
@@ -56,42 +51,39 @@ export default function PostGallery({ images, style, height = HEIGHT }) {
   const n = list.length
   if (n === 1) {
     body = <View style={{ height }}>{tile(list[0], 0, { flex: 1 })}</View>
-  } else if (n === 2) {
-    body = (
-      <View style={[s.row, { height }]}>
-        {tile(list[0], 0, { flex: 1 })}
-        {tile(list[1], 1, { flex: 1 })}
-      </View>
-    )
-  } else if (n === 3) {
-    body = (
-      <View style={[s.row, { height }]}>
-        {tile(list[0], 0, { flex: 1 })}
-        <View style={s.col}>
-          {tile(list[1], 1, { flex: 1 })}
-          {tile(list[2], 2, { flex: 1 })}
-        </View>
-      </View>
-    )
-  } else if (n === 4) {
-    body = (
-      <View style={[s.stack, { height }]}>
-        <View style={s.rowFill}>{tile(list[0], 0, { flex: 1 })}{tile(list[1], 1, { flex: 1 })}</View>
-        <View style={s.rowFill}>{tile(list[2], 2, { flex: 1 })}{tile(list[3], 3, { flex: 1 })}</View>
-      </View>
-    )
-  } else if (n === 5) {
-    body = (
-      <View style={[s.stack, { height }]}>
-        <View style={s.rowFill}>{tile(list[0], 0, { flex: 1 })}{tile(list[1], 1, { flex: 1 })}</View>
-        <View style={s.rowFill}>{tile(list[2], 2, { flex: 1 })}{tile(list[3], 3, { flex: 1 })}{tile(list[4], 4, { flex: 1 })}</View>
-      </View>
-    )
   } else {
+    // Two or more pictures swipe left and right, one at a time, with dots.
     body = (
-      <View style={[s.stack, { height }]}>
-        <View style={s.rowFill}>{tile(list[0], 0, { flex: 1 })}{tile(list[1], 1, { flex: 1 })}{tile(list[2], 2, { flex: 1 })}</View>
-        <View style={s.rowFill}>{tile(list[3], 3, { flex: 1 })}{tile(list[4], 4, { flex: 1 })}{tile(list[5], 5, { flex: 1 })}</View>
+      <View style={{ height }} onLayout={e => setW(Math.round(e.nativeEvent.layout.width))}>
+        {w > 0 && (
+          <ScrollView
+            horizontal
+            pagingEnabled
+            showsHorizontalScrollIndicator={false}
+            onMomentumScrollEnd={e => setPage(Math.round(e.nativeEvent.contentOffset.x / w))}
+            scrollEventThrottle={16}
+            style={{ flex: 1 }}
+          >
+            {list.map((uri, i) => (
+              <TouchableOpacity
+                key={uri + i}
+                activeOpacity={0.9}
+                style={{ width: w, height }}
+                onPress={() => setViewerAt(i)}
+                accessibilityRole="imagebutton"
+                accessibilityLabel={`Picture ${i + 1} of ${n}. Tap to open`}
+              >
+                <Image source={{ uri }} style={StyleSheet.absoluteFill} resizeMode="cover" />
+              </TouchableOpacity>
+            ))}
+          </ScrollView>
+        )}
+        <View style={s.count} pointerEvents="none">
+          <Text style={s.countText}>{page + 1}/{n}</Text>
+        </View>
+        <View style={s.dots} pointerEvents="none">
+          {list.map((_, i) => <View key={i} style={[s.dot, i === page && s.dotOn]} />)}
+        </View>
       </View>
     )
   }
@@ -167,6 +159,11 @@ function styles(colors) {
     stack: { gap: GAP },
     rowFill: { flex: 1, flexDirection: 'row', gap: GAP },
     tile: { overflow: 'hidden', backgroundColor: colors.border },
+    count: { position: 'absolute', top: 10, right: 10, backgroundColor: 'rgba(0,0,0,0.55)', borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4 },
+    countText: { fontFamily: fonts.sansSemiBold, fontSize: 12, color: '#fff' },
+    dots: { position: 'absolute', bottom: 10, left: 0, right: 0, flexDirection: 'row', justifyContent: 'center', gap: 5 },
+    dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.45)' },
+    dotOn: { backgroundColor: '#fff' },
   })
 }
 
