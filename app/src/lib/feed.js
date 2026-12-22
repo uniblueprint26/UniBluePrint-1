@@ -90,7 +90,7 @@ export async function deleteOwnPost(post) {
 // window (ties broken by recency).
 export async function fetchBuzzingHighlight(windowId) {
   const since = windowStartDate(windowId).toISOString()
-  let q = supabase.from('feed_posts').select('*').in('post_type', MAIN_FEED_KINDS).gte('created_at', since)
+  let q = supabase.from('feed_posts').select('*').in('post_type', MAIN_FEED_KINDS).eq('pinned', false).gte('created_at', since)
   q = windowId === 'today'
     ? q.order('created_at', { ascending: false })
     : q.order('reaction_count', { ascending: false }).order('created_at', { ascending: false })
