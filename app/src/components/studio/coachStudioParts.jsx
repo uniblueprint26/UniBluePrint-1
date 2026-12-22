@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { ActivityIndicator, Linking, Switch, Text, TextInput, TouchableOpacity, View } from 'react-native'
-import { Award, CreditCard, Percent, Receipt, Save, UserCog, Wallet } from 'lucide-react-native'
+import { Award, CreditCard, Percent, Plus, Receipt, Save, UserCog, Wallet, X } from 'lucide-react-native'
 import Card from '../ui/Card'
 import ImageUploader from '../ui/ImageUploader'
 import PartnerTierBadge from '../ui/PartnerTierBadge'
@@ -28,6 +28,90 @@ const parsePriceLines = (t) => splitLines(t).map(l => {
   const [label, ...rest] = l.split('|')
   return { label: (label || '').trim(), price: rest.join('|').trim() }
 }).filter(r => r.label)
+
+// ── Pick, add and remove ─────────────────────────────────────────────────────
+// Ideas a coach can tap to add. They are only ideas: anything can be typed too.
+const CATEGORY_IDEAS = ['Personal Training', 'Online Fitness Coaching', 'Sports Coaching', 'Physique Development', 'Yoga', 'Nutrition', 'Mental Health Coaching', 'Photography & Video', 'Digital Marketing', 'Finance and Investing', 'Career Coaching', 'Study Coaching']
+const SERVICE_IDEAS = {
+  fitness: ['Fat loss', 'Muscle gain', 'Strength training', 'Nutrition plan', 'Online coaching', 'In-person sessions', 'Home workouts', 'Mobility', 'Beginner programme', 'Check-ins and accountability', 'Photoshoot or contest prep'],
+  yoga: ['Vinyasa', 'Yin', 'Breathwork', 'Stress relief', 'Flexibility', 'Beginner classes', 'One-to-one sessions', 'Group classes'],
+  media: ['Portrait shoots', 'Event coverage', 'Brand content', 'Editing', 'Mentorship', 'Reels and short video'],
+  money: ['Budgeting basics', 'Investing for beginners', 'Saving plans', 'Pensions', 'Tax in Ireland', 'Debt plan'],
+  marketing: ['Social media plan', 'Content planning', 'Branding', 'Paid ads', 'Website and SEO', 'Email marketing'],
+  career: ['CV review', 'Interview practice', 'Career plan', 'LinkedIn', 'Mock interviews'],
+  general: ['One-to-one sessions', 'Group sessions', 'Online calls', 'Free intro call', 'Packages'],
+}
+function ideasFor(category) {
+  const c = String(category || '').toLowerCase()
+  if (/yoga|pilates|wellbeing|mindful/.test(c)) return SERVICE_IDEAS.yoga
+  if (/photo|video|film|media/.test(c)) return SERVICE_IDEAS.media
+  if (/financ|invest|money|account/.test(c)) return SERVICE_IDEAS.money
+  if (/market|digital|brand|social/.test(c)) return SERVICE_IDEAS.marketing
+  if (/career|cv|interview|study/.test(c)) return SERVICE_IDEAS.career
+  if (/fit|train|sport|physique|muscle|health|coach|gym|boxing|muay/.test(c)) return SERVICE_IDEAS.fitness
+  return SERVICE_IDEAS.general
+}
+
+// A list of short items shown as chips. Tap the x to remove one, type to add one,
+// or tap an idea underneath. The value is kept as one item per line.
+function TagField({ label, hint, value, onChange, ideas, placeholder, max = 40, colors, styles }) {
+  const [draft, setDraft] = useState('')
+  const items = splitLines(value)
+  const write = (next) => onChange(next.join('\n'))
+  const add = (text) => {
+    const t = String(text || '').trim().slice(0, max)
+    if (!t || items.some(i => i.toLowerCase() === t.toLowerCase())) { setDraft(''); return }
+    write([...items, t]); setDraft('')
+  }
+  const remove = (i) => write(items.filter((_, k) => k !== i))
+  const left = (ideas || []).filter(x => !items.some(i => i.toLowerCase() === x.toLowerCase()))
+  const chip = { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 11, paddingVertical: 7, borderRadius: 999, borderWidth: 1 }
+  return (
+    <>
+      <Text style={[styles.editLabel, { marginTop: spacing.md }]}>{label}</Text>
+      {!!hint && <Text style={styles.editHint}>{hint}</Text>}
+      {items.length > 0 && (
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
+          {items.map((it, i) => (
+            <TouchableOpacity key={it + i} onPress={() => remove(i)} accessibilityRole="button" accessibilityLabel={`Remove ${it}`} style={[chip, { backgroundColor: colors.accentBg, borderColor: colors.accentBg }]}>
+              <Text style={{ color: colors.accentFg, fontSize: 13 }}>{it}</Text>
+              <X size={13} color={colors.accentFg} strokeWidth={2.2} />
+            </TouchableOpacity>
+          ))}
+        </View>
+      )}
+      <View style={{ flexDirection: 'row', gap: 8, marginTop: 10, alignItems: 'center' }}>
+        <TextInput
+          style={[styles.editInput, { flex: 1 }]}
+          value={draft}
+          onChangeText={setDraft}
+          onSubmitEditing={() => add(draft)}
+          returnKeyType="done"
+          placeholder={placeholder || 'Type one and tap Add'}
+          placeholderTextColor={colors.light}
+          maxLength={max}
+        />
+        <TouchableOpacity onPress={() => add(draft)} accessibilityRole="button" accessibilityLabel={`Add to ${label}`} style={[chip, { backgroundColor: colors.surfaceAlt, borderColor: colors.border, paddingVertical: 11 }]}>
+          <Plus size={14} color={colors.textPrimary} strokeWidth={2.2} />
+          <Text style={{ color: colors.textPrimary, fontSize: 13 }}>Add</Text>
+        </TouchableOpacity>
+      </View>
+      {left.length > 0 && (
+        <>
+          <Text style={[styles.editHint, { marginTop: 10 }]}>Ideas, tap to add</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 6 }}>
+            {left.slice(0, 12).map(x => (
+              <TouchableOpacity key={x} onPress={() => add(x)} accessibilityRole="button" accessibilityLabel={`Add ${x}`} style={[chip, { backgroundColor: 'transparent', borderColor: colors.border }]}>
+                <Plus size={12} color={colors.textSecondary} strokeWidth={2.2} />
+                <Text style={{ color: colors.textSecondary, fontSize: 13 }}>{x}</Text>
+              </TouchableOpacity>
+            ))}
+          </View>
+        </>
+      )}
+    </>
+  )
+}
 
 export function EditProfileSection({ userId }) {
   const { colors } = useTheme()
@@ -155,14 +239,21 @@ export function EditProfileSection({ userId }) {
             />
             {field('display_name', 'Name', { placeholder: 'How your name shows on your profile', max: 80 })}
             {field('category', 'What you do', { placeholder: 'e.g. Personal Training', max: 80 })}
+            <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
+              {CATEGORY_IDEAS.slice(0, 8).map(x => (
+                <TouchableOpacity key={x} onPress={() => set('category')(x)} accessibilityRole="button" accessibilityLabel={`Use ${x}`} style={{ paddingHorizontal: 11, paddingVertical: 7, borderRadius: 999, borderWidth: 1, borderColor: f.category === x ? colors.accentBg : colors.border, backgroundColor: f.category === x ? colors.accentBg : 'transparent' }}>
+                  <Text style={{ color: f.category === x ? colors.accentFg : colors.textSecondary, fontSize: 13 }}>{x}</Text>
+                </TouchableOpacity>
+              ))}
+            </View>
             {field('title', 'Credentials (optional)', { placeholder: 'e.g. Certified Personal Trainer', max: 160 })}
             {field('tagline', 'Tagline', { placeholder: 'One short line', max: 120 })}
             {field('location', 'Where you work', { placeholder: 'e.g. Dublin', max: 60 })}
             {field('from_price', 'Prices from', { placeholder: 'e.g. 50 per session', max: 40 })}
             {field('bio', 'Bio', { lines: 5, placeholder: 'Tell people what you help with and how you work…', max: 1200 })}
             {field('quote', 'Your promise (optional)', { lines: 3, placeholder: 'A short line that sums up how you coach', max: 300 })}
-            {field('services', 'Services', { lines: 5, hint: 'One per line.', placeholder: 'Fat loss\nMuscle gain', max: 600 })}
-            {field('package', "What's included (optional)", { lines: 4, hint: 'One per line.', max: 600 })}
+            <TagField label="Specialities and services" hint="Add what you offer. Tap an item to remove it." value={f.services} onChange={set('services')} ideas={ideasFor(f.category)} placeholder="e.g. Fat loss" max={50} colors={colors} styles={styles} />
+            <TagField label="What's included (optional)" hint="Things every client gets. Tap an item to remove it." value={f.package} onChange={set('package')} ideas={['Weekly check-ins', 'Personal programme', 'Nutrition guide', 'Messages between sessions', 'Progress tracking', 'Free intro call']} placeholder="e.g. Weekly check-ins" max={60} colors={colors} styles={styles} />
             {field('pricelist', 'Price list (optional)', { lines: 5, hint: 'One per line, like: 1 hour session | 50', placeholder: '1 hour session | 50', max: 800 })}
             {field('pricing_note', 'Pricing note (optional)', { lines: 2, max: 240 })}
             {field('share_prompt_text', 'Share prompt (optional)', {
