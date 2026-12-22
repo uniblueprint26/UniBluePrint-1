@@ -15,6 +15,9 @@ import GoalsGrid from '../components/home/GoalsGrid'
 import EditHomeSheet from '../components/home/EditHomeSheet'
 import { useHomeLayout, splitLayout, POSTS_BEFORE_INLINE } from '../components/home/homeLayout'
 import { BuzzStrip, FeedPostCard, BuzzingHighlightCard, AdCard, SuggestedProfilesCard } from '../components/feed/FeedKit'
+import PartnerFeedCard from '../components/feed/PartnerFeedCard'
+import { STRIP_PARTNERS } from '../constants/exploreCatalog'
+import { usePriorityEnabled } from '../hooks/useAppFlags'
 import { mixRealAndUbp, fetchFeedPage, fetchBuzzingHighlight, fetchActivePlacement, fetchMyReactions, setReaction, clearReaction, buildFeedRenderList, deleteOwnPost, fetchSuggestedProfiles, fetchSavedPostIds, savePost, unsavePost, DEFAULT_BUZZ_WINDOW } from '../lib/feed'
 import { spacing } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
@@ -315,10 +318,16 @@ export default function HomeScreen({ navigation }) {
   // Which audience the feed shows. Course Connect first and the default (public across Ireland).
   const [audience, setAudience] = useState('course')
   const audiencePosts = useMemo(() => feedPosts.filter(p => (p?.audience || 'course') === audience), [feedPosts, audience])
+  // Partner cards in the feed: Course Compass, Priority, ScoutByRohi, Orbits, Roomy.ie.
+  const priorityOn = usePriorityEnabled()
+  const partnerCards = useMemo(
+    () => STRIP_PARTNERS.filter(p => (priorityOn || p.key !== 'priority') && p.key !== 'kobo'),
+    [priorityOn],
+  )
   const feedRenderItems = useMemo(() => {
     const notBlocked = p => !p?.user_id || !blockedIds.has(p.user_id)
     const base = postsOn
-      ? buildFeedRenderList(mixRealAndUbp(audiencePosts.filter(notBlocked), FEED_PAGE_SIZE), { buzzingHighlight: notBlocked(buzzingHighlight) ? buzzingHighlight : null, placement, suggestedProfiles })
+      ? buildFeedRenderList(mixRealAndUbp(audiencePosts.filter(notBlocked), FEED_PAGE_SIZE), { buzzingHighlight: notBlocked(buzzingHighlight) ? buzzingHighlight : null, placement, suggestedProfiles, partnerCards })
       : []
     if (inlineKeys.length === 0) return base
     let seen = 0
@@ -328,7 +337,7 @@ export default function HomeScreen({ navigation }) {
     }
     const inline = inlineKeys.map(key => ({ kind: 'section', key: `section-${key}`, section: key }))
     return [...base.slice(0, at), ...inline, ...base.slice(at)]
-  }, [audiencePosts, buzzingHighlight, placement, suggestedProfiles, postsOn, inlineKeys, blockedIds])
+  }, [audiencePosts, buzzingHighlight, placement, suggestedProfiles, partnerCards, postsOn, inlineKeys, blockedIds])
 
   // Unread notification count for the bell badge, kept live via realtime so
   // it clears the moment a notification is read elsewhere and increments the
@@ -477,6 +486,9 @@ export default function HomeScreen({ navigation }) {
     }
     if (item.kind === 'ad') {
       return <AdCard placement={item.placement} />
+    }
+    if (item.kind === 'partner') {
+      return <PartnerFeedCard partner={item.partner} onPress={() => navigation.navigate(item.partner.action.route, item.partner.action.params)} />
     }
     if (item.kind === 'suggested') {
       return (

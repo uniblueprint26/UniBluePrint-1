@@ -8,14 +8,15 @@ import AsyncStorage from '@react-native-async-storage/async-storage'
 
 export const HOME_SECTIONS = [
   { key: 'posts', label: 'Posts', hint: 'Your feed' },
-  { key: 'goals', label: 'Your goals', hint: 'Shows after the first few posts' },
+  { key: 'goals', label: 'Your goals', hint: 'Off by default. Your goals are in the Today dropdown at the top' },
 ]
 
-// Default: posts, with your goals tucked in after the first few posts. The hero
+// Default: just the feed. Your goals no longer sit inside the feed; they are in the
+// Today dropdown in the hero, and can still be switched on here. The hero
 // (Next up, the Today dropdown and the blueprints) is always on, so it is not a section.
 export const DEFAULT_HOME_LAYOUT = [
   { key: 'posts', on: true },
-  { key: 'goals', on: true },
+  { key: 'goals', on: false },
 ]
 
 // How many posts show before an inline section (your goals) in the feed.

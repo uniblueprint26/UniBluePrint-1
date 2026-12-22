@@ -352,7 +352,8 @@ export function mixRealAndUbp(posts, pageSize = 20) {
 // that slot in order (Buzzing, Ad, Suggested, Buzzing, …); when only one or
 // two exist they share the rotation; when none exist, the slot is simply
 // skipped (no empty gap), per spec.
-export function buildFeedRenderList(posts, { buzzingHighlight, placement, suggestedProfiles } = {}) {
+export const PARTNER_EVERY = 4
+export function buildFeedRenderList(posts, { buzzingHighlight, placement, suggestedProfiles, partnerCards } = {}) {
   const slotKinds = []
   if (buzzingHighlight) slotKinds.push('buzzing')
   if (placement) slotKinds.push('ad')
@@ -360,8 +361,15 @@ export function buildFeedRenderList(posts, { buzzingHighlight, placement, sugges
 
   const items = []
   let slotIndex = 0
+  let partnerIndex = 0
   posts.forEach((post, i) => {
     items.push({ kind: 'post', key: `post-${post.id}`, post })
+    // A labelled partner card every few posts (not on the same post as another card).
+    if (partnerCards?.length && (i + 1) % PARTNER_EVERY === 0 && (i + 1) % INTERLEAVE_EVERY !== 0) {
+      const partner = partnerCards[partnerIndex % partnerCards.length]
+      partnerIndex += 1
+      items.push({ kind: 'partner', key: `partner-${i}-${partner.key}`, partner })
+    }
     const isSlot = (i + 1) % INTERLEAVE_EVERY === 0
     if (!isSlot || slotKinds.length === 0) return
     const kind = slotKinds[slotIndex % slotKinds.length]
