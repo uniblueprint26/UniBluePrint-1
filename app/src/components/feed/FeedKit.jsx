@@ -524,7 +524,13 @@ function PostCardBody({ post, myMood, onReact, commentCount, saved, onComment, o
   const k = getStyles(colors, isDark)
   const hasMedia = post.post_type === 'post' ? getPostImages(post).length > 0 : !!post.video_url
   return (
-    <View style={k.postCard}>
+    <View style={[k.postCard, !!post.pinned && { borderWidth: 2, borderColor: colors.accentBg }]}>
+      {!!post.pinned && (
+        <View style={[k.pinBanner, { backgroundColor: colors.accentBg }]}>
+          <Pin size={14} color={colors.accentFg} strokeWidth={2} />
+          <Text style={[k.pinBannerText, { color: colors.accentFg }]}>UPDATE FROM UBP</Text>
+        </View>
+      )}
       <PostHeader post={post} k={k} onDelete={onDelete} />
       <PostChips post={post} highlight={highlight} colors={colors} k={k} />
       {/* A Take is words only, so the words lead. A Post or Clip shows the picture first and the caption below it. */}
@@ -709,6 +715,8 @@ function getStyles(colors, isDark) {
     padding: 14,
     ...cardShadow,
   },
+  pinBanner: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, marginBottom: 12 },
+  pinBannerText: { fontFamily: fonts.sansBold, fontSize: 11, letterSpacing: 0.9 },
   cardHeaderRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   avatar: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
   avatarText: { fontFamily: fonts.sansBold, fontSize: 14, color: '#FBF6E8' },
