@@ -322,7 +322,7 @@ const styles = StyleSheet.create({
   },
   greetWrap: { paddingHorizontal: 16, paddingTop: 6 },
   date: { fontFamily: fonts.sans, fontSize: 12 },
-  greeting: { fontFamily: fonts.serif, fontSize: 28, lineHeight: 32, marginTop: 3, includeFontPadding: false },
+  greeting: { fontFamily: fonts.serif, fontSize: 26, lineHeight: 30, marginTop: 3, includeFontPadding: false },
   bar: {
     marginHorizontal: 16, marginTop: 12, minHeight: 44, paddingHorizontal: 14, borderRadius: 12, borderWidth: 1,
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
@@ -339,7 +339,7 @@ const styles = StyleSheet.create({
   lab: { fontFamily: fonts.sansBold, fontSize: 11, letterSpacing: 0.9 },
   tiles: { flexDirection: 'row', gap: 10, marginTop: 8 },
   tile: { flex: 1, borderRadius: 10, paddingVertical: 8, paddingHorizontal: 10, minHeight: 44 },
-  tileValue: { fontFamily: fonts.serif, fontSize: 24, lineHeight: 28, includeFontPadding: false },
+  tileValue: { fontFamily: fonts.serif, fontSize: 22, lineHeight: 26, includeFontPadding: false },
   tileLabel: { fontFamily: fonts.sans, fontSize: 12, opacity: 0.8 },
   row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 8, minHeight: 22 },
   rowText: { fontFamily: fonts.sans, fontSize: 13, flexShrink: 1 },

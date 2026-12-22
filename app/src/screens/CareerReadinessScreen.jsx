@@ -1,3 +1,4 @@
+import { tap as pullTap } from '../lib/haptics'
 import { useCallback, useMemo, useState } from 'react'
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, RefreshControl, ActivityIndicator, Linking, Platform } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -259,7 +260,7 @@ export default function CareerReadinessScreen({ navigation }) {
         style={styles.scrollView}
         contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 48 }]}
         showsVerticalScrollIndicator={false}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.textPrimary} />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { pullTap(); onRefresh() }} tintColor={colors.textPrimary} />}
       >
         {loading ? (
           <ActivityIndicator color={colors.textPrimary} style={{ marginTop: 40 }} />

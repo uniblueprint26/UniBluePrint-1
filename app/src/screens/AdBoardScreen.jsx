@@ -13,6 +13,7 @@
  * Ride shares, Lost and found and Notes are Campus Connect features and are
  * deliberately not part of the Ad Board.
  */
+import { tap as pullTap } from '../lib/haptics'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, RefreshControl } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -90,7 +91,7 @@ export default function AdBoardScreen({ navigation }) {
         style={{ flex: 1 }}
         contentContainerStyle={[s.content, { paddingBottom: insets.bottom + 40 }]}
         showsVerticalScrollIndicator={false}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load() }} tintColor={t.accent} colors={[t.accent]} />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { pullTap(); setRefreshing(true); load() }} tintColor={t.accent} colors={[t.accent]} />}
       >
         <View style={s.pad}>
           <WeeklyHero issue={issue} onPress={() => navigation.navigate('WeeklyBlueprint')} onPastIssues={() => navigation.navigate('WeeklyArchive')} />

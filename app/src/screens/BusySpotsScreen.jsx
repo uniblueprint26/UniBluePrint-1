@@ -1,3 +1,4 @@
+import { tap as pullTap } from '../lib/haptics'
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { ScrollView, View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator, RefreshControl } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -154,7 +155,7 @@ export default function BusySpotsScreen({ navigation }) {
       <AppHeader navigation={navigation} showBack />
       <ScrollView
         contentContainerStyle={{ paddingBottom: insets.bottom + 120 }}
-        refreshControl={<RefreshControl refreshing={false} onRefresh={load} tintColor={colors.textPrimary} />}
+        refreshControl={<RefreshControl refreshing={false} onRefresh={() => { pullTap(); load() }} tintColor={colors.textPrimary} />}
       >
         <PageTitle title="Busy spots" subtitle={campus.short ? campus.short : words.Yours} />
         <View style={s.body}>

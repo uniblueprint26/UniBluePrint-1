@@ -1,3 +1,4 @@
+import { tap as pullTap } from '../lib/haptics'
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import { ScrollView, View, Text, TouchableOpacity, StyleSheet, RefreshControl, ActivityIndicator, Alert } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -271,7 +272,7 @@ export default function NotificationsScreen({ navigation }) {
         style={styles.scrollView}
         contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 32 }]}
         showsVerticalScrollIndicator={false}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.textPrimary} />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { pullTap(); onRefresh() }} tintColor={colors.textPrimary} />}
       >
         <PageTitle
           title="Notifications"

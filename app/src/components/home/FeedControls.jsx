@@ -93,15 +93,15 @@ const s = StyleSheet.create({
   tabRow: { flex: 1, flexDirection: 'row' },
   tab: { minHeight: 44, justifyContent: 'center', marginRight: 20 },
   tabInner: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  tabText: { fontSize: 14 },
+  tabText: { fontSize: 13 },
   underline: { position: 'absolute', left: 0, right: 0, bottom: -StyleSheet.hairlineWidth, height: 2, borderRadius: 2 },
   edit: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center', marginRight: -10 },
   comp: {
-    marginHorizontal: 16, marginTop: 12, minHeight: 48, borderRadius: 14, borderWidth: 1,
+    marginHorizontal: 16, marginTop: 10, minHeight: 44, borderRadius: 14, borderWidth: 1,
     flexDirection: 'row', alignItems: 'center', gap: 12, paddingLeft: 8, paddingRight: 12,
   },
   avatar: { width: 32, height: 32, borderRadius: 16, alignItems: 'center', justifyContent: 'center' },
   avatarText: { fontFamily: fonts.sansBold, fontSize: 12, color: '#FFFFFF' },
-  compText: { flex: 1, fontFamily: fonts.sans, fontSize: 15 },
+  compText: { flex: 1, fontFamily: fonts.sans, fontSize: 14 },
   icons: { flexDirection: 'row', alignItems: 'center', gap: 14 },
 })

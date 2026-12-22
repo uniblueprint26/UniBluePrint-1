@@ -6,6 +6,7 @@
  * If the database update is not applied yet, or the network fails, the screen says so calmly and
  * never crashes.
  */
+import { tap as pullTap } from '../lib/haptics'
 import { useState, useEffect, useCallback } from 'react'
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, RefreshControl } from 'react-native'
 import { Image } from 'expo-image'
@@ -69,7 +70,7 @@ export default function WeeklyArchiveScreen({ navigation }) {
       <ScrollView
         contentContainerStyle={[s.content, { paddingBottom: insets.bottom + 40 }]}
         showsVerticalScrollIndicator={false}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load() }} tintColor={t.accent} colors={[t.accent]} />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { pullTap(); setRefreshing(true); load() }} tintColor={t.accent} colors={[t.accent]} />}
       >
         <PageTitle title="The Weekly Blueprint" subtitle="Every issue, in one place" />
         <View style={s.tabs} accessibilityRole="tablist">

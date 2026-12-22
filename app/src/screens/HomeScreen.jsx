@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
-import { View, Text, TouchableOpacity, ScrollView, FlatList, Linking, Platform, useWindowDimensions, Share, ActivityIndicator, Alert } from 'react-native'
+import { View, Text, TouchableOpacity, ScrollView, FlatList, Linking, Platform, useWindowDimensions, Share, ActivityIndicator, Alert, RefreshControl } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { SITE_URL } from '../constants/site'
 import { CheckCircle2 } from 'lucide-react-native'
@@ -21,6 +21,7 @@ import { usePriorityEnabled } from '../hooks/useAppFlags'
 import { mixRealAndUbp, fetchFeedPage, fetchBuzzingHighlight, fetchActivePlacement, fetchMyReactions, setReaction, clearReaction, buildFeedRenderList, deleteOwnPost, fetchSuggestedProfiles, fetchSavedPostIds, savePost, unsavePost, DEFAULT_BUZZ_WINDOW } from '../lib/feed'
 import { spacing } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
+import { tap, success } from '../lib/haptics'
 import { useAuth } from '../context/AuthContext'
 import BlueprintButton from '../components/blueprint/BlueprintButton'
 import { supabase } from '../lib/supabase'
@@ -173,6 +174,22 @@ export default function HomeScreen({ navigation }) {
     if (!user?.id) return
     loadBuzzContext(buzzWindow)
   }, [user?.id, buzzWindow])
+
+  // Pull down to refresh the feed, with a light tap when it starts and when it lands.
+  const [pulling, setPulling] = useState(false)
+  async function onPullRefresh() {
+    if (!user?.id) return
+    tap()
+    setPulling(true)
+    try {
+      await Promise.all([
+        loadFeed(),
+        fetchActivePlacement().then(setPlacement).catch(() => {}),
+        fetchSuggestedProfiles(4).then(setSuggestedProfiles).catch(() => {}),
+      ])
+      success()
+    } finally { setPulling(false) }
+  }
 
   async function loadFeed() {
     if (!hasPostsRef.current) setLoadingFeed(true)
@@ -708,6 +725,7 @@ export default function HomeScreen({ navigation }) {
                 renderItem={renderFeedItem}
                 ListHeaderComponent={feedListHeader}
                 ListFooterComponent={feedListFooter}
+                refreshControl={<RefreshControl refreshing={pulling} onRefresh={onPullRefresh} tintColor={colors.textPrimary} />}
                 onEndReached={loadMoreFeed}
                 onEndReachedThreshold={0.4}
                 contentContainerStyle={{ paddingBottom: insets.bottom + 28 }}

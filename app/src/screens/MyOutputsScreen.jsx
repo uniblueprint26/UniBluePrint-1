@@ -1,3 +1,4 @@
+import { tap as pullTap } from '../lib/haptics'
 import { useState, useEffect, useCallback } from 'react'
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, RefreshControl } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -166,7 +167,7 @@ export default function MyOutputsScreen({ navigation }) {
         style={styles.scrollView}
         contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 48 }]}
         showsVerticalScrollIndicator={false}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.textPrimary} />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { pullTap(); onRefresh() }} tintColor={colors.textPrimary} />}
       >
         <PageTitle title="Outputs" subtitle="Your finished documents, checked by a real person." style={{ paddingHorizontal: 0 }} />
 

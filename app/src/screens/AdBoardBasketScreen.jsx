@@ -10,6 +10,7 @@
  * is registered in the Ad Board stack. If it is not, AdBoardScreen draws this
  * same component over the tab instead (props `basketKey` and `onClose`).
  */
+import { tap as pullTap } from '../lib/haptics'
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { View, Text, ScrollView, TouchableOpacity, StyleSheet, RefreshControl } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
@@ -159,7 +160,7 @@ export default function AdBoardBasketScreen({ navigation, route, basketKey, onCl
         style={{ flex: 1 }}
         contentContainerStyle={[s.content, { paddingBottom: insets.bottom + 40 }]}
         showsVerticalScrollIndicator={false}
-        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { setRefreshing(true); load({ silent: true }) }} tintColor={t.accent} colors={[t.accent]} />}
+        refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { pullTap(); setRefreshing(true); load({ silent: true }) }} tintColor={t.accent} colors={[t.accent]} />}
       >
         {showFailed && (
           <ErrorState

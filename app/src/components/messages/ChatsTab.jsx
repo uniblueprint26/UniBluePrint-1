@@ -1,4 +1,6 @@
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native'
+import { useState } from 'react'
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, RefreshControl } from 'react-native'
+import { tap } from '../../lib/haptics'
 import { MessageSquare, Pin } from 'lucide-react-native'
 import Card from '../ui/Card'
 import EmptyState from '../ui/EmptyState'
@@ -65,6 +67,14 @@ function Row({ room, pin, isLast, onPress }) {
 
 export default function ChatsTab({ rooms, loading, failed, onRetry, onOpenRoom, onFindPeople, bottomPad }) {
   const { colors } = useTheme()
+  const [pulling, setPulling] = useState(false)
+  const refreshControl = onRetry ? (
+    <RefreshControl
+      refreshing={pulling}
+      tintColor={colors.textPrimary}
+      onRefresh={async () => { tap(); setPulling(true); try { await onRetry() } finally { setPulling(false) } }}
+    />
+  ) : undefined
 
   if (loading) {
     return <View style={s.loading}><Loader /></View>
@@ -74,7 +84,7 @@ export default function ChatsTab({ rooms, loading, failed, onRetry, onOpenRoom, 
   }
   if (rooms.length === 0) {
     return (
-      <ScrollView contentContainerStyle={{ paddingBottom: bottomPad }}>
+      <ScrollView contentContainerStyle={{ paddingBottom: bottomPad }} refreshControl={refreshControl}>
         <EmptyState
           icon={MessageSquare}
           title="No chats yet"
@@ -96,7 +106,7 @@ export default function ChatsTab({ rooms, loading, failed, onRetry, onOpenRoom, 
   const rest = rooms.filter(r => !pinnedIds.has(r.id))
 
   return (
-    <ScrollView style={s.scroll} contentContainerStyle={[s.content, { paddingBottom: bottomPad }]} showsVerticalScrollIndicator={false}>
+    <ScrollView style={s.scroll} contentContainerStyle={[s.content, { paddingBottom: bottomPad }]} showsVerticalScrollIndicator={false} refreshControl={refreshControl}>
       {pinned.length > 0 && (
         <Card style={s.card}>
           {pinned.map((p, i) => (
