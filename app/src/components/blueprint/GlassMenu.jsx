@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react'
 import { View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet } from 'react-native'
 import Animated, { FadeInDown } from 'react-native-reanimated'
-import { Search, X, Plus, Check, Star } from 'lucide-react-native'
+import { Search, X, Plus, Check, Star, ChevronDown, ChevronRight } from 'lucide-react-native'
 import { fonts } from '../../constants/theme'
 import { flattenMenu, searchMenu, MAX_SHORTCUTS } from '../../constants/blueprintMenu'
 import { useReducedMotion } from '../../hooks/useReducedMotion'
 import { tap } from '../../lib/haptics'
+
+const OPEN_BY_DEFAULT = ['blueprints', 'partners']
 
 // The look shared by the Blueprint button sheet and the full screen Home menu:
 // translucent navy glass with cream text. It is always navy, in light and dark,
@@ -94,6 +96,10 @@ export default function GlassMenu({ sections, shortcuts, onOpen, onClose, full =
   const reduced = useReducedMotion()
   const [q, setQ] = useState('')
   const [picking, setPicking] = useState(false)
+  // Sections fold away so the list is short. Blueprints and Our partners start open.
+  const [openMap, setOpenMap] = useState({})
+  const isOpen = key => picking || (openMap[key] ?? OPEN_BY_DEFAULT.includes(key))
+  const toggleSection = key => setOpenMap(m => ({ ...m, [key]: !(m[key] ?? OPEN_BY_DEFAULT.includes(key)) }))
   const flat = useMemo(() => flattenMenu(sections), [sections])
   const byKey = useMemo(() => Object.fromEntries(flat.map(i => [i.key, i])), [flat])
   const pinnedItems = shortcuts.keys.map(k => byKey[k]).filter(Boolean)
@@ -191,8 +197,19 @@ export default function GlassMenu({ sections, shortcuts, onOpen, onClose, full =
 
             {sections.map(section => (
               <Enter key={section.key} index={n++} reduced={reduced}>
-                <Text style={styles.sectionTitle} maxFontSizeMultiplier={1.3}>{section.title}</Text>
-                {section.items.map(item => {
+                <TouchableOpacity
+                  onPress={() => { tap(); toggleSection(section.key) }}
+                  activeOpacity={0.7}
+                  accessibilityRole="button"
+                  accessibilityState={{ expanded: isOpen(section.key) }}
+                  accessibilityLabel={`${section.title}, ${section.items.length} items`}
+                  style={styles.sectionBtn}
+                >
+                  <Text style={[styles.sectionTitle, { marginTop: 0, marginBottom: 0, flex: 1 }]} maxFontSizeMultiplier={1.3}>{section.title}</Text>
+                  <Text style={styles.sectionCount} maxFontSizeMultiplier={1.3}>{section.items.length}</Text>
+                  {isOpen(section.key) ? <ChevronDown size={16} color={GLASS.textDim} strokeWidth={2} /> : <ChevronRight size={16} color={GLASS.textDim} strokeWidth={2} />}
+                </TouchableOpacity>
+                {isOpen(section.key) && section.items.map(item => {
                   const pinned = shortcuts.keys.includes(item.key)
                   return (
                     <Row
@@ -229,9 +246,11 @@ const styles = StyleSheet.create({
   shortcutIcon: { width: 58, height: 58, borderRadius: 18, alignItems: 'center', justifyContent: 'center', backgroundColor: GLASS.tile, borderWidth: StyleSheet.hairlineWidth, borderColor: GLASS.line },
   addTile: { borderStyle: 'dashed', backgroundColor: 'transparent' },
   shortcutLabel: { fontFamily: fonts.sansMedium, fontSize: 12, textAlign: 'center', color: GLASS.text },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 14, minHeight: 52, paddingVertical: 6 },
-  rowIcon: { width: 40, height: 40, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: GLASS.tile },
-  rowLabel: { fontFamily: fonts.sansMedium, fontSize: 16, color: GLASS.text },
+  sectionBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 6, paddingVertical: 14, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: GLASS.line },
+  sectionCount: { fontFamily: fonts.sans, fontSize: 12, color: GLASS.textDim },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 46, paddingVertical: 4 },
+  rowIcon: { width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center', backgroundColor: GLASS.tile },
+  rowLabel: { fontFamily: fonts.sansMedium, fontSize: 15, color: GLASS.text },
   rowSub: { fontFamily: fonts.sans, fontSize: 12.5, color: GLASS.textDim, marginTop: 1 },
   star: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   check: { width: 24, height: 24, borderRadius: 12, borderWidth: 1.5, borderColor: GLASS.textDim, alignItems: 'center', justifyContent: 'center', marginRight: 10 },

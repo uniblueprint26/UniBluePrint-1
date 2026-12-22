@@ -712,7 +712,7 @@ function getStyles(colors, isDark) {
   avatar: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
   avatarText: { fontFamily: fonts.sansBold, fontSize: 14, color: '#FBF6E8' },
   nameRow: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'baseline', gap: 6 },
-  name: { fontFamily: fonts.sansBold, fontSize: 15.5, color: colors.textPrimary, flexShrink: 1 },
+  name: { fontFamily: fonts.sansBold, fontSize: 15, color: colors.textPrimary, flexShrink: 1 },
   handle: { fontFamily: fonts.sans, fontSize: 13, color: colors.textSecondary, flexShrink: 2 },
   timestamp: { fontFamily: fonts.sans, fontSize: 13, color: colors.textSecondary, flexShrink: 0 },
 
@@ -729,9 +729,9 @@ function getStyles(colors, isDark) {
     backgroundColor: colors.surfaceAlt, paddingHorizontal: 11, paddingVertical: 6,
   },
   chipEmoji: { fontSize: 13 },
-  chipText: { fontFamily: fonts.sansSemiBold, fontSize: 12.5, color: colors.textPrimary },
+  chipText: { fontFamily: fonts.sansSemiBold, fontSize: 12, color: colors.textPrimary },
 
-  bodyText: { fontFamily: fonts.sans, fontSize: 16, color: colors.textPrimary, lineHeight: 24, marginTop: 14 },
+  bodyText: { fontFamily: fonts.sans, fontSize: 15, color: colors.textPrimary, lineHeight: 22, marginTop: 14 },
   photo: {
     height: 220, backgroundColor: colors.surfaceAlt, marginTop: 14,
     borderRadius: 12, overflow: 'hidden',

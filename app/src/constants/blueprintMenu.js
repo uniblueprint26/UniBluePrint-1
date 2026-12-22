@@ -1,6 +1,6 @@
 import {
   Tag, Newspaper, BookOpen, Store, PlusCircle, CalendarDays, Trophy, Radio, Ticket, Compass,
-  HeartHandshake, LayoutDashboard, GraduationCap, FolderOpen, ListChecks, Sparkles, BookMarked, Wrench, BarChart3, CalendarCheck, Users, Package, ScanLine, Percent, ClipboardCheck,
+  HeartHandshake, Handshake, Briefcase, Orbit, Home as HomeIcon, LayoutDashboard, GraduationCap, FolderOpen, ListChecks, Sparkles, BookMarked, Wrench, BarChart3, CalendarCheck, Users, Package, ScanLine, Percent, ClipboardCheck,
 } from 'lucide-react-native'
 import { PILLARS } from './pillars'
 import { EXPLORE_BUNDLES } from './exploreCatalog'
@@ -48,6 +48,18 @@ function sectionsFor(audience, roles = {}) {
         pillarItem('lifestyle', 'Lifestyle Blueprint'),
         pillarItem('course'),
         pillarItem('campus'),
+      ],
+    },
+    {
+      key: 'partners',
+      title: 'Our partners',
+      items: [
+        { key: 'partner-compass', label: 'Course Compass', Icon: Compass, color: PILLARS.compass.color, ...H('Compass'), pillar: 'compass' },
+        { key: 'partner-priority', label: 'Priority', Icon: Ticket, ...H('Priorities') },
+        { key: 'partner-scout', label: 'ScoutByRohi', Icon: Briefcase, ...H('ScoutPartner') },
+        { key: 'partner-orbits', label: 'Orbits', Icon: Orbit, ...H('OrbitsPartner') },
+        { key: 'partner-roomy', label: 'Roomy.ie', Icon: HomeIcon, ...H('RoomyPartner') },
+        { key: 'partner-all', label: 'All partners', Icon: Handshake, ...H('Explore') },
       ],
     },
     {
