@@ -10,6 +10,7 @@ import { useTheme } from '../../context/ThemeContext'
 import { supabase } from '../../lib/supabase'
 import { describeTransferReason, formatEuros } from './coachStudioData'
 import { bookingChartStyles, coachStudioStyles } from './coachStudioStyles'
+import { COACHES, coachSlug } from '../../screens/ElevationScreen'
 
 // ── Edit My Profile ──────────────────────────────────────────────────────────
 // Self-serve bio/photo editing for a coach whose coach_profiles row has
@@ -18,33 +19,61 @@ import { bookingChartStyles, coachStudioStyles } from './coachStudioStyles'
 // row, not INSERT — so an unlinked coach sees a clear next step instead of a
 // broken form. Every save is picked up by a database trigger that notifies
 // Operations/Founder, so self-edit is never silent.
+const FULL_COLS = 'coach_slug, bio, photo_url, share_prompt_text, display_name, category, title, tagline, location, from_price, quote, pricing_note, services, package, pricelist'
+
+const linesOf = (arr) => (arr || []).join('\n')
+const splitLines = (t) => (t || '').split('\n').map(x => x.trim()).filter(Boolean)
+const priceLinesOf = (arr) => (arr || []).map(r => `${r.label} | ${r.price}`).join('\n')
+const parsePriceLines = (t) => splitLines(t).map(l => {
+  const [label, ...rest] = l.split('|')
+  return { label: (label || '').trim(), price: rest.join('|').trim() }
+}).filter(r => r.label)
+
 export function EditProfileSection({ userId }) {
   const { colors } = useTheme()
   const styles = coachStudioStyles(colors)
   const [loading, setLoading]     = useState(true)
   const [loadError, setLoadError] = useState(false)
-  const [profile, setProfile]   = useState(null) // { coach_slug, bio, photo_url, share_prompt_text } or null if unlinked
-  const [bio, setBio]           = useState('')
+  const [profile, setProfile]   = useState(null) // row, or null if unlinked
+  const [f, setF]               = useState({})
   const [photoUrl, setPhotoUrl] = useState(null)
-  const [sharePrompt, setSharePrompt] = useState('')
   const [saving, setSaving]     = useState(false)
   const [saved, setSaved]       = useState(false)
+  const [saveError, setSaveError] = useState(false)
+  const set = (k) => (v) => { setF(prev => ({ ...prev, [k]: v })); setSaved(false) }
 
   useEffect(() => {
     if (!userId) return
     let cancelled = false
     supabase
       .from('coach_profiles')
-      .select('coach_slug, bio, photo_url, share_prompt_text')
+      .select(FULL_COLS)
       .eq('user_id', userId)
       .maybeSingle()
       .then(({ data, error }) => {
         if (cancelled) return
         if (error) { setLoadError(true); setLoading(false); return }
         setProfile(data || null)
-        setBio(data?.bio || '')
+        // Anything the coach has not saved yet starts from the listing they
+        // already have in the app, so they see what is live and can fix it.
+        const base = data ? (COACHES.find(c => coachSlug(c.id) === data.coach_slug) || {}) : {}
+        const pick = (k, alt) => data?.[k] ?? base[alt || k] ?? ''
+        setF({
+          display_name: pick('display_name', 'name'),
+          category:     pick('category'),
+          title:        pick('title'),
+          tagline:      pick('tagline'),
+          location:     pick('location'),
+          from_price:   pick('from_price', 'from'),
+          bio:          pick('bio'),
+          quote:        pick('quote'),
+          services:     linesOf(data?.services ?? base.services),
+          package:      linesOf(data?.package ?? base.package),
+          pricelist:    priceLinesOf(data?.pricelist ?? base.pricelist),
+          pricing_note: pick('pricing_note', 'pricingNote'),
+          share_prompt_text: data?.share_prompt_text || '',
+        })
         setPhotoUrl(data?.photo_url || null)
-        setSharePrompt(data?.share_prompt_text || '')
         setLoading(false)
       })
       .catch(() => { if (!cancelled) { setLoadError(true); setLoading(false) } })
@@ -55,20 +84,47 @@ export function EditProfileSection({ userId }) {
     if (!profile?.coach_slug) return
     setSaving(true)
     setSaved(false)
+    setSaveError(false)
+    const t = (v) => (v || '').trim() || null
     try {
       const { error } = await supabase
         .from('coach_profiles')
-        .update({ bio: bio.trim(), photo_url: photoUrl, share_prompt_text: sharePrompt.trim() || null })
+        .update({
+          photo_url: photoUrl,
+          display_name: t(f.display_name), category: t(f.category), title: t(f.title),
+          tagline: t(f.tagline), location: t(f.location), from_price: t(f.from_price),
+          bio: (f.bio || '').trim(), quote: t(f.quote), pricing_note: t(f.pricing_note),
+          services: splitLines(f.services), package: splitLines(f.package),
+          pricelist: parsePriceLines(f.pricelist),
+          share_prompt_text: t(f.share_prompt_text),
+        })
         .eq('user_id', userId)
       if (error) throw error
       setSaved(true)
     } catch {
-      // Best-effort UI feedback only — ImageUploader/save button already
-      // guard the common failure paths (auth, network).
+      setSaveError(true)
     } finally {
       setSaving(false)
     }
   }
+
+  const field = (key, label, opts = {}) => (
+    <>
+      <Text style={[styles.editLabel, { marginTop: spacing.md }]}>{label}</Text>
+      {!!opts.hint && <Text style={styles.editHint}>{opts.hint}</Text>}
+      <TextInput
+        style={[styles.editInput, opts.lines ? { minHeight: 24 * opts.lines } : null]}
+        value={f[key] || ''}
+        onChangeText={set(key)}
+        multiline={!!opts.lines}
+        numberOfLines={opts.lines || 1}
+        textAlignVertical={opts.lines ? 'top' : 'center'}
+        placeholder={opts.placeholder}
+        placeholderTextColor={colors.light}
+        maxLength={opts.max}
+      />
+    </>
+  )
 
   return (
     <>
@@ -80,10 +136,12 @@ export function EditProfileSection({ userId }) {
       <Card style={styles.editCard}>
         {loading ? (
           <ActivityIndicator size="small" color={colors.textPrimary} />
+        ) : loadError ? (
+          <Text style={styles.editUnlinkedText}>Could not load your profile. Close this screen and open it again.</Text>
         ) : !profile ? (
           <Text style={styles.editUnlinkedText}>
-            Your coach profile hasn't been linked yet. Contact Operations to get your bio and photo
-            connected to your live listing, once that's done you can edit both here anytime.
+            Your coach profile hasn't been linked yet. Contact Operations to get it
+            connected to your live listing, once that's done you can edit it here anytime.
           </Text>
         ) : (
           <>
@@ -95,33 +153,23 @@ export function EditProfileSection({ userId }) {
               label="Profile Photo"
               size={84}
             />
-            <Text style={styles.editLabel}>Bio</Text>
-            <TextInput
-              style={styles.editInput}
-              value={bio}
-              onChangeText={setBio}
-              multiline
-              numberOfLines={5}
-              textAlignVertical="top"
-              placeholder="Tell people what you help with and how you work…"
-              placeholderTextColor={colors.light}
-            />
-            <Text style={[styles.editLabel, { marginTop: spacing.md }]}>Share prompt (optional)</Text>
-            <Text style={styles.editHint}>
-              Shown to a student right after they send you a booking enquiry, inviting them to share
-              the moment on the feed. Leave blank to use UniBlueprint's default line.
-            </Text>
-            <TextInput
-              style={[styles.editInput, { minHeight: 60 }]}
-              value={sharePrompt}
-              onChangeText={setSharePrompt}
-              multiline
-              numberOfLines={2}
-              textAlignVertical="top"
-              placeholder="e.g. Booked a session with me? Tell your feed about it."
-              placeholderTextColor={colors.light}
-              maxLength={200}
-            />
+            {field('display_name', 'Name', { placeholder: 'How your name shows on your profile', max: 80 })}
+            {field('category', 'What you do', { placeholder: 'e.g. Personal Training', max: 80 })}
+            {field('title', 'Credentials (optional)', { placeholder: 'e.g. Certified Personal Trainer', max: 160 })}
+            {field('tagline', 'Tagline', { placeholder: 'One short line', max: 120 })}
+            {field('location', 'Where you work', { placeholder: 'e.g. Dublin', max: 60 })}
+            {field('from_price', 'Prices from', { placeholder: 'e.g. 50 per session', max: 40 })}
+            {field('bio', 'Bio', { lines: 5, placeholder: 'Tell people what you help with and how you work…', max: 1200 })}
+            {field('quote', 'Your promise (optional)', { lines: 3, placeholder: 'A short line that sums up how you coach', max: 300 })}
+            {field('services', 'Services', { lines: 5, hint: 'One per line.', placeholder: 'Fat loss\nMuscle gain', max: 600 })}
+            {field('package', "What's included (optional)", { lines: 4, hint: 'One per line.', max: 600 })}
+            {field('pricelist', 'Price list (optional)', { lines: 5, hint: 'One per line, like: 1 hour session | 50', placeholder: '1 hour session | 50', max: 800 })}
+            {field('pricing_note', 'Pricing note (optional)', { lines: 2, max: 240 })}
+            {field('share_prompt_text', 'Share prompt (optional)', {
+              lines: 2, max: 200,
+              hint: "Shown to a student right after they send you a booking enquiry, inviting them to share the moment on the feed. Leave blank to use UniBlueprint's default line.",
+              placeholder: 'e.g. Booked a session with me? Tell your feed about it.',
+            })}
             <TouchableOpacity accessibilityRole="button"
               style={[styles.editSaveBtn, saving && { opacity: 0.7 }]}
               activeOpacity={0.8}
@@ -137,6 +185,7 @@ export function EditProfileSection({ userId }) {
               }
             </TouchableOpacity>
             {saved && <Text style={styles.editSavedText}>Saved. Operations has been notified.</Text>}
+            {saveError && <Text style={styles.editSavedText}>Could not save. Check your connection and try again.</Text>}
           </>
         )}
       </Card>

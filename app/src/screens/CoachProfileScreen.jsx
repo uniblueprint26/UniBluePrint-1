@@ -90,7 +90,7 @@ export default function CoachProfileScreen({ route, navigation }) {
     let cancelled = false
     supabase
       .from('coach_profiles')
-      .select('bio, photo_url, verified')
+      .select('bio, photo_url, verified, display_name, category, title, tagline, location, from_price, quote, pricing_note, services, package, pricelist')
       .eq('coach_slug', coachSlug(baseCoach.id))
       .maybeSingle()
       .then(({ data }) => { if (!cancelled && data) setOverride(data) })
@@ -150,7 +150,23 @@ export default function CoachProfileScreen({ route, navigation }) {
   // Verified is never assumed — only a real coach_profiles.verified = true
   // row earns the badge (see VerifiedBadge's own default of false).
   const coach = !baseCoach ? null : override
-    ? { ...baseCoach, bio: override.bio || baseCoach.bio, photoUrl: resolvedPhoto, verified: baseCoach.verified || !!override.verified }
+    ? {
+        ...baseCoach,
+        bio: override.bio || baseCoach.bio,
+        name: override.display_name || baseCoach.name,
+        category: override.category || baseCoach.category,
+        title: override.title || baseCoach.title,
+        tagline: override.tagline || baseCoach.tagline,
+        location: override.location || baseCoach.location,
+        from: override.from_price || baseCoach.from,
+        quote: override.quote || baseCoach.quote,
+        pricingNote: override.pricing_note || baseCoach.pricingNote,
+        services: override.services?.length ? override.services : baseCoach.services,
+        package: override.package?.length ? override.package : baseCoach.package,
+        pricelist: override.pricelist?.length ? override.pricelist : baseCoach.pricelist,
+        photoUrl: resolvedPhoto,
+        verified: baseCoach.verified || !!override.verified,
+      }
     : { ...baseCoach, photoUrl: resolvedPhoto, verified: !!baseCoach.verified }
 
   // Pricing section data: the coach's existing static pricelist (untouched)
