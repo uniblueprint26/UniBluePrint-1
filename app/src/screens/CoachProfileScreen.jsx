@@ -90,7 +90,7 @@ export default function CoachProfileScreen({ route, navigation }) {
     let cancelled = false
     supabase
       .from('coach_profiles')
-      .select('bio, photo_url, verified, display_name, category, title, tagline, location, from_price, quote, pricing_note, services, package, pricelist')
+      .select('bio, photo_url, verified, display_name, category, title, tagline, location, from_price, quote, pricing_note, services, package, pricelist, hero_url, gallery_urls')
       .eq('coach_slug', coachSlug(baseCoach.id))
       .maybeSingle()
       .then(({ data }) => { if (!cancelled && data) setOverride(data) })
@@ -165,6 +165,8 @@ export default function CoachProfileScreen({ route, navigation }) {
         package: override.package?.length ? override.package : baseCoach.package,
         pricelist: override.pricelist?.length ? override.pricelist : baseCoach.pricelist,
         photoUrl: resolvedPhoto,
+        heroImage: override.hero_url ? { uri: override.hero_url } : baseCoach.heroImage,
+        gallery: override.gallery_urls?.length ? override.gallery_urls.map(u => ({ uri: u })) : baseCoach.gallery,
         verified: baseCoach.verified || !!override.verified,
       }
     : { ...baseCoach, photoUrl: resolvedPhoto, verified: !!baseCoach.verified }

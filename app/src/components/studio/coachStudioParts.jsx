@@ -21,7 +21,7 @@ import { COACHES, coachSlug } from '../../screens/ElevationScreen'
 // row, not INSERT — so an unlinked coach sees a clear next step instead of a
 // broken form. Every save is picked up by a database trigger that notifies
 // Operations/Founder, so self-edit is never silent.
-const FULL_COLS = 'coach_slug, bio, photo_url, share_prompt_text, display_name, category, title, tagline, location, from_price, quote, pricing_note, services, package, pricelist'
+const FULL_COLS = 'coach_slug, bio, photo_url, share_prompt_text, display_name, category, title, tagline, location, from_price, quote, pricing_note, services, package, pricelist, hero_url, gallery_urls'
 
 const linesOf = (arr) => (arr || []).join('\n')
 const splitLines = (t) => (t || '').split('\n').map(x => x.trim()).filter(Boolean)
@@ -123,6 +123,8 @@ export function EditProfileSection({ userId }) {
   const [profile, setProfile]   = useState(null) // row, or null if unlinked
   const [f, setF]               = useState({})
   const [photoUrl, setPhotoUrl] = useState(null)
+  const [heroUrl, setHeroUrl]   = useState(null)
+  const [gallery, setGallery]   = useState([])
   const [saving, setSaving]     = useState(false)
   const [saved, setSaved]       = useState(false)
   const [saveError, setSaveError] = useState(false)
@@ -163,6 +165,8 @@ export function EditProfileSection({ userId }) {
           share_prompt_text: data?.share_prompt_text || '',
         })
         setPhotoUrl(data?.photo_url || null)
+        setHeroUrl(data?.hero_url || base.heroImage?.uri || null)
+        setGallery(Array.isArray(data?.gallery_urls) ? data.gallery_urls : [])
         setLoading(false)
       })
       .catch(() => { if (!cancelled) { setLoadError(true); setLoading(false) } })
@@ -180,6 +184,8 @@ export function EditProfileSection({ userId }) {
         .from('coach_profiles')
         .update({
           photo_url: photoUrl,
+          hero_url: heroUrl || null,
+          gallery_urls: gallery.length ? gallery : null,
           display_name: t(f.display_name), category: t(f.category), title: t(f.title),
           tagline: t(f.tagline), location: t(f.location), from_price: t(f.from_price),
           bio: (f.bio || '').trim(), quote: t(f.quote), pricing_note: t(f.pricing_note),
@@ -281,6 +287,39 @@ export function EditProfileSection({ userId }) {
               label="Profile Photo"
               size={84}
             />
+            <Text style={[styles.editLabel, { marginTop: spacing.lg }]}>Cover photo</Text>
+            <Text style={styles.editHint}>The big picture on your card and the top of your page.</Text>
+            <ImageUploader
+              bucket="coach-photos"
+              storagePath={`${profile.coach_slug}/cover-${Date.now()}.jpg`}
+              currentUrl={heroUrl}
+              onUpload={setHeroUrl}
+              label="Cover photo"
+              size={84}
+            />
+            <Text style={[styles.editLabel, { marginTop: spacing.lg }]}>Gallery</Text>
+            <Text style={styles.editHint}>More photos for your page. Tap a photo to remove it.</Text>
+            {gallery.length > 0 && (
+              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
+                {gallery.map((u, i) => (
+                  <TouchableOpacity key={u + i} accessibilityRole="button" accessibilityLabel="Remove this photo" onPress={() => { setGallery(g => g.filter((_, k) => k !== i)); setSaved(false) }}>
+                    <Image source={{ uri: u }} style={{ width: 72, height: 72, borderRadius: 12, backgroundColor: colors.surfaceSunk }} />
+                    <View style={{ position: 'absolute', top: 4, right: 4, backgroundColor: colors.overlay, borderRadius: 10, padding: 3 }}><X size={11} color="#FFFFFF" strokeWidth={2.4} /></View>
+                  </TouchableOpacity>
+                ))}
+              </View>
+            )}
+            {gallery.length < 8 && (
+              <ImageUploader
+                key={gallery.length}
+                bucket="coach-photos"
+                storagePath={`${profile.coach_slug}/gallery-${Date.now()}.jpg`}
+                currentUrl={null}
+                onUpload={(u) => { setGallery(g => [...g, u]); setSaved(false) }}
+                label="Add a photo"
+                size={64}
+              />
+            )}
             {field('display_name', 'Name', { placeholder: 'How your name shows on your profile', max: 80 })}
             {field('category', 'What you do', { placeholder: 'e.g. Personal Training', max: 80 })}
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>

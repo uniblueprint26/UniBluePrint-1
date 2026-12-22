@@ -74,7 +74,34 @@ async function fetchCoaches() {
     supabase.from('roster_coaches').select(COACH_COLUMNS).eq('status', 'live')
   )
   if (error || !Array.isArray(data)) throw error || new Error('no data')
-  return data
+  return withCoachPhotos(data)
+}
+
+// A coach can pick their own cover photo and gallery in the Elevation Studio. Those
+// choices live on coach_profiles and win over the listing. Never throws.
+async function withCoachPhotos(rows) {
+  try {
+    const { data } = await withTimeout(
+      supabase.from('coach_profiles').select('coach_slug,hero_url,gallery_urls').or('hero_url.not.is.null,gallery_urls.not.is.null')
+    )
+    if (!Array.isArray(data) || data.length === 0) return rows
+    const out = rows.slice()
+    for (const p of data) {
+      const m = /^coach-(\d+)$/.exec(String(p.coach_slug || ''))
+      if (!m) continue
+      const id = Number(m[1])
+      const patch = {}
+      if (p.hero_url) patch.hero_url = p.hero_url
+      if (Array.isArray(p.gallery_urls) && p.gallery_urls.length) patch.gallery_urls = p.gallery_urls
+      if (!Object.keys(patch).length) continue
+      const at = out.findIndex(r => Number(r.id) === id)
+      if (at >= 0) out[at] = { ...out[at], ...patch }
+      else if (id < 1000) out.push({ id, status: 'live', ...patch }) // the built in listings
+    }
+    return out
+  } catch {
+    return rows
+  }
 }
 
 async function fetchHidden() {
