@@ -705,11 +705,11 @@ function getStyles(colors, isDark) {
     marginHorizontal: spacing.md, marginBottom: 16,
     backgroundColor: colors.surface, borderRadius: 18,
     borderWidth: StyleSheet.hairlineWidth, borderColor: colors.border,
-    padding: 16,
+    padding: 14,
     ...cardShadow,
   },
-  cardHeaderRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  avatar: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
+  cardHeaderRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  avatar: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
   avatarText: { fontFamily: fonts.sansBold, fontSize: 14, color: '#FBF6E8' },
   nameRow: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'baseline', gap: 6 },
   name: { fontFamily: fonts.sansBold, fontSize: 15, color: colors.textPrimary, flexShrink: 1 },
@@ -722,7 +722,7 @@ function getStyles(colors, isDark) {
   },
   ubpTagText: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.textSecondary },
 
-  chipsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 },
+  chipsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 12 },
   chip: {
     flexDirection: 'row', alignItems: 'center', gap: 6,
     borderRadius: radius.pill, borderWidth: 1, borderColor: colors.border,
@@ -731,7 +731,7 @@ function getStyles(colors, isDark) {
   chipEmoji: { fontSize: 13 },
   chipText: { fontFamily: fonts.sansSemiBold, fontSize: 12, color: colors.textPrimary },
 
-  bodyText: { fontFamily: fonts.sans, fontSize: 15, color: colors.textPrimary, lineHeight: 22, marginTop: 14 },
+  bodyText: { fontFamily: fonts.sans, fontSize: 15, color: colors.textPrimary, lineHeight: 22, marginTop: 12 },
   photo: {
     height: 220, backgroundColor: colors.surfaceAlt, marginTop: 14,
     borderRadius: 12, overflow: 'hidden',
