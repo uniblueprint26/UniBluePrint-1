@@ -21,7 +21,7 @@ import { usePriorityEnabled } from '../hooks/useAppFlags'
 import { mixRealAndUbp, fetchFeedPage, fetchBuzzingHighlight, fetchActivePlacement, fetchMyReactions, setReaction, clearReaction, buildFeedRenderList, deleteOwnPost, fetchSuggestedProfiles, fetchSavedPostIds, savePost, unsavePost, DEFAULT_BUZZ_WINDOW } from '../lib/feed'
 import { spacing } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
-import { tap, success } from '../lib/haptics'
+import { tap, press, success } from '../lib/haptics'
 import { useAuth } from '../context/AuthContext'
 import BlueprintButton from '../components/blueprint/BlueprintButton'
 import { supabase } from '../lib/supabase'
@@ -253,6 +253,7 @@ export default function HomeScreen({ navigation }) {
 
   async function handleReact(postId, moodId) {
     if (!user?.id) return
+    press()
     const prev = myReactions[postId] || null
     setMyReactions(r => ({ ...r, [postId]: moodId }))
     // Optimistic local count bump so the pill updates instantly.
@@ -304,6 +305,7 @@ export default function HomeScreen({ navigation }) {
 
   async function handleToggleSave(postId) {
     if (!user?.id) return
+    tap()
     const isSaved = savedPostIds.has(postId)
     setSavedPostIds(prev => {
       const next = new Set(prev)

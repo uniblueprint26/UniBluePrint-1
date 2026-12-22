@@ -1,3 +1,4 @@
+import { tap } from '../lib/haptics'
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { createDrawerNavigator } from '@react-navigation/drawer'
@@ -482,6 +483,7 @@ function MainTabsInner() {
   const { colors: themeColors } = useTheme()
   return (
     <Tab.Navigator
+      screenListeners={{ tabPress: () => tap() }}
       screenOptions={{
         headerShown: false,
         // Suspend a tab's screen once you leave it, so Home's feed and photos stop
