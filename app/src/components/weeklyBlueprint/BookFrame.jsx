@@ -52,12 +52,6 @@ export default function BookFrame({ children, photoUrl, bookmarked, reduce, turn
     return { opacity: Math.min(1, Math.abs(u - Math.round(u)) * 2.4) }
   })
 
-  // The whole book leans back a little under a camera, and sways toward the leaf while it turns.
-  const tilt = useAnimatedStyle(() => {
-    const u = pageW ? tx.value / pageW : 0
-    const f = u - Math.round(u)
-    return { transform: [{ perspective: 1300 }, { rotateX: '5deg' }, { rotateY: `${(-f * 6).toFixed(2)}deg` }] }
-  })
   const restStyle = useAnimatedStyle(() => {
     const u = pageW ? tx.value / pageW : 0
     return { opacity: Math.max(0, 1 - Math.abs(u - Math.round(u)) * 7) }
@@ -87,7 +81,6 @@ export default function BookFrame({ children, photoUrl, bookmarked, reduce, turn
         </>
       ) : null}
 
-      <Reanimated.View style={[StyleSheet.absoluteFill, tilt]} pointerEvents="box-none">
       <Animated.View
         style={[
           StyleSheet.absoluteFill,
@@ -194,7 +187,6 @@ export default function BookFrame({ children, photoUrl, bookmarked, reduce, turn
           </Svg>
         ) : null}
       </Animated.View>
-      </Reanimated.View>
     </View>
   )
 }
