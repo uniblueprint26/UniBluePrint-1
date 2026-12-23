@@ -139,6 +139,7 @@ export function TurnPage({ page, index, total, active, near, turnX, navigation, 
     const wB = g.um - g.uf - Math.PI * g.R
     return {
       width: Math.max(0, wB), height: g.hh, opacity: g.t > 0.002 && wB > 1 ? 1 : 0,
+      borderTopRightRadius: Math.min(g.R * 1.1, 46), borderBottomRightRadius: Math.min(g.R * 1.1, 46),
       transform: [{ rotate: `${g.th}rad` }, { translateX: x0 }, { translateY: g.smin }],
     }
   })

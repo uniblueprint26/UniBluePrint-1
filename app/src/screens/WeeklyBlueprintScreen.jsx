@@ -375,6 +375,7 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
               ref={scrollRef}
               horizontal
               pagingEnabled
+              decelerationRate="normal"
               showsHorizontalScrollIndicator={false}
               scrollEventThrottle={16}
               style={{ flex: 1 }}
@@ -403,6 +404,7 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
               ref={scrollRef}
               horizontal
               pagingEnabled
+              decelerationRate="normal"
               showsHorizontalScrollIndicator={false}
               scrollEventThrottle={16}
               style={{ flex: 1 }}
@@ -430,6 +432,7 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
             ref={scrollRef}
             horizontal
             pagingEnabled
+            decelerationRate="normal"
             showsHorizontalScrollIndicator={false}
             scrollEventThrottle={16}
             style={{ flex: 1 }}
