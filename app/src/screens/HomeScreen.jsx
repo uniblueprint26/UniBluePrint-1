@@ -1,7 +1,6 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
 import { View, Text, TouchableOpacity, ScrollView, FlatList, Linking, Platform, useWindowDimensions, Share, ActivityIndicator, Alert, RefreshControl } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { SITE_URL } from '../constants/site'
 import { CheckCircle2 } from 'lucide-react-native'
 import { useFocusEffect } from '@react-navigation/native'
 import PortalSwitcher from '../components/ui/PortalSwitcher'
@@ -83,19 +82,24 @@ export default function HomeScreen({ navigation }) {
   // to win; now each role is offered.
   function portalChoices() {
     const list = []
-    if (isFounder)    list.push({ label: 'Founder Dashboard',    route: 'FounderPortal' })
-    if (isOperations) list.push({ label: 'Operations Dashboard', route: 'OperationsPortal' })
-    if (isFinance)    list.push({ label: 'Finance Dashboard',    route: 'FinancePortal' })
+    // Each dashboard matches the website. The older admin tools (switches, queue,
+    // lookups, payouts) stay one tap away under "Tools".
+    if (isFounder)    list.push({ label: 'Founder Dashboard',    route: 'FounderHub' })
+    if (isFounder)    list.push({ label: 'Founder Tools',        route: 'FounderPortal' })
+    if (isOperations) list.push({ label: 'Operations Dashboard', route: 'OperationsHub' })
+    if (isOperations) list.push({ label: 'Operations Tools',     route: 'OperationsPortal' })
+    if (isFinance)    list.push({ label: 'Finance Dashboard',    route: 'FinanceHub' })
+    if (isFinance)    list.push({ label: 'Finance Tools',        route: 'FinancePortal' })
     if (isHandler)    list.push({ label: 'The Blueprint Studio', route: 'StudioQueue' })
     if (isCoach)      list.push({ label: 'The Elevation Studio', route: 'CoachStudio' })
     // A coach only ever sees the Elevation Studio. Their listing is edited there.
     if (isBusiness && !isCoach) list.push({ label: 'Partner Portal',       route: 'PartnerPortalApp' })
-    // Same dashboards as the website. They open in the browser.
-    if (isOutreach)   list.push({ label: 'Outreach Dashboard',   url: `${SITE_URL}/admin/outreach` })
-    if (isMarketing)  list.push({ label: 'Marketing Dashboard',  url: `${SITE_URL}/admin/marketing` })
-    if (isTech)       list.push({ label: 'Tech Dashboard',       url: `${SITE_URL}/admin/tech` })
-    if (isLegal)      list.push({ label: 'Legal Dashboard',      url: `${SITE_URL}/admin/legal` })
-    if (isCoDirector) list.push({ label: 'Co-Director Dashboard', url: `${SITE_URL}/admin/co-director` })
+    // The same dashboards as the website, laid out for a phone.
+    if (isOutreach)   list.push({ label: 'Outreach Dashboard',   route: 'OutreachHub' })
+    if (isMarketing)  list.push({ label: 'Marketing Dashboard',  route: 'MarketingHub' })
+    if (isTech)       list.push({ label: 'Tech Dashboard',       route: 'TechHub' })
+    if (isLegal)      list.push({ label: 'Legal Dashboard',      route: 'LegalHub' })
+    if (isCoDirector) list.push({ label: 'Co-Director Dashboard', route: 'CoDirectorHub' })
     return list
   }
 

@@ -160,6 +160,14 @@ import PartnerCodesScreen       from '../screens/portals/PartnerCodesScreen'
 import PartnerScanScreen        from '../screens/portals/PartnerScanScreen'
 import PriorityScanScreen       from '../screens/portals/PriorityScanScreen'
 import FinancePortalScreen      from '../screens/portals/FinancePortalScreen'
+import OutreachHubScreen        from '../screens/hubs/OutreachHubScreen'
+import MarketingHubScreen       from '../screens/hubs/MarketingHubScreen'
+import TechHubScreen            from '../screens/hubs/TechHubScreen'
+import LegalHubScreen           from '../screens/hubs/LegalHubScreen'
+import CoDirectorHubScreen      from '../screens/hubs/CoDirectorHubScreen'
+import FounderHubScreen         from '../screens/hubs/FounderHubScreen'
+import FinanceHubScreen         from '../screens/hubs/FinanceHubScreen'
+import OperationsHubScreen      from '../screens/hubs/OperationsHubScreen'
 import WeeklyIssueEditorScreen  from '../screens/portals/WeeklyIssueEditorScreen'
 
 // Profile sub-screens
@@ -350,6 +358,14 @@ function HomeStack() {
       <Stack.Screen name="PartnerScan" component={PartnerScanScreen} />
       <Stack.Screen name="PriorityScan" component={PriorityScanScreen} />
       <Stack.Screen name="FinancePortal"    component={FinancePortalScreen}    />
+      <Stack.Screen name="OutreachHub"      component={OutreachHubScreen}      />
+      <Stack.Screen name="MarketingHub"     component={MarketingHubScreen}     />
+      <Stack.Screen name="TechHub"          component={TechHubScreen}          />
+      <Stack.Screen name="LegalHub"         component={LegalHubScreen}         />
+      <Stack.Screen name="CoDirectorHub"    component={CoDirectorHubScreen}    />
+      <Stack.Screen name="FounderHub"       component={FounderHubScreen}       />
+      <Stack.Screen name="FinanceHub"       component={FinanceHubScreen}       />
+      <Stack.Screen name="OperationsHub"    component={OperationsHubScreen}    />
       <Stack.Screen name="WeeklyIssueEditor" component={WeeklyIssueEditorScreen} />
     </Stack.Navigator>
   )
