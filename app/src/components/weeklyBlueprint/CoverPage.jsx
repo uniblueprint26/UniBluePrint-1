@@ -15,6 +15,7 @@ import CollageLayer, { CoverOverlay } from './CollageLayer'
 // or white. The layout, photos, darkening and text all come from the page data.
 
 const CREAM = '#F5F0E8'
+const SPINE = 22
 
 const INK = '#1B1B1B'
 const PAPER = '#F4EEDF'
@@ -85,7 +86,7 @@ function CollageCover({ page, index, total, issue, accent, onNext }) {
   const cover = page.cover
   const [width, setWidth] = useState(SCREEN_W)
   const pad = 24
-  const fit = fitTitle(cover.title, { width: Math.max(160, width - pad * 2), caps: cover.caps, maxSize: 62 })
+  const fit = fitTitle(cover.title, { width: Math.max(160, width - pad * 2 - SPINE), caps: cover.caps, maxSize: 62 })
   const series = seriesText(cover, issue && issue.issue_number)
   const labelColor = mixHex(accent, 0.78)
   const photoAlts = altList(cover.photos)
@@ -129,7 +130,10 @@ function CollageCover({ page, index, total, issue, accent, onNext }) {
     >
       <CollageLayer layout={cover.layout} photos={cover.photos} accent={accent} />
       <CoverOverlay tint={cover.overlay.tint} strength={cover.overlay.strength} accent={accent} />
-      <View style={[s.content, { paddingHorizontal: pad }]} pointerEvents="none">
+      {/* The hardback: a darker spine strip down the left and a debossed frame inside the board. */}
+      <View pointerEvents="none" style={[StyleSheet.absoluteFill, { left: 0, right: undefined, width: SPINE, backgroundColor: 'rgba(6,14,28,0.5)', borderRightWidth: 1, borderRightColor: 'rgba(245,240,232,0.14)' }]} />
+      <View pointerEvents="none" style={{ position: 'absolute', left: SPINE + 12, right: 12, top: 12, bottom: 12, borderWidth: 1, borderColor: 'rgba(245,240,232,0.22)', borderRadius: 3 }} />
+      <View style={[s.content, { paddingLeft: pad + SPINE - 6, paddingRight: pad }]} pointerEvents="none">
         <View style={s.topRow}>
           {cover.mark ? <UBPLogo height={28} color={CREAM} /> : <View />}
           {!!series && <Text style={s.series} maxFontSizeMultiplier={1.2}>{series}</Text>}
@@ -138,7 +142,7 @@ function CollageCover({ page, index, total, issue, accent, onNext }) {
         <View style={s.bottomRow}>
           {cover.swipe ? (
             <View style={s.swipe}>
-              <Text style={s.small} maxFontSizeMultiplier={1.2}>SWIPE</Text>
+              <Text style={s.small} maxFontSizeMultiplier={1.2}>TAP OR DRAG TO OPEN</Text>
               <ArrowRight size={13} color="rgba(245,240,232,0.85)" strokeWidth={2} />
             </View>
           ) : <View />}

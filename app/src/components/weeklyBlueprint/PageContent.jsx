@@ -64,12 +64,24 @@ function PageChrome({ page, index, issue, children }) {
   const section = String(sectionOf(page) || pageTitleOf(page) || '').slice(0, 28)
   return (
     <View style={{ flex: 1 }}>
-      <View style={{ paddingHorizontal: 24, paddingTop: 12 }}>
-        <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingBottom: 7, borderBottomWidth: 1, borderBottomColor: colors.border }}>
-          <Text style={label}>The Weekly Blueprint</Text>
-          {n ? <Text style={label}>Issue {n}</Text> : null}
+      {index === 1 ? (
+        // The first inside page opens with the masthead, as on the front page of the mockup.
+        <View style={{ paddingHorizontal: 24, paddingTop: 14 }}>
+          <Text style={{ fontFamily: fonts.serif, fontSize: 21, letterSpacing: 3, color: colors.textPrimary, textAlign: 'center', textTransform: 'uppercase' }} maxFontSizeMultiplier={1.1}>The Weekly Blueprint</Text>
+          <Text style={[label, { textAlign: 'center', marginTop: 5, marginBottom: 8 }]} numberOfLines={1}>
+            {[n ? `Issue ${n}` : '', issue && issue.theme, 'Free', 'From UBP'].filter(Boolean).join(' · ')}
+          </Text>
+          <View style={{ height: 1, backgroundColor: colors.textPrimary }} />
+          <View style={{ height: 1, backgroundColor: colors.textPrimary, marginTop: 2 }} />
         </View>
-      </View>
+      ) : (
+        <View style={{ paddingHorizontal: 24, paddingTop: 12 }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingBottom: 7, borderBottomWidth: 1, borderBottomColor: colors.border }}>
+            <Text style={label}>The Weekly Blueprint</Text>
+            {n ? <Text style={label}>Issue {n}</Text> : null}
+          </View>
+        </View>
+      )}
       <View style={{ flex: 1 }}>{children}</View>
       <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 24, paddingTop: 6, paddingBottom: 12 }}>
         <Text style={label}>{index + 1}</Text>
