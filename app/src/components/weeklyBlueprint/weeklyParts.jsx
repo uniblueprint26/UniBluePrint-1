@@ -1,5 +1,6 @@
-import { View, Animated, StyleSheet } from 'react-native'
-import Reanimated, { useAnimatedStyle, interpolate, Extrapolation } from 'react-native-reanimated'
+import { useState } from 'react'
+import { View, Animated, StyleSheet, Dimensions } from 'react-native'
+import Reanimated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { LinearGradient } from 'expo-linear-gradient'
 import { useTheme } from '../../context/ThemeContext'
 import { SCREEN_W } from './weeklyData'
@@ -61,83 +62,167 @@ export function MagazinePage({ page, index, total, active, near, scrollX, naviga
 // page underneath starts in its shadow. Runs on the UI thread. Used when
 // reduced motion is off; otherwise the hinge and fade version above is used.
 
-const CORNER = 96
+// The turn follows the approved page turn mockup: the page peels from its bottom corner and the fold
+// sweeps across on a diagonal, with the paper rolling over a small cylinder, so you see the back of the
+// page, a soft roll of light and a shadow on the page underneath. It is built from plain clipped views
+// and rotations, with no native module, so it ships over the air.
+//
+// The page is drawn in a frame turned by the fold angle. In that frame "u" runs across the fold and the
+// fold line sits at u = uf. Three pieces are drawn:
+//   flat   the page up to the roll, drawn from the real page counter turned back to upright
+//   back   the plain back of the paper, the part past the roll reflected over to the other side
+//   shade  a shadow on the page underneath, beside the roll
+// At rest the angles cancel out exactly, so the page looks and touches as it always did.
+
+const TH0 = 0.64 // fold angle at the start, as in the mockup's softback
+
+function smoothstep(a, b, x) {
+  'worklet'
+  const v = Math.min(1, Math.max(0, (x - a) / (b - a)))
+  return v * v * (3 - 2 * v)
+}
+
+// Everything about the fold at progress p (0 flat, 1 fully turned), for a page W by H.
+function foldGeom(p, W, H) {
+  'worklet'
+  const t = Math.min(1, Math.max(0, p))
+  const k = W / 300
+  const th = TH0 * Math.pow(1 - t, 1.1)
+  let R = (14 + 22 * Math.sin(t * Math.PI) + 8 * t) * k
+  R = Math.max(0.8, R * (1 - smoothstep(0.8, 1, t)))
+  const nx = Math.cos(th)
+  const ny = Math.sin(th)
+  const um = W * nx + H * ny
+  const U0 = um + 0.6
+  const uf = (1 - t) * U0 + t * (-Math.PI * R / 2)
+  return { t, th, R, um, uf, smin: -W * ny, hh: H * nx + W * ny }
+}
+
+const ORIGIN = '0 0'
 
 export function TurnPage({ page, index, total, active, near, turnX, navigation, onJump, onOpenPost, data, isPro }) {
   const { colors, isDark } = useTheme()
   const styles = weeklyStyles(colors)
   const W = SCREEN_W
+  const [h, setH] = useState(Math.round(Dimensions.get('window').height * 0.72))
+  const hSV = useSharedValue(h)
+  const paper = colors.background
 
-  const pageStyle = useAnimatedStyle(() => {
+  const rootStyle = useAnimatedStyle(() => {
     const p = turnX.value / W - index // 0 when this page is the open one
-    // A page that is out of sight needs no turning. Skipping the maths for it means only the two or
-    // three pages in view are worked on each frame, not all of them.
-    if (p <= -1 || p >= 0.5) return { opacity: 0 }
-    const angle = interpolate(p, [0, 1], [0, -180], Extrapolation.CLAMP)
+    // A page that is out of sight needs no work. Only the two or three in view are drawn each frame.
+    if (p <= -1 || p >= 1) return { opacity: 0, zIndex: total - index }
+    return { opacity: 1, zIndex: total - index, transform: [{ translateX: turnX.value - index * W }] }
+  })
+  // The flat part of the page, up to and including the roll.
+  const flatBox = useAnimatedStyle(() => {
+    const g = foldGeom(turnX.value / W - index, W, hSV.value)
+    return { width: Math.max(0, Math.min(g.uf + g.R, g.um + 2)), height: g.hh, transform: [{ rotate: `${g.th}rad` }, { translateY: g.smin }] }
+  })
+  const flatInner = useAnimatedStyle(() => {
+    const g = foldGeom(turnX.value / W - index, W, hSV.value)
+    return { transform: [{ translateY: -g.smin }, { rotate: `${-g.th}rad` }] }
+  })
+  // Light and shade across the roll itself.
+  const rollStyle = useAnimatedStyle(() => {
+    const g = foldGeom(turnX.value / W - index, W, hSV.value)
     return {
-      zIndex: total - index,
-      opacity: p <= -1 || p >= 0.5 ? 0 : 1,
-      transform: [
-        { translateX: turnX.value - index * W },
-        { perspective: 1200 },
-        { rotateY: `${angle}deg` },
-      ],
-      overflow: 'hidden',
-      // A softback page bends as it lifts: the free corners round off a little.
-      borderTopRightRadius: interpolate(p, [0, 0.25, 1], [0, 22, 10], Extrapolation.CLAMP),
-      borderBottomRightRadius: interpolate(p, [0, 0.25, 1], [0, 22, 10], Extrapolation.CLAMP),
+      width: g.R, height: g.hh,
+      opacity: g.t > 0.002 ? 1 - smoothstep(0.9, 1, g.t) : 0,
+      transform: [{ rotate: `${g.th}rad` }, { translateX: g.uf }, { translateY: g.smin }],
     }
   })
-  // The bend itself: a band of light and shade along the free edge that grows as the page lifts and
-  // fades once it is flat on the far side. This is what makes the paper read as curved, not stiff.
-  const curlStyle = useAnimatedStyle(() => {
-    const p = turnX.value / W - index
-    return { opacity: p <= 0 ? 0 : interpolate(p, [0, 0.12, 0.55, 0.8], [0, 1, 0.9, 0], Extrapolation.CLAMP) }
+  // The back of the paper: the part past the roll, reflected over the roll's centre line.
+  const backBox = useAnimatedStyle(() => {
+    const g = foldGeom(turnX.value / W - index, W, hSV.value)
+    const x0 = 2 * g.uf + Math.PI * g.R - g.um
+    const wB = g.um - g.uf - Math.PI * g.R
+    return {
+      width: Math.max(0, wB), height: g.hh, opacity: g.t > 0.002 && wB > 1 ? 1 : 0,
+      transform: [{ rotate: `${g.th}rad` }, { translateX: x0 }, { translateY: g.smin }],
+    }
   })
-  // The corner curl: as the page starts to lift, the bottom outer corner folds over and shows the
-  // back of the paper, growing until the hinge turn takes over. All strips and rotation, no native
-  // module, so it ships over the air.
-  const cornerStyle = useAnimatedStyle(() => {
-    const p = turnX.value / W - index
-    const grow = p <= 0 ? 0 : interpolate(p, [0, 0.08, 0.3, 0.6], [0, 0.45, 1, 0.2], Extrapolation.CLAMP)
-    return { opacity: grow > 0 ? 1 : 0, transform: [{ scale: grow }] }
+  const backMirror = useAnimatedStyle(() => {
+    const g = foldGeom(turnX.value / W - index, W, hSV.value)
+    const x0 = 2 * g.uf + Math.PI * g.R - g.um
+    const u0 = g.uf + Math.PI * g.R / 2
+    return { transform: [{ translateX: 2 * u0 - x0 }, { translateY: -g.smin }, { scaleX: -1 }] }
   })
-  // Darkens as the page lifts, and the page underneath starts in shadow.
-  const shadeStyle = useAnimatedStyle(() => {
-    const p = turnX.value / W - index
-    return { opacity: p >= 0 ? interpolate(p, [0, 0.5], [0, 0.4], Extrapolation.CLAMP) : interpolate(p, [-1, 0], [0.35, 0], Extrapolation.CLAMP) }
+  const backPage = useAnimatedStyle(() => {
+    const g = foldGeom(turnX.value / W - index, W, hSV.value)
+    return { transform: [{ rotate: `${-g.th}rad` }] }
+  })
+  const backShade = useAnimatedStyle(() => {
+    const g = foldGeom(turnX.value / W - index, W, hSV.value)
+    return { width: g.R * 1.6, height: g.hh, transform: [{ rotate: `${g.th}rad` }, { translateX: g.uf + Math.PI * g.R }, { translateY: g.smin }] }
+  })
+  // The shadow the lifted page casts on the page underneath.
+  const castStyle = useAnimatedStyle(() => {
+    const g = foldGeom(turnX.value / W - index, W, hSV.value)
+    return {
+      width: g.R * 4.5, height: g.hh,
+      opacity: g.t > 0.002 ? 1 - smoothstep(0.85, 1, g.t) : 0,
+      transform: [{ rotate: `${g.th}rad` }, { translateX: g.uf + g.R }, { translateY: g.smin }],
+    }
   })
 
+  const back = isDark ? '#1A2E4A' : '#F2EBDC'
   return (
     <Reanimated.View
       pointerEvents={active ? 'auto' : 'none'}
-      style={[
-        styles.page,
-        { backgroundColor: colors.background, transformOrigin: 'left center', backfaceVisibility: 'hidden' },
-        pageStyle,
-      ]}
+      onLayout={e => { const nh = Math.round(e.nativeEvent.layout.height); if (nh > 0 && nh !== h) { setH(nh); hSV.value = nh } }}
+      style={[styles.page, { overflow: 'hidden' }, rootStyle]}
     >
-      {near ? <PageContent page={page} index={index} total={total} shotRef={shotRefFor(data, index)} navigation={navigation} onJump={onJump} onOpenPost={onOpenPost} data={data} isPro={isPro} /> : null}
-      <Reanimated.View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: '#000' }, shadeStyle]} />
-      <Reanimated.View pointerEvents="none" style={[{ position: 'absolute', top: 0, bottom: 0, right: 0, width: 72 }, curlStyle]}>
-        <LinearGradient
-          colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.22)', 'rgba(255,255,255,0.20)', 'rgba(0,0,0,0.10)']}
-          locations={[0, 0.5, 0.82, 1]}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 0 }}
-          style={StyleSheet.absoluteFill}
-        />
+      {/* The shadow on the page underneath. Kept to the page's own outline. */}
+      <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+        <Reanimated.View style={[s2.band, castStyle]}>
+          <LinearGradient
+            colors={['rgba(0,0,0,0.40)', 'rgba(0,0,0,0.17)', 'rgba(0,0,0,0.05)', 'rgba(0,0,0,0)']}
+            locations={[0, 0.25, 0.6, 1]}
+            start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
+            style={StyleSheet.absoluteFill}
+          />
+        </Reanimated.View>
+      </View>
+
+      {/* The flat page, drawn upright inside the turned frame. */}
+      <Reanimated.View style={[s2.band, { overflow: 'hidden' }, flatBox]}>
+        <Reanimated.View style={[s2.band, { width: W, height: h, overflow: 'hidden', backgroundColor: paper }, flatInner]}>
+          {near ? <PageContent page={page} index={index} total={total} shotRef={shotRefFor(data, index)} navigation={navigation} onJump={onJump} onOpenPost={onOpenPost} data={data} isPro={isPro} /> : null}
+          <View pointerEvents="none" style={[styles.spine, { backgroundColor: isDark ? 'rgba(0,0,0,0.35)' : 'rgba(30,58,95,0.10)' }]} />
+          <Reanimated.View pointerEvents="none" style={[s2.band, rollStyle]}>
+            <LinearGradient
+              colors={['rgba(0,0,0,0.10)', 'rgba(255,255,255,0.30)', 'rgba(0,0,0,0.22)']}
+              locations={[0, 0.45, 1]}
+              start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
+              style={StyleSheet.absoluteFill}
+            />
+          </Reanimated.View>
+        </Reanimated.View>
       </Reanimated.View>
-      <Reanimated.View pointerEvents="none" style={[{ position: 'absolute', right: 0, bottom: 0, width: CORNER, height: CORNER, overflow: 'hidden', transformOrigin: 'right bottom' }, cornerStyle]}>
-        <View style={{ position: 'absolute', width: CORNER * 1.4143, height: CORNER * 1.4143, left: CORNER / 2 - CORNER * 0.70715, top: CORNER / 2 - CORNER * 0.70715, transform: [{ rotate: '-45deg' }] }}>
-          <LinearGradient colors={['rgba(0,0,0,0.30)', 'rgba(0,0,0,0)']} start={{ x: 0, y: 0.5 }} end={{ x: 0, y: 1 }} style={{ position: 'absolute', left: 0, right: 0, top: '50%', bottom: 0 }} />
-          <LinearGradient colors={['#E9E2D2', '#FBF8F0']} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={{ position: 'absolute', left: 0, right: 0, top: 0, height: '50%' }} />
-        </View>
+
+      {/* The back of the page. */}
+      <Reanimated.View pointerEvents="none" style={[s2.band, { overflow: 'hidden' }, backBox]}>
+        <Reanimated.View style={[s2.band, { width: 0, height: 0 }, backMirror]}>
+          <Reanimated.View style={[s2.band, { width: W, height: h, overflow: 'hidden', backgroundColor: back }, backPage]}>
+            <Reanimated.View style={[s2.band, backShade]}>
+              <LinearGradient
+                colors={['rgba(0,0,0,0.24)', 'rgba(0,0,0,0.06)', 'rgba(0,0,0,0)']}
+                locations={[0, 0.5, 1]}
+                start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
+                style={StyleSheet.absoluteFill}
+              />
+            </Reanimated.View>
+          </Reanimated.View>
+        </Reanimated.View>
       </Reanimated.View>
-      <View pointerEvents="none" style={[styles.spine, { backgroundColor: isDark ? 'rgba(0,0,0,0.35)' : 'rgba(30,58,95,0.10)' }]} />
     </Reanimated.View>
   )
 }
+
+const s2 = StyleSheet.create({
+  band: { position: 'absolute', left: 0, top: 0, transformOrigin: ORIGIN },
+})
 
 // ── Fixed 26-page structure ──────────────────────────────────────────────────
 // Was 28 pages; trimmed by two, both merges rather than content cuts:
