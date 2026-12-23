@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Animated, Image, StyleSheet, View } from 'react-native'
 import { LinearGradient } from 'expo-linear-gradient'
 import Svg, { Path, Rect } from 'react-native-svg'
+import Reanimated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { useTheme } from '../../context/ThemeContext'
 
 // The book object around the Weekly Blueprint pages, as decided in the magazine mockups:
@@ -11,14 +12,16 @@ import { useTheme } from '../../context/ThemeContext'
 // frame is drawn over them, so nothing about how a page lays out changes.
 
 export const BOOK_NAVY = '#0E1C34'
-const INSET = 12         // desk showing at each side of the page
-const TOP = 12           // desk above the page
-const BOTTOM = 26        // desk under the page, with the stack of paper
+const INSET_L = 34       // desk and the cloth spine at the left of the page
+const INSET_R = 22       // desk showing at the right, beside the stack of paper
+const TOP = 24           // desk above the page
+const BOTTOM = 42        // desk under the page, with the stack of paper
+const SPINE_W = 18       // the cloth spine the leaves are bound to
 const PAPER = ['#EFE8D6', '#D9D0BA', '#EFE8D6', '#CFC5AC', '#EFE8D6', '#D9D0BA', '#EFE8D6', '#CFC5AC']
 const DESK_LIGHT = '#D3C6AC' // the warm desk the book rests on in light mode, as in the mockup
 const DESK_DARK = '#0B1626'
 
-export default function BookFrame({ children, photoUrl, bookmarked, reduce }) {
+export default function BookFrame({ children, photoUrl, bookmarked, reduce, turnX, pageW }) {
   const { isDark } = useTheme()
   const desk = isDark ? DESK_DARK : DESK_LIGHT
   const [size, setSize] = useState({ w: 0, h: 0 })
@@ -30,10 +33,18 @@ export default function BookFrame({ children, photoUrl, bookmarked, reduce }) {
     return () => run.stop()
   }, [reduce, lift])
 
+  // How far a leaf is lifted (0 at rest, 1 half way): deepens the shadow in the gutter while it turns.
+  const idle = useSharedValue(0)
+  const tx = turnX || idle
+  const gutterTurn = useAnimatedStyle(() => {
+    const u = pageW ? tx.value / pageW : 0
+    return { opacity: Math.min(1, Math.abs(u - Math.round(u)) * 2.4) }
+  })
+
   const { w, h } = size
   // The page is a card on the desk: the pages are drawn at their full width and scaled down a touch so a
   // margin of desk shows all round, with rounded corners, a heavy shadow and the paper stack beside it.
-  const cardW = Math.max(0, w - INSET * 2)
+  const cardW = Math.max(0, w - INSET_L - INSET_R)
   const cardH = Math.max(0, h - TOP - BOTTOM)
   const k = w ? cardW / w : 1
   const innerH = w && h ? cardH / k : undefined
@@ -61,32 +72,50 @@ export default function BookFrame({ children, photoUrl, bookmarked, reduce }) {
             {/* The stack of paper under the page, on the right and along the bottom. */}
             <Svg width={w} height={h} style={StyleSheet.absoluteFill} pointerEvents="none">
               {PAPER.map((c, i) => (
-                <Rect key={`r${i}`} x={INSET + cardW + i} y={TOP + 8 + i} width={1} height={Math.max(0, cardH - 14 - i * 2)} fill={c} />
+                <Rect key={`r${i}`} x={INSET_L + cardW + i} y={TOP + 8 + i} width={1} height={Math.max(0, cardH - 14 - i * 2)} fill={c} />
               ))}
               {PAPER.slice(0, 6).map((c, i) => (
-                <Rect key={`b${i}`} x={INSET + 10 + i} y={TOP + cardH + i} width={Math.max(0, cardW - 20 - i * 2)} height={1} fill={c} />
+                <Rect key={`b${i}`} x={INSET_L + 10 + i} y={TOP + cardH + i} width={Math.max(0, cardW - 20 - i * 2)} height={1} fill={c} />
               ))}
             </Svg>
-            <View pointerEvents="none" style={[s.shadow, { left: INSET, top: TOP, width: cardW, height: cardH, backgroundColor: paper }]} />
+            <View pointerEvents="none" style={[s.shadow, { left: INSET_L, top: TOP, width: cardW, height: cardH, backgroundColor: paper }]} />
           </>
         ) : null}
 
-        <View style={w && h ? { position: 'absolute', left: INSET, top: TOP, width: cardW, height: cardH, borderRadius: 7, overflow: 'hidden' } : { flex: 1 }}>
+        <View style={w && h ? { position: 'absolute', left: INSET_L, top: TOP, width: cardW, height: cardH, borderRadius: 7, overflow: 'hidden' } : { flex: 1 }}>
           <View style={w && h ? { width: w, height: innerH, transformOrigin: '0 0', transform: [{ scale: k }] } : { flex: 1 }}>
             {children}
           </View>
           {w && h ? (
             <View style={StyleSheet.absoluteFill} pointerEvents="none">
               {/* The gutter: the page curves away into the spine on the left, and a little at the right. */}
-              <LinearGradient colors={['rgba(0,0,0,0.15)', 'rgba(0,0,0,0)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 24 }} />
+              <LinearGradient colors={['rgba(0,0,0,0.2)', 'rgba(0,0,0,0)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 30 }} />
+              <Reanimated.View style={[{ position: 'absolute', left: 0, top: 0, bottom: 0, width: 56 }, gutterTurn]}>
+                <LinearGradient colors={['rgba(0,0,0,0.34)', 'rgba(0,0,0,0)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={StyleSheet.absoluteFill} />
+              </Reanimated.View>
               <LinearGradient colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.10)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: 12 }} />
             </View>
           ) : null}
         </View>
 
+        {w && h ? (
+          // The cloth spine the leaves are bound to, with a seam where the pages meet it.
+          <View pointerEvents="none" style={{ position: 'absolute', left: INSET_L - SPINE_W + 3, top: TOP - 2, width: SPINE_W, height: cardH + 4, borderTopLeftRadius: 7, borderBottomLeftRadius: 7, overflow: 'hidden' }}>
+            <LinearGradient
+              colors={isDark ? ['#1A2D4A', '#33527F', '#233B5F', '#142238'] : ['#0A1424', '#1E3A5F', '#152C4A', '#09111F']}
+              locations={[0, 0.35, 0.75, 1]}
+              start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }}
+              style={StyleSheet.absoluteFill}
+            />
+            <View style={{ position: 'absolute', left: 5, top: 0, bottom: 0, width: 1, backgroundColor: 'rgba(245,240,232,0.16)' }} />
+            <View style={{ position: 'absolute', left: 9, top: 0, bottom: 0, width: 1, backgroundColor: 'rgba(0,0,0,0.25)' }} />
+            <View style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: 2, backgroundColor: 'rgba(0,0,0,0.45)' }} />
+          </View>
+        ) : null}
+
         {w && h && bookmarked ? (
           <Svg width={w} height={h} style={StyleSheet.absoluteFill} pointerEvents="none">
-            <Path d={`M${INSET + cardW - 40} ${TOP} h14 v44 l-7 -7 l-7 7 Z`} fill="#A61E3A" />
+            <Path d={`M${INSET_L + cardW - 40} ${TOP} h14 v44 l-7 -7 l-7 7 Z`} fill="#A61E3A" />
           </Svg>
         ) : null}
       </Animated.View>

@@ -425,7 +425,7 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
         </View>
       ) : (
         <>
-          <BookFrame photoUrl={coverPhoto} bookmarked={savedHere} reduce={reduce}>
+          <BookFrame photoUrl={coverPhoto} bookmarked={savedHere} reduce={reduce} turnX={dragMode ? turnX : null} pageW={SCREEN_W}>
           {dragMode ? (
             <GestureDetector gesture={panGesture}>
               <View style={{ flex: 1 }} onLayout={e => { areaH.value = e.nativeEvent.layout.height }}>
