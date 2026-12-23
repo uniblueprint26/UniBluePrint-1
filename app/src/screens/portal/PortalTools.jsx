@@ -2,6 +2,7 @@ import { useNavigation } from '@react-navigation/native'
 import { TouchableOpacity, View } from 'react-native'
 import { ChevronRight } from 'lucide-react-native'
 import SwitchesPanel from '../../components/portals/SwitchesPanel'
+import RosterTools from './RosterTools'
 import { useTheme } from '../../context/ThemeContext'
 import { Card, Txt, Sub, useTone } from './portalKit'
 
@@ -21,7 +22,7 @@ const TOOLS = {
   ],
 }
 
-export default function PortalTools({ hub }) {
+export default function PortalTools({ hub, flash }) {
   const navigation = useNavigation()
   const { colors } = useTheme()
   const tone = useTone()
@@ -29,6 +30,7 @@ export default function PortalTools({ hub }) {
     <>
       <Txt weight="serif" size={28}>Tools</Txt>
       <SwitchesPanel />
+      <RosterTools flash={flash || (() => {})} />
       {(TOOLS[hub] || []).map(([title, sub, route]) => (
         <TouchableOpacity key={route} activeOpacity={0.8} onPress={() => navigation.navigate(route)}>
           <Card>
