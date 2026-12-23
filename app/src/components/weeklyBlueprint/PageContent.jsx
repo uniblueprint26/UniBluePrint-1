@@ -15,7 +15,8 @@ import { WrappedPage, WrappedCover } from '../wrapped/WrappedPages'
 import CoverPage from './CoverPage'
 import BlocksPage from './BlocksPage'
 import { isHex } from '../../lib/weekly/text'
-import { shade, parsePipe, FOUNDATION_TOPICS } from './weeklyData'
+import { shade, parsePipe, FOUNDATION_TOPICS, pageTitleOf } from './weeklyData'
+import { fonts } from '../../constants/theme'
 import { cleanStandardContent } from '../../lib/weekly/standard'
 import { weeklyStyles } from './weeklyStyles'
 
@@ -39,14 +40,57 @@ class PageSafety extends Component {
   }
 }
 
+// The printed look of a magazine page: a running head (title and issue) with a hairline under it, and a
+// folio at the foot (page number left, section right), as in the approved mockup. Covers are left bare.
+const BARE = { cover: 1, 'cover-v2': 1, 'wrapped-cover': 1, contents: 1 }
+
+function sectionOf(page) {
+  if (page.type === 'wrapped') {
+    const sec = page.section
+    return (sec && (sec.title || sec.name || sec.label)) || ''
+  }
+  if (page.type === 'blocks') {
+    const p = page.page || {}
+    return p.section || p.kicker || ''
+  }
+  return ''
+}
+
+function PageChrome({ page, index, issue, children }) {
+  const { colors } = useTheme()
+  const n = issue && issue.issue_number != null ? String(issue.issue_number).padStart(3, '0') : ''
+  const label = { fontFamily: fonts.sansSemiBold, fontSize: 9, letterSpacing: 1.6, color: colors.muted, textTransform: 'uppercase' }
+  const section = String(sectionOf(page) || pageTitleOf(page) || '').slice(0, 28)
+  return (
+    <View style={{ flex: 1 }}>
+      <View style={{ paddingHorizontal: 24, paddingTop: 12 }}>
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingBottom: 7, borderBottomWidth: 1, borderBottomColor: colors.border }}>
+          <Text style={label}>The Weekly Blueprint</Text>
+          {n ? <Text style={label}>Issue {n}</Text> : null}
+        </View>
+      </View>
+      <View style={{ flex: 1 }}>{children}</View>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 24, paddingTop: 6, paddingBottom: 12 }}>
+        <Text style={label}>{index + 1}</Text>
+        <Text style={label} numberOfLines={1}>{section}</Text>
+      </View>
+    </View>
+  )
+}
+
 export default function PageContent(props) {
   if (!props || !props.page || typeof props.page !== 'object') return null
+  const bare = BARE[props.page.type]
+  const issue = props.data && props.data.issue ? props.data.issue : null
   // The wrapping view is what "Share this page as a picture" captures.
+  const inner = (
+    <PageSafety key={props.page.id || props.page.type}>
+      <PageContentInner {...props} />
+    </PageSafety>
+  )
   return (
     <View ref={props.shotRef} collapsable={false} style={{ flex: 1 }}>
-      <PageSafety key={props.page.id || props.page.type}>
-        <PageContentInner {...props} />
-      </PageSafety>
+      {bare ? inner : <PageChrome page={props.page} index={props.index || 0} issue={issue}>{inner}</PageChrome>}
     </View>
   )
 }
