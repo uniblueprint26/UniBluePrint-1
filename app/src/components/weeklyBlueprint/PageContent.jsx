@@ -1,6 +1,6 @@
 import * as Clipboard from 'expo-clipboard'
 import { Component, useMemo, useState } from 'react'
-import { View, Text, ScrollView, TouchableOpacity, Linking } from 'react-native'
+import { View, Text, ScrollView, TouchableOpacity, Linking, Image as RNImage } from 'react-native'
 import Image from '../ui/Img'
 import { LinearGradient } from 'expo-linear-gradient'
 import { Plus, ChevronRight, Megaphone, Crown, Wallet, Award, Clock, BookOpen, GraduationCap, ShoppingBag } from 'lucide-react-native'
@@ -129,7 +129,15 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
 
     case 'contents':
       return (
-        <View style={styles.pageInner}>
+        <View style={[styles.pageInner, { paddingTop: 0, paddingHorizontal: 0 }]}>
+          {/* The blurred navy photo opener, as on the facing page of the contents spread. */}
+          <View style={{ height: 150, backgroundColor: '#0E1C34', overflow: 'hidden', justifyContent: 'flex-end', paddingHorizontal: 24, paddingBottom: 16 }}>
+            {data.coverPhoto ? <RNImage source={{ uri: data.coverPhoto }} blurRadius={26} resizeMode="cover" style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: 0.6 }} /> : null}
+            <View style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: 'rgba(14,28,52,0.6)' }} />
+            <Text style={{ fontFamily: 'DMSans_600SemiBold', fontSize: 11, letterSpacing: 3, color: 'rgba(245,240,232,0.72)' }}>{issueLabel}</Text>
+            <Text numberOfLines={2} style={{ fontFamily: 'DMSerifDisplay_400Regular', fontSize: 26, lineHeight: 31, color: '#F5F0E8', marginTop: 6 }}>{theme || 'The structure behind your success.'}</Text>
+          </View>
+          <View style={{ flex: 1, paddingHorizontal: 24, paddingTop: 18 }}>
           <Text style={styles.pageKicker}>{data.wrapped ? 'EVERYTHING IN THIS ISSUE' : 'YOUR BLUEPRINT THIS WEEK'}</Text>
           <Text style={styles.pageHeading}>What's inside</Text>
           <View style={styles.tocSheet}>
@@ -155,6 +163,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
           >
             <Text style={[styles.tocHint, { textDecorationLine: 'underline' }]}>Past issues and saved pages</Text>
           </TouchableOpacity>
+          </View>
         </View>
       )
 

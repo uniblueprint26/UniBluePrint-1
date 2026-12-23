@@ -25,6 +25,8 @@ import { fetchIssue, recordPageView, listSavedPages, savePage, unsavePage } from
 import { shareWeeklyPage } from '../lib/weeklyShare'
 import { FOUNDATION_TOPICS, SCREEN_W, NEAR, TURN_OK, buildPages, pageTitleOf, pageIdOf } from '../components/weeklyBlueprint/weeklyData'
 import { MagazinePage, TurnPage } from '../components/weeklyBlueprint/weeklyParts'
+import BookFrame from '../components/weeklyBlueprint/BookFrame'
+import * as Haptics from 'expo-haptics'
 import { weeklyStyles } from '../components/weeklyBlueprint/weeklyStyles'
 
 // ─── The Weekly Blueprint ───────────────────────────────────────────────────
@@ -101,12 +103,22 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
   // An issue with a layout (written by the website editor) decides its own page order. Without one, or
   // if the layout has nothing drawable, the classic page list is used exactly as before.
   const PAGES = useMemo(() => {
+    let list = null
     if (screenData.layout) {
       const fromLayout = buildLayoutPages(screenData.layout, { content: screenData.content, foundationOpen })
-      if (fromLayout.length > 0) return fromLayout
+      if (fromLayout.length > 0) list = fromLayout
     }
-    return buildPages(foundationOpen, screenData.content, screenData.wrapped)
+    if (!list) list = buildPages(foundationOpen, screenData.content, screenData.wrapped)
+    return list
   }, [foundationOpen, screenData.content, screenData.wrapped, screenData.layout])
+  // The first cover photo of the issue, for the blurred backdrop and the contents page.
+  const coverPhoto = useMemo(() => {
+    const cp = PAGES.find(p => p.type === 'cover-v2')
+    const list = cp && cp.cover && Array.isArray(cp.cover.photos) ? cp.cover.photos : []
+    const hit = list.find(ph => ph && typeof ph.url === 'string' && ph.url)
+    return hit ? hit.url : null
+  }, [PAGES])
+  const bookView = useMemo(() => ({ ...screenView, coverPhoto }), [screenView, coverPhoto])
   const scrollRef = useRef(null)
   const scrollX = useRef(new Animated.Value(0)).current
   const turnX = useSharedValue(0)
@@ -117,6 +129,13 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
     const sub = AccessibilityInfo.addEventListener?.('reduceMotionChanged', v => setReduce(!!v))
     return () => { alive = false; sub?.remove?.() }
   }, [])
+  // A light tick as each page lands, like a page settling.
+  const lastTick = useRef(pageIndex)
+  useEffect(() => {
+    if (lastTick.current === pageIndex) return
+    lastTick.current = pageIndex
+    if (!loading && !reduce) { try { Haptics.selectionAsync() } catch { /* no haptics here */ } }
+  }, [pageIndex, loading, reduce])
   // The scroll handler runs every frame of a swipe. It only calls back into the JS side when the
   // page number actually changes, which cuts about 60 calls a second down to one per page.
   const lastTurnPage = useSharedValue(-1)
@@ -350,6 +369,7 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
         </View>
       ) : (
         <>
+          <BookFrame photoUrl={coverPhoto} bookmarked={savedHere} reduce={reduce}>
           {reduce ? (
             <ScrollView
               ref={scrollRef}
@@ -372,7 +392,7 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
                   navigation={navigation}
                   onJump={jumpTo}
                   onOpenPost={() => { setModalVisible(true) }}
-                  data={screenView}
+                  data={bookView}
                   isPro={isPro}
                   reduce
                 />
@@ -400,7 +420,7 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
                   navigation={navigation}
                   onJump={jumpTo}
                   onOpenPost={() => { setModalVisible(true) }}
-                  data={screenView}
+                  data={bookView}
                   isPro={isPro}
                 />
               ))}
@@ -430,12 +450,13 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
                 navigation={navigation}
                 onJump={jumpTo}
                 onOpenPost={() => { setModalVisible(true) }}
-                data={screenView}
+                data={bookView}
                 isPro={isPro}
               />
             ))}
           </Animated.ScrollView>
           )}
+          </BookFrame>
 
           <View style={[styles.pagerControls, { paddingBottom: insets.bottom + 12 }]}>
             <TouchableOpacity
