@@ -514,3 +514,13 @@
 @media (max-width:760px){
 .nw-root .nw-teams5{grid-template-columns:1fr}
 }
+
+/* Official store badges. Apple's and Google's artwork is shown as supplied, at one shared height. */
+.nw-root .nw-stores{align-items:center;gap:12px}
+.nw-root .nw-stores .nw-badge{display:inline-flex;align-items:center;border:0;padding:0;background:none;border-radius:0}
+.nw-root .nw-stores .nw-badge img{display:block;height:44px;width:auto}
+.nw-root .nw-stores.nw-big .nw-badge img{height:54px}
+.nw-root .nw-stores.nw-sm .nw-badge img{height:38px}
+.nw-root .nw-stores .nw-badge.nw-soon{opacity:.55;cursor:default}
+.nw-root .nw-stores a.nw-badge:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+.nw-root .nw-stores.nw-big{flex-direction:row;align-items:center;flex-wrap:wrap}

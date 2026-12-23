@@ -138,61 +138,38 @@ function SocialButton({ href, label, children }) {
   )
 }
 
-function AppButton({ label, icon, state }) {
+// The official App Store and Google Play badges, as supplied (public/badges). Live: a link to the
+// store. Not live yet: the same badge, faded, linking to the download page.
+const BADGE = {
+  'App Store': { src: '/badges/app-store.svg', w: 120, h: 40, alt: 'Download on the App Store' },
+  'Google Play': { src: '/badges/google-play.png', w: 564, h: 168, alt: 'Get it on Google Play' },
+}
+
+function AppButton({ label, state }) {
   const live = !!state?.href
-  const common = {
-    background: 'none',
-    border: '1px solid rgba(245,240,232,0.4)',
-    borderRadius: '8px',
-    padding: '10px 18px 10px 14px',
-    fontFamily: "'DM Sans', sans-serif",
-    fontSize: '13px',
-    color: '#F5F0E8',
-    textDecoration: 'none',
-    whiteSpace: 'nowrap',
-    display: 'inline-flex',
-    alignItems: 'center',
-    gap: '8px',
-  }
+  const art = BADGE[label]
+  const img = (
+    <img
+      src={art.src}
+      width={art.w}
+      height={art.h}
+      alt={live ? art.alt : `${label}, coming soon`}
+      style={{ display: 'block', height: '40px', width: 'auto', opacity: live ? 1 : 0.55 }}
+    />
+  )
   if (live) {
     return (
-      <a href={state.href} target="_blank" rel="noopener noreferrer" aria-label={`${label}, opens the store`} style={common}>
-        {icon}
-        {label}
+      <a href={state.href} target="_blank" rel="noopener noreferrer" aria-label={`${art.alt}, opens the store`} style={{ display: 'inline-flex' }}>
+        {img}
       </a>
     )
   }
   return (
-    <Link
-      to="/download"
-      aria-label={`${label}, coming soon. See the download page`}
-      style={{
-        background: 'none',
-        border: '1px solid rgba(245,240,232,0.4)',
-        borderRadius: '8px',
-        padding: '10px 18px 10px 14px',
-        fontFamily: "'DM Sans', sans-serif",
-        fontSize: '13px',
-        color: '#F5F0E8',
-        textDecoration: 'none',
-        whiteSpace: 'nowrap',
-        display: 'inline-flex',
-        alignItems: 'center',
-        gap: '8px',
-      }}
-    >
-      {icon}
-      {label}
+    <Link to="/download" aria-label={`${label}, coming soon. See the download page`} style={{ display: 'inline-flex' }}>
+      {img}
     </Link>
   )
 }
-
-const AppleIcon = (
-  <svg viewBox="0 0 24 24" width="18" height="18" fill="#fff" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701" /></svg>
-)
-const PlayIcon = (
-  <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="#00A0FF" d="M3.6 1.5c-.4.3-.6.8-.6 1.4v18.2c0 .6.2 1.1.6 1.4L13.4 12z" /><path fill="#00F076" d="M16.7 8.7 5.4 2.2c-.5-.3-1.2-.3-1.8-.1L13.4 12z" /><path fill="#FF3A44" d="M16.7 15.3 13.4 12 3.6 21.9c.6.2 1.3.2 1.8-.1z" /><path fill="#FFD500" d="m20.4 10.9-3.7-2.2L13.4 12l3.3 3.3 3.7-2.1c1.2-.7 1.2-1.6 0-2.3z" /></svg>
-)
 
 // ─── Footer ───────────────────────────────────────────────────────────────────
 export default function Footer() {
@@ -265,8 +242,8 @@ export default function Footer() {
           }}>
             {launch.live ? 'Download the app' : `Download the app on ${LAUNCH_DATE_TEXT}`}
           </span>
-          <AppButton label="App Store" icon={AppleIcon} state={launch.state.ios} />
-          <AppButton label="Google Play" icon={PlayIcon} state={launch.state.android} />
+          <AppButton label="App Store" state={launch.state.ios} />
+          <AppButton label="Google Play" state={launch.state.android} />
         </div>
 
         {/* Bottom bar */}
