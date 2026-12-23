@@ -46,6 +46,8 @@ export function cleanCover(raw) {
     swipe: bool(r.swipe, true),
     counter: bool(r.counter, true),
     titleAt: oneOf(r.titleAt, ['middle', 'bottom'], 'middle'),
+    // 'collage' is the dark photo cover. 'newspaper' is the front page on cream paper.
+    style: oneOf(r.style, ['collage', 'newspaper'], 'collage'),
   }
 }
 

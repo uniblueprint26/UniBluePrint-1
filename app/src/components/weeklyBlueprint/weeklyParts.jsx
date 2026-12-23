@@ -61,6 +61,8 @@ export function MagazinePage({ page, index, total, active, near, scrollX, naviga
 // page underneath starts in its shadow. Runs on the UI thread. Used when
 // reduced motion is off; otherwise the hinge and fade version above is used.
 
+const CORNER = 96
+
 export function TurnPage({ page, index, total, active, near, turnX, navigation, onJump, onOpenPost, data, isPro }) {
   const { colors, isDark } = useTheme()
   const styles = weeklyStyles(colors)
@@ -92,6 +94,14 @@ export function TurnPage({ page, index, total, active, near, turnX, navigation, 
     const p = turnX.value / W - index
     return { opacity: p <= 0 ? 0 : interpolate(p, [0, 0.12, 0.55, 0.8], [0, 1, 0.9, 0], Extrapolation.CLAMP) }
   })
+  // The corner curl: as the page starts to lift, the bottom outer corner folds over and shows the
+  // back of the paper, growing until the hinge turn takes over. All strips and rotation, no native
+  // module, so it ships over the air.
+  const cornerStyle = useAnimatedStyle(() => {
+    const p = turnX.value / W - index
+    const grow = p <= 0 ? 0 : interpolate(p, [0, 0.08, 0.3, 0.6], [0, 0.45, 1, 0.2], Extrapolation.CLAMP)
+    return { opacity: grow > 0 ? 1 : 0, transform: [{ scale: grow }] }
+  })
   // Darkens as the page lifts, and the page underneath starts in shadow.
   const shadeStyle = useAnimatedStyle(() => {
     const p = turnX.value / W - index
@@ -117,6 +127,12 @@ export function TurnPage({ page, index, total, active, near, turnX, navigation, 
           end={{ x: 1, y: 0 }}
           style={StyleSheet.absoluteFill}
         />
+      </Reanimated.View>
+      <Reanimated.View pointerEvents="none" style={[{ position: 'absolute', right: 0, bottom: 0, width: CORNER, height: CORNER, overflow: 'hidden', transformOrigin: 'right bottom' }, cornerStyle]}>
+        <View style={{ position: 'absolute', width: CORNER * 1.4143, height: CORNER * 1.4143, left: CORNER / 2 - CORNER * 0.70715, top: CORNER / 2 - CORNER * 0.70715, transform: [{ rotate: '-45deg' }] }}>
+          <LinearGradient colors={['rgba(0,0,0,0.30)', 'rgba(0,0,0,0)']} start={{ x: 0, y: 0.5 }} end={{ x: 0, y: 1 }} style={{ position: 'absolute', left: 0, right: 0, top: '50%', bottom: 0 }} />
+          <LinearGradient colors={['#E9E2D2', '#FBF8F0']} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={{ position: 'absolute', left: 0, right: 0, top: 0, height: '50%' }} />
+        </View>
       </Reanimated.View>
       <View pointerEvents="none" style={[styles.spine, { backgroundColor: isDark ? 'rgba(0,0,0,0.35)' : 'rgba(30,58,95,0.10)' }]} />
     </Reanimated.View>

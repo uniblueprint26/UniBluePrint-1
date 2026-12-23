@@ -140,6 +140,7 @@ export default function WeeklyCoverScreen({ navigation, route }) {
               <Field label="Title (new line where you want a break)"><Input value={page.title || ''} onChangeText={v => change({ title: v })} multiline maxLength={COVER_LIMITS.title * 2} autoCapitalize="words" /></Field>
               <Field label="Subtitle (italic)"><Input value={page.subtitle || ''} onChangeText={v => change({ subtitle: v })} maxLength={COVER_LIMITS.subtitle} /></Field>
               <Field label="Series code, top right"><Input value={page.series || ''} onChangeText={v => change({ series: v })} maxLength={COVER_LIMITS.series} autoCapitalize="characters" placeholder="S01 / E01" /></Field>
+              <Field label="Cover style"><Chips value={page.style === 'newspaper' ? 'newspaper' : 'collage'} onChange={v => change({ style: v })} options={[{ key: 'collage', label: 'Photo collage' }, { key: 'newspaper', label: 'Newspaper front page' }]} /></Field>
               <Field label="Title sits"><Chips value={page.titleAt === 'bottom' ? 'bottom' : 'middle'} onChange={v => change({ titleAt: v })} options={[{ key: 'middle', label: 'In the middle' }, { key: 'bottom', label: 'Low' }]} /></Field>
               {[['caps', 'Capital letters'], ['mark', 'UBP mark top left'], ['swipe', 'SWIPE hint'], ['counter', 'Page counter']].map(([k, label]) => (
                 <Field key={k} label={label}><Chips value={page[k] === false ? 'off' : 'on'} onChange={v => change({ [k]: v === 'on' })} options={[{ key: 'on', label: 'On' }, { key: 'off', label: 'Off' }]} /></Field>

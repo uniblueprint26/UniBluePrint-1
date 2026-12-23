@@ -16,7 +16,72 @@ import CollageLayer, { CoverOverlay } from './CollageLayer'
 
 const CREAM = '#F5F0E8'
 
-export default function CoverPage({ page, index, total, issue, accent, onNext }) {
+const INK = '#1B1B1B'
+const PAPER = '#F4EEDF'
+
+function dateline(issue) {
+  const d = issue && issue.week_of ? new Date(`${issue.week_of}T12:00:00`) : null
+  const when = d && !isNaN(d) ? d.toLocaleDateString('en-IE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : ''
+  const no = issue && issue.issue_number != null ? `No. ${issue.issue_number}` : ''
+  return [no, when].filter(Boolean).join('  |  ')
+}
+
+// The newspaper front page: cream paper, a ruled masthead, a big serif headline, a framed photo
+// collage with a caption, and a short deck. It stays cream in light and dark mode, like real paper.
+function NewspaperCover({ page, index, total, issue, accent, onNext }) {
+  const cover = page.cover
+  const [width, setWidth] = useState(SCREEN_W)
+  const pad = 22
+  const fit = fitTitle(cover.title, { width: Math.max(160, width - pad * 2), caps: cover.caps, maxSize: 46 })
+  const first = (cover.photos || []).find(p => p && p.url)
+  const caption = first ? (first.credit ? `${first.alt || ''}${first.alt ? ' ' : ''}(${first.credit})` : first.alt || '') : ''
+  const masthead = (cover.label || 'THE WEEKLY BLUEPRINT').toUpperCase()
+  const series = seriesText(cover, issue && issue.issue_number)
+  return (
+    <TouchableOpacity
+      activeOpacity={0.97}
+      style={[s.root, { backgroundColor: PAPER }]}
+      onPress={onNext}
+      accessibilityRole="button"
+      accessibilityLabel={coverSummary(cover, issue && issue.issue_number) || 'Front page'}
+      accessibilityHint="Opens the next page"
+      onLayout={e => setWidth(e.nativeEvent.layout.width || SCREEN_W)}
+    >
+      <View style={{ flex: 1, paddingHorizontal: pad, paddingTop: 22, paddingBottom: 18 }} pointerEvents="none">
+        <View style={{ height: 3, backgroundColor: INK }} />
+        <View style={{ height: 1, backgroundColor: INK, marginTop: 3 }} />
+        <Text style={n.masthead} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.5} maxFontSizeMultiplier={1.1}>{masthead}</Text>
+        <View style={{ height: 1, backgroundColor: INK }} />
+        <View style={n.dateRow}>
+          <Text style={n.small} maxFontSizeMultiplier={1.2}>{dateline(issue)}</Text>
+          {!!series && <Text style={n.small} maxFontSizeMultiplier={1.2}>{series}</Text>}
+        </View>
+        <View style={{ height: 3, backgroundColor: INK, marginBottom: 14 }} />
+        {fit.lines.map((line, i) => (
+          <Text key={i} style={[n.headline, { fontSize: fit.fontSize, lineHeight: fit.lineHeight }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} maxFontSizeMultiplier={1.1} accessibilityRole={i === 0 ? 'header' : undefined}>{line}</Text>
+        ))}
+        {!!cover.subtitle && <Text style={n.deck} maxFontSizeMultiplier={1.2}>{cover.subtitle}</Text>}
+        <View style={n.photoFrame}>
+          <CollageLayer layout={cover.layout} photos={cover.photos} accent={accent} />
+          <View style={[StyleSheet.absoluteFill, { backgroundColor: `rgba(244,238,223,${Math.max(0, 0.22 - (cover.overlay.strength || 0) / 600)})` }]} />
+        </View>
+        {!!caption && <Text style={n.caption} numberOfLines={2} maxFontSizeMultiplier={1.2}>{caption}</Text>}
+        <View style={{ flex: 1 }} />
+        <View style={{ height: 1, backgroundColor: INK, marginBottom: 8 }} />
+        <View style={n.dateRow}>
+          {cover.swipe ? <Text style={n.small} maxFontSizeMultiplier={1.2}>TURN THE PAGE</Text> : <View />}
+          {cover.counter ? <Text style={n.small} maxFontSizeMultiplier={1.2}>{counterText(index, total)}</Text> : <View />}
+        </View>
+      </View>
+    </TouchableOpacity>
+  )
+}
+
+export default function CoverPage(props) {
+  return props.page.cover.style === 'newspaper' ? <NewspaperCover {...props} /> : <CollageCover {...props} />
+}
+
+function CollageCover({ page, index, total, issue, accent, onNext }) {
   const cover = page.cover
   const [width, setWidth] = useState(SCREEN_W)
   const pad = 24
@@ -98,4 +163,14 @@ const s = StyleSheet.create({
   bottomRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   swipe: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   small: { fontFamily: fonts.sansMedium, fontSize: 10.5, letterSpacing: 1.8, color: 'rgba(245,240,232,0.88)' },
+})
+
+const n = StyleSheet.create({
+  masthead: { fontFamily: fonts.serif, fontSize: 34, letterSpacing: 1, color: INK, textAlign: 'center', paddingVertical: 8 },
+  dateRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 6 },
+  small: { fontFamily: fonts.sansMedium, fontSize: 10, letterSpacing: 1.4, color: INK },
+  headline: { fontFamily: fonts.serif, color: INK, textAlign: 'left' },
+  deck: { fontFamily: fonts.serifItalic, fontSize: 16, lineHeight: 23, color: '#3A3A3A', marginTop: 8, marginBottom: 12 },
+  photoFrame: { height: 230, borderWidth: 1, borderColor: INK, overflow: 'hidden', backgroundColor: '#08121F' },
+  caption: { fontFamily: fonts.sans, fontSize: 11, lineHeight: 15, color: '#4A4A4A', marginTop: 6, fontStyle: 'italic' },
 })

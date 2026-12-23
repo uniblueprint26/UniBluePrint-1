@@ -232,3 +232,42 @@ export function useLiveRail(audience, userId, blockedIds) {
 
   return { posts, seen, loading, reload }
 }
+
+// ── Live now ring ────────────────────────────────────────────────────────────
+// Who has a Live up right now. One light query, shared by every card on screen and refreshed at
+// most once a minute, so the avatar ring does not cost a request per post. The database only
+// returns Lives this member is allowed to see.
+let liveAuthorCache = { at: 0, ids: new Set(), pending: null }
+
+async function refreshLiveAuthors() {
+  if (liveAuthorCache.pending) return liveAuthorCache.pending
+  liveAuthorCache.pending = (async () => {
+    try {
+      const { data } = await supabase
+        .from('feed_posts')
+        .select('user_id')
+        .eq('post_type', 'live')
+        .gt('expires_at', new Date().toISOString())
+        .limit(300)
+      liveAuthorCache = { at: Date.now(), ids: new Set((data || []).map(r => r.user_id).filter(Boolean)), pending: null }
+    } catch {
+      liveAuthorCache = { ...liveAuthorCache, at: Date.now(), pending: null }
+    }
+    return liveAuthorCache.ids
+  })()
+  return liveAuthorCache.pending
+}
+
+// True while this person has a Live up. Safe to call from every card.
+export function useHasLive(userId) {
+  const [on, setOn] = useState(() => !!userId && liveAuthorCache.ids.has(userId))
+  useEffect(() => {
+    if (!userId) return undefined
+    let alive = true
+    const fresh = Date.now() - liveAuthorCache.at < 60000
+    if (fresh) { setOn(liveAuthorCache.ids.has(userId)); return undefined }
+    refreshLiveAuthors().then(ids => { if (alive) setOn(ids.has(userId)) })
+    return () => { alive = false }
+  }, [userId])
+  return on
+}

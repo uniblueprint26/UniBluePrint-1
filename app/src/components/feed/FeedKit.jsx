@@ -23,6 +23,7 @@ import { avatarColorFor, initialsFor } from '../../screens/DirectoryScreen'
 import UbpLoader from '../brand/UbpLoader'
 import ReportButton from '../safety/ReportButton'
 import { useAuth } from '../../context/AuthContext'
+import { useHasLive } from '../../lib/live'
 
 // ── shared helpers ───────────────────────────────────────────────────────────
 
@@ -344,18 +345,33 @@ function PostChips({ post, highlight, colors, k }) {
 
 // ── Post header (avatar, name, handle, timestamp) ───────────────────────────
 
+// A red to coral ring round the avatar while the person has a Live up. Nothing is drawn otherwise.
+function LiveRing({ on, children }) {
+  const { colors } = useTheme()
+  if (!on) return children
+  return (
+    <View accessible accessibilityLabel="Live now" style={{ width: 46, height: 46, alignItems: 'center', justifyContent: 'center' }}>
+      <LinearGradient colors={['#F0506E', '#F28A55']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={{ position: 'absolute', width: 46, height: 46, borderRadius: 23 }} />
+      <View style={{ width: 43, height: 43, borderRadius: 21.5, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center' }}>{children}</View>
+    </View>
+  )
+}
+
 function PostHeader({ post, k, onDelete }) {
   const { colors } = useTheme()
   const { user } = useAuth()
   const ubp = isFromUBP(post)
+  const live = useHasLive(post.user_id)
   const mine = !!user?.id && post.user_id === user.id
   const name = post.author_name || (ubp ? 'UniBlueprint' : 'UniBlueprint member')
   const handle = post.author_handle ? `@${String(post.author_handle).replace(/^@/, '')}` : null
   return (
     <View style={k.cardHeaderRow}>
-      <View style={[k.avatar, { backgroundColor: ubp ? '#1E3A5F' : avatarColorFor(post.user_id || name) }]}>
-        <Text style={k.avatarText}>{ubp && !post.author_name ? 'UBP' : initialsOf(name)}</Text>
-      </View>
+      <LiveRing on={live}>
+        <View style={[k.avatar, { backgroundColor: ubp ? '#1E3A5F' : avatarColorFor(post.user_id || name) }]}>
+          <Text style={k.avatarText}>{ubp && !post.author_name ? 'UBP' : initialsOf(name)}</Text>
+        </View>
+      </LiveRing>
       <View style={k.nameRow}>
         <Text style={k.name} numberOfLines={1}>{name}</Text>
         {!!handle && <Text style={k.handle} numberOfLines={1}>{handle}</Text>}
