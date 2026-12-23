@@ -145,7 +145,7 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
     () => Math.round(turnX.value / SCREEN_W),
     (pg, prev) => { if (dragSV.value && pg !== prev && pg >= 0) runOnJS(setPageIndex)(pg) },
   )
-  const TURN_MS = 820
+  const TURN_MS = 1050
   const liftTick = useCallback(() => { press() }, [])
   const panGesture = useMemo(() => Gesture.Pan()
     .enabled(dragMode)
@@ -170,7 +170,7 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
       else if (moved < -0.28 || (e.velocityX > 600 && moved < -0.02)) target = s0 - 1
       target = Math.min(lastSV.value, Math.max(0, target))
       const remaining = Math.abs(target * W - turnX.value) / W
-      turnX.value = withTiming(target * W, { duration: 280 + (TURN_MS - 280) * Math.min(1, remaining), easing: Easing.out(Easing.cubic) })
+      turnX.value = withTiming(target * W, { duration: 380 + (TURN_MS - 380) * Math.min(1, remaining), easing: Easing.out(Easing.quad) })
     }), [dragMode, turnX, startX, sgSV, areaH, lastSV, liftTick])
   useEffect(() => { lastSV.value = Math.max(0, PAGES.length - 1) }, [PAGES.length, lastSV])
   // If the reader changes kind after the page is open (reduced motion read late), keep the page the member is on.
