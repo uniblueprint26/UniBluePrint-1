@@ -84,22 +84,22 @@ export default function HomeScreen({ navigation }) {
     const list = []
     // Each dashboard matches the website. The older admin tools (switches, queue,
     // lookups, payouts) stay one tap away under "Tools".
-    if (isFounder)    list.push({ label: 'Founder Dashboard',    route: 'FounderHub' })
+    if (isFounder)    list.push({ label: 'Founder Dashboard',    route: 'Portal', params: { hub: 'founder' } })
     if (isFounder)    list.push({ label: 'Founder Tools',        route: 'FounderPortal' })
-    if (isOperations) list.push({ label: 'Operations Dashboard', route: 'OperationsHub' })
+    if (isOperations) list.push({ label: 'Operations Dashboard', route: 'Portal', params: { hub: 'operations' } })
     if (isOperations) list.push({ label: 'Operations Tools',     route: 'OperationsPortal' })
-    if (isFinance)    list.push({ label: 'Finance Dashboard',    route: 'FinanceHub' })
+    if (isFinance)    list.push({ label: 'Finance Dashboard',    route: 'Portal', params: { hub: 'finance' } })
     if (isFinance)    list.push({ label: 'Finance Tools',        route: 'FinancePortal' })
     if (isHandler)    list.push({ label: 'The Blueprint Studio', route: 'StudioQueue' })
     if (isCoach)      list.push({ label: 'The Elevation Studio', route: 'CoachStudio' })
     // A coach only ever sees the Elevation Studio. Their listing is edited there.
     if (isBusiness && !isCoach) list.push({ label: 'Partner Portal',       route: 'PartnerPortalApp' })
     // The same dashboards as the website, laid out for a phone.
-    if (isOutreach)   list.push({ label: 'Outreach Dashboard',   route: 'OutreachHub' })
-    if (isMarketing)  list.push({ label: 'Marketing Dashboard',  route: 'MarketingHub' })
-    if (isTech)       list.push({ label: 'Tech Dashboard',       route: 'TechHub' })
-    if (isLegal)      list.push({ label: 'Legal Dashboard',      route: 'LegalHub' })
-    if (isCoDirector) list.push({ label: 'Co-Director Dashboard', route: 'CoDirectorHub' })
+    if (isOutreach)   list.push({ label: 'Outreach Dashboard',   route: 'Portal', params: { hub: 'outreach' } })
+    if (isMarketing)  list.push({ label: 'Marketing Dashboard',  route: 'Portal', params: { hub: 'marketing' } })
+    if (isTech)       list.push({ label: 'Tech Dashboard',       route: 'Portal', params: { hub: 'tech' } })
+    if (isLegal)      list.push({ label: 'Legal Dashboard',      route: 'Portal', params: { hub: 'legal' } })
+    if (isCoDirector) list.push({ label: 'Priority Dashboard', route: 'Portal', params: { hub: 'co_director' } })
     return list
   }
 
@@ -109,7 +109,7 @@ export default function HomeScreen({ navigation }) {
       Linking.openURL(c.url).catch(() => {})
       return
     }
-    navigation.popTo(c.route)
+    navigation.popTo(c.route, c.params)
   }
 
   function handlePortalSwitch(mode) {

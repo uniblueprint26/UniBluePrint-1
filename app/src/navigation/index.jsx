@@ -166,6 +166,7 @@ import TechHubScreen            from '../screens/hubs/TechHubScreen'
 import LegalHubScreen           from '../screens/hubs/LegalHubScreen'
 import CoDirectorHubScreen      from '../screens/hubs/CoDirectorHubScreen'
 import FounderHubScreen         from '../screens/hubs/FounderHubScreen'
+import PortalScreen            from '../screens/portal/PortalScreen'
 import FinanceHubScreen         from '../screens/hubs/FinanceHubScreen'
 import OperationsHubScreen      from '../screens/hubs/OperationsHubScreen'
 import WeeklyIssueEditorScreen  from '../screens/portals/WeeklyIssueEditorScreen'
@@ -364,6 +365,7 @@ function HomeStack() {
       <Stack.Screen name="LegalHub"         component={LegalHubScreen}         />
       <Stack.Screen name="CoDirectorHub"    component={CoDirectorHubScreen}    />
       <Stack.Screen name="FounderHub"       component={FounderHubScreen}       />
+      <Stack.Screen name="Portal"           component={PortalScreen}           />
       <Stack.Screen name="FinanceHub"       component={FinanceHubScreen}       />
       <Stack.Screen name="OperationsHub"    component={OperationsHubScreen}    />
       <Stack.Screen name="WeeklyIssueEditor" component={WeeklyIssueEditorScreen} />
