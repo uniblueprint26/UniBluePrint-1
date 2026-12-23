@@ -8,6 +8,7 @@ import UBPLogo from '../ui/UBPLogo'
 import PartnerContactModal from '../ads/PartnerContactModal'
 import { useTheme, ThemeContext } from '../../context/ThemeContext'
 import { paperColors, paperOf } from '../../lib/weekly/paper'
+import { sectionColour } from '../../lib/weekly/sections'
 import { WEBSITE_LINKS, SUPPORT_EMAIL } from '../../constants/site'
 import { NATIVE_NEUTRAL_BILLING } from '../../constants/platformPolicy'
 import { getPosts, calcReadTime, formatDate } from '../../data/blogPosts'
@@ -57,14 +58,27 @@ function sectionOf(page) {
   return ''
 }
 
-function PageChrome({ page, index, issue, children }) {
-  const { colors } = useTheme()
+function PageChrome({ page, index, issue, sec, children }) {
+  const { colors, isDark } = useTheme()
+  const secColour = sec ? sectionColour(sec.no, isDark) : colors.textPrimary
   const n = issue && issue.issue_number != null ? (issue.issue_number === 0 ? 'Preview' : `Issue ${String(issue.issue_number).padStart(3, '0')}`) : ''
   const label = { fontFamily: fonts.sansSemiBold, fontSize: 9, letterSpacing: 1.6, color: colors.muted, textTransform: 'uppercase' }
   const section = String(sectionOf(page) || pageTitleOf(page) || '').slice(0, 28)
   return (
     <View style={{ flex: 1 }}>
-      {index === 1 ? (
+      {sec && sec.first ? (
+        // The first page of a section opens with the section number and name, in the section colour.
+        <View style={{ paddingHorizontal: 24, paddingTop: 12 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 12 }}>
+            <Text style={{ fontFamily: fonts.serif, fontSize: 46, lineHeight: 48, color: secColour }} maxFontSizeMultiplier={1.1}>{String(sec.no).padStart(2, '0')}</Text>
+            <View style={{ flex: 1, paddingBottom: 5 }}>
+              <Text numberOfLines={1} style={{ fontFamily: fonts.serif, fontSize: 19, letterSpacing: 2.2, color: colors.textPrimary, textTransform: 'uppercase' }} maxFontSizeMultiplier={1.1}>{sec.title}</Text>
+              <Text style={[label, { marginTop: 2 }]}>Section {sec.no} of {sec.total}</Text>
+            </View>
+          </View>
+          <View style={{ height: 2, backgroundColor: secColour, marginTop: 8 }} />
+        </View>
+      ) : index === 1 ? (
         // The first inside page opens with the masthead, as on the front page of the mockup.
         <View style={{ paddingHorizontal: 24, paddingTop: 14 }}>
           <Text style={{ fontFamily: fonts.serif, fontSize: 21, letterSpacing: 3, color: colors.textPrimary, textAlign: 'center', textTransform: 'uppercase' }} maxFontSizeMultiplier={1.1}>The Weekly Blueprint</Text>
@@ -119,7 +133,7 @@ export default function PageContent(props) {
     <View ref={props.shotRef} collapsable={false} style={{ flex: 1 }}>
       {cover ? inner : (
         <Paper>
-          {bare ? inner : <PageChrome page={props.page} index={props.index || 0} issue={issue}>{inner}</PageChrome>}
+          {bare ? inner : <PageChrome page={props.page} index={props.index || 0} issue={issue} sec={props.page.sec || null}>{inner}</PageChrome>}
         </Paper>
       )}
     </View>
@@ -183,7 +197,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
       return <CoverPage page={page} index={index} total={total} issue={issue} accent={accent} onNext={() => onJump(index + 1)} />
 
     case 'blocks':
-      return <BlocksPage page={page.page} issue={issue} accent={accent} navigation={navigation} onShare={d.sharePage} />
+      return <BlocksPage page={page.page} sec={page.sec || null} issue={issue} accent={accent} navigation={navigation} onShare={d.sharePage} />
 
     // Ireland Wrapped cover (issue data: theme and issue number).
     case 'wrapped-cover':

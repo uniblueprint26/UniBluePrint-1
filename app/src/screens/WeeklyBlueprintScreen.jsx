@@ -22,6 +22,7 @@ import { CURATED_ADS } from '../data/adBoardAds'
 import { normaliseWrapped } from '../lib/wrapped'
 import { cleanStandardContent } from '../lib/weekly/standard'
 import { normaliseLayout, buildLayoutPages } from '../lib/weekly/layout'
+import { sectionColour } from '../lib/weekly/sections'
 import { fetchIssue, recordPageView, listSavedPages, savePage, unsavePage } from '../lib/weeklyApi'
 import { shareWeeklyPage } from '../lib/weeklyShare'
 import { FOUNDATION_TOPICS, SCREEN_W, NEAR, TURN_OK, buildPages, pageTitleOf, pageIdOf } from '../components/weeklyBlueprint/weeklyData'
@@ -121,6 +122,17 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
     return hit ? hit.url : null
   }, [PAGES])
   const bookView = useMemo(() => ({ ...screenView, coverPhoto }), [screenView, coverPhoto])
+  // The issue cut into its sections, for the coloured progress bar. Pages before the first section share one segment.
+  const segments = useMemo(() => {
+    const out = []
+    PAGES.forEach((p, i) => {
+      const no = p.sec ? p.sec.no : 0
+      const last = out[out.length - 1]
+      if (last && last.no === no) last.count += 1
+      else out.push({ no, from: i, count: 1 })
+    })
+    return out.some(x => x.no) ? out : []
+  }, [PAGES])
   const scrollRef = useRef(null)
   const scrollX = useRef(new Animated.Value(0)).current
   const turnX = useSharedValue(0)
@@ -557,7 +569,22 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
               <ChevronLeft size={18} color={pageIndex === 0 ? colors.light : colors.textPrimary} />
             </TouchableOpacity>
             <View style={styles.pagerTrack}>
-              <View style={[styles.pagerFill, { width: `${((pageIndex + 1) / PAGES.length) * 100}%` }]} />
+              {segments.length > 1 ? (
+                // The bar is cut into the sections of the issue, each in its own colour, filling as you read.
+                <View style={{ flexDirection: 'row', height: 4 }}>
+                  {segments.map((seg, i) => {
+                    const done = Math.min(1, Math.max(0, (pageIndex + 1 - seg.from) / seg.count))
+                    const col = seg.no ? sectionColour(seg.no, isDark) : colors.accentBg
+                    return (
+                      <View key={i} style={{ flex: seg.count, height: 4, marginRight: i < segments.length - 1 ? 1.5 : 0, backgroundColor: `${col}38` }}>
+                        <View style={{ width: `${done * 100}%`, height: 4, backgroundColor: col }} />
+                      </View>
+                    )
+                  })}
+                </View>
+              ) : (
+                <View style={[styles.pagerFill, { width: `${((pageIndex + 1) / PAGES.length) * 100}%` }]} />
+              )}
             </View>
             {realIssue && user?.id ? (
               <TouchableOpacity

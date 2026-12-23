@@ -2,6 +2,7 @@ import { ScrollView, View, StyleSheet } from 'react-native'
 import { useTheme } from '../../context/ThemeContext'
 import { backdropTone } from '../../lib/weekly/cover'
 import { weeklyPalette } from '../../lib/weekly/palette'
+import { sectionColour } from '../../lib/weekly/sections'
 import CollageLayer, { BackdropVeil } from './CollageLayer'
 import Block from './blocks/BlockRenderer'
 
@@ -12,11 +13,13 @@ import Block from './blocks/BlockRenderer'
 const PAD = 22
 const GAP = 18
 
-export default function BlocksPage({ page, issue, accent, navigation, onShare }) {
+export default function BlocksPage({ page, sec, issue, accent, navigation, onShare }) {
   const { isDark } = useTheme()
   const bd = page.backdrop
   const over = bd ? backdropTone(bd.tone, isDark) : undefined
   const P = weeklyPalette(isDark, { tone: page.tone, accent, over })
+  // Pages inside a section take the section colour for their kicker and raised initial.
+  if (sec && P.kick) P.kick = sectionColour(sec.no, isDark)
   const bleed = page.layout === 'bleed' && page.blocks[0] && page.blocks[0].type === 'photo'
   const lead = page.blocks.find(x => x.type === 'paragraph' && typeof x.text === 'string')
   const ctx = {

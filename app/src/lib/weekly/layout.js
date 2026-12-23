@@ -128,19 +128,28 @@ export function buildLayoutPages(layout, { content, foundationOpen = true } = {}
   const out = []
   const entries = []
   const sectionSeen = new Set()
+  // Sections of a laid out issue: a page with a contents label (that is not the cover) opens a new one.
+  const secTotal = layout.pages.filter(p => (p.kind === 'blocks' || p.kind === 'standard') && p.toc).length
+  let secNo = 0
+  let secTitle = ''
+  const secFor = p => {
+    if ((p.kind === 'blocks' || p.kind === 'standard') && p.toc) { secNo += 1; secTitle = p.toc; return { no: secNo, title: secTitle, total: secTotal, first: true } }
+    return secNo ? { no: secNo, title: secTitle, total: secTotal, first: false } : null
+  }
   layout.pages.forEach(p => {
     const at = out.length
+    const sec = secFor(p)
     if (p.kind === 'standard') {
       if (!standardAvailable(p.key, content, foundationOpen)) return
       if (p.key === 'contents') { out.push({ type: 'contents', id: p.id, entries }); return }
-      out.push({ type: p.key, id: p.id })
+      out.push({ type: p.key, id: p.id, sec })
       const info = standardInfo(p.key)
       const label = p.toc === false ? '' : (p.toc || (info && info.toc) || '')
       if (label) entries.push({ label, page: at })
       return
     }
     if (p.kind === 'cover') { out.push({ type: 'cover-v2', id: p.id, cover: p.cover }); if (p.toc) entries.push({ label: p.toc, page: at }); return }
-    if (p.kind === 'blocks') { out.push({ type: 'blocks', id: p.id, page: p }); if (p.toc) entries.push({ label: p.toc, page: at }); return }
+    if (p.kind === 'blocks') { out.push({ type: 'blocks', id: p.id, page: p, sec }); if (p.toc) entries.push({ label: p.toc, page: at }); return }
     if (p.kind === 'wrapped' && p.w) {
       const section = layout.sections.find(s => s.key === p.w.section) || null
       out.push({ type: 'wrapped', id: p.id, w: p.w, n: at, section })
