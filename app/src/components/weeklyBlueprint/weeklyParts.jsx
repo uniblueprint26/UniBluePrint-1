@@ -88,7 +88,7 @@ function foldGeom(p, W, H) {
   const t = Math.min(1, Math.max(0, p))
   const k = W / 300
   const th = TH0 * Math.pow(1 - t, 1.1)
-  let R = (14 + 22 * Math.sin(t * Math.PI) + 8 * t) * k
+  let R = (20 + 28 * Math.sin(t * Math.PI) + 9 * t) * k
   R = Math.max(0.8, R * (1 - smoothstep(0.8, 1, t)))
   const nx = Math.cos(th)
   const ny = Math.sin(th)
