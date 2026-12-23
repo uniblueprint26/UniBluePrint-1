@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Animated, Image, StyleSheet, Text, View } from 'react-native'
+import { Animated, Image, StyleSheet, Text, TouchableOpacity, View } from 'react-native'
 import { LinearGradient } from 'expo-linear-gradient'
 import Svg, { Path, Rect } from 'react-native-svg'
 import Reanimated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
@@ -22,7 +22,7 @@ const PAPER = ['#EFE8D6', '#D9D0BA', '#EFE8D6', '#CFC5AC', '#EFE8D6', '#D9D0BA',
 const DESK_LIGHT = '#D3C6AC' // the warm desk the book rests on in light mode, as in the mockup
 const DESK_DARK = '#0B1626'
 
-export default function BookFrame({ children, photoUrl, bookmarked, reduce, turnX, pageW, progress = 0 }) {
+export default function BookFrame({ children, photoUrl, bookmarked, reduce, turnX, pageW, progress = 0, tabs, current = 0, onTab }) {
   const { isDark } = useTheme()
   const desk = isDark ? DESK_DARK : DESK_LIGHT
   const [size, setSize] = useState({ w: 0, h: 0 })
@@ -165,6 +165,33 @@ export default function BookFrame({ children, photoUrl, bookmarked, reduce, turn
               <Path d={`M${INSET_L + cardW - 22} ${TOP + cardH} L${INSET_L + cardW} ${TOP + cardH - 22}`} stroke="rgba(0,0,0,0.22)" strokeWidth={0.8} />
             </Svg>
           </Reanimated.View>
+        ) : null}
+
+        {w && h && tabs && tabs.length > 1 ? (
+          // Index tabs along the edge of the book, one for each section, like a reference book.
+          // Tap one to go to that section. The tab for the section you are in sticks out further.
+          tabs.slice(0, 14).map((t, i, all) => {
+            const slot = (cardH - 28) / all.length
+            const next = all[i + 1]
+            const active = current >= t.index && (!next || current < next.index)
+            return (
+              <TouchableOpacity
+                key={`${t.label}-${i}`}
+                onPress={() => onTab && onTab(t.index)}
+                activeOpacity={0.7}
+                hitSlop={{ top: 2, bottom: 2, left: 6, right: 10 }}
+                accessibilityRole="button"
+                accessibilityLabel={`Go to ${t.label}`}
+                accessibilityState={{ selected: active }}
+                style={{
+                  position: 'absolute', left: INSET_L + cardW + 1, top: TOP + 14 + i * slot + 1, width: active ? 17 : 12, height: Math.max(10, Math.min(26, slot - 3)),
+                  backgroundColor: t.color, borderTopRightRadius: 4, borderBottomRightRadius: 4,
+                  borderWidth: active ? 1 : 0, borderColor: 'rgba(255,255,255,0.7)',
+                  shadowColor: '#000', shadowOpacity: 0.3, shadowRadius: 2, shadowOffset: { width: 1, height: 1 }, elevation: 2,
+                }}
+              />
+            )
+          })
         ) : null}
 
         {w && h && bookmarked ? (

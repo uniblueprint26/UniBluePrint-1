@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useMemo } from 'react'
+import { useState, useEffect, useRef, useMemo, useCallback } from 'react'
 import { View, Text, ScrollView, TouchableOpacity, Animated, AccessibilityInfo } from 'react-native'
 import Reanimated, { useSharedValue, useAnimatedScrollHandler, useAnimatedReaction, withTiming, cancelAnimation, Easing, runOnJS } from 'react-native-reanimated'
 import { Gesture, GestureDetector } from 'react-native-gesture-handler'
@@ -28,7 +28,10 @@ import { FOUNDATION_TOPICS, SCREEN_W, NEAR, TURN_OK, buildPages, pageTitleOf, pa
 import { MagazinePage, TurnPage } from '../components/weeklyBlueprint/weeklyParts'
 import BookFrame from '../components/weeklyBlueprint/BookFrame'
 import * as Haptics from 'expo-haptics'
+import { press } from '../lib/haptics'
 import { weeklyStyles } from '../components/weeklyBlueprint/weeklyStyles'
+
+const TAB_COLOURS = ['#9E3A52', '#2F7D57', '#C8643C', '#3F6EA8', '#7B5CA8', '#B08A2E', '#3E8F8F']
 
 // ─── The Weekly Blueprint ───────────────────────────────────────────────────
 // Issue 1 is the one time Ireland Wrapped look back: when issue.content.wrapped
@@ -120,6 +123,23 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
     return hit ? hit.url : null
   }, [PAGES])
   const bookView = useMemo(() => ({ ...screenView, coverPhoto }), [screenView, coverPhoto])
+  // One index tab per section of the issue, for the edge of the book.
+  const sectionTabs = useMemo(() => {
+    const secs = screenData.wrapped && Array.isArray(screenData.wrapped.sections) ? screenData.wrapped.sections : []
+    const out = []
+    secs.forEach((sec, i) => {
+      const at = PAGES.findIndex(p => p.type === 'wrapped' && p.w && p.w.section === sec.key)
+      if (at < 0) return
+      out.push({ label: sec.title || sec.key, index: at, color: typeof sec.accent === 'string' && /^#[0-9a-f]{6}$/i.test(sec.accent) ? sec.accent : TAB_COLOURS[i % TAB_COLOURS.length] })
+    })
+    if (!out.length) {
+      // Issues laid out in the editor: a tab for each page that opens a section (the page carries its section name).
+      PAGES.forEach((p, i) => {
+        if (p.type === 'blocks' && p.page && typeof p.page.toc === 'string' && p.page.toc) out.push({ label: p.page.toc, index: i, color: TAB_COLOURS[out.length % TAB_COLOURS.length] })
+      })
+    }
+    return out.sort((a, b) => a.index - b.index)
+  }, [PAGES, screenData.wrapped])
   const scrollRef = useRef(null)
   const scrollX = useRef(new Animated.Value(0)).current
   const turnX = useSharedValue(0)
@@ -145,12 +165,14 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
     (pg, prev) => { if (dragSV.value && pg !== prev && pg >= 0) runOnJS(setPageIndex)(pg) },
   )
   const TURN_MS = 820
+  const liftTick = useCallback(() => { press() }, [])
   const panGesture = useMemo(() => Gesture.Pan()
     .enabled(dragMode)
     .activeOffsetX([-10, 10])
     .failOffsetY([-26, 26])
     .onStart(e => {
       cancelAnimation(turnX)
+      runOnJS(liftTick)()
       startX.value = turnX.value
       sgSV.value = e.y > areaH.value / 2 ? 1 : -1
     })
@@ -168,7 +190,7 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
       target = Math.min(lastSV.value, Math.max(0, target))
       const remaining = Math.abs(target * W - turnX.value) / W
       turnX.value = withTiming(target * W, { duration: 280 + (TURN_MS - 280) * Math.min(1, remaining), easing: Easing.out(Easing.cubic) })
-    }), [dragMode, turnX, startX, sgSV, areaH, lastSV])
+    }), [dragMode, turnX, startX, sgSV, areaH, lastSV, liftTick])
   useEffect(() => { lastSV.value = Math.max(0, PAGES.length - 1) }, [PAGES.length, lastSV])
   // If the reader changes kind after the page is open (reduced motion read late), keep the page the member is on.
   useEffect(() => {
@@ -425,7 +447,7 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
         </View>
       ) : (
         <>
-          <BookFrame photoUrl={coverPhoto} bookmarked={savedHere} reduce={reduce} turnX={dragMode ? turnX : null} pageW={SCREEN_W} progress={PAGES.length > 1 ? pageIndex / (PAGES.length - 1) : 0}>
+          <BookFrame photoUrl={coverPhoto} bookmarked={savedHere} reduce={reduce} turnX={dragMode ? turnX : null} pageW={SCREEN_W} progress={PAGES.length > 1 ? pageIndex / (PAGES.length - 1) : 0} tabs={sectionTabs} current={pageIndex} onTab={jumpTo}>
           {dragMode ? (
             <GestureDetector gesture={panGesture}>
               <View style={{ flex: 1 }} onLayout={e => { areaH.value = e.nativeEvent.layout.height }}>
