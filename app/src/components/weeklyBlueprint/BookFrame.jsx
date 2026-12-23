@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react'
-import { Animated, Image, StyleSheet, View } from 'react-native'
+import { Animated, Image, StyleSheet, Text, View } from 'react-native'
 import { LinearGradient } from 'expo-linear-gradient'
 import Svg, { Path, Rect } from 'react-native-svg'
 import Reanimated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated'
 import { useTheme } from '../../context/ThemeContext'
+import { fonts } from '../../constants/theme'
 
 // The book object around the Weekly Blueprint pages, as decided in the magazine mockups:
 // a navy room with the issue photos blurred behind it, the book floating up when it opens,
@@ -39,6 +40,11 @@ export default function BookFrame({ children, photoUrl, bookmarked, reduce, turn
   const gutterTurn = useAnimatedStyle(() => {
     const u = pageW ? tx.value / pageW : 0
     return { opacity: Math.min(1, Math.abs(u - Math.round(u)) * 2.4) }
+  })
+
+  const restStyle = useAnimatedStyle(() => {
+    const u = pageW ? tx.value / pageW : 0
+    return { opacity: Math.max(0, 1 - Math.abs(u - Math.round(u)) * 7) }
   })
 
   const { w, h } = size
@@ -94,6 +100,9 @@ export default function BookFrame({ children, photoUrl, bookmarked, reduce, turn
                 <LinearGradient colors={['rgba(0,0,0,0.34)', 'rgba(0,0,0,0)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={StyleSheet.absoluteFill} />
               </Reanimated.View>
               <LinearGradient colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.10)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: 12 }} />
+              {/* The paper catches the light along its top edge and falls into shade at the foot. */}
+              <View style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 1, backgroundColor: 'rgba(255,255,255,0.55)' }} />
+              <LinearGradient colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.07)']} style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 28 }} />
             </View>
           ) : null}
         </View>
@@ -110,7 +119,29 @@ export default function BookFrame({ children, photoUrl, bookmarked, reduce, turn
             <View style={{ position: 'absolute', left: 5, top: 0, bottom: 0, width: 1, backgroundColor: 'rgba(245,240,232,0.16)' }} />
             <View style={{ position: 'absolute', left: 9, top: 0, bottom: 0, width: 1, backgroundColor: 'rgba(0,0,0,0.25)' }} />
             <View style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: 2, backgroundColor: 'rgba(0,0,0,0.45)' }} />
+            {/* Woven headbands at the head and tail of the spine. */}
+            {[0, 1].map(end => (
+              <View key={end} style={{ position: 'absolute', left: 0, right: 2, height: 6, [end ? 'bottom' : 'top']: 0, flexDirection: 'row', backgroundColor: '#E9E0CB' }}>
+                {Array.from({ length: 9 }).map((_, i) => <View key={i} style={{ flex: 1, backgroundColor: i % 2 ? '#8A2B40' : '#E9E0CB', marginVertical: 0 }} />)}
+              </View>
+            ))}
+            {/* The title on the spine, reading downwards. */}
+            <View style={{ position: 'absolute', left: 0, top: 0, width: SPINE_W - 2, height: cardH + 4, alignItems: 'center', justifyContent: 'center' }}>
+              <Text numberOfLines={1} style={{ width: cardH - 60, textAlign: 'center', transform: [{ rotate: '90deg' }], fontFamily: fonts.sansSemiBold, fontSize: 7.5, letterSpacing: 2.4, color: 'rgba(245,240,232,0.62)' }}>THE WEEKLY BLUEPRINT</Text>
+            </View>
           </View>
+        ) : null}
+
+        {w && h ? (
+          // A turned-down corner at the foot of the page, the place to take hold of it.
+          <Reanimated.View pointerEvents="none" style={[StyleSheet.absoluteFill, restStyle]}>
+            <Svg width={w} height={h}>
+              <Path d={`M${INSET_L + cardW - 22} ${TOP + cardH} H${INSET_L + cardW} V${TOP + cardH - 22} Z`} fill={desk} />
+              <Path d={`M${INSET_L + cardW - 22} ${TOP + cardH} L${INSET_L + cardW} ${TOP + cardH - 22} L${INSET_L + cardW - 22} ${TOP + cardH - 22} Z`} fill={isDark ? '#2A4670' : '#E7DDC6'} />
+              <Path d={`M${INSET_L + cardW - 22} ${TOP + cardH - 22} L${INSET_L + cardW - 22} ${TOP + cardH} L${INSET_L + cardW - 29} ${TOP + cardH - 2} L${INSET_L + cardW - 2} ${TOP + cardH - 29} Z`} fill="rgba(0,0,0,0.13)" />
+              <Path d={`M${INSET_L + cardW - 22} ${TOP + cardH} L${INSET_L + cardW} ${TOP + cardH - 22}`} stroke="rgba(0,0,0,0.22)" strokeWidth={0.8} />
+            </Svg>
+          </Reanimated.View>
         ) : null}
 
         {w && h && bookmarked ? (
