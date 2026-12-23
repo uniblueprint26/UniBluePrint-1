@@ -66,7 +66,7 @@ export default function BookFrame({ children, photoUrl, bookmarked, reduce }) {
         {w && h ? (
           <View style={StyleSheet.absoluteFill} pointerEvents="none">
             {/* The gutter: the page curves away into the spine on the left, and a little at the right. */}
-            <LinearGradient colors={['rgba(0,0,0,0.28)', 'rgba(0,0,0,0)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ position: 'absolute', left: EDGE, top: TOP, bottom: BOTTOM, width: 26 }} />
+            <LinearGradient colors={['rgba(0,0,0,0.16)', 'rgba(0,0,0,0)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ position: 'absolute', left: EDGE, top: TOP, bottom: BOTTOM, width: 26 }} />
             <LinearGradient colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.12)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ position: 'absolute', right: EDGE, top: TOP, bottom: BOTTOM, width: 14 }} />
             <Svg width={w} height={h}>
               <Path d={frame} fill={desk} fillRule="evenodd" />

@@ -975,11 +975,11 @@ const base = StyleSheet.create({
   // A share card carries its own padding so the picture has margins all round.
   frameScrollCard: { paddingHorizontal: 0, paddingTop: 0 },
   cardPad: { paddingHorizontal: spacing.lg },
-  card: { flexGrow: 1, paddingHorizontal: spacing.lg, paddingTop: spacing.xl, paddingBottom: spacing.md },
+  card: { flexGrow: 1, paddingHorizontal: spacing.lg, paddingTop: spacing.xl, paddingBottom: spacing.lg + 4 },
   cardFoot: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', columnGap: 12, rowGap: 4, marginTop: spacing.md, paddingTop: 12, borderTopWidth: StyleSheet.hairlineWidth },
   cardFootText: { fontFamily: fonts.sans, fontSize: 11.5, marginTop: 8, flexShrink: 1 },
   actions: { gap: 10, marginTop: spacing.md },
-  pinBar: { paddingHorizontal: spacing.lg, paddingTop: 12, paddingBottom: 14, borderTopWidth: StyleSheet.hairlineWidth },
+  pinBar: { paddingHorizontal: spacing.lg, paddingTop: 12, paddingBottom: 32, borderTopWidth: StyleSheet.hairlineWidth },
   pinRow: { flexDirection: 'row', gap: 10 },
   note: { fontFamily: fonts.sans, fontSize: 12.5, textAlign: 'center', marginBottom: 6 },
   btn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, borderRadius: radius.button, paddingVertical: 13, paddingHorizontal: 16, minHeight: 46 },
