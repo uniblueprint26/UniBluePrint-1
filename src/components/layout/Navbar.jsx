@@ -64,7 +64,7 @@ const JOIN_LINKS = [
 // co_director/operations, which outrank the single-hub roles, since a
 // founder also passes every other route's role check).
 //
-// Fix: this list predated the Legal/Tech/Outreach/Marketing/Co-Director hubs
+// Fix: this list predated the Outreach/Marketing/Tech/Legal/Co-Director hubs
 // (Studio Phases 2, 3, 4, 5, 6) and was never extended for them -- a staff
 // member who holds ONLY one of those five roles (not also founder/
 // operations/co_director) had no "Dashboard" link in this dropdown at all,

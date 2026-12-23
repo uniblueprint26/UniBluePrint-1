@@ -519,7 +519,7 @@ export default function MarketingDashboardPage() {
         {/* ══ COMPARISON ═══════════════════════════════════════════════ */}
         <div id="mh-comparison" style={{ marginTop: 'var(--studio-gap)' }}>
           <SectionTitle eyebrow="Progress" title="What You've Got vs What You're Missing"
-            caption="Real, banned-excluded partner_deal_claimed count this window vs the window before it. Like Legal/Tech/Outreach's own comparisons, this is a single hub-wide total, not a cohort of comparable people -- there is no real 'top performer' or 'category floor' to rank against, so top/lowest are left honestly blank; only the self-vs-last-period row below is real." />
+            caption="Real, banned-excluded partner_deal_claimed count this window vs the window before it. Like Outreach/Tech/Legal's own comparisons, this is a single hub-wide total, not a cohort of comparable people -- there is no real 'top performer' or 'category floor' to rank against, so top/lowest are left honestly blank; only the self-vs-last-period row below is real." />
           <ComparisonWidget
             entityLabel="Real deal claims"
             value={comparison?.claims_this_period ?? null}
@@ -540,7 +540,7 @@ export default function MarketingDashboardPage() {
         {/* ══ CONTENT & CAMPAIGN TASK BOARD ════════════════════════════ */}
         <Card id="mh-tasks" style={{ marginTop: 'var(--studio-gap)' }}>
           <SectionTitle eyebrow="New" title="Content & Campaign Task Board"
-            caption="Real, generic team_tasks rows for the Marketing team (the same reusable TaskBoard component Legal/Tech/Outreach use) -- content batches, campaign targets, and delegated work Alex/Elizabeth/Ethan/Fabz assign to each other. This is also the real tool for blog/content-calendar planning, since blog posts are static JS files, not a database table. Seeded empty on purpose -- nothing below is a placeholder." />
+            caption="Real, generic team_tasks rows for the Marketing team (the same reusable TaskBoard component Outreach/Tech/Legal use) -- content batches, campaign targets, and delegated work Alex/Elizabeth/Ethan/Fabz assign to each other. This is also the real tool for blog/content-calendar planning, since blog posts are static JS files, not a database table. Seeded empty on purpose -- nothing below is a placeholder." />
           <StatStrip
             columns={3}
             style={{ marginBottom: '16px' }}

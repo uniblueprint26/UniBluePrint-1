@@ -449,7 +449,7 @@ export default function HandlerQueuePage() {
         {/* ══ PERFORMANCE ══════════════════════════════════════════════ */}
         <div id="hh-performance" style={{ marginBottom: 'var(--studio-gap)' }}>
           <SectionTitle eyebrow="Progress" title="What You've Got vs What You're Missing"
-            caption="Real, banned-excluded count of tickets delivered this window vs the window before it. Like Legal/Tech/Outreach/Marketing's own comparisons, this is a single hub-wide total, not a cohort of comparable Handlers, so top/lowest are left honestly blank; only the self-vs-last-period row below is real." />
+            caption="Real, banned-excluded count of tickets delivered this window vs the window before it. Like Outreach/Marketing/Tech/Legal's own comparisons, this is a single hub-wide total, not a cohort of comparable Handlers, so top/lowest are left honestly blank; only the self-vs-last-period row below is real." />
           <ComparisonWidget
             entityLabel="Real tickets delivered"
             value={comparison?.resolved_this_period ?? null}
@@ -470,7 +470,7 @@ export default function HandlerQueuePage() {
         {/* ══ HANDLER TEAM TASKS ═══════════════════════════════════════ */}
         <Card id="hh-tasks">
           <SectionTitle eyebrow="New" title="Handler Team Tasks"
-            caption="Real, generic team_tasks rows for the Handler team (the same reusable TaskBoard component Legal/Tech/Outreach/Marketing use) -- shift coordination, onboarding a new Handler, and other work that sits outside the formal per-ticket review pipeline above. Seeded empty -- nothing below is a placeholder." />
+            caption="Real, generic team_tasks rows for the Handler team (the same reusable TaskBoard component Outreach/Marketing/Tech/Legal use) -- shift coordination, onboarding a new Handler, and other work that sits outside the formal per-ticket review pipeline above. Seeded empty -- nothing below is a placeholder." />
           <StatStrip
             columns={3}
             style={{ marginBottom: '16px' }}

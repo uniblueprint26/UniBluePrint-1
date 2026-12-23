@@ -29,7 +29,7 @@ const FEATURES = [
   {
     icon: BookOpen,
     title: 'Course Connect',
-    desc: 'Find course mates, share notes, form study groups, and search by module code.',
+    desc: 'A nationwide network across Ireland for students, apprentices and workers. Share what you know, ask questions and find your people.',
   },
   {
     icon: PiggyBank,

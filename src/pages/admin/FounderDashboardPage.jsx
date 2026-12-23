@@ -584,7 +584,7 @@ export default function FounderDashboardPage() {
           <SectionTitle
             eyebrow="Cross-hub rollup, this month"
             title="Company Overview"
-            caption="Every hub's own real headline numbers, in one glance -- each figure below reuses the exact src/lib/studioMetrics.js function that hub's own page already calls (Finance/Legal/Tech/Outreach/Marketing/Handler), nothing re-derived. Fixed to the current month, same as the Co-Director Hub's own rollup."
+            caption="Every hub's own real headline numbers, in one glance -- each figure below reuses the exact src/lib/studioMetrics.js function that hub's own page already calls (Finance/Outreach/Marketing/Tech/Legal/Handler), nothing re-derived. Fixed to the current month, same as the Co-Director Hub's own rollup."
           />
           <div className="fh-hub-grid" style={{ opacity: loading ? 0.6 : 1 }}>
             <HubCard hub="finance" title="Finance">
@@ -818,7 +818,7 @@ export default function FounderDashboardPage() {
             team='founder' -- Desmond's own cross-hub action items. */}
         <Card id="fh-priorities">
           <SectionTitle eyebrow="New" title="Founder Priorities"
-            caption="Real, generic team_tasks rows for the Founder team (the same reusable TaskBoard component Legal/Tech/Outreach/Marketing/Handler use) -- Desmond's own cross-hub action items that don't belong to any one team. Seeded empty -- nothing below is a placeholder." />
+            caption="Real, generic team_tasks rows for the Founder team (the same reusable TaskBoard component Outreach/Marketing/Tech/Legal/Handler use) -- Desmond's own cross-hub action items that don't belong to any one team. Seeded empty -- nothing below is a placeholder." />
           <StatStrip
             columns={3}
             style={{ marginBottom: '16px' }}

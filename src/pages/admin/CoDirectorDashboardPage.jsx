@@ -25,7 +25,7 @@ import {
 // founder-equivalent "master key" oversight. NOT a sixth operational hub --
 // deliberately no new write tools, no new per-hub detail. Every headline
 // number below reuses the exact same src/lib/studioMetrics.js functions
-// the Finance/Legal/Tech/Outreach/Marketing hub pages already call (see
+// the Finance/Outreach/Marketing/Tech/Legal hub pages already call (see
 // each section's own comment for which) -- nothing here re-derives the
 // underlying SQL. The one genuinely new thing is the "What Needs A
 // Decision" section at the bottom, via get_co_director_pending_decisions()
@@ -36,7 +36,7 @@ import {
 // Playwright-QA scratch row this query deliberately excludes).
 //
 // Access: route-gated to co_director/founder/admin (src/App.jsx), and the
-// underlying Finance/Legal/Tech/Outreach/Marketing RPCs this page calls
+// underlying Finance/Outreach/Marketing/Tech/Legal RPCs this page calls
 // were all updated (supabase/migrations/20261023120100_co_director_role_
 // checks.sql) to accept co_director alongside founder, so Daniel's access
 // is real all the way down to the data, not just this page's shell.
@@ -275,7 +275,7 @@ export default function CoDirectorDashboardPage() {
         heroChartsLoading={loading}
         hubKey="co_director"
         title="Co-Director Hub"
-        subtitle="One bird's-eye rollup of Finance, Legal, Tech, Outreach and Marketing's real headline numbers -- for Daniel. Every figure below is read live from the same hub RPCs each team's own page already calls; nothing is re-derived or duplicated. This month's snapshot throughout."
+        subtitle="One bird's-eye rollup of Outreach, Marketing, Finance, Tech and Legal's real headline numbers -- for Daniel. Every figure below is read live from the same hub RPCs each team's own page already calls; nothing is re-derived or duplicated. This month's snapshot throughout."
         accentColor={HUB_ACCENTS.co_director}
         sections={sections}
         tasks={tasks}
@@ -442,7 +442,7 @@ export default function CoDirectorDashboardPage() {
             parity with the Founder Dashboard's "Founder Priorities". */}
         <Card id="cd-priorities" style={{ marginTop: 'var(--studio-gap)' }}>
           <SectionTitle eyebrow="New" title="Co-Director Priorities"
-            caption="Real, generic team_tasks rows for the Co-Director team (the same reusable TaskBoard component Legal/Tech/Outreach/Marketing/Handler/Founder use) -- Daniel's own cross-hub action items that don't belong to any one team. Seeded empty -- nothing below is a placeholder." />
+            caption="Real, generic team_tasks rows for the Co-Director team (the same reusable TaskBoard component Outreach/Marketing/Tech/Legal/Handler/Founder use) -- Daniel's own cross-hub action items that don't belong to any one team. Seeded empty -- nothing below is a placeholder." />
           <StatStrip
             columns={3}
             style={{ marginBottom: '16px' }}

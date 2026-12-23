@@ -25,6 +25,8 @@ import { memberCode } from '../../../lib/memberCode'
 import { useWallet } from '../../../lib/walletStore'
 import { endsTag, tint, withAlpha } from '../../../data/partnerCards'
 import BankCard, { cardSize } from './BankCard'
+import { shareCard } from '../../../lib/shareCard'
+import UBPLogo from '../../ui/UBPLogo'
 import CardBack from './CardBack'
 import CodeArea from './CodeArea'
 import Confetti from './Confetti'
@@ -251,10 +253,13 @@ export default function OpenCard({ partner, cfg, originY = 0, onClose, onViewPro
   function onScratched() { wallet.markScratched(partner.id); wallet.findSecret(1) }
   function onHoldReveal() { wallet.findSecret(1) }
 
-  function shareFriend() {
-    Share.share({
-      message: `Check out the UBP Discount at ${partner.brand} on UniBlueprint. ${SITE_URL}`,
-    }).catch(() => {})
+  // Share the deal as a picture of the card on navy, with a line under it. If the picture cannot be
+  // made (web, or a build without the capture module) it shares the line as text, as before.
+  const shotRef = useRef(null)
+  async function shareFriend() {
+    const message = `Check out the UBP Discount at ${partner.brand} on UniBlueprint. ${SITE_URL}`
+    try { if (await shareCard(shotRef, { message, title: partner.brand })) return } catch { /* fall back to text */ }
+    Share.share({ message }).catch(() => {})
   }
   function iUsedThis() {
     if (counted) return
@@ -287,6 +292,16 @@ export default function OpenCard({ partner, cfg, originY = 0, onClose, onViewPro
   return (
     <View style={[StyleSheet.absoluteFill, { zIndex: 50 }]} pointerEvents="auto">
       <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: colors.background, opacity: dim }]} />
+
+      {/* Off screen copy of the card, used only to make the share picture. */}
+      <View ref={shotRef} collapsable={false} pointerEvents="none" style={{ position: 'absolute', left: -2000, top: 0, width: 400, paddingVertical: 28, paddingHorizontal: 21, backgroundColor: '#0E1C34', alignItems: 'center' }}>
+        <BankCard partner={partner} cfg={cfg} width={358} variant="open" tag={tag} chips={[]} />
+        <View style={{ marginTop: 20, alignItems: 'center', gap: 8 }}>
+          <Text style={{ fontFamily: fonts.sansSemiBold, fontSize: 15, color: '#F5F0E8' }}>{`UBP Discount at ${partner.brand}`}</Text>
+          <UBPLogo height={22} color="#F5F0E8" />
+          <Text style={{ fontFamily: fonts.sansMedium, fontSize: 11, letterSpacing: 1.6, color: 'rgba(245,240,232,0.7)' }}>FROM UBP  |  UNIBLUEPRINT.IE</Text>
+        </View>
+      </View>
 
       {/* Close, always available (the drag down is a bonus) */}
       <Animated.View style={{ position: 'absolute', top: insets.top + 6, left: 8, opacity: detail }}>

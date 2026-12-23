@@ -89,7 +89,7 @@ export const FAQS = {
   co_director: [
     {
       q: 'What am I actually looking at on this hub?',
-      a: 'A rollup of all five operational hubs (Finance, Legal, Tech, Outreach, Marketing) in one place, plus Needs A Decision for anything that\'s been escalated up to you specifically.',
+      a: 'A rollup of all five operational hubs (Outreach, Marketing, Finance, Tech, Legal) in one place, plus Needs A Decision for anything that\'s been escalated up to you specifically.',
     },
     {
       q: 'If I spot something wrong in, say, Finance, do I fix it here?',
