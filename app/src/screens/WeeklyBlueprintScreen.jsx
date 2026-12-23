@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useMemo } from 'react'
 import { View, Text, ScrollView, TouchableOpacity, Animated, AccessibilityInfo } from 'react-native'
-import Reanimated, { useSharedValue, useAnimatedScrollHandler, runOnJS } from 'react-native-reanimated'
+import Reanimated, { useSharedValue, useAnimatedScrollHandler, useAnimatedReaction, withTiming, cancelAnimation, Easing, runOnJS } from 'react-native-reanimated'
+import { Gesture, GestureDetector } from 'react-native-gesture-handler'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Plus, ChevronRight, ChevronLeft, Menu, Bookmark, Share2 } from 'lucide-react-native'
 import UBPLogo from '../components/ui/UBPLogo'
@@ -129,6 +130,53 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
     const sub = AccessibilityInfo.addEventListener?.('reduceMotionChanged', v => setReduce(!!v))
     return () => { alive = false; sub?.remove?.() }
   }, [])
+  // The page turn is driven by a drag and a timed animation, not by the scroll view's own paging, so a
+  // turn always takes the same unhurried time and can start from either corner. With reduced motion
+  // (or without reanimated) the old scroll view reader is used.
+  const dragMode = TURN_OK && !reduce
+  const sgSV = useSharedValue(1)
+  const startX = useSharedValue(0)
+  const areaH = useSharedValue(600)
+  const lastSV = useSharedValue(0)
+  const dragSV = useSharedValue(false)
+  useEffect(() => { dragSV.value = dragMode }, [dragMode, dragSV])
+  useAnimatedReaction(
+    () => Math.round(turnX.value / SCREEN_W),
+    (pg, prev) => { if (dragSV.value && pg !== prev && pg >= 0) runOnJS(setPageIndex)(pg) },
+  )
+  const TURN_MS = 820
+  const panGesture = useMemo(() => Gesture.Pan()
+    .enabled(dragMode)
+    .activeOffsetX([-10, 10])
+    .failOffsetY([-26, 26])
+    .onStart(e => {
+      cancelAnimation(turnX)
+      startX.value = turnX.value
+      sgSV.value = e.y > areaH.value / 2 ? 1 : -1
+    })
+    .onUpdate(e => {
+      const next = startX.value - e.translationX * 1.1
+      turnX.value = Math.min(lastSV.value * SCREEN_W, Math.max(0, next))
+    })
+    .onEnd(e => {
+      const W = SCREEN_W
+      const s0 = Math.round(startX.value / W)
+      const moved = (turnX.value - s0 * W) / W
+      let target = s0
+      if (moved > 0.28 || (e.velocityX < -600 && moved > 0.02)) target = s0 + 1
+      else if (moved < -0.28 || (e.velocityX > 600 && moved < -0.02)) target = s0 - 1
+      target = Math.min(lastSV.value, Math.max(0, target))
+      const remaining = Math.abs(target * W - turnX.value) / W
+      turnX.value = withTiming(target * W, { duration: 280 + (TURN_MS - 280) * Math.min(1, remaining), easing: Easing.out(Easing.cubic) })
+    }), [dragMode, turnX, startX, sgSV, areaH, lastSV])
+  useEffect(() => { lastSV.value = Math.max(0, PAGES.length - 1) }, [PAGES.length, lastSV])
+  // If the reader changes kind after the page is open (reduced motion read late), keep the page the member is on.
+  useEffect(() => {
+    if (loading) return
+    if (dragMode) turnX.value = pageIndex * SCREEN_W
+    else requestAnimationFrame(() => scrollRef.current?.scrollTo({ x: pageIndex * SCREEN_W, animated: false }))
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the kind of reader changes
+  }, [dragMode, loading])
   // A light tick as each page lands, like a page settling.
   const lastTick = useRef(pageIndex)
   useEffect(() => {
@@ -235,6 +283,7 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
       setLoading(false)
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
+          turnX.value = startPage * SCREEN_W
           scrollRef.current?.scrollTo({ x: startPage * SCREEN_W, animated: false })
           setProgressReady(true)
         })
@@ -268,6 +317,13 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
     // A long jump (say from the contents page into the middle of Wrapped) goes
     // straight there, so the pages in between are not mounted on the way.
     const far = Math.abs(index - pageIndex) > NEAR
+    if (dragMode) {
+      cancelAnimation(turnX)
+      sgSV.value = 1
+      if (far) { turnX.value = index * SCREEN_W; setPageIndex(index) }
+      else turnX.value = withTiming(index * SCREEN_W, { duration: TURN_MS, easing: Easing.inOut(Easing.cubic) })
+      return
+    }
     scrollRef.current?.scrollTo({ x: index * SCREEN_W, animated: !far })
     if (far) setPageIndex(index)
   }
@@ -370,7 +426,30 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
       ) : (
         <>
           <BookFrame photoUrl={coverPhoto} bookmarked={savedHere} reduce={reduce}>
-          {reduce ? (
+          {dragMode ? (
+            <GestureDetector gesture={panGesture}>
+              <View style={{ flex: 1 }} onLayout={e => { areaH.value = e.nativeEvent.layout.height }}>
+                {PAGES.map((page, i) => (Math.abs(i - pageIndex) > NEAR ? null : (
+                  <TurnPage
+                    key={i}
+                    page={page}
+                    index={i}
+                    total={PAGES.length}
+                    active={i === pageIndex}
+                    near
+                    turnX={turnX}
+                    flow={false}
+                    sgSV={sgSV}
+                    navigation={navigation}
+                    onJump={jumpTo}
+                    onOpenPost={() => { setModalVisible(true) }}
+                    data={bookView}
+                    isPro={isPro}
+                  />
+                )))}
+              </View>
+            </GestureDetector>
+          ) : reduce ? (
             <ScrollView
               ref={scrollRef}
               horizontal

@@ -100,7 +100,9 @@ function foldGeom(p, W, H) {
 
 const ORIGIN = '0 0'
 
-export function TurnPage({ page, index, total, active, near, turnX, navigation, onJump, onOpenPost, data, isPro }) {
+// flow: the pages sit side by side in a scroll view (the old reader). Without it they are stacked in one
+// spot and a drag drives turnX. sgSV is 1 for a turn from the bottom corner and -1 from the top corner.
+export function TurnPage({ page, index, total, active, near, turnX, navigation, onJump, onOpenPost, data, isPro, flow = true, sgSV }) {
   const { colors, isDark } = useTheme()
   const styles = weeklyStyles(colors)
   const W = SCREEN_W
@@ -112,8 +114,12 @@ export function TurnPage({ page, index, total, active, near, turnX, navigation, 
     const p = turnX.value / W - index // 0 when this page is the open one
     // A page that is out of sight needs no work. Only the two or three in view are drawn each frame.
     if (p <= -1 || p >= 1) return { opacity: 0, zIndex: total - index }
-    return { opacity: 1, zIndex: total - index, transform: [{ translateX: turnX.value - index * W }] }
+    return flow
+      ? { opacity: 1, zIndex: total - index, transform: [{ translateX: turnX.value - index * W }] }
+      : { opacity: 1, zIndex: total - index }
   })
+  // A turn from the top corner is the bottom corner turn drawn upside down, with the page put right way up again.
+  const flipStyle = useAnimatedStyle(() => ({ transform: [{ scaleY: sgSV ? sgSV.value : 1 }] }))
   // The flat part of the page, up to and including the roll.
   const flatBox = useAnimatedStyle(() => {
     const g = foldGeom(turnX.value / W - index, W, hSV.value)
@@ -122,6 +128,11 @@ export function TurnPage({ page, index, total, active, near, turnX, navigation, 
   const flatInner = useAnimatedStyle(() => {
     const g = foldGeom(turnX.value / W - index, W, hSV.value)
     return { transform: [{ translateY: -g.smin }, { rotate: `${-g.th}rad` }] }
+  })
+  // The page's own content is put right way up again when the whole turn is drawn upside down.
+  const contentFlip = useAnimatedStyle(() => {
+    const sg = sgSV ? sgSV.value : 1
+    return { transform: [{ translateY: sg < 0 ? hSV.value : 0 }, { scaleY: sg }] }
   })
   // Light and shade across the roll itself.
   const rollStyle = useAnimatedStyle(() => {
@@ -172,8 +183,9 @@ export function TurnPage({ page, index, total, active, near, turnX, navigation, 
     <Reanimated.View
       pointerEvents={active ? 'auto' : 'none'}
       onLayout={e => { const nh = Math.round(e.nativeEvent.layout.height); if (nh > 0 && nh !== h) { setH(nh); hSV.value = nh } }}
-      style={[styles.page, { overflow: 'hidden' }, rootStyle]}
+      style={[styles.page, { overflow: 'hidden' }, flow ? null : { position: 'absolute', left: 0, top: 0, bottom: 0 }, rootStyle]}
     >
+      <Reanimated.View style={[StyleSheet.absoluteFill, flipStyle]}>
       {/* The shadow on the page underneath. Kept to the page's own outline. */}
       <View pointerEvents="none" style={StyleSheet.absoluteFill}>
         <Reanimated.View style={[s2.band, castStyle]}>
@@ -189,8 +201,10 @@ export function TurnPage({ page, index, total, active, near, turnX, navigation, 
       {/* The flat page, drawn upright inside the turned frame. */}
       <Reanimated.View style={[s2.band, { overflow: 'hidden' }, flatBox]}>
         <Reanimated.View style={[s2.band, { width: W, height: h, overflow: 'hidden', backgroundColor: paper }, flatInner]}>
-          {near ? <PageContent page={page} index={index} total={total} shotRef={shotRefFor(data, index)} navigation={navigation} onJump={onJump} onOpenPost={onOpenPost} data={data} isPro={isPro} /> : null}
-          <View pointerEvents="none" style={[styles.spine, { backgroundColor: isDark ? 'rgba(0,0,0,0.35)' : 'rgba(30,58,95,0.10)' }]} />
+          <Reanimated.View style={[StyleSheet.absoluteFill, { transformOrigin: ORIGIN }, contentFlip]}>
+            {near ? <PageContent page={page} index={index} total={total} shotRef={shotRefFor(data, index)} navigation={navigation} onJump={onJump} onOpenPost={onOpenPost} data={data} isPro={isPro} /> : null}
+            <View pointerEvents="none" style={[styles.spine, { backgroundColor: isDark ? 'rgba(0,0,0,0.35)' : 'rgba(30,58,95,0.10)' }]} />
+          </Reanimated.View>
           <Reanimated.View pointerEvents="none" style={[s2.band, rollStyle]}>
             <LinearGradient
               colors={['rgba(0,0,0,0.10)', 'rgba(255,255,255,0.30)', 'rgba(0,0,0,0.22)']}
@@ -216,6 +230,7 @@ export function TurnPage({ page, index, total, active, near, turnX, navigation, 
             </Reanimated.View>
           </Reanimated.View>
         </Reanimated.View>
+      </Reanimated.View>
       </Reanimated.View>
     </Reanimated.View>
   )
