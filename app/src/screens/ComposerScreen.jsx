@@ -87,6 +87,7 @@ export default function ComposerScreen({ navigation, route }) {
   const [localVideoUri, setLocalVideoUri] = useState(null)
   const [posting, setPosting] = useState(false)
   const [done, setDone] = useState(false)
+  const [firstPost, setFirstPost] = useState(false)
   const [errorMsg, setErrorMsg] = useState(null)
 
   const activeMood = moodDef(mood) || COMPOSER_MOODS[0]
@@ -264,6 +265,12 @@ export default function ComposerScreen({ navigation, route }) {
     setPosting(true)
     setErrorMsg(null)
     try {
+      // Is this their very first post? Asked before it is saved, so the answer is not 1 too late.
+      let first = false
+      try {
+        const { count } = await supabase.from('feed_posts').select('id', { count: 'exact', head: true }).eq('user_id', user.id)
+        first = count === 0
+      } catch { /* the moment is a bonus, never a blocker */ }
       if (isThread) {
         await createThread({ userId: user.id, mood, body: threadText.trim(), audience })
       } else if (isPost) {
@@ -284,8 +291,9 @@ export default function ComposerScreen({ navigation, route }) {
         await createClip({ userId: user.id, videoUrl, caption: clipCaption.trim(), audience })
       }
       success()
+      setFirstPost(first)
       setDone(true)
-      await new Promise(r => setTimeout(r, 700))
+      await new Promise(r => setTimeout(r, first ? 2200 : 700))
       navigation.goBack()
     } catch (e) {
       // The database repeats the guideline check; show the same calm line.
@@ -567,7 +575,7 @@ export default function ComposerScreen({ navigation, route }) {
           </DragSheet>
         </Pressable>
       </Modal>
-      {done ? <SuccessTick /> : null}
+      {done ? <SuccessTick title={firstPost ? 'Your first post is up' : undefined} sub={firstPost ? 'Welcome to the network. Everyone on Course Connect can see it.' : undefined} /> : null}
     </KeyboardAvoidingView>
   )
 }

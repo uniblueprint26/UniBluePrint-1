@@ -3,7 +3,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs'
 import { createNativeStackNavigator } from '@react-navigation/native-stack'
 import { createDrawerNavigator } from '@react-navigation/drawer'
 import { Home, Tag, Plus, MessageSquare, User } from 'lucide-react-native'
-import { Platform, View, Pressable, StyleSheet } from 'react-native'
+import { Alert, Platform, View, Pressable, StyleSheet } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useState, useEffect } from 'react'
 import AsyncStorage from '@react-native-async-storage/async-storage'
@@ -582,6 +582,17 @@ function MainTabsInner() {
           tabPress: e => {
             e.preventDefault()
             navigation.navigate('Home', { screen: 'Composer' })
+          },
+          // Hold the + to jump straight to what you want to make.
+          tabLongPress: () => {
+            const open = params => navigation.navigate('Home', params)
+            Alert.alert('Make something', undefined, [
+              { text: 'Take', onPress: () => open({ screen: 'Composer', params: { initialTab: 'thread' } }) },
+              { text: 'Post', onPress: () => open({ screen: 'Composer', params: { initialTab: 'post' } }) },
+              { text: 'Clip', onPress: () => open({ screen: 'Composer', params: { initialTab: 'clip' } }) },
+              { text: 'Live', onPress: () => open({ screen: 'LiveCapture' }) },
+              { text: 'Cancel', style: 'cancel' },
+            ])
           },
         })}
       />

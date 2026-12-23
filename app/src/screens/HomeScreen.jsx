@@ -29,6 +29,7 @@ import { useNotificationPrefs } from '../lib/notificationPrefs'
 import { syncBudgetNudges } from '../lib/budgetNudges'
 import { fetchRealDealCount } from '../lib/adBoard'
 import { useConnect } from '../hooks/useConnect'
+import ProfileNudge from '../components/home/ProfileNudge'
 import { useBlockedIds } from '../lib/reporting'
 import ErrorState from '../components/ui/ErrorState'
 import Animated, { FadeInDown, useReducedMotion } from 'react-native-reanimated'
@@ -561,6 +562,7 @@ export default function HomeScreen({ navigation }) {
     if (key === 'goals') {
       return (
         <View style={{ paddingHorizontal: spacing.md }}>
+          <ProfileNudge userId={user?.id} navigation={navigation} />
           <GoalsGrid navigation={navigation} userId={user?.id} name={firstName} />
         </View>
       )

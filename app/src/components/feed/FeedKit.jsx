@@ -8,6 +8,8 @@ import {
   Modal,
   Linking,
   ScrollView,
+  Pressable,
+  Alert,
 } from 'react-native'
 import Image from '../ui/Img'
 import { LinearGradient } from 'expo-linear-gradient'
@@ -22,6 +24,8 @@ import { PILLARS, AUDIENCES } from '../../constants/pillars'
 import { avatarColorFor, initialsFor } from '../../screens/DirectoryScreen'
 import UbpLoader from '../brand/UbpLoader'
 import ReportButton from '../safety/ReportButton'
+import { useReport } from '../safety/ReportProvider'
+import { press } from '../../lib/haptics'
 import { useAuth } from '../../context/AuthContext'
 import { useHasLive } from '../../lib/live'
 
@@ -539,7 +543,23 @@ function PostCardBody({ post, myMood, onReact, commentCount, saved, onComment, o
   const { colors, isDark } = useTheme()
   const k = getStyles(colors, isDark)
   const hasMedia = post.post_type === 'post' ? getPostImages(post).length > 0 : !!post.video_url
+  const { user } = useAuth()
+  const { openReport, openBlock } = useReport()
+  const canAct = !isFromUBP(post) && !!post.id && post.user_id !== user?.id
+  // Hold any post to report it or block its author, without hunting for the small flag.
+  function holdMenu() {
+    if (!canAct) return
+    press()
+    const noun = post.post_type === 'clip' ? 'clip' : post.post_type === 'post' ? 'post' : 'take'
+    const target = { contentType: 'feed_post', contentId: post.id, reportedUserId: post.user_id, userName: post.author_name, noun }
+    Alert.alert('This ' + noun, undefined, [
+      { text: 'Report', onPress: () => openReport(target) },
+      ...(post.user_id ? [{ text: post.author_name ? `Block ${post.author_name}` : 'Block this person', style: 'destructive', onPress: () => openBlock(target) }] : []),
+      { text: 'Cancel', style: 'cancel' },
+    ])
+  }
   return (
+    <Pressable onLongPress={canAct ? holdMenu : undefined} delayLongPress={450} accessibilityActions={canAct ? [{ name: 'report', label: 'Report or block' }] : undefined} onAccessibilityAction={canAct ? holdMenu : undefined}>
     <View style={[k.postCard, !!post.pinned && { borderWidth: 2, borderColor: colors.accentBg }]}>
       {!!post.pinned && (
         <View style={[k.pinBanner, { backgroundColor: colors.accentBg }]}>
@@ -569,6 +589,7 @@ function PostCardBody({ post, myMood, onReact, commentCount, saved, onComment, o
         k={k}
       />
     </View>
+    </Pressable>
   )
 }
 
