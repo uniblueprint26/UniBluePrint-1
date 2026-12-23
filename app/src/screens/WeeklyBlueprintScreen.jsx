@@ -54,7 +54,7 @@ import { weeklyStyles } from '../components/weeklyBlueprint/weeklyStyles'
 // reopening the magazine resumes where they left off, on any device.
 
 export default function WeeklyBlueprintScreen({ navigation, route }) {
-  const { colors } = useTheme()
+  const { colors, isDark } = useTheme()
   const styles = weeklyStyles(colors)
   const comingSoonOn = useComingSoonEnabled()
   // Cream strip under the status bar — the global light icons are invisible
