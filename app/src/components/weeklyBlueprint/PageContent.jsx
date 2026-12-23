@@ -59,7 +59,7 @@ function sectionOf(page) {
 
 function PageChrome({ page, index, issue, children }) {
   const { colors } = useTheme()
-  const n = issue && issue.issue_number != null ? String(issue.issue_number).padStart(3, '0') : ''
+  const n = issue && issue.issue_number != null ? (issue.issue_number === 0 ? 'Preview' : `Issue ${String(issue.issue_number).padStart(3, '0')}`) : ''
   const label = { fontFamily: fonts.sansSemiBold, fontSize: 9, letterSpacing: 1.6, color: colors.muted, textTransform: 'uppercase' }
   const section = String(sectionOf(page) || pageTitleOf(page) || '').slice(0, 28)
   return (
@@ -69,7 +69,7 @@ function PageChrome({ page, index, issue, children }) {
         <View style={{ paddingHorizontal: 24, paddingTop: 14 }}>
           <Text style={{ fontFamily: fonts.serif, fontSize: 21, letterSpacing: 3, color: colors.textPrimary, textAlign: 'center', textTransform: 'uppercase' }} maxFontSizeMultiplier={1.1}>The Weekly Blueprint</Text>
           <Text style={[label, { textAlign: 'center', marginTop: 5, marginBottom: 8 }]} numberOfLines={1}>
-            {[n ? `Issue ${n}` : '', issue && issue.theme, 'Free', 'From UBP'].filter(Boolean).join(' · ')}
+            {[n, issue && issue.theme, 'Free', 'From UBP'].filter(Boolean).join(' · ')}
           </Text>
           <View style={{ height: 1, backgroundColor: colors.textPrimary }} />
           <View style={{ height: 1, backgroundColor: colors.textPrimary, marginTop: 2 }} />
@@ -78,12 +78,12 @@ function PageChrome({ page, index, issue, children }) {
         <View style={{ paddingHorizontal: 24, paddingTop: 12 }}>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingBottom: 7, borderBottomWidth: 1, borderBottomColor: colors.border }}>
             <Text style={label}>The Weekly Blueprint</Text>
-            {n ? <Text style={label}>Issue {n}</Text> : null}
+            {n ? <Text style={label}>{n}</Text> : null}
           </View>
         </View>
       )}
       <View style={{ flex: 1 }}>{children}</View>
-      <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingHorizontal: 24, paddingTop: 6, paddingBottom: 12 }}>
+      <View style={{ flexDirection: 'row', justifyContent: 'space-between', paddingLeft: 24, paddingRight: 38, paddingTop: 6, paddingBottom: 12 }}>
         <Text style={label}>{index + 1}</Text>
         <Text style={label} numberOfLines={1}>{section}</Text>
       </View>
@@ -144,7 +144,7 @@ function PageContentInner({ page, navigation, onJump, onOpenPost, data, isPro, i
   const liveBoardAds = Array.isArray(d.liveBoardAds) ? d.liveBoardAds : NO_LIST
   const accent = isHex(d.accent) ? d.accent : '#1E3A5F'
   data = d
-  const issueLabel = issue && issue.issue_number != null ? `ISSUE ${issue.issue_number}` : 'THIS WEEK'
+  const issueLabel = issue && issue.issue_number != null ? (issue.issue_number === 0 ? 'PREVIEW' : `ISSUE ${String(issue.issue_number).padStart(3, '0')}`) : 'THIS WEEK'
   const theme = typeof issue?.theme === 'string' ? issue.theme : ''
   // Ad Board page only: same branded contact card as AdBoardScreen.jsx,
   // reading real contact info from the backend (see PartnerContactModal /

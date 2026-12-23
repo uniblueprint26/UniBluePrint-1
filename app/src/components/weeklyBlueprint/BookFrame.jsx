@@ -74,7 +74,7 @@ export default function BookFrame({ children, photoUrl, bookmarked, reduce, turn
         <>
           {/* Grain in the desk, running along its length, and a pool of light that falls off toward the edges. */}
           <Svg width={w} height={h} style={StyleSheet.absoluteFill} pointerEvents="none">
-            <Path d={grain(w, h)} stroke={isDark ? 'rgba(255,255,255,0.028)' : 'rgba(70,45,10,0.07)'} strokeWidth={1} />
+            <Path d={grain(w, h)} stroke={isDark ? 'rgba(255,255,255,0.028)' : 'rgba(70,45,10,0.04)'} strokeWidth={1} />
           </Svg>
           <LinearGradient pointerEvents="none" colors={isDark ? ['rgba(0,0,0,0.35)', 'rgba(0,0,0,0)', 'rgba(0,0,0,0.45)'] : ['rgba(60,40,10,0.10)', 'rgba(255,255,255,0.10)', 'rgba(60,40,10,0.16)']} locations={[0, 0.45, 1]} style={StyleSheet.absoluteFill} />
           <LinearGradient pointerEvents="none" colors={isDark ? ['rgba(0,0,0,0.4)', 'rgba(0,0,0,0)', 'rgba(0,0,0,0.4)'] : ['rgba(60,40,10,0.09)', 'rgba(0,0,0,0)', 'rgba(60,40,10,0.09)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={StyleSheet.absoluteFill} />
