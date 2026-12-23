@@ -22,6 +22,16 @@ const PAPER = ['#EFE8D6', '#D9D0BA', '#EFE8D6', '#CFC5AC', '#EFE8D6', '#D9D0BA',
 const DESK_LIGHT = '#D3C6AC' // the warm desk the book rests on in light mode, as in the mockup
 const DESK_DARK = '#0B1626'
 
+// Long fine strokes across the desk, spaced a little unevenly, so it reads as wood and not a flat fill.
+function grain(w, h) {
+  let d = ''
+  for (let y = 3, i = 0; y < h; y += 4 + ((i * 7) % 5), i += 1) {
+    const x0 = (i * 37) % 60
+    d += `M${x0} ${y} H${w - ((i * 53) % 90)} `
+  }
+  return d
+}
+
 export default function BookFrame({ children, photoUrl, bookmarked, reduce, turnX, pageW, progress = 0 }) {
   const { isDark } = useTheme()
   const desk = isDark ? DESK_DARK : DESK_LIGHT
@@ -66,6 +76,16 @@ export default function BookFrame({ children, photoUrl, bookmarked, reduce, turn
     <View style={[s.room, { backgroundColor: desk }]} onLayout={e => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>
       {photoUrl ? <Image source={{ uri: photoUrl }} blurRadius={22} resizeMode="cover" style={[StyleSheet.absoluteFill, { opacity: 0.55 }]} accessibilityElementsHidden importantForAccessibility="no" /> : null}
       <View style={[StyleSheet.absoluteFill, { backgroundColor: desk, opacity: photoUrl ? 0.72 : 1 }]} pointerEvents="none" />
+      {w && h ? (
+        <>
+          {/* Grain in the desk, running along its length, and a pool of light that falls off toward the edges. */}
+          <Svg width={w} height={h} style={StyleSheet.absoluteFill} pointerEvents="none">
+            <Path d={grain(w, h)} stroke={isDark ? 'rgba(255,255,255,0.028)' : 'rgba(70,45,10,0.07)'} strokeWidth={1} />
+          </Svg>
+          <LinearGradient pointerEvents="none" colors={isDark ? ['rgba(0,0,0,0.35)', 'rgba(0,0,0,0)', 'rgba(0,0,0,0.45)'] : ['rgba(60,40,10,0.10)', 'rgba(255,255,255,0.10)', 'rgba(60,40,10,0.16)']} locations={[0, 0.45, 1]} style={StyleSheet.absoluteFill} />
+          <LinearGradient pointerEvents="none" colors={isDark ? ['rgba(0,0,0,0.4)', 'rgba(0,0,0,0)', 'rgba(0,0,0,0.4)'] : ['rgba(60,40,10,0.09)', 'rgba(0,0,0,0)', 'rgba(60,40,10,0.09)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={StyleSheet.absoluteFill} />
+        </>
+      ) : null}
 
       <Reanimated.View style={[StyleSheet.absoluteFill, tilt]} pointerEvents="box-none">
       <Animated.View
@@ -115,6 +135,7 @@ export default function BookFrame({ children, photoUrl, bookmarked, reduce, turn
               </Reanimated.View>
               <LinearGradient colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.10)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: 12 }} />
               <LinearGradient colors={isDark ? ['rgba(255,255,255,0.06)', 'rgba(255,255,255,0)', 'rgba(0,0,0,0.12)'] : ['rgba(255,255,255,0.28)', 'rgba(255,255,255,0)', 'rgba(60,40,10,0.07)']} locations={[0, 0.45, 1]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+              <View style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: 1, backgroundColor: 'rgba(255,255,255,0.5)' }} />
               {/* The paper catches the light along its top edge and falls into shade at the foot. */}
               <View style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 1, backgroundColor: 'rgba(255,255,255,0.55)' }} />
               <LinearGradient colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.07)']} style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 28 }} />
