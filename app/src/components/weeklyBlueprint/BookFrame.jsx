@@ -42,6 +42,12 @@ export default function BookFrame({ children, photoUrl, bookmarked, reduce, turn
     return { opacity: Math.min(1, Math.abs(u - Math.round(u)) * 2.4) }
   })
 
+  // The whole book leans back a little under a camera, and sways toward the leaf while it turns.
+  const tilt = useAnimatedStyle(() => {
+    const u = pageW ? tx.value / pageW : 0
+    const f = u - Math.round(u)
+    return { transform: [{ perspective: 1300 }, { rotateX: '5deg' }, { rotateY: `${(-f * 6).toFixed(2)}deg` }] }
+  })
   const restStyle = useAnimatedStyle(() => {
     const u = pageW ? tx.value / pageW : 0
     return { opacity: Math.max(0, 1 - Math.abs(u - Math.round(u)) * 7) }
@@ -61,6 +67,7 @@ export default function BookFrame({ children, photoUrl, bookmarked, reduce, turn
       {photoUrl ? <Image source={{ uri: photoUrl }} blurRadius={22} resizeMode="cover" style={[StyleSheet.absoluteFill, { opacity: 0.55 }]} accessibilityElementsHidden importantForAccessibility="no" /> : null}
       <View style={[StyleSheet.absoluteFill, { backgroundColor: desk, opacity: photoUrl ? 0.72 : 1 }]} pointerEvents="none" />
 
+      <Reanimated.View style={[StyleSheet.absoluteFill, tilt]} pointerEvents="box-none">
       <Animated.View
         style={[
           StyleSheet.absoluteFill,
@@ -77,6 +84,9 @@ export default function BookFrame({ children, photoUrl, bookmarked, reduce, turn
           <>
             {/* The stack of paper under the page, on the right and along the bottom. */}
             <Svg width={w} height={h} style={StyleSheet.absoluteFill} pointerEvents="none">
+              {/* The back board of the hardback, a little larger than the pages, so the book has thickness. */}
+              <Rect x={INSET_L - 3} y={TOP - 3} width={cardW + 12} height={cardH + 11} rx={7} fill={isDark ? '#24426B' : '#16294A'} />
+              <Rect x={INSET_L - 3} y={TOP + cardH + 5} width={cardW + 12} height={3} rx={1.5} fill="rgba(0,0,0,0.28)" />
               {PAPER.map((c, i) => (
                 <Rect key={`r${i}`} x={INSET_L + cardW + i} y={TOP + 8 + i} width={1} height={Math.max(0, cardH - 14 - i * 2)} fill={c} />
               ))}
@@ -84,7 +94,7 @@ export default function BookFrame({ children, photoUrl, bookmarked, reduce, turn
                 <Rect key={`b${i}`} x={INSET_L + 10 + i} y={TOP + cardH + i} width={Math.max(0, cardW - 20 - i * 2)} height={1} fill={c} />
               ))}
             </Svg>
-            <View pointerEvents="none" style={[s.shadow, { left: INSET_L, top: TOP, width: cardW, height: cardH, backgroundColor: paper }]} />
+            <View pointerEvents="none" style={[s.shadow, { left: INSET_L - 3, top: TOP - 3, width: cardW + 12, height: cardH + 11, backgroundColor: isDark ? '#24426B' : '#16294A' }]} />
           </>
         ) : null}
 
@@ -100,6 +110,7 @@ export default function BookFrame({ children, photoUrl, bookmarked, reduce, turn
                 <LinearGradient colors={['rgba(0,0,0,0.34)', 'rgba(0,0,0,0)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={StyleSheet.absoluteFill} />
               </Reanimated.View>
               <LinearGradient colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.10)']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: 12 }} />
+              <LinearGradient colors={isDark ? ['rgba(255,255,255,0.06)', 'rgba(255,255,255,0)', 'rgba(0,0,0,0.12)'] : ['rgba(255,255,255,0.28)', 'rgba(255,255,255,0)', 'rgba(60,40,10,0.07)']} locations={[0, 0.45, 1]} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
               {/* The paper catches the light along its top edge and falls into shade at the foot. */}
               <View style={{ position: 'absolute', left: 0, right: 0, top: 0, height: 1, backgroundColor: 'rgba(255,255,255,0.55)' }} />
               <LinearGradient colors={['rgba(0,0,0,0)', 'rgba(0,0,0,0.07)']} style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 28 }} />
@@ -150,6 +161,7 @@ export default function BookFrame({ children, photoUrl, bookmarked, reduce, turn
           </Svg>
         ) : null}
       </Animated.View>
+      </Reanimated.View>
     </View>
   )
 }
@@ -158,7 +170,7 @@ const s = StyleSheet.create({
   room: { flex: 1, overflow: 'hidden' },
   shadow: {
     position: 'absolute', borderRadius: 7,
-    shadowColor: '#000', shadowOpacity: 0.42, shadowRadius: 20, shadowOffset: { width: 0, height: 12 },
+    shadowColor: '#000', shadowOpacity: 0.5, shadowRadius: 26, shadowOffset: { width: 0, height: 18 },
     elevation: 12,
   },
 })
