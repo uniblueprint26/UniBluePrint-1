@@ -374,11 +374,14 @@ export default function WeeklyIssueEditorScreen({ navigation }) {
               placeholder="e.g. Back to Campus"
               placeholderTextColor={colors.light}
             />
-            <TouchableOpacity style={[s.saveBtn, { marginTop: 14 }]} activeOpacity={0.8} onPress={() => openAsReader(activeIssue)} accessibilityRole="button">
+            <TouchableOpacity style={[s.saveBtn, { marginTop: 14 }]} activeOpacity={0.8} onPress={() => navigation.navigate('WeeklyCover', { issueId: activeIssue.id })} accessibilityRole="button">
+              <Text style={s.saveBtnText}>Design the cover</Text>
+            </TouchableOpacity>
+            <TouchableOpacity style={[s.saveBtn, { marginTop: 10 }]} activeOpacity={0.8} onPress={() => openAsReader(activeIssue)} accessibilityRole="button">
               <Text style={s.saveBtnText}>Open as a reader</Text>
             </TouchableOpacity>
             <Text style={[s.fieldHint, { marginTop: 8 }]}>
-              Status: {STATUS_LABELS[issueStatus(activeIssue)] || 'Draft'}. For covers, pages, templates, scheduling and review, use the Weekly Blueprint editor in the Tools tab on the website.
+              Status: {STATUS_LABELS[issueStatus(activeIssue)] || 'Draft'}. Pages, templates, scheduling and review are in the Weekly Blueprint editor in the Tools tab on the website.
             </Text>
             <View style={s.publishRow}>
               <View style={{ flex: 1 }}>

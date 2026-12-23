@@ -1,6 +1,7 @@
 import { tap as pullTap } from '../lib/haptics'
 import { useCallback, useMemo, useState } from 'react'
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet, RefreshControl, ActivityIndicator, Linking } from 'react-native'
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet, ActivityIndicator, Linking } from 'react-native'
+import RefreshControl from '../components/ui/BrandRefresh'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useFocusEffect } from '@react-navigation/native'
 import Svg, { Circle as SvgCircle } from 'react-native-svg'

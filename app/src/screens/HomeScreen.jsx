@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from 'react'
-import { View, Text, TouchableOpacity, ScrollView, FlatList, Linking, Platform, useWindowDimensions, Share, ActivityIndicator, Alert, RefreshControl } from 'react-native'
+import { View, Text, TouchableOpacity, ScrollView, FlatList, Linking, Platform, useWindowDimensions, Share, ActivityIndicator, Alert } from 'react-native'
+import RefreshControl from '../components/ui/BrandRefresh'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { CheckCircle2 } from 'lucide-react-native'
 import { useFocusEffect } from '@react-navigation/native'

@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet, RefreshControl } from 'react-native'
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native'
+import RefreshControl from '../../components/ui/BrandRefresh'
 import { tap } from '../../lib/haptics'
 import { MessageSquare, Pin } from 'lucide-react-native'
 import Card from '../ui/Card'

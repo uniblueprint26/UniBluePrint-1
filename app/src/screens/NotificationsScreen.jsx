@@ -1,6 +1,7 @@
 import { tap as pullTap } from '../lib/haptics'
 import { useState, useEffect, useCallback, useMemo } from 'react'
-import { ScrollView, View, Text, TouchableOpacity, StyleSheet, RefreshControl, ActivityIndicator, Alert } from 'react-native'
+import { ScrollView, View, Text, TouchableOpacity, StyleSheet, ActivityIndicator, Alert } from 'react-native'
+import RefreshControl from '../components/ui/BrandRefresh'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useFocusEffect } from '@react-navigation/native'
 import { Bell, Users, BookOpen, Wallet, MessageCircle, Tag, Flame, SlidersHorizontal, UserPlus } from 'lucide-react-native'

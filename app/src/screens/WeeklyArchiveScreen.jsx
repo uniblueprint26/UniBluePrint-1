@@ -8,7 +8,8 @@
  */
 import { tap as pullTap } from '../lib/haptics'
 import { useState, useEffect, useCallback } from 'react'
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet, RefreshControl } from 'react-native'
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native'
+import RefreshControl from '../components/ui/BrandRefresh'
 import { Image } from 'expo-image'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Bookmark, ChevronRight } from 'lucide-react-native'

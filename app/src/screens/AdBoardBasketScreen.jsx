@@ -12,7 +12,8 @@
  */
 import { tap as pullTap } from '../lib/haptics'
 import { useState, useEffect, useCallback, useMemo, useRef } from 'react'
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet, RefreshControl } from 'react-native'
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native'
+import RefreshControl from '../components/ui/BrandRefresh'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Plus, Sparkles, PackageOpen, Pin, Tag } from 'lucide-react-native'
 import AppHeader, { PageTitle } from '../components/ui/AppHeader'

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
-import { ScrollView, View, Text, TouchableOpacity, StyleSheet, RefreshControl } from 'react-native'
+import { ScrollView, View, Text, TouchableOpacity, StyleSheet } from 'react-native'
+import RefreshControl from '../components/ui/BrandRefresh'
 import { tap } from '../lib/haptics'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import {

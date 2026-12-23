@@ -1,9 +1,7 @@
 import { useState, useEffect, useMemo } from 'react'
 import { tap } from '../lib/haptics'
-import {
-  ScrollView, View, Text, TouchableOpacity, RefreshControl,
-  StyleSheet,
-} from 'react-native'
+import { ScrollView, View, Text, TouchableOpacity, StyleSheet } from 'react-native'
+import RefreshControl from '../components/ui/BrandRefresh'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import {
   FileText, Users, BookMarked, Star, Briefcase, GraduationCap, Lightbulb,

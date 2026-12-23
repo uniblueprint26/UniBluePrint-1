@@ -15,7 +15,8 @@
  */
 import { tap as pullTap } from '../lib/haptics'
 import { useState, useEffect, useCallback, useRef } from 'react'
-import { View, Text, ScrollView, TouchableOpacity, StyleSheet, RefreshControl } from 'react-native'
+import { View, Text, ScrollView, TouchableOpacity, StyleSheet } from 'react-native'
+import RefreshControl from '../components/ui/BrandRefresh'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Plus, WifiOff } from 'lucide-react-native'
 import AppHeader, { PageTitle } from '../components/ui/AppHeader'

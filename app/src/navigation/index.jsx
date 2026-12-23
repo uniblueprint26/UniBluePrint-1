@@ -170,6 +170,7 @@ import PortalScreen            from '../screens/portal/PortalScreen'
 import FinanceHubScreen         from '../screens/hubs/FinanceHubScreen'
 import OperationsHubScreen      from '../screens/hubs/OperationsHubScreen'
 import WeeklyIssueEditorScreen  from '../screens/portals/WeeklyIssueEditorScreen'
+import WeeklyCoverScreen        from '../screens/portals/WeeklyCoverScreen'
 
 // Profile sub-screens
 import AboutScreen       from '../screens/AboutScreen'
@@ -369,6 +370,7 @@ function HomeStack() {
       <Stack.Screen name="FinanceHub"       component={FinanceHubScreen}       />
       <Stack.Screen name="OperationsHub"    component={OperationsHubScreen}    />
       <Stack.Screen name="WeeklyIssueEditor" component={WeeklyIssueEditorScreen} />
+      <Stack.Screen name="WeeklyCover"       component={WeeklyCoverScreen}       />
     </Stack.Navigator>
   )
 }
