@@ -8,10 +8,11 @@ import { useTheme } from '../../context/ThemeContext'
 import {
   getFinanceRevenueSnapshot, getFinanceOneTimePayments, getFinanceMarginSummary, getFinanceCommissionSummary,
   getFinancePartnerPayoutSummary, getFinanceCoachPayoutSummary, getFinancePendingCoachPayouts, getFinancePayoutFailureQueue,
-  getFinanceRevenueByCohort, getFinanceCoachRevenueComparison, getMoneyRequests, decideMoneyRequest, findRising,
+  getFinanceRevenueByCohort, getFinanceCoachRevenueComparison, getMoneyRequests, getFinanceRevenueByTier, getPartnerTierAdminList, decideMoneyRequest, findRising,
 } from '../../lib/studioMetrics'
+import FinanceToolkit, { TIER_LABELS } from '../../components/hub/FinanceToolkit'
 import {
-  HUB_ACCENTS, HubScreen, Panel, SectionTitle, Glance, Stats, Trend, Note, Callout, Chips, Comparison, TeamSections,
+  HUB_ACCENTS, HubScreen, Panel, SectionTitle, Glance, Stats, Trend, Note, Callout, Chips, Comparison, TeamSections, Bars,
   useTeamBlock, useStatus, fmt, fmtEuro, fmtDate,
 } from '../../components/hub/hubKit'
 
@@ -67,18 +68,22 @@ export default function FinanceHubScreen({ navigation }) {
   const [cohort, setCohort] = useState([])
   const [cmpRows, setCmpRows] = useState([])
   const [moneyReq, setMoneyReq] = useState([])
+  const [byTier, setByTier] = useState([])
+  const [clients, setClients] = useState([])
 
   const load = useCallback(async () => {
     setLoading(true); setError('')
     try {
-      const [r, o, m, c, p, cp, pcp, f, co, cm, mr] = await Promise.all([
+      const [r, o, m, c, p, cp, pcp, f, co, cm, mr, bt, cl] = await Promise.all([
         getFinanceRevenueSnapshot(range), getFinanceOneTimePayments(range), getFinanceMarginSummary(range), getFinanceCommissionSummary(range),
         getFinancePartnerPayoutSummary(), getFinanceCoachPayoutSummary(), getFinancePendingCoachPayouts(), getFinancePayoutFailureQueue(),
         getFinanceRevenueByCohort(), getFinanceCoachRevenueComparison(win), getMoneyRequests(),
+        getFinanceRevenueByTier(range), getPartnerTierAdminList(),
       ])
       setRev(r.value || EMPTY_REV); setOne(o.value || EMPTY_ONE); setMargin(m.value || EMPTY_MARGIN); setComm(c.value || EMPTY_COMM)
       setPay(p.value || EMPTY_PAY); setCoach(cp.value || EMPTY_COACH); setPending(pcp.value || []); setFailures(f.value || [])
       setCohort(co.value || []); setCmpRows(cm.value || []); setMoneyReq(mr.value || [])
+      setByTier(bt.value || []); setClients(cl.value || [])
     } catch (e) { setError(e.message || 'Could not load dashboard data.') } finally { setLoading(false) }
   }, [range, win])
   useEffect(() => { load() }, [load])
@@ -112,6 +117,23 @@ export default function FinanceHubScreen({ navigation }) {
       <Panel>
         <SectionTitle eyebrow="Time range" title="Show numbers for" />
         <Chips accent={ACCENT} value={range} onChange={setRange} options={RANGES} />
+      </Panel>
+
+      <Panel>
+        <SectionTitle eyebrow="Revenue" title="Coaching revenue by tier" caption="Collected coach payments this period, grouped by Partner Tier." />
+        <Bars accent={ACCENT} format={v => `\u20AC${Math.round(v)}`} empty="No real coaching revenue this period." data={byTier.map(r => ({ name: TIER_LABELS[r.tier] || r.tier, value: Number(r.revenue_cents) / 100 }))} />
+      </Panel>
+      <Panel>
+        <SectionTitle eyebrow="Revenue" title="One-time revenue by source" caption="Foundation, coaching and board listings this period." />
+        <Bars accent={ACCENT} format={v => `\u20AC${Math.round(v)}`} data={[{ name: 'Foundation', value: one.foundation_revenue_cents / 100 }, { name: 'Coaching', value: one.coach_revenue_cents / 100 }, { name: 'Board listings', value: one.board_listing_revenue_cents / 100 }]} />
+      </Panel>
+      <Panel>
+        <SectionTitle eyebrow="Coaches" title="Payout status (all time)" caption="Coach Stripe Connect transfer counts." />
+        <Bars accent={ACCENT} empty="No coach Stripe Connect transfers recorded yet." data={[{ name: 'Pending', value: coach.pending_count, color: st.yellow }, { name: 'Transferred', value: coach.transferred_count, color: st.green }, { name: 'Failed', value: coach.failed_count, color: st.red }]} />
+      </Panel>
+      <Panel>
+        <SectionTitle eyebrow="Margin" title="Gross vs paid to coaches" caption={`UBP take-home this period: ${fmtEuro(margin.ubp_margin_cents)}${margin.margin_pct != null ? ` (${Number(margin.margin_pct).toFixed(1)}% margin)` : ''}.`} />
+        <Bars accent={ACCENT} format={v => `\u20AC${Math.round(v)}`} data={[{ name: 'Gross collected', value: margin.gross_collected_cents / 100 }, { name: 'Paid to coaches', value: margin.paid_to_coaches_cents / 100 }]} />
       </Panel>
 
       <Panel>
@@ -204,6 +226,8 @@ export default function FinanceHubScreen({ navigation }) {
       <Comparison entityLabel={cmp.any ? 'Top real-revenue coach this window' : 'No real coach revenue yet this window'} value={cmp.value} topValue={cmp.top} lowestValue={cmp.low}
         lastPeriodValue={cmp.last} unit="EUR" window={win} onWindowChange={setWin} accent={ACCENT}
         emptyNote={!cmp.any ? 'Every coach shows zero real revenue this window. This fills in once real bookings are paid.' : (cmp.rising ? `Rising this window: a real ${cmp.rising.changePct}% week-over-week increase among coaches with revenue. The coach is not named.` : null)} />
+
+      <FinanceToolkit clients={clients} setClients={setClients} isLead={block.isLead} onError={setError} />
 
       <Panel>
         <SectionTitle eyebrow="Requests" title="Money requests from other teams" caption="Approve or deny a team's request for spend." />

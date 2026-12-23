@@ -92,6 +92,28 @@ export default function LegalHubScreen({ navigation }) {
       </Panel>
 
       <Panel>
+        <SectionTitle eyebrow="Compliance" title="GDPR requests" caption={gdpr.length === 0 ? 'No requests on file today.' : 'Real requests, by status.'} />
+        <Bars accent={ACCENT} empty="No GDPR requests on file." data={[
+          { name: 'Open', value: open, color: st.yellow }, { name: 'Overdue', value: overdue, color: st.red },
+          { name: 'Completed', value: completed, color: st.green }, { name: 'Rejected', value: rejected, color: st.grey },
+        ]} />
+      </Panel>
+
+      <Panel>
+        <SectionTitle eyebrow="Compliance" title="Acknowledgement coverage" caption="Share of active users who have acknowledged the latest version of each document." />
+        <Bars accent={ACCENT} format={v => `${v}%`} empty="No acknowledgement data yet." data={ack.map(a => ({ name: DOC_TYPES[a.document_type] || a.document_type, value: a.coverage_pct ?? 0 }))} />
+      </Panel>
+
+      <Panel>
+        <SectionTitle eyebrow="Tasks" title="Legal tasks by status" caption={block.tasks.length === 0 ? 'No tasks created yet.' : 'Tasks for the Legal team.'} />
+        <Bars accent={ACCENT} empty="No tasks yet." data={[
+          { name: 'To do', value: block.tasks.filter(t => t.status === 'todo').length, color: st.grey },
+          { name: 'In progress', value: block.tasks.filter(t => t.status === 'in_progress').length, color: st.yellow },
+          { name: 'Done', value: block.tasks.filter(t => t.status === 'done').length, color: st.green },
+        ]} />
+      </Panel>
+
+      <Panel>
         <SectionTitle eyebrow="Contracts Register" title="Partner and coach contracts" caption="Update a status as the paperwork moves." />
         {contracts.length === 0 ? <Note icon={Inbox}>No contracts tracked yet.</Note> : (
           <View style={{ gap: 8 }}>

@@ -115,6 +115,15 @@ export default function TechHubScreen({ navigation }) {
       </Panel>
 
       <Panel>
+        <SectionTitle eyebrow="Live health" title="Advisor findings mix" caption="Security and performance combined into one mix." />
+        <Bars accent={ACCENT} empty="No advisor snapshot captured yet." data={[
+          { name: 'Error', value: sev.security.ERROR + sev.performance.ERROR, color: st.red },
+          { name: 'Warn', value: sev.security.WARN + sev.performance.WARN, color: st.yellow },
+          { name: 'Info', value: sev.security.INFO + sev.performance.INFO, color: st.grey },
+        ]} />
+      </Panel>
+
+      <Panel>
         <SectionTitle eyebrow="Drill-down" title="Advisor findings by check" caption="Every check the advisors report, with its severity and count." />
         <Rows empty="No advisor snapshot captured yet." rows={findings.map(f => ({
           key: `${f.category}-${f.lint_name}`, title: f.title, sub: `${f.category} \u00B7 ${f.level}`, value: fmt(f.finding_count),
