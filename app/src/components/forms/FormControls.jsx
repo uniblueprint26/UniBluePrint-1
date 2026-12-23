@@ -207,16 +207,16 @@ function __gs_s(colors) {
     borderWidth: 1.5, borderColor: colors.border, backgroundColor: colors.surface,
   },
   choicePillActive: { backgroundColor: colors.accentBg, borderColor: colors.accentBg },
-  choicePillAccent: { borderColor: colors.gold, borderWidth: 1.5 },
+  choicePillAccent: { borderColor: colors.accentBg, borderWidth: 1.5 },
   choicePillText: { fontFamily: fonts.sansMedium, fontSize: 13, color: colors.textPrimary },
   choicePillTextActive: { color: colors.accentFg },
   choicePillBadge: {
     position: 'absolute', top: -8, left: 12,
-    backgroundColor: colors.gold, borderRadius: radius.pill,
+    backgroundColor: colors.accentBg, borderRadius: radius.pill,
     paddingHorizontal: 7, paddingVertical: 2,
   },
   choicePillBadgeText: {
-    fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.navy, letterSpacing: 0.4,
+    fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.accentFg, letterSpacing: 0.4,
   },
 
   tagRow: { flexDirection: 'row', gap: 8 },

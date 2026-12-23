@@ -72,9 +72,9 @@ export function coachProfileStyles(colors) {
   avatarOuter: {
     width: 116, height: 116, borderRadius: 58,
     backgroundColor: 'rgba(245,240,232,0.08)',
-    borderWidth: 2, borderColor: 'rgba(201,162,75,0.45)',
+    borderWidth: 2, borderColor: 'rgba(245,240,232,0.45)',
     alignItems: 'center', justifyContent: 'center',
-    shadowColor: colors.gold,
+    shadowColor: '#000',
     shadowOpacity: 0.25,
     shadowRadius: 24,
     shadowOffset: { width: 0, height: 0 },
@@ -135,7 +135,7 @@ export function coachProfileStyles(colors) {
     marginHorizontal: spacing.md, marginBottom: spacing.lg,
     backgroundColor: colors.surface,
     borderRadius: 10,
-    borderLeftWidth: 3, borderLeftColor: colors.gold,
+    borderLeftWidth: 3, borderLeftColor: colors.textSecondary,
     ...shadows.card,
     padding: 18, alignItems: 'center',
   },
@@ -176,12 +176,12 @@ export function coachProfileStyles(colors) {
   galleryImage: { width: '100%', height: '100%' },
   galleryDots: { flexDirection: 'row', justifyContent: 'center', gap: 6, marginTop: 10 },
   galleryDot: { width: 6, height: 6, borderRadius: 3, backgroundColor: 'rgba(30,58,95,0.18)' },
-  galleryDotActive: { backgroundColor: colors.gold, width: 16 },
+  galleryDotActive: { backgroundColor: colors.textPrimary, width: 16 },
 
   // Quote
   quoteBlock: {
     backgroundColor: colors.surface,
-    borderLeftWidth: 3, borderLeftColor: colors.gold,
+    borderLeftWidth: 3, borderLeftColor: colors.textSecondary,
     borderRadius: 6, padding: 18, ...shadows.card,
   },
   quoteText: { fontFamily: fonts.serif, fontSize: 15, color: colors.textPrimary, lineHeight: 24, fontStyle: 'italic' },

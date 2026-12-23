@@ -260,14 +260,14 @@ export async function fetchSavedPostsWithData(userId) {
   if (!userId) return []
   const { data, error } = await supabase
     .from('feed_saved_posts')
-    .select('post_id, created_at, feed_posts(*)')
+    .select('post_id, created_at, collection_id, feed_posts(*)')
     .eq('user_id', userId)
     .order('created_at', { ascending: false })
     .limit(200) // the newest 200 saves. Each one brings the whole post with it.
   if (error) throw error
   return (data || [])
     .filter(row => row.feed_posts)
-    .map(row => ({ ...row.feed_posts, _savedAt: row.created_at }))
+    .map(row => ({ ...row.feed_posts, _savedAt: row.created_at, _collectionId: row.collection_id || null }))
 }
 
 // Who can see a post. Matches feed_posts.audience (text, default 'course'):
@@ -383,4 +383,32 @@ export function buildFeedRenderList(posts, { buzzingHighlight, placement, sugges
     }
   })
   return items
+}
+
+
+// ── Saved collections ────────────────────────────────────────────────────────
+// Named folders for saved posts. Private to the member. Deleting a folder keeps the saves.
+
+export async function fetchCollections(userId) {
+  if (!userId) return []
+  const { data, error } = await supabase.from('feed_save_collections').select('id, name').eq('user_id', userId).order('created_at')
+  if (error) throw error
+  return data || []
+}
+
+export async function createCollection(userId, name) {
+  const { data, error } = await supabase.from('feed_save_collections').insert({ user_id: userId, name: String(name).trim().slice(0, 40) }).select('id, name').single()
+  if (error) throw error
+  return data
+}
+
+export async function deleteCollection(id) {
+  const { error } = await supabase.from('feed_save_collections').delete().eq('id', id)
+  if (error) throw error
+}
+
+// collectionId null puts the save back in All saved.
+export async function moveSavedPost(userId, postId, collectionId) {
+  const { error } = await supabase.from('feed_saved_posts').update({ collection_id: collectionId }).eq('user_id', userId).eq('post_id', postId)
+  if (error) throw error
 }

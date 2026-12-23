@@ -228,8 +228,8 @@ export const STARTER_POSTS = {
     { id: 'intl-3', title: 'Say hello', body: 'Where are you from, and what is one thing you wish you had known before you arrived? Share it for the next person.' },
   ],
   'course-boards': [
-    { id: 'cb-1', title: 'Find the people on your course', body: 'Post the name of your course, programme or workplace, so others on the same path can find you. Short and exact works best.' },
-    { id: 'cb-2', title: 'Ask what you would ask a friend', body: 'Not sure about a module, a placement or a first week? Ask here. Someone a year ahead of you has been through it.' },
+    { id: 'cb-1', title: 'Find your people', body: 'Post what you are working on, whether it is a course, a trade or a job, so others on the same path can find you. Short and exact works best.' },
+    { id: 'cb-2', title: 'Ask what you would ask a friend', body: 'Not sure about a first week, a placement or a next step? Ask here. Someone a year ahead of you has been through it.' },
   ],
   notes: [
     { id: 'notes-1', title: 'Share your own notes, not someone else\u2019s', body: 'Only share notes you wrote yourself, or that the author said you can pass on. Do not post textbook scans or lecturer slides unless you are allowed to.' },

@@ -190,6 +190,7 @@ export default function NotificationsScreen({ navigation }) {
   const { prefs, save: savePrefs, failed: prefsFailed } = useNotificationPrefs(user?.id)
   const [prefsOpen, setPrefsOpen] = useState(false)
   const [onlyUnread, setOnlyUnread] = useState(false)
+  const [byBlueprint, setByBlueprint] = useState(false)
   const [allNotifications, setNotifications] = useState([])
   const { enabled: foundationOpen } = useFoundationEnabled()
   const notifications = useMemo(
@@ -265,6 +266,17 @@ export default function NotificationsScreen({ navigation }) {
     earlier: shown.filter(n => !isToday(n.created_at)),
   }), [shown])
 
+  // Grouped by blueprint: one block per pillar (Foundation, Elevation, Lifestyle, Campus Connect,
+  // Course Connect), then Messages and people, Ad Board, Money and the rest. Empty blocks are hidden.
+  const blueprintGroups = useMemo(() => {
+    const order = [
+      ['foundation', 'Foundation'], ['elevation', 'Elevation'], ['lifestyle', 'Lifestyle'], ['campus', 'Campus Connect'], ['course', 'Course Connect'],
+      ['social', 'Messages and people'], ['adboard', 'Ad Board'], ['money', 'Money'], ['neutral', 'Everything else'],
+    ]
+    const keyOf = n => { const m = CATEGORY_META[n.category] || { tone: 'neutral' }; return m.pillar || m.tone || 'neutral' }
+    return order.map(([k, title]) => ({ key: k, title, items: shown.filter(n => keyOf(n) === k) })).filter(g => g.items.length > 0)
+  }, [shown])
+
   return (
     <View style={styles.screen}>
       <AppHeader navigation={navigation} showBack unreadCount={unreadCount} />
@@ -293,6 +305,9 @@ export default function NotificationsScreen({ navigation }) {
           <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 0, right: 0 }} onPress={() => setOnlyUnread(true)} style={[styles.pill, onlyUnread && styles.pillOn]} accessibilityRole="button" accessibilityState={{ selected: onlyUnread }}>
             <Text style={[styles.pillText, onlyUnread && styles.pillTextOn]}>{hasUnread ? `Unread ${unreadCount}` : 'Unread'}</Text>
           </TouchableOpacity>
+          <TouchableOpacity hitSlop={{ top: 4, bottom: 4, left: 0, right: 0 }} onPress={() => setByBlueprint(v => !v)} style={[styles.pill, byBlueprint && styles.pillOn]} accessibilityRole="button" accessibilityState={{ selected: byBlueprint }}>
+            <Text style={[styles.pillText, byBlueprint && styles.pillTextOn]}>By blueprint</Text>
+          </TouchableOpacity>
           <View style={{ flex: 1 }} />
           {hasUnread ? (
             <TouchableOpacity onPress={markAllRead} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Mark all as read" style={styles.markAll}>
@@ -308,8 +323,12 @@ export default function NotificationsScreen({ navigation }) {
         ) : notifications.length > 0 ? (
           shown.length > 0 ? (
             <>
-              <Group title="Today" items={today} onPress={handlePress} />
-              <Group title="Earlier" items={earlier} onPress={handlePress} />
+              {byBlueprint ? blueprintGroups.map(g => <Group key={g.key} title={g.title} items={g.items} onPress={handlePress} />) : (
+                <>
+                  <Group title="Today" items={today} onPress={handlePress} />
+                  <Group title="Earlier" items={earlier} onPress={handlePress} />
+                </>
+              )}
             </>
           ) : (
             <Text style={styles.noUnread}>Nothing unread. You are all caught up.</Text>

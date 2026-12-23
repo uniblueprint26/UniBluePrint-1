@@ -90,7 +90,7 @@ export default function CoDirectorHubScreen({ navigation }) {
 
   return (
     <HubScreen hubKey={TEAM} title="Co-Director Dashboard" accent={ACCENT} navigation={navigation}
-      subtitle="One rollup of Finance, Legal, Tech, Outreach and Marketing. Every figure is read live from each team's own dashboard."
+      subtitle="One rollup of Outreach, Marketing, Finance, Tech and Legal. Every figure is read live from each team's own dashboard."
       error={error || block.error} loading={loading} onRefresh={async () => { await load(); await block.reload() }}
       glance={<Glance items={glance} accent={ACCENT} />}>
 

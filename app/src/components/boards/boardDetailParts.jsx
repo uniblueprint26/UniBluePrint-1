@@ -7,7 +7,7 @@ export function Stars({ value, size = 12 }) {
   return (
     <View style={{ flexDirection: 'row', gap: 1 }}>
       {[1, 2, 3, 4, 5].map(n => (
-        <Star key={n} size={size} color={colors.gold} fill={n <= Math.round(value) ? colors.gold : 'transparent'} strokeWidth={1.4} />
+        <Star key={n} size={size} color={colors.accentBg} fill={n <= Math.round(value) ? colors.accentBg : 'transparent'} strokeWidth={1.4} />
       ))}
     </View>
   )

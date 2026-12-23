@@ -17,7 +17,7 @@ export default function FoundingPartnerBadge({ founding = false, compact = false
   if (!founding) return null
   return (
     <View style={[styles.badge, compact && styles.badgeCompact, style]}>
-      <Award size={compact ? 11 : 13} color={colors.goldDeep} />
+      <Award size={compact ? 11 : 13} color={colors.textPrimary} />
       <Text style={[styles.text, compact && styles.textCompact]}>Founding Partner</Text>
     </View>
   )
@@ -43,7 +43,7 @@ function __gs_styles(colors) {
   text: {
     fontFamily: fonts.sansSemiBold,
     fontSize: 11,
-    color: colors.goldDeep,
+    color: colors.textPrimary,
     letterSpacing: 0.2,
   },
   textCompact: {

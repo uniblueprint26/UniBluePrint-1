@@ -157,7 +157,7 @@ export default function RedemptionCodeSheet({ partner, visible, onClose }) {
 
           {state.loading && !state.code && !state.requiresPro && (
             <View style={styles.loadingBlock}>
-              <ActivityIndicator color={colors.gold} />
+              <ActivityIndicator color={colors.textPrimary} />
             </View>
           )}
 

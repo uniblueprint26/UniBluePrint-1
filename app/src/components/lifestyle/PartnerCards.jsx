@@ -457,7 +457,7 @@ export function PartnerExpandCard({ partner, visible, onClose, onViewFull }) {
                   : `https://www.tiktok.com/@${social.handle}`,
               )}
             >
-              <AtSign size={13} color={colors.gold} />
+              <AtSign size={13} color={colors.textSecondary} />
               <Text style={styles.expandSocialText}>@{social.handle}</Text>
             </TouchableOpacity>
           )}
@@ -773,7 +773,7 @@ export function getPartnerStyles(colors) {
     ...shadows.card,
   },
   gridCardHighlighted: {
-    borderWidth: 1.5, borderColor: colors.gold,
+    borderWidth: 1.5, borderColor: colors.accentBg,
   },
   gridCardAccent: { height: 4, marginHorizontal: -12, marginBottom: 10 },
   // Hero thumbnail bleeds edge-to-edge under the accent bar, above the
@@ -875,7 +875,7 @@ export function getPartnerStyles(colors) {
   },
   soonIconWrap: {
     width: 32, height: 32, borderRadius: 16,
-    backgroundColor: colors.gold,
+    backgroundColor: '#1E3A5F',
     alignItems: 'center', justifyContent: 'center',
   },
   soonBrand:    { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.textPrimary, marginTop: 10, lineHeight: 17, letterSpacing: 1 },
@@ -889,7 +889,7 @@ export function getPartnerStyles(colors) {
     paddingHorizontal: 12, paddingVertical: 10, marginBottom: 8,
     borderWidth: 1, borderColor: colors.border,
   },
-  listRowHighlighted: { borderColor: colors.gold, borderWidth: 1.5 },
+  listRowHighlighted: { borderColor: colors.accentBg, borderWidth: 1.5 },
   listRowName:     { fontFamily: fonts.serif, fontSize: 14.5, color: colors.textPrimary },
   listRowCategory: { fontFamily: fonts.sans, fontSize: 11.5, color: colors.muted, marginTop: 2 },
   listRowDealPill: {
@@ -934,7 +934,7 @@ export function getPartnerStyles(colors) {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5,
     marginTop: 10,
   },
-  expandSocialText: { fontFamily: fonts.sansMedium, fontSize: 14, color: colors.gold },
+  expandSocialText: { fontFamily: fonts.sansMedium, fontSize: 14, color: colors.textSecondary },
   expandViewFullBtn: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
     marginTop: 20, paddingVertical: 12, borderRadius: radius.button,

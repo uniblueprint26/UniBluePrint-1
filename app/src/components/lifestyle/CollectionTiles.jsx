@@ -214,7 +214,7 @@ export function getCollectionStyles(colors) {
   },
   heroCaption: { padding: 16 },
   heroFeaturedTag: {
-    fontFamily: fonts.sansBold, fontSize: 11, color: colors.gold,
+    fontFamily: fonts.sansBold, fontSize: 11, color: colors.textSecondary,
     letterSpacing: 1, marginBottom: 6,
   },
   heroBrand:   { fontFamily: fonts.serif, fontSize: 22, color: colors.textPrimary },

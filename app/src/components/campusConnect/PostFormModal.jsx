@@ -54,7 +54,7 @@ function StarPicker({ value, onChange }) {
     <View style={{ flexDirection: 'row', gap: 6 }}>
       {[1, 2, 3, 4, 5].map(n => (
         <TouchableOpacity key={n} onPress={() => onChange(n)} hitSlop={{ top: 6, bottom: 6, left: 4, right: 4 }} accessibilityRole="button" accessibilityLabel={`${n} star${n !== 1 ? 's' : ''}`}>
-          <Star size={24} color={colors.gold} fill={n <= value ? colors.gold : 'transparent'} strokeWidth={1.6} />
+          <Star size={24} color={colors.accentBg} fill={n <= value ? colors.accentBg : 'transparent'} strokeWidth={1.6} />
         </TouchableOpacity>
       ))}
     </View>

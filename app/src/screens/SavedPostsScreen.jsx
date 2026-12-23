@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { View, Text, FlatList, StyleSheet, Share } from 'react-native'
+import { View, Text, FlatList, StyleSheet, Share, ScrollView, TouchableOpacity, Alert, Modal, TextInput } from 'react-native'
 import { useFocusEffect } from '@react-navigation/native'
 import { Bookmark, WifiOff } from 'lucide-react-native'
 import EmptyState from '../components/ui/EmptyState'
@@ -11,6 +11,7 @@ import { useSafeGoBack } from '../hooks/useSafeGoBack'
 import { FeedPostCard } from '../components/feed/FeedKit'
 import {
   fetchSavedPostsWithData, fetchMyReactions, setReaction, clearReaction, unsavePost,
+  fetchCollections, createCollection, deleteCollection, moveSavedPost,
 } from '../lib/feed'
 import Loader from '../components/ui/Loader'
 
@@ -32,12 +33,15 @@ export default function SavedPostsScreen({ navigation }) {
   const [loading, setLoading] = useState(true)
   // A failed load must not look like "No saved posts yet".
   const [failed, setFailed] = useState(false)
+  const [collections, setCollections] = useState([])
+  const [active, setActive] = useState('all') // 'all' | 'none' (not in a folder) | a collection id
 
   const load = useCallback(() => {
     if (!user?.id) { setLoading(false); return }
     let cancelled = false
     setLoading(true)
     setFailed(false)
+    fetchCollections(user.id).then(c => { if (!cancelled) setCollections(c) }).catch(() => {})
     fetchSavedPostsWithData(user.id)
       .then(async rows => {
         if (cancelled) return
@@ -93,6 +97,38 @@ export default function SavedPostsScreen({ navigation }) {
     try { await unsavePost(postId, user.id) } catch { load() }
   }
 
+  const visible = active === 'all' ? posts : active === 'none' ? posts.filter(p => !p._collectionId) : posts.filter(p => p._collectionId === active)
+
+  const [naming, setNaming] = useState(false)
+  const [folderName, setFolderName] = useState('')
+  async function saveFolder() {
+    const n = folderName.trim()
+    if (!n || !user?.id) return
+    try { const c = await createCollection(user.id, n); setCollections(list => [...list, c]); setActive(c.id); setNaming(false); setFolderName('') } catch { Alert.alert('Could not make that folder', 'You may already have one with that name.') }
+  }
+  const newFolder = () => { setFolderName(''); setNaming(true) }
+
+  function folderMenu(post) {
+    const move = async id => {
+      setPosts(list => list.map(p => p.id === post.id ? { ...p, _collectionId: id } : p))
+      try { await moveSavedPost(user.id, post.id, id) } catch { load() }
+    }
+    Alert.alert('Move to a folder', undefined, [
+      ...collections.map(c => ({ text: c.name, onPress: () => move(c.id) })),
+      ...(post._collectionId ? [{ text: 'Back to All saved', onPress: () => move(null) }] : []),
+      { text: 'Cancel', style: 'cancel' },
+    ])
+  }
+
+  function folderOptions(c) {
+    Alert.alert(c.name, undefined, [
+      { text: 'Delete folder', style: 'destructive', onPress: async () => {
+        try { await deleteCollection(c.id); setCollections(list => list.filter(x => x.id !== c.id)); setPosts(list => list.map(p => p._collectionId === c.id ? { ...p, _collectionId: null } : p)); if (active === c.id) setActive('all') } catch { Alert.alert('Could not delete that folder', 'Please try again.') }
+      } },
+      { text: 'Cancel', style: 'cancel' },
+    ])
+  }
+
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
       <ScreenHeader compact onBack={safeGoBack} title="Saved Posts" />
@@ -102,10 +138,28 @@ export default function SavedPostsScreen({ navigation }) {
           <Loader />
         </View>
       ) : (
+        <>
+        <View>
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
+            {[{ id: 'all', name: 'All saved' }, ...collections, ...(collections.length ? [{ id: 'none', name: 'No folder' }] : [])].map(c => {
+              const on = active === c.id
+              return (
+                <TouchableOpacity key={c.id} onPress={() => setActive(c.id)} onLongPress={c.id !== 'all' && c.id !== 'none' ? () => folderOptions(c) : undefined} accessibilityRole="button" accessibilityState={{ selected: on }}
+                  style={[styles.chip, { borderColor: colors.border, backgroundColor: on ? colors.accentBg : colors.surface }]}>
+                  <Text style={[styles.chipText, { color: on ? colors.accentFg : colors.textPrimary }]}>{c.name}</Text>
+                </TouchableOpacity>
+              )
+            })}
+            <TouchableOpacity onPress={newFolder} accessibilityRole="button" accessibilityLabel="New folder" style={[styles.chip, { borderColor: colors.border, backgroundColor: colors.surface }]}>
+              <Text style={[styles.chipText, { color: colors.textPrimary }]}>+ New folder</Text>
+            </TouchableOpacity>
+          </ScrollView>
+        </View>
         <FlatList
-          data={posts}
+          data={visible}
           keyExtractor={p => p.id}
           renderItem={({ item }) => (
+            <View>
             <FeedPostCard
               post={item}
               myMood={myReactions[item.id] || null}
@@ -116,6 +170,12 @@ export default function SavedPostsScreen({ navigation }) {
               onShare={() => handleShare(item)}
               onToggleSave={handleToggleSave}
             />
+            <TouchableOpacity onPress={() => folderMenu(item)} accessibilityRole="button" style={styles.folderBtn}>
+              <Text style={[styles.folderBtnText, { color: colors.textSecondary }]}>
+                {item._collectionId ? `In ${(collections.find(c => c._id === item._collectionId || c.id === item._collectionId) || {}).name || 'a folder'}. Move` : 'Add to a folder'}
+              </Text>
+            </TouchableOpacity>
+            </View>
           )}
           ListEmptyComponent={failed ? (
             <EmptyState
@@ -137,7 +197,21 @@ export default function SavedPostsScreen({ navigation }) {
           contentContainerStyle={{ paddingTop: 14, paddingBottom: 28 }}
           showsVerticalScrollIndicator={false}
         />
+        </>
       )}
+      <Modal visible={naming} transparent animationType="fade" onRequestClose={() => setNaming(false)}>
+        <View style={styles.modalScrim}>
+          <View style={[styles.modalCard, { backgroundColor: colors.surface, borderColor: colors.border }]}>
+            <Text style={[styles.emptyTitle, { marginTop: 0 }]}>New folder</Text>
+            <TextInput value={folderName} onChangeText={setFolderName} maxLength={40} autoFocus placeholder="Jobs, Ideas, Money" placeholderTextColor={colors.textTertiary}
+              style={[styles.modalInput, { color: colors.textPrimary, borderColor: colors.border }]} onSubmitEditing={saveFolder} returnKeyType="done" />
+            <View style={{ flexDirection: 'row', gap: 10, marginTop: 14 }}>
+              <TouchableOpacity onPress={() => setNaming(false)} accessibilityRole="button" style={[styles.chip, { borderColor: colors.border, flex: 1, alignItems: 'center' }]}><Text style={[styles.chipText, { color: colors.textPrimary }]}>Cancel</Text></TouchableOpacity>
+              <TouchableOpacity onPress={saveFolder} accessibilityRole="button" style={[styles.chip, { borderColor: colors.accentBg, backgroundColor: colors.accentBg, flex: 1, alignItems: 'center' }]}><Text style={[styles.chipText, { color: colors.accentFg }]}>Save</Text></TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </Modal>
     </View>
   )
 }
@@ -147,6 +221,14 @@ function __gs_styles(colors) {
     screen: { flex: 1 },
     centerWrap: { flex: 1, alignItems: 'center', justifyContent: 'center' },
     emptyWrap: { alignItems: 'center', paddingTop: 72, paddingHorizontal: spacing.lg, gap: 8 },
+    chipRow: { paddingHorizontal: 16, paddingTop: 12, gap: 8 },
+    chip: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 18, borderWidth: 1 },
+    chipText: { fontFamily: fonts.sansMedium, fontSize: 13 },
+    folderBtn: { alignSelf: 'flex-start', marginLeft: 20, marginTop: -4, marginBottom: 10, paddingVertical: 4 },
+    folderBtnText: { fontFamily: fonts.sansMedium, fontSize: 12 },
+    modalScrim: { flex: 1, backgroundColor: 'rgba(8,18,34,0.55)', alignItems: 'center', justifyContent: 'center', padding: 24 },
+    modalCard: { width: '100%', maxWidth: 360, padding: 18, borderRadius: 18, borderWidth: 1 },
+    modalInput: { marginTop: 12, borderWidth: 1, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontFamily: fonts.sans, fontSize: 15 },
     emptyTitle: { fontFamily: fonts.serif, fontSize: 18, color: colors.textPrimary, marginTop: 6 },
     emptyText: { fontFamily: fonts.sans, fontSize: 13, color: colors.muted, textAlign: 'center', lineHeight: 19 },
   })

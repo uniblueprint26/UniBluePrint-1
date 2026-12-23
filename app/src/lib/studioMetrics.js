@@ -738,9 +738,9 @@ export async function updateMarketingFeaturedContentDetails(id, fields) {
 
 // ─────────────────────────────────────────────────────────────────────────
 // Co-Director Hub (Studio Phase 6) -- for Daniel, genuinely founder-
-// equivalent oversight across Finance/Legal/Tech/Outreach/Marketing. Every
+// equivalent oversight across Finance/Outreach/Marketing/Tech/Legal. Every
 // headline number the Co-Director Dashboard shows reuses the functions
-// above (Finance/Legal/Tech/Outreach/Marketing's own getters) -- this is
+// above (Finance/Outreach/Marketing/Tech/Legal's own getters) -- this is
 // the ONE genuinely new query this phase adds: a company-wide "what needs
 // a decision" rollup, via get_co_director_pending_decisions() (supabase/
 // migrations/20261023120200_co_director_hub_schema.sql). Checked live
