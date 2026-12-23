@@ -29,7 +29,9 @@ export const FOUNDATION_TOPICS = [
   },
 ]
 
-const { width: SCREEN_W } = Dimensions.get('window')
+// Read once at start up. On a cold start the window can report 0 for a moment, which made every page
+// invisible and the page count NaN, so fall back to the screen width and then a phone sized default.
+export const SCREEN_W = Dimensions.get('window').width || Dimensions.get('screen').width || 390
 
 // The true page turn needs reanimated. If it is missing, the hinge and fade runs.
 // Only pages this close to the open one are mounted (the issue can be about 100 pages).

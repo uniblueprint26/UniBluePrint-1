@@ -98,8 +98,13 @@ export default function PortalScreen({ navigation, route }) {
 
   useEffect(() => {
     setBase(null); setRaw(null); setOverview(null); setTab('home'); setPersonId(null); setLive(false)
-    reload(); loadHubRaw(hub).then(setRaw)
-    if (PORTAL_HUBS[hub].overview) loadOverviewTeams(OVERVIEW_TEAMS).then(setOverview)
+    // The team itself comes first. The slower figures load a moment later so they do not compete with it.
+    reload()
+    const later = setTimeout(() => {
+      loadHubRaw(hub).then(setRaw)
+      if (PORTAL_HUBS[hub].overview) loadOverviewTeams(OVERVIEW_TEAMS).then(setOverview)
+    }, 400)
+    return () => clearTimeout(later)
   }, [hub, reload])
 
   useEffect(() => {

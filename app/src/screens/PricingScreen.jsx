@@ -36,7 +36,7 @@ import { NATIVE_NEUTRAL_BILLING } from '../constants/platformPolicy'
 import { useFoundationEnabled, useProFree, useProCheckout } from '../hooks/useAppFlags'
 import ProFreeNotice from '../components/ui/ProFreeNotice'
 
-const { width: SCREEN_W } = Dimensions.get('window')
+const SCREEN_W = Dimensions.get('window').width || Dimensions.get('screen').width || 390
 const CARD_W = Math.min(320, SCREEN_W - 64)
 const CARD_GAP = 14
 

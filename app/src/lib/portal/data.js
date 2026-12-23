@@ -8,31 +8,42 @@ const safe = async (fn, fallback) => { try { return val(await fn()) ?? fallback 
 
 // Everything a team portal needs that is the same for every hub.
 export async function loadPortalBase(hub) {
-  const [tasks, goals, requests, isLead, greeting] = await Promise.all([
+  // Everything starts at once. The old order waited for the first group, then the team, then the notes,
+  // then a network sign in check, one after the other, which is what made a team take so long to open.
+  // The leader check feeds the notes, so only that pair is chained.
+  const leadAndNotes = safe(() => getIsTeamLead(hub), false).then(async isLead => {
+    let notes = {}
+    if (isLead) {
+      try {
+        const { data } = await supabase.from('portal_member_notes').select('member_id, nickname, traits').eq('hub', hub)
+        notes = Object.fromEntries((data || []).map(r => [r.member_id, { nickname: r.nickname || '', traits: r.traits || [] }]))
+      } catch { /* notes stay empty */ }
+    }
+    return { isLead, notes }
+  })
+  // What this person is greeted as, and a leader's own nickname. Each person can read only their own row.
+  // The session is read from the phone, not asked of the server.
+  const displayP = (async () => {
+    const empty = { greeting_name: '', leader_nickname: '' }
+    try {
+      const { data: sess } = await supabase.auth.getSession()
+      const uid = sess?.session?.user?.id
+      if (!uid) return empty
+      const { data } = await supabase.from('portal_person_display').select('greeting_name, leader_nickname').eq('user_id', uid).maybeSingle()
+      return data ? { greeting_name: data.greeting_name || '', leader_nickname: data.leader_nickname || '' } : empty
+    } catch { return empty }
+  })()
+  const [tasks, goals, requests, greeting, teamRes, lead, display] = await Promise.all([
     safe(() => getTeamTasks(hub), []),
     safe(() => listStudioGoals(hub), []),
     safe(() => listStudioRequests(hub), []),
-    safe(() => getIsTeamLead(hub), false),
     safe(() => getActiveStudioGreeting(hub), null),
+    supabase.rpc('portal_team', { p_hub: hub }),
+    leadAndNotes,
+    displayP,
   ])
-  const { data: team, error: teamError } = await supabase.rpc('portal_team', { p_hub: hub })
-  if (teamError) throw teamError
-  // Nicknames and traits: the database only returns these to the team's leaders and the founder.
-  let notes = {}
-  if (isLead) {
-    const { data } = await supabase.from('portal_member_notes').select('member_id, nickname, traits').eq('hub', hub)
-    notes = Object.fromEntries((data || []).map(r => [r.member_id, { nickname: r.nickname || '', traits: r.traits || [] }]))
-  }
-  // What this person is greeted as, and a leader's own nickname. Each person can read only their own row.
-  let display = { greeting_name: '', leader_nickname: '' }
-  try {
-    const { data: auth } = await supabase.auth.getUser()
-    if (auth?.user?.id) {
-      const { data } = await supabase.from('portal_person_display').select('greeting_name, leader_nickname').eq('user_id', auth.user.id).maybeSingle()
-      if (data) display = { greeting_name: data.greeting_name || '', leader_nickname: data.leader_nickname || '' }
-    }
-  } catch { /* the greeting falls back to their first name */ }
-  return { tasks, goals, requests, isLead, greeting, team: team || [], notes, display }
+  if (teamRes.error) throw teamRes.error
+  return { tasks, goals, requests, isLead: lead.isLead, greeting, team: teamRes.data || [], notes: lead.notes, display }
 }
 
 export async function saveNotes(hub, memberId, userId, { nickname, traits }) {

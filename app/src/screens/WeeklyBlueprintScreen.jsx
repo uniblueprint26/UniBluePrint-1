@@ -142,7 +142,7 @@ export default function WeeklyBlueprintScreen({ navigation, route }) {
   const turnScroll = useAnimatedScrollHandler(e => {
     turnX.value = e.contentOffset.x
     const pg = Math.round(e.contentOffset.x / SCREEN_W)
-    if (pg !== lastTurnPage.value) {
+    if (pg >= 0 && pg !== lastTurnPage.value) {
       lastTurnPage.value = pg
       runOnJS(setPageIndex)(pg)
     }
