@@ -18,8 +18,9 @@ export default function BlocksPage({ page, issue, accent, navigation, onShare })
   const over = bd ? backdropTone(bd.tone, isDark) : undefined
   const P = weeklyPalette(isDark, { tone: page.tone, accent, over })
   const bleed = page.layout === 'bleed' && page.blocks[0] && page.blocks[0].type === 'photo'
+  const lead = page.blocks.find(x => x.type === 'paragraph' && typeof x.text === 'string')
   const ctx = {
-    P, navigation, isDark, accent, pad: PAD,
+    P, dropCapId: lead ? lead.id : null, navigation, isDark, accent, pad: PAD,
     issueId: issue && issue.id && issue.id !== 'fixture' ? issue.id : null,
     pageId: page.id,
     share: onShare,

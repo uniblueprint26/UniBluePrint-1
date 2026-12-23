@@ -6,7 +6,8 @@ import { LinearGradient } from 'expo-linear-gradient'
 import { Plus, ChevronRight, Megaphone, Crown, Wallet, Award, Clock, BookOpen, GraduationCap, ShoppingBag } from 'lucide-react-native'
 import UBPLogo from '../ui/UBPLogo'
 import PartnerContactModal from '../ads/PartnerContactModal'
-import { useTheme } from '../../context/ThemeContext'
+import { useTheme, ThemeContext } from '../../context/ThemeContext'
+import { paperColors, paperOf } from '../../lib/weekly/paper'
 import { WEBSITE_LINKS, SUPPORT_EMAIL } from '../../constants/site'
 import { NATIVE_NEUTRAL_BILLING } from '../../constants/platformPolicy'
 import { getPosts, calcReadTime, formatDate } from '../../data/blogPosts'
@@ -78,19 +79,37 @@ function PageChrome({ page, index, issue, children }) {
   )
 }
 
+// Everything inside the book sits on the same paper. Pages read their colours from the theme, so the
+// paper is laid over the theme for the page's subtree. Covers keep their own artwork.
+function Paper({ children }) {
+  const theme = useTheme()
+  const value = useMemo(() => ({ ...theme, colors: paperColors(theme.colors, theme.isDark) }), [theme])
+  return (
+    <ThemeContext.Provider value={value}>
+      <View style={{ flex: 1, backgroundColor: paperOf(theme.isDark).bg }}>{children}</View>
+    </ThemeContext.Provider>
+  )
+}
+
 export default function PageContent(props) {
   if (!props || !props.page || typeof props.page !== 'object') return null
-  const bare = BARE[props.page.type]
+  const type = props.page.type
+  const bare = BARE[type]
   const issue = props.data && props.data.issue ? props.data.issue : null
   // The wrapping view is what "Share this page as a picture" captures.
   const inner = (
-    <PageSafety key={props.page.id || props.page.type}>
+    <PageSafety key={props.page.id || type}>
       <PageContentInner {...props} />
     </PageSafety>
   )
+  const cover = type === 'cover' || type === 'cover-v2' || type === 'wrapped-cover'
   return (
     <View ref={props.shotRef} collapsable={false} style={{ flex: 1 }}>
-      {bare ? inner : <PageChrome page={props.page} index={props.index || 0} issue={issue}>{inner}</PageChrome>}
+      {cover ? inner : (
+        <Paper>
+          {bare ? inner : <PageChrome page={props.page} index={props.index || 0} issue={issue}>{inner}</PageChrome>}
+        </Paper>
+      )}
     </View>
   )
 }

@@ -37,7 +37,7 @@ export default function BookFrame({ children, photoUrl, bookmarked, reduce }) {
   const cardH = Math.max(0, h - TOP - BOTTOM)
   const k = w ? cardW / w : 1
   const innerH = w && h ? cardH / k : undefined
-  const paper = isDark ? '#E9E2D2' : '#F3EDE0'
+  const paper = isDark ? '#1B2F4F' : '#FAF5EC'
 
   return (
     <View style={[s.room, { backgroundColor: desk }]} onLayout={e => setSize({ w: e.nativeEvent.layout.width, h: e.nativeEvent.layout.height })}>

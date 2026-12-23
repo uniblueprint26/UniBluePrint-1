@@ -35,7 +35,7 @@ export function Kicker({ block, ctx }) {
   return (
     <Text
       maxFontSizeMultiplier={1.3}
-      style={{ fontFamily: fonts.sansSemiBold, fontSize: 11, letterSpacing: 2.6, color: ctx.P.mute, textAlign: block.align === 'centre' ? 'center' : 'left' }}
+      style={{ fontFamily: fonts.sansSemiBold, fontSize: 11, letterSpacing: 2.6, color: ctx.P.kick || ctx.P.mute, textAlign: block.align === 'centre' ? 'center' : 'left' }}
     >
       {block.text.toUpperCase()}
     </Text>
@@ -44,7 +44,7 @@ export function Kicker({ block, ctx }) {
 
 export function Subhead({ block, ctx }) {
   return (
-    <Text accessibilityRole="header" maxFontSizeMultiplier={1.3} style={{ fontFamily: fonts.sansSemiBold, fontSize: 16.5, lineHeight: 23, color: ctx.P.ink }}>
+    <Text accessibilityRole="header" maxFontSizeMultiplier={1.3} style={{ fontFamily: fonts.serifItalic, fontSize: 18, lineHeight: 25, color: ctx.P.mute }}>
       {block.text}
     </Text>
   )
@@ -58,11 +58,22 @@ export function Paragraph({ block, ctx }) {
       ? { fontFamily: fonts.serifItalic, fontSize: 17.5, lineHeight: 28 }
       : { fontFamily: fonts.sans, fontSize: 15, lineHeight: 24 }
   const paras = block.text.split('\n\n')
+  const textStyle = [style, { color: ctx.P.ink, textAlign: centre ? 'center' : 'left' }]
   return (
     <View style={{ gap: 12 }}>
-      {paras.map((para, i) => (
-        <Inline key={i} text={para.replace(/\n/g, ' ')} style={[style, { color: ctx.P.ink, textAlign: centre ? 'center' : 'left' }]} />
-      ))}
+      {paras.map((para, i) => {
+        const flat = para.replace(/\n/g, ' ')
+        // The opening paragraph of a page starts with a raised initial, as in a printed magazine.
+        if (i === 0 && !centre && ctx.dropCapId === block.id && ctx.P.kick && flat.length >= 140 && !/[*_]/.test(flat)) {
+          return (
+            <Text key={i} style={textStyle} maxFontSizeMultiplier={1.4}>
+              <Text style={{ fontFamily: fonts.serif, fontSize: 46, lineHeight: 40, color: ctx.P.kick }}>{flat.charAt(0)}</Text>
+              {flat.slice(1)}
+            </Text>
+          )
+        }
+        return <Inline key={i} text={flat} style={textStyle} />
+      })}
     </View>
   )
 }

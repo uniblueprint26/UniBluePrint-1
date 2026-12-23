@@ -12,6 +12,7 @@
 import { lightColors, darkColors } from '../../constants/theme.js'
 import { accentFill, mixHex, onColor } from '../wrappedClean.js'
 import { isHex } from './text.js'
+import { paperOf } from './paper.js'
 
 const CREAM = '#F5F0E8'
 const NAVY = '#1E3A5F'
@@ -61,11 +62,12 @@ export function weeklyPalette(isDark, opts = {}) {
     }
   }
   // paper
+  const p = paperOf(isDark)
   return {
-    mode: isDark ? 'dark' : 'light', bg: c.background, ink: c.textPrimary, mute: c.textSecondary, faint: c.textTertiary,
-    rule: c.border, surface: c.surface, surfaceStrong: c.surfaceSunk, buttonBg: c.accentBg, buttonInk: c.accentFg,
+    mode: isDark ? 'dark' : 'light', bg: p.bg, ink: p.ink, mute: p.mute, faint: p.faint, kick: p.kick,
+    rule: p.rule, surface: p.surface, surfaceStrong: p.sunk, buttonBg: c.accentBg, buttonInk: c.accentFg,
     accent: isDark ? mixHex(issue, 0.45) : issue, tint: issue,
-    calloutInfo: c.infoBg, calloutTip: c.successBg, calloutWarn: c.warningBg,
+    calloutInfo: isDark ? 'rgba(243,238,226,0.07)' : 'rgba(23,20,15,0.045)', calloutTip: c.successBg, calloutWarn: c.warningBg,
   }
 }
 

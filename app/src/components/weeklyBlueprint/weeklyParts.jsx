@@ -178,7 +178,7 @@ export function TurnPage({ page, index, total, active, near, turnX, navigation, 
     }
   })
 
-  const back = isDark ? '#1A2E4A' : '#F2EBDC'
+  const back = isDark ? '#1B2F4F' : '#FAF5EC'
   return (
     <Reanimated.View
       pointerEvents={active ? 'auto' : 'none'}
