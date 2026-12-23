@@ -22,7 +22,7 @@ const PAPER = ['#EFE8D6', '#D9D0BA', '#EFE8D6', '#CFC5AC', '#EFE8D6', '#D9D0BA',
 const DESK_LIGHT = '#D3C6AC' // the warm desk the book rests on in light mode, as in the mockup
 const DESK_DARK = '#0B1626'
 
-export default function BookFrame({ children, photoUrl, bookmarked, reduce, turnX, pageW }) {
+export default function BookFrame({ children, photoUrl, bookmarked, reduce, turnX, pageW, progress = 0 }) {
   const { isDark } = useTheme()
   const desk = isDark ? DESK_DARK : DESK_LIGHT
   const [size, setSize] = useState({ w: 0, h: 0 })
@@ -87,12 +87,16 @@ export default function BookFrame({ children, photoUrl, bookmarked, reduce, turn
               {/* The back board of the hardback, a little larger than the pages, so the book has thickness. */}
               <Rect x={INSET_L - 3} y={TOP - 3} width={cardW + 12} height={cardH + 11} rx={7} fill={isDark ? '#24426B' : '#16294A'} />
               <Rect x={INSET_L - 3} y={TOP + cardH + 5} width={cardW + 12} height={3} rx={1.5} fill="rgba(0,0,0,0.28)" />
-              {PAPER.map((c, i) => (
+              {/* The stack of unread pages thins as the reader gets further in. */}
+              {PAPER.slice(0, 3 + Math.round(5 * (1 - Math.min(1, Math.max(0, progress))))).map((c, i) => (
                 <Rect key={`r${i}`} x={INSET_L + cardW + i} y={TOP + 8 + i} width={1} height={Math.max(0, cardH - 14 - i * 2)} fill={c} />
               ))}
-              {PAPER.slice(0, 6).map((c, i) => (
+              {PAPER.slice(0, 2 + Math.round(4 * (1 - Math.min(1, Math.max(0, progress))))).map((c, i) => (
                 <Rect key={`b${i}`} x={INSET_L + 10 + i} y={TOP + cardH + i} width={Math.max(0, cardW - 20 - i * 2)} height={1} fill={c} />
               ))}
+              {/* A ribbon marker hanging from the foot of the book. */}
+              <Path d={`M${INSET_L + 40} ${TOP + cardH + 6} h11 v30 l-5.5 -6 l-5.5 6 Z`} fill="#8A2B40" />
+              <Rect x={INSET_L + 40} y={TOP + cardH + 6} width={2.5} height={30} fill="rgba(255,255,255,0.14)" />
             </Svg>
             <View pointerEvents="none" style={[s.shadow, { left: INSET_L - 3, top: TOP - 3, width: cardW + 12, height: cardH + 11, backgroundColor: isDark ? '#24426B' : '#16294A' }]} />
           </>
@@ -130,6 +134,14 @@ export default function BookFrame({ children, photoUrl, bookmarked, reduce, turn
             <View style={{ position: 'absolute', left: 5, top: 0, bottom: 0, width: 1, backgroundColor: 'rgba(245,240,232,0.16)' }} />
             <View style={{ position: 'absolute', left: 9, top: 0, bottom: 0, width: 1, backgroundColor: 'rgba(0,0,0,0.25)' }} />
             <View style={{ position: 'absolute', right: 0, top: 0, bottom: 0, width: 2, backgroundColor: 'rgba(0,0,0,0.45)' }} />
+            {/* Raised bands across the cloth. */}
+            {[0.17, 0.83].map(at => (
+              <View key={at} style={{ position: 'absolute', left: 0, right: 2, top: `${at * 100}%`, height: 4 }}>
+                <View style={{ height: 1, backgroundColor: 'rgba(245,240,232,0.22)' }} />
+                <View style={{ height: 2, backgroundColor: 'rgba(0,0,0,0.18)' }} />
+                <View style={{ height: 1, backgroundColor: 'rgba(0,0,0,0.38)' }} />
+              </View>
+            ))}
             {/* Woven headbands at the head and tail of the spine. */}
             {[0, 1].map(end => (
               <View key={end} style={{ position: 'absolute', left: 0, right: 2, height: 6, [end ? 'bottom' : 'top']: 0, flexDirection: 'row', backgroundColor: '#E9E0CB' }}>
