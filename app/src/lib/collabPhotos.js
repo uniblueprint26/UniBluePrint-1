@@ -18,6 +18,7 @@ const FILES = {
   energie: require('../../assets/collab/energie.jpg'),
   'henry-sisters': require('../../assets/collab/henry-sisters.jpg'),
   'brave-flow': require('../../assets/collab/brave-flow.jpg'),
+  leva: require('../../assets/collab/leva.jpg'),
   'tadgh-pfp': require('../../assets/collab/tadgh-pfp.jpg'),
   'luana-pfp': require('../../assets/collab/luana-pfp.jpg'),
   'zainab-pfp': require('../../assets/collab/zainab-pfp.jpg'),
