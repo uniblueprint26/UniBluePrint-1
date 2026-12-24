@@ -6,6 +6,7 @@ import AuthLayout from '../../components/auth/AuthLayout'
 import AuthInput from '../../components/auth/AuthInput'
 import { FormCheckbox, syncMailchimp } from '../../components/ui/Form'
 import { getReferralCode } from '../../hooks/useReferralCapture'
+import { useLaunch } from '../../config/useLaunch'
 import {
   submitButtonStyle,
   submitButtonDisabledStyle,
@@ -37,6 +38,7 @@ function isAtLeastAge(dob, years) {
 }
 
 export default function SignUpPage() {
+  const launch = useLaunch()
   const navigate = useNavigate()
   const [form, setForm] = useState({ fullName: '', email: '', password: '', confirmPassword: '', dob: '' })
   // Pre-filled from ?ref=<code> if someone arrived via a friend's invite
@@ -109,10 +111,12 @@ export default function SignUpPage() {
             Already have an account?{' '}
             <Link to="/sign-in" style={linkStyle}>Sign in</Link>
           </p>
-          <p style={{ ...belowCardStyle, marginTop: '10px' }}>
-            Not ready for an account?{' '}
-            <Link to="/waitlist" style={linkStyle}>Just leave your email</Link>
-          </p>
+          {!launch.live && (
+            <p style={{ ...belowCardStyle, marginTop: '10px' }}>
+              Not ready for an account?{' '}
+              <Link to="/waitlist" style={linkStyle}>Just leave your email</Link>
+            </p>
+          )}
         </>
       }
     >
