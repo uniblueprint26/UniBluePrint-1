@@ -29,7 +29,8 @@ import { press } from '../../lib/haptics'
 import { useAuth } from '../../context/AuthContext'
 import { useHasLive } from '../../lib/live'
 import { useProfileAvatar } from '../../lib/profileAvatar'
-import { collabPhotoFor } from '../../lib/collabPhotos'
+import { collabPhotoFor, openCollabProfile } from '../../lib/collabPhotos'
+import { useNavigation } from '@react-navigation/native'
 
 // ── shared helpers ───────────────────────────────────────────────────────────
 
@@ -371,15 +372,22 @@ function collabNameOf(post) {
   return m ? m[1].trim() : null
 }
 
+// The UBP icon: navy circle, UBP in serif. Used on every post that is ours.
+function UbpIcon({ size = 40, ring = false }) {
+  return (
+    <View style={{ width: size, height: size, borderRadius: size / 2, backgroundColor: '#1E3A5F', alignItems: 'center', justifyContent: 'center', ...(ring ? { borderWidth: 2, borderColor: '#FFFFFF' } : null) }}>
+      <Text style={{ fontFamily: fonts.serif, fontSize: Math.round(size * 0.33), color: '#F5F0E8', includeFontPadding: false }}>UBP</Text>
+    </View>
+  )
+}
+
 function CollabAvatars({ post, partner }) {
   const own = useProfileAvatar(post.user_id)
   const bundled = collabPhotoFor(partner)
   const source = own ? { uri: own } : bundled
   return (
     <View style={{ width: 62, height: 40, flexShrink: 0 }}>
-      <View style={{ position: 'absolute', left: 0, top: 0, width: 40, height: 40, borderRadius: 20, backgroundColor: '#1E3A5F', alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#FFFFFF' }}>
-        <Text style={{ fontFamily: fonts.serif, fontSize: 13, color: '#F5F0E8', includeFontPadding: false }}>UBP</Text>
-      </View>
+      <View style={{ position: 'absolute', left: 0, top: 0 }}><UbpIcon size={40} ring /></View>
       {source ? (
         <Image source={source} accessibilityIgnoresInvertColors accessibilityLabel={`${partner}, profile photo`} style={{ position: 'absolute', left: 22, top: 0, width: 40, height: 40, borderRadius: 20, borderWidth: 2, borderColor: '#FFFFFF' }} />
       ) : (
@@ -394,17 +402,26 @@ function CollabAvatars({ post, partner }) {
 function PostHeader({ post, k, onDelete }) {
   const { colors } = useTheme()
   const { user } = useAuth()
+  const navigation = useNavigation()
   const collab = collabNameOf(post)
   const live = useHasLive(post.user_id)
   if (collab) {
     const mine = !!user?.id && post.user_id === user.id
     return (
       <View style={k.cardHeaderRow}>
-        <CollabAvatars post={post} partner={collab} />
-        <View style={{ flex: 1, minWidth: 0 }}>
-          <Text style={k.name} numberOfLines={2}>UniBlueprint and {collab}</Text>
-          <Text style={k.timestamp}>Collab · {timeAgo(post.created_at)}</Text>
-        </View>
+        <TouchableOpacity
+          activeOpacity={0.7}
+          onPress={() => openCollabProfile(navigation, collab)}
+          accessibilityRole="button"
+          accessibilityLabel={`View ${collab}'s profile`}
+          style={{ flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', gap: 10 }}
+        >
+          <CollabAvatars post={post} partner={collab} />
+          <View style={{ flex: 1, minWidth: 0 }}>
+            <Text style={k.name} numberOfLines={2}>UniBlueprint and {collab}</Text>
+            <Text style={k.timestamp}>Collab · {timeAgo(post.created_at)}</Text>
+          </View>
+        </TouchableOpacity>
         {mine && !!onDelete && (
           <TouchableOpacity onPress={() => onDelete(post)} hitSlop={10} accessibilityRole="button" accessibilityLabel="Delete post">
             <Trash2 size={18} color={colors.textSecondary} strokeWidth={1.8} />
@@ -420,9 +437,13 @@ function PostHeader({ post, k, onDelete }) {
   return (
     <View style={k.cardHeaderRow}>
       <LiveRing on={live}>
-        <View style={[k.avatar, { backgroundColor: ubp ? '#1E3A5F' : avatarColorFor(post.user_id || name) }]}>
-          <Text style={k.avatarText}>{ubp && !post.author_name ? 'UBP' : initialsOf(name)}</Text>
-        </View>
+        {ubp && !post.author_name ? (
+          <UbpIcon size={40} />
+        ) : (
+          <View style={[k.avatar, { backgroundColor: ubp ? '#1E3A5F' : avatarColorFor(post.user_id || name) }]}>
+            <Text style={k.avatarText}>{initialsOf(name)}</Text>
+          </View>
+        )}
       </LiveRing>
       <View style={k.nameRow}>
         <Text style={k.name} numberOfLines={1}>{name}</Text>
