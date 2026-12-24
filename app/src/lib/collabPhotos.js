@@ -8,6 +8,12 @@ const ENTRIES = {
   'zainab adeyemi': { photo: require('../../assets/coaches/zainab-adeyemi/hero.jpg'), coachId: 16 },
   saiemsent: { photo: require('../../assets/partners/saiemsent/logo.jpg'), partnerId: 'saiemsent' },
   "jordan's kitchen": { photo: require('../../assets/partners/jordanskitchen/logo.png'), partnerId: 'jordanskitchen' },
+  'camila aruk': { photo: require('../../assets/collab/camila.jpg'), coachId: 17 },
+  'jmc fitness': { photo: require('../../assets/collab/jmc.jpg'), coachId: 2 },
+  'jayden reynolds': { photo: require('../../assets/collab/jayden.jpg'), coachId: 12 },
+  'aoife keogh': { photo: require('../../assets/collab/brave-flow.jpg'), coachId: 13 },
+  'energie fitness': { photo: require('../../assets/collab/energie.jpg'), partnerId: 'energie' },
+  'henry sisters co': { photo: require('../../assets/collab/henry-sisters.jpg'), partnerId: 'henrysisters' },
 }
 
 function entryFor(name) {

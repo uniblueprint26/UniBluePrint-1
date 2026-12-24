@@ -368,7 +368,7 @@ function LiveRing({ on, children }) {
 // "UniBlueprint x Name". It shows two avatars, like an Instagram collab: the navy
 // UBP mark, then the other party's photo (initials if they have not added one).
 function collabNameOf(post) {
-  const m = post.user_id && post.author_name ? /^UniBlueprint x (.+)$/i.exec(post.author_name) : null
+  const m = post.author_name ? /^UniBlueprint x (.+)$/i.exec(post.author_name) : null
   return m ? m[1].trim() : null
 }
 
