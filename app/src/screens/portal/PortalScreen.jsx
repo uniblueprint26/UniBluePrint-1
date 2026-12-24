@@ -18,6 +18,7 @@ import {
   HubTone, useTone, Txt, Sub, Avatar, Pill, Kpi, KpiGrid, Card, Empty, Row, Check48, ItemList, Bars, LineChart, Donut, KeyRows, Chips, Field, Input, Btn, Sheet, Opt,
 } from './portalKit'
 import PortalTools from './PortalTools'
+import { goToHome } from '../../navigation/helpers'
 
 // The phone version of the website portal (/admin/<team>). Same tabs, same numbers,
 // same tasks, same people. Everything reads and writes the same database.
@@ -167,6 +168,8 @@ export default function PortalScreen({ navigation, route }) {
 
   const person = personId ? base?.team.find(t => t.user_id === personId) : null
   const open = t => setSheet({ type: 'detail', id: t.id })
+  // Back goes to the screen before. If there is none (opened fresh, from a link or after a restart), go Home.
+  const goBackOrHome = () => { if (navigation.canGoBack?.()) navigation.goBack(); else goToHome(navigation) }
   const goHub = key => { setSheet(null); navigation.setParams({ hub: key }) }
   const tabs = TOOLS_HUBS.includes(hub) ? [...TABS.slice(0, 4), TOOLS_TAB, TABS[4]] : TABS
 
@@ -176,7 +179,7 @@ export default function PortalScreen({ navigation, route }) {
     <HubTone.Provider value={tone}>
       <View style={{ flex: 1, backgroundColor: colors.background }}>
         <View style={{ paddingTop: insets.top + 6, paddingBottom: 10, paddingHorizontal: 14, flexDirection: 'row', alignItems: 'center', backgroundColor: colors.chromeBg || '#1E3A5F' }}>
-          <TouchableOpacity onPress={() => (person ? setPersonId(null) : navigation.goBack())} hitSlop={12} accessibilityLabel="Back" style={{ width: 40, height: 40, alignItems: 'center', justifyContent: 'center' }}>
+          <TouchableOpacity onPress={() => (person ? setPersonId(null) : goBackOrHome())} hitSlop={12} accessibilityLabel="Back" style={{ width: 40, height: 40, alignItems: 'center', justifyContent: 'center' }}>
             <ArrowLeft size={22} color="#F5F0E8" />
           </TouchableOpacity>
           <TouchableOpacity disabled={!otherHubs.length || !!person} onPress={() => setSheet('hubs')} style={{ flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 }} accessibilityLabel="Switch team">
