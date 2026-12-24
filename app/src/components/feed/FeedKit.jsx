@@ -28,6 +28,7 @@ import { useReport } from '../safety/ReportProvider'
 import { press } from '../../lib/haptics'
 import { useAuth } from '../../context/AuthContext'
 import { useHasLive } from '../../lib/live'
+import { useProfileAvatar } from '../../lib/profileAvatar'
 
 // ── shared helpers ───────────────────────────────────────────────────────────
 
@@ -361,11 +362,55 @@ function LiveRing({ on, children }) {
   )
 }
 
+// A collab with UBP is posted from the other party's account with the author name
+// "UniBlueprint x Name". It shows two avatars, like an Instagram collab: the navy
+// UBP mark, then the other party's photo (initials if they have not added one).
+function collabNameOf(post) {
+  const m = post.user_id && post.author_name ? /^UniBlueprint x (.+)$/i.exec(post.author_name) : null
+  return m ? m[1].trim() : null
+}
+
+function CollabAvatars({ post, partner }) {
+  const photo = useProfileAvatar(post.user_id)
+  return (
+    <View style={{ width: 62, height: 40, flexShrink: 0 }}>
+      <View style={{ position: 'absolute', left: 0, top: 0, width: 40, height: 40, borderRadius: 20, backgroundColor: '#1E3A5F', alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#FFFFFF' }}>
+        <Text style={{ fontFamily: fonts.serif, fontSize: 13, color: '#F5F0E8', includeFontPadding: false }}>UBP</Text>
+      </View>
+      {photo ? (
+        <Image source={{ uri: photo }} accessibilityIgnoresInvertColors accessibilityLabel={`${partner}, profile photo`} style={{ position: 'absolute', left: 22, top: 0, width: 40, height: 40, borderRadius: 20, borderWidth: 2, borderColor: '#FFFFFF' }} />
+      ) : (
+        <View style={{ position: 'absolute', left: 22, top: 0, width: 40, height: 40, borderRadius: 20, backgroundColor: avatarColorFor(post.user_id), alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#FFFFFF' }}>
+          <Text style={{ fontFamily: fonts.sansBold, fontSize: 14, color: '#FBF6E8' }}>{initialsOf(partner)}</Text>
+        </View>
+      )}
+    </View>
+  )
+}
+
 function PostHeader({ post, k, onDelete }) {
   const { colors } = useTheme()
   const { user } = useAuth()
-  const ubp = isFromUBP(post)
+  const collab = collabNameOf(post)
   const live = useHasLive(post.user_id)
+  if (collab) {
+    const mine = !!user?.id && post.user_id === user.id
+    return (
+      <View style={k.cardHeaderRow}>
+        <CollabAvatars post={post} partner={collab} />
+        <View style={{ flex: 1, minWidth: 0 }}>
+          <Text style={k.name} numberOfLines={2}>UniBlueprint and {collab}</Text>
+          <Text style={k.timestamp}>Collab · {timeAgo(post.created_at)}</Text>
+        </View>
+        {mine && !!onDelete && (
+          <TouchableOpacity onPress={() => onDelete(post)} hitSlop={10} accessibilityRole="button" accessibilityLabel="Delete post">
+            <Trash2 size={18} color={colors.textSecondary} strokeWidth={1.8} />
+          </TouchableOpacity>
+        )}
+      </View>
+    )
+  }
+  const ubp = isFromUBP(post)
   const mine = !!user?.id && post.user_id === user.id
   const name = post.author_name || (ubp ? 'UniBlueprint' : 'UniBlueprint member')
   const handle = post.author_handle ? `@${String(post.author_handle).replace(/^@/, '')}` : null
