@@ -399,6 +399,25 @@ function CollabAvatars({ post, partner }) {
   )
 }
 
+// A clear way into the profile on a collab post: "View Tadgh Darcy's profile".
+function CollabProfileButton({ post, k, colors }) {
+  const navigation = useNavigation()
+  const name = collabNameOf(post)
+  if (!name) return null
+  return (
+    <TouchableOpacity
+      activeOpacity={0.7}
+      onPress={() => openCollabProfile(navigation, name)}
+      accessibilityRole="button"
+      accessibilityLabel={`View ${name}'s profile`}
+      style={{ marginTop: 12, alignSelf: 'flex-start', paddingHorizontal: 14, paddingVertical: 9, borderRadius: 999, borderWidth: 1, borderColor: colors.border, flexDirection: 'row', alignItems: 'center', gap: 6 }}
+    >
+      <Text style={{ fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.textPrimary }}>View profile</Text>
+      <ExternalLink size={13} color={colors.textPrimary} strokeWidth={2} />
+    </TouchableOpacity>
+  )
+}
+
 function PostHeader({ post, k, onDelete }) {
   const { colors } = useTheme()
   const { user } = useAuth()
@@ -645,6 +664,7 @@ function PostCardBody({ post, myMood, onReact, commentCount, saved, onComment, o
       )}
       <ClipTile post={post} k={k} colors={colors} />
       {hasMedia && !!post.body && <Text style={k.bodyText}>{post.body}</Text>}
+      <CollabProfileButton post={post} k={k} colors={colors} />
       <EngagementRow
         post={post}
         myMood={myMood}
