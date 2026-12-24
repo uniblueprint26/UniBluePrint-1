@@ -29,6 +29,7 @@ import { press } from '../../lib/haptics'
 import { useAuth } from '../../context/AuthContext'
 import { useHasLive } from '../../lib/live'
 import { useProfileAvatar } from '../../lib/profileAvatar'
+import { collabPhotoFor } from '../../lib/collabPhotos'
 
 // ── shared helpers ───────────────────────────────────────────────────────────
 
@@ -371,14 +372,16 @@ function collabNameOf(post) {
 }
 
 function CollabAvatars({ post, partner }) {
-  const photo = useProfileAvatar(post.user_id)
+  const own = useProfileAvatar(post.user_id)
+  const bundled = collabPhotoFor(partner)
+  const source = own ? { uri: own } : bundled
   return (
     <View style={{ width: 62, height: 40, flexShrink: 0 }}>
       <View style={{ position: 'absolute', left: 0, top: 0, width: 40, height: 40, borderRadius: 20, backgroundColor: '#1E3A5F', alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#FFFFFF' }}>
         <Text style={{ fontFamily: fonts.serif, fontSize: 13, color: '#F5F0E8', includeFontPadding: false }}>UBP</Text>
       </View>
-      {photo ? (
-        <Image source={{ uri: photo }} accessibilityIgnoresInvertColors accessibilityLabel={`${partner}, profile photo`} style={{ position: 'absolute', left: 22, top: 0, width: 40, height: 40, borderRadius: 20, borderWidth: 2, borderColor: '#FFFFFF' }} />
+      {source ? (
+        <Image source={source} accessibilityIgnoresInvertColors accessibilityLabel={`${partner}, profile photo`} style={{ position: 'absolute', left: 22, top: 0, width: 40, height: 40, borderRadius: 20, borderWidth: 2, borderColor: '#FFFFFF' }} />
       ) : (
         <View style={{ position: 'absolute', left: 22, top: 0, width: 40, height: 40, borderRadius: 20, backgroundColor: avatarColorFor(post.user_id), alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#FFFFFF' }}>
           <Text style={{ fontFamily: fonts.sansBold, fontSize: 14, color: '#FBF6E8' }}>{initialsOf(partner)}</Text>
