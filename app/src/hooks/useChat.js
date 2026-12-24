@@ -83,13 +83,24 @@ export function useChat({
 
         // Join as participant (only our own row; RLS allows nothing else).
         // ON CONFLICT DO NOTHING if already joined.
-        const { error: joinErr } = await supabase
+        // Skip it when we are already in the room. A direct (1 to 1) chat is made by
+        // start_direct_chat with both people already in, and the database only lets
+        // you join ad, carpool and board rooms yourself, so joining here would be refused.
+        const { data: already } = await supabase
           .from('chat_participants')
-          .upsert(
-            [{ room_id: id, user_id: userId, display_name: userDisplayName }],
-            { onConflict: 'room_id,user_id', ignoreDuplicates: true }
-          )
-        if (joinErr) throw joinErr
+          .select('room_id')
+          .eq('room_id', id)
+          .eq('user_id', userId)
+          .maybeSingle()
+        if (!already) {
+          const { error: joinErr } = await supabase
+            .from('chat_participants')
+            .upsert(
+              [{ room_id: id, user_id: userId, display_name: userDisplayName }],
+              { onConflict: 'room_id,user_id', ignoreDuplicates: true }
+            )
+          if (joinErr) throw joinErr
+        }
 
         // Add the other party (e.g. the original poster) through the
         // join_chat_counterparty RPC. It checks that we are in the room, that
