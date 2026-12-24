@@ -1,5 +1,6 @@
 export { default as StoreBadges, StoreNote } from './Stores'
 export { default as LaunchLink } from './LaunchLink'
+export { default as AppShots } from './AppShots'
 export { WaitlistCard, WaitlistBand, NotifyBox } from './Waitlist'
 export { PartnerForm, UniversityForm, ContactForm, PlacementForm, TeamForm, CollegeCallForm } from './Enquiry'
 export { default as MagazineViewer } from './Magazine'
