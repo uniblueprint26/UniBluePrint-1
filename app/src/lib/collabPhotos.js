@@ -19,6 +19,8 @@ const FILES = {
   'henry-sisters': require('../../assets/collab/henry-sisters.jpg'),
   'brave-flow': require('../../assets/collab/brave-flow.jpg'),
   leva: require('../../assets/collab/leva.jpg'),
+  orbits: require('../../assets/collab/orbits.jpg'),
+  'orbits-pfp': require('../../assets/collab/orbits-pfp.jpg'),
   'tadgh-pfp': require('../../assets/collab/tadgh-pfp.jpg'),
   'luana-pfp': require('../../assets/collab/luana-pfp.jpg'),
   'zainab-pfp': require('../../assets/collab/zainab-pfp.jpg'),
@@ -44,6 +46,7 @@ const ENTRIES = {
   'aoife keogh': { pfp: 'brave-flow-pfp', coachId: 13 },
   'energie fitness': { pfp: 'energie-pfp', partnerId: 'energie' },
   'henry sisters co': { pfp: 'henry-sisters-pfp', partnerId: 'henrysisters' },
+  orbits: { pfp: 'orbits-pfp', route: 'OrbitsPartner' },
 }
 
 function entryFor(name) {
@@ -65,6 +68,10 @@ export function bundledPhoto(uri) {
 export function openCollabProfile(navigation, name) {
   const e = entryFor(name)
   if (!e || !navigation) return false
+  if (e.route) {
+    navigation.navigate(e.route)
+    return true
+  }
   if (e.coachId != null) {
     // Loaded on tap so this file never imports a screen at start up.
     const coach = require('../screens/ElevationScreen').COACHES.find(c => c.id === e.coachId)
