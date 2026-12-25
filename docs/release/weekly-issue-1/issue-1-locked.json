@@ -70,6 +70,11 @@
    "accent": "#7A5BA6"
   },
   {
+   "key": "remember",
+   "title": "In memory",
+   "accent": "#6B7A8F"
+  },
+  {
    "key": "fin",
    "title": "Finale",
    "accent": "#3F6FB5"
@@ -694,7 +699,14 @@
    "items": [],
    "source": "The Irish Times",
    "sourceUrl": "https://www.irishtimes.com/culture/film/2026/03/15/oscars-2026-live-updates-jessie-buckley-academy-awards/",
-   "image": null
+   "image": {
+    "url": "images/culture/jessie-buckley-oscar.jpg",
+    "credit": "Jessie Buckley with her Oscar. Photo supplied by UniBlueprint.",
+    "licence": "Supplied by UniBlueprint",
+    "licenceUrl": "",
+    "author": "",
+    "note": "Photographer credit to be added before it goes live. Upload this file in the editor."
+   }
   },
   {
    "section": "culture",
@@ -708,7 +720,14 @@
    "items": [],
    "source": "IRMA and Official Charts Company",
    "sourceUrl": "https://www.officialcharts.com/chart-news/fontaines-dc-dopamine-chamber-number-1-album/",
-   "image": null
+   "image": {
+    "url": "images/culture/dermot-kennedy.jpg",
+    "credit": "Dermot Kennedy. Photo supplied by UniBlueprint.",
+    "licence": "Supplied by UniBlueprint",
+    "licenceUrl": "",
+    "author": "",
+    "note": "Photographer credit to be added before it goes live. Upload this file in the editor."
+   }
   },
   {
    "section": "culture",
@@ -906,7 +925,14 @@
    "items": [],
    "source": "Hot Press",
    "sourceUrl": "https://www.hotpress.com/music/cmat-wins-big-in-the-hot-press-readers-poll-2026-see-the-full-results-23141557",
-   "image": null
+   "image": {
+    "url": "images/culture/cmat.jpg",
+    "credit": "CMAT. Photo supplied by UniBlueprint.",
+    "licence": "Supplied by UniBlueprint",
+    "licenceUrl": "",
+    "author": "",
+    "note": "Photographer credit to be added before it goes live. Upload this file in the editor."
+   }
   },
   {
    "section": "culture",
@@ -1531,6 +1557,56 @@
     "author": "",
     "note": "Photographer credit to be added before it goes live. Upload this file in the editor."
    }
+  },
+  {
+   "section": "remember",
+   "kind": "list",
+   "kicker": "In memory",
+   "heading": "We remember",
+   "body": "Some of the people Ireland lost in 2026. If this page is hard to read, the helplines are on the Mind Matters page.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [
+    "Ciara Mageean, from Portaferry in Co Down, died on 1 November, aged 34. She was the 2024 European 1500m champion.",
+    "PJ Gallagher, the comedian and broadcaster best known for Naked Camera, died on 27 November, aged 51. He spoke openly about depression and anxiety, and helped many people talk.",
+    "Moya Brennan of Clannad died on 14 April, aged 73. She was hailed as one of Ireland's jewels.",
+    "Donal Lunny, the traditional musician, died in October, aged 79.",
+    "Barrai Mescall, the TG4 journalist, died in Cork in April. He was praised for his work in journalism and for the Irish language."
+   ],
+   "items": [],
+   "source": "RTE Sport",
+   "sourceUrl": "https://www.rte.ie/sport/athletics/2026/1101/1597514-irish-olympian-and-european-champion-ciara-mageean-dies/",
+   "image": {
+    "url": "images/sport/ciara-mageean.jpg",
+    "credit": "Ciara Mageean. Photo supplied by UniBlueprint.",
+    "licence": "Supplied by UniBlueprint",
+    "licenceUrl": "",
+    "author": "",
+    "note": "Photographer credit to be added before it goes live. Upload this file in the editor."
+   },
+   "bulletSources": [
+    {
+     "source": "RTE Sport",
+     "url": "https://www.rte.ie/sport/athletics/2026/1101/1597514-irish-olympian-and-european-champion-ciara-mageean-dies/"
+    },
+    {
+     "source": "Irish Examiner",
+     "url": "https://www.irishexaminer.com/news/arid-41943612.html"
+    },
+    {
+     "source": "RTE",
+     "url": "https://rte.ie/entertainment/2026/0414/1565945-moya-brennan-hailed-as-one-of-irelands-jewels/"
+    },
+    {
+     "source": "ITV News",
+     "url": "https://www.itv.com/news/2026-10-23/irish-traditional-musician-dnal-lunny-dies-aged-79"
+    },
+    {
+     "source": "The Irish Times",
+     "url": "https://www.irishtimes.com/ireland/2026/04/27/tributes-paid-to-tg4-journalist-barrai-mescall-following-death-in-cork/"
+    }
+   ],
+   "note": "Ciara photo only. Add a photo of PJ Gallagher and others when supplied, with credit."
   },
   {
    "section": "fin",
