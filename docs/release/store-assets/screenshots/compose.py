@@ -1,10 +1,14 @@
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
-COLORS = {'lifestyle': ((193,74,94),(105,34,49)), 'elevation': ((92,75,138),(44,33,73)), 'adboard': ((30,58,94),(17,35,61)), 'wellbeing': ((193,74,94),(105,34,49))}
+COLORS = {'lifestyle': ((193,74,94),(105,34,49)), 'elevation': ((92,75,138),(44,33,73)), 'adboard': ((30,58,94),(17,35,61)), 'wellbeing': ((193,74,94),(105,34,49)),
+ 'foundation': ((38,86,104),(17,42,56)), 'campus': ((184,92,62),(98,46,30)), 'course': ((44,110,98),(20,56,50))}
 SL = [
- ('lifestyle','Show your code.<br>Save money.','Discount cards from Irish businesses'),
- ('elevation','Find a coach in a swipe.','Fitness, careers, creative and more'),
  ('adboard','Read the Weekly Blueprint.','A weekly magazine for students and workers'),
+ ('elevation','Find a coach in a swipe.','Fitness, careers, creative and more'),
+ ('foundation','Checked by a real person.','Career documents: evidence bank, outputs and blueprints'),
+ ('campus','Find your people.','Boards, notes and events from your own community'),
+ ('course','One network across Ireland.','Notes, guides and links shared by members nationwide'),
+ ('lifestyle','Show your code.<br>Save money.','Discount cards from Irish businesses'),
  ('wellbeing','Need to talk?','Irish helplines, free for everyone'),
 ]
 SIZES = {
