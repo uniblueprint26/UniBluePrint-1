@@ -277,7 +277,14 @@
    "items": [],
    "source": "RTE Sport",
    "sourceUrl": "https://www.rte.ie/sport/athletics/2026/1101/1597514-irish-olympian-and-european-champion-ciara-mageean-dies/",
-   "image": null,
+   "image": {
+    "url": "images/sport/ciara-mageean.jpg",
+    "credit": "Ciara Mageean. Photo supplied by UniBlueprint.",
+    "licence": "Supplied by UniBlueprint",
+    "licenceUrl": "",
+    "author": "",
+    "note": "Photographer credit to be added before it goes live. Upload this file in the editor."
+   },
    "alsoSources": [
     {
      "source": "World Athletics",
@@ -435,7 +442,14 @@
    "items": [],
    "source": "Athletics Ireland",
    "sourceUrl": "https://www.athleticsireland.ie/birmingham-day-4-historic-gold-for-english-as-adeleke-claims-european-silver/",
-   "image": null,
+   "image": {
+    "url": "images/sport/mark-english.jpg",
+    "credit": "Mark English with his gold medal. Photo supplied by UniBlueprint.",
+    "licence": "Supplied by UniBlueprint",
+    "licenceUrl": "",
+    "author": "",
+    "note": "Photographer credit to be added before it goes live. Upload this file in the editor."
+   },
    "alsoSources": [
     {
      "source": "Irish Times",
@@ -459,7 +473,14 @@
    "items": [],
    "source": "RTE Sport",
    "sourceUrl": "https://www.rte.ie/sport/soccer/2026/0419/1569074-parrott-helps-az-alkmaar-to-dutch-cup-glory/",
-   "image": null,
+   "image": {
+    "url": "images/sport/ireland-parrott.jpg",
+    "credit": "Ireland celebrate. Photo supplied by UniBlueprint.",
+    "licence": "Supplied by UniBlueprint",
+    "licenceUrl": "",
+    "author": "",
+    "note": "Photographer credit to be added before it goes live. Upload this file in the editor."
+   },
    "alsoSources": [
     {
      "source": "RTE Sport",
@@ -511,7 +532,14 @@
    "items": [],
    "source": "Athletics Ireland",
    "sourceUrl": "https://www.athleticsireland.ie/birmingham-day-4-historic-gold-for-english-as-adeleke-claims-european-silver/",
-   "image": null
+   "image": {
+    "url": "images/sport/rhasidat-adeleke.jpg",
+    "credit": "Rhasidat Adeleke with her silver medal. Photo supplied by UniBlueprint.",
+    "licence": "Supplied by UniBlueprint",
+    "licenceUrl": "",
+    "author": "",
+    "note": "Photographer credit to be added before it goes live. Upload this file in the editor."
+   }
   },
   {
    "section": "sport",
@@ -1432,7 +1460,14 @@
    "items": [],
    "source": "Irish Echo",
    "sourceUrl": "https://www.irishecho.com/2026/7/mayo-beat-kerry-to-win-4th-title-75-years-after-3rd-all-ireland",
-   "image": null
+   "image": {
+    "url": "images/sport/mayo-trophy.jpg",
+    "credit": "Mayo football lift the cup. Photo supplied by UniBlueprint.",
+    "licence": "Supplied by UniBlueprint",
+    "licenceUrl": "",
+    "author": "",
+    "note": "Photographer credit to be added before it goes live. Upload this file in the editor."
+   }
   },
   {
    "section": "county",
@@ -1446,7 +1481,14 @@
    "items": [],
    "source": "HoganStand",
    "sourceUrl": "https://hoganstand.com/Article/Index/341113",
-   "image": null
+   "image": {
+    "url": "images/sport/limerick-liam-maccarthy.jpg",
+    "credit": "Limerick hurling with the Liam MacCarthy Cup. Photo supplied by UniBlueprint.",
+    "licence": "Supplied by UniBlueprint",
+    "licenceUrl": "",
+    "author": "",
+    "note": "Photographer credit to be added before it goes live. Upload this file in the editor."
+   }
   },
   {
    "section": "county",
@@ -1460,7 +1502,14 @@
    "items": [],
    "source": "HoganStand",
    "sourceUrl": "https://hoganstand.com/Article/Index/341258",
-   "image": null
+   "image": {
+    "url": "images/sport/galway-ladies-football.jpg",
+    "credit": "Galway ladies football with the cup. Photo supplied by UniBlueprint.",
+    "licence": "Supplied by UniBlueprint",
+    "licenceUrl": "",
+    "author": "",
+    "note": "Photographer credit to be added before it goes live. Upload this file in the editor."
+   }
   },
   {
    "section": "county",
@@ -1474,7 +1523,14 @@
    "items": [],
    "source": "Irish Times",
    "sourceUrl": "https://www.irishtimes.com/sport/gaelic-games/2026/08/09/cork-edge-out-galway-in-gripping-camogie-final-on-history-making-day/",
-   "image": null
+   "image": {
+    "url": "images/sport/cork-camogie.jpg",
+    "credit": "Cork camogie with the O'Duffy Cup. Photo supplied by UniBlueprint.",
+    "licence": "Supplied by UniBlueprint",
+    "licenceUrl": "",
+    "author": "",
+    "note": "Photographer credit to be added before it goes live. Upload this file in the editor."
+   }
   },
   {
    "section": "fin",
