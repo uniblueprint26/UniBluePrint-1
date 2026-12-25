@@ -45,6 +45,11 @@
    "accent": "#2E7D5B"
   },
   {
+   "key": "life",
+   "title": "Young Ireland",
+   "accent": "#C26A3E"
+  },
+  {
    "key": "abroad",
    "title": "Irish abroad",
    "accent": "#C26A3E"
@@ -468,6 +473,48 @@
   },
   {
    "section": "sport",
+   "kind": "story",
+   "kicker": "12 April",
+   "heading": "Rory McIlroy keeps the Green Jacket",
+   "body": "Rory McIlroy, from Holywood in Co Down, won the Masters for the second year in a row on Sunday 12 April. He finished twelve under par after a closing round of 71, and beat Scottie Scheffler by one shot. It is his sixth major. Not many people have ever retained the Green Jacket.",
+   "stat": "6",
+   "statLabel": "majors won by Rory McIlroy",
+   "bullets": [],
+   "items": [],
+   "source": "The National",
+   "sourceUrl": "https://www.thenationalnews.com/sport/2026/04/13/how-2026-masters-champion-rory-mcilroy-won-his-six-majors",
+   "image": null
+  },
+  {
+   "section": "sport",
+   "kind": "story",
+   "kicker": "20 February",
+   "heading": "Ben Lynch skis into an Olympic final",
+   "body": "Ireland is not famous for ski slopes, so this one felt special. On 20 February, Ben Lynch, 23, finished eighth in the halfpipe final at the Winter Olympics in Livigno, with a score of 75.00. He was the first Irish skier to qualify for an Olympic final, and it was his Olympic debut.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [],
+   "items": [],
+   "source": "RTE Sport",
+   "sourceUrl": "https://www.rte.ie/sport/olympics/2026/0220/1559626-lynch-finishes-eighth-in-halfpipe-at-first-olympics",
+   "image": null
+  },
+  {
+   "section": "sport",
+   "kind": "story",
+   "kicker": "13 August",
+   "heading": "Rhasidat Adeleke sets an Irish record",
+   "body": "At the European Championships in Birmingham, Rhasidat Adeleke took silver in the 200m in an Irish record of 22.28. It came twenty two minutes after Mark English won gold in the 800m. It broke her own mark. One of the great evenings for Irish athletics.",
+   "stat": "22.28",
+   "statLabel": "an Irish record in the 200m",
+   "bullets": [],
+   "items": [],
+   "source": "Athletics Ireland",
+   "sourceUrl": "https://www.athleticsireland.ie/birmingham-day-4-historic-gold-for-english-as-adeleke-claims-european-silver/",
+   "image": null
+  },
+  {
+   "section": "sport",
    "kind": "top10",
    "kicker": "UBP picks",
    "heading": "Top 10 sport moments of 2026",
@@ -606,6 +653,34 @@
     "https://www.irishtimes.com/sport/boxing/2026/09/05/eternal-katie-taylor-does-it-her-own-way-to-the-last-as-she-defeats-pili-in-croke-park-farewell/"
    ],
    "note": "The cricket row comes from the sport records list that was folded into this recap. Dates for Mark English and the Twickenham record are on the sport pages and the Months pages."
+  },
+  {
+   "section": "culture",
+   "kind": "story",
+   "kicker": "15 March",
+   "heading": "Jessie Buckley makes Oscar history",
+   "body": "On 15 March Jessie Buckley won the Oscar for Best Actress for Hamnet. The Irish Times called her Ireland's first ever best actress winner. Brenda Fricker won in 1990, but that was the supporting category, so this is a fresh first. Richard Baneham also collected a third Oscar that night, for visual effects.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [],
+   "items": [],
+   "source": "The Irish Times",
+   "sourceUrl": "https://www.irishtimes.com/culture/film/2026/03/15/oscars-2026-live-updates-jessie-buckley-academy-awards/",
+   "image": null
+  },
+  {
+   "section": "culture",
+   "kind": "story",
+   "kicker": "April and October",
+   "heading": "Two Irish albums go to number one",
+   "body": "Dermot Kennedy's The Weight of the Woods went to number one in Ireland in April. It was his third Irish number one album in a row. In October, Fontaines D.C. followed with Dopamine Chamber, their second chart topper, which sold over 70,000 chart units in its first week.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [],
+   "items": [],
+   "source": "IRMA and Official Charts Company",
+   "sourceUrl": "https://www.officialcharts.com/chart-news/fontaines-dc-dopamine-chamber-number-1-album/",
+   "image": null
   },
   {
    "section": "culture",
@@ -861,6 +936,34 @@
    "image": null
   },
   {
+   "section": "ahead",
+   "kind": "story",
+   "kicker": "January",
+   "heading": "The Young Scientist from Tralee",
+   "body": "The year opened with a 15 year old from Tralee taking the Stripe Young Scientist and Technology Exhibition. Her project, GlioScope, uses AI to spot brain tumour mutations from MRI scans, so doctors can avoid invasive sampling. Almost 2,000 entries came in and 550 reached final judging. She won 7,500 euro and a trip to Kiel for the EU contest.",
+   "stat": "7,500 euro",
+   "statLabel": "the top prize",
+   "bullets": [],
+   "items": [],
+   "source": "The Irish Times",
+   "sourceUrl": "https://www.irishtimes.com/science/2026/01/09/young-scientist-winner-scoops-prize-for-brain-cancer-diagnostic-tool",
+   "image": null
+  },
+  {
+   "section": "ahead",
+   "kind": "story",
+   "kicker": "May",
+   "heading": "Irish students win on the world stage",
+   "body": "Two prizes in one week. On 13 May, TU Dublin's SolHex, four third year Product Design students, won the NIBS Worldwide Business Plan Competition online finals with a habit support system called Daylight. Two days before, a Letterkenny Leaving Cert student was named European winner of the Earth Prize for Eco Purge, a plastic that helps break down microplastics.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [],
+   "items": [],
+   "source": "TU Dublin",
+   "sourceUrl": "https://www.tudublin.ie/explore/news/tu-dublin-team-solhex-wins-nibs-worldwide-business-plan-competition-2026.php",
+   "image": null
+  },
+  {
    "section": "wallet",
    "kind": "story",
    "kicker": "Budget 2027",
@@ -886,6 +989,20 @@
    "items": [],
    "source": "Irish Times",
    "sourceUrl": "https://www.irishtimes.com/health/2026/07/01/demand-for-youth-mental-health-services-accelerating-at-unprecedented-pace/",
+   "image": null
+  },
+  {
+   "section": "mind",
+   "kind": "story",
+   "kicker": "If you need to talk",
+   "heading": "Where to get help",
+   "body": "Real, free support is there at any time. Samaritans are on 116 123, any time. Pieta are on 1800 247 247, or text HELP to 51444. Text About It is free: text HELLO to 50808. SOSAD Ireland is on 1800 901 909. The HSE YourMentalHealth Info Line is on 1800 111 888. In danger right now, call 999 or 112.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [],
+   "items": [],
+   "source": "HSE YourMentalHealth",
+   "sourceUrl": "https://www.yourmentalhealth.ie",
    "image": null
   },
   {
@@ -985,6 +1102,34 @@
    "items": [],
    "source": "Irish Times",
    "sourceUrl": "https://www.irishtimes.com/business/2026/01/07/irish-food-and-drink-exports-hit-record-19bn-in-2025-despite-volatile-trade-environment/",
+   "image": null
+  },
+  {
+   "section": "made",
+   "kind": "story",
+   "kicker": "June",
+   "heading": "Irish creatives win at Cannes Lions",
+   "body": "Ireland's ad people went to Cannes and came home with gold. Publicis Dublin won a Grand Prix for the strategy behind Heineken Ireland's The Pub That Refused To Die, Ireland's third ever. Two junior creatives at TBWA Ireland won gold in Young Lions Print, with just 24 hours to make a water safety ad.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [],
+   "items": [],
+   "source": "The Irish Times",
+   "sourceUrl": "https://www.irishtimes.com/business/2026/06/27/irish-ad-executives-take-top-awards-at-cannes-lions/",
+   "image": null
+  },
+  {
+   "section": "life",
+   "kind": "story",
+   "kicker": "13 November",
+   "heading": "Youth Night lights up the country",
+   "body": "On Friday 13 November, and the evenings either side, youth clubs and projects opened their doors for Oiche na hOige. There were silent discos, drumming, art, coding, Lego robotics and virtual reality, plus podcasts and music made by young people. Minister Hildegarde Naughton visited Galway and said the atmosphere does not lie.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [],
+   "items": [],
+   "source": "Foroige",
+   "sourceUrl": "https://www.foroige.ie/foroige-brings-youth-night-to-life-across-ireland/",
    "image": null
   },
   {
@@ -1234,6 +1379,20 @@
    "image": null
   },
   {
+   "section": "awards",
+   "kind": "story",
+   "kicker": "From UBP",
+   "heading": "How to vote in the UBP Awards",
+   "body": "Voting opens on 26 December and closes on 3 January. Pick one nominee in each category. You can change your vote until voting closes. Nominees are shown in a different order to every member, and nobody can see the counts. If your choice is not listed, pick Other. Winners are announced in issue 2.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [],
+   "items": [],
+   "source": "UBP",
+   "sourceUrl": "https://uniblueprint.ie",
+   "image": null
+  },
+  {
    "section": "county",
    "kind": "story",
    "kicker": "Westmeath",
@@ -1259,6 +1418,62 @@
    "items": [],
    "source": "Echo",
    "sourceUrl": "https://www.echolive.ie/nationalnews/arid-41898112.html",
+   "image": null
+  },
+  {
+   "section": "county",
+   "kind": "story",
+   "kicker": "Mayo",
+   "heading": "Mayo: seventy five years, one cup",
+   "body": "Seventy five years of waiting ended on 26 July. Mayo beat Kerry by one goal and twenty points to one goal and seventeen in the All-Ireland football final at Croke Park. They led from the 37th minute and held on. It is their fourth title and their first since 1951.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [],
+   "items": [],
+   "source": "Irish Echo",
+   "sourceUrl": "https://www.irishecho.com/2026/7/mayo-beat-kerry-to-win-4th-title-75-years-after-3rd-all-ireland",
+   "image": null
+  },
+  {
+   "section": "county",
+   "kind": "story",
+   "kicker": "Limerick",
+   "heading": "Limerick lift the Liam MacCarthy again",
+   "body": "Limerick beat Galway in the All-Ireland hurling final at Croke Park on 19 July, one goal and twenty nine points to one goal and eighteen. They led by five at half time. Then Cathal O'Neill's goal in the 43rd minute, set up by Aaron Gillane, put the game out of reach.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [],
+   "items": [],
+   "source": "HoganStand",
+   "sourceUrl": "https://hoganstand.com/Article/Index/341113",
+   "image": null
+  },
+  {
+   "section": "county",
+   "kind": "story",
+   "kicker": "Galway",
+   "heading": "Galway are ladies football champions",
+   "body": "Galway waited 22 years for this one. On 2 August they beat Kerry at Croke Park in the All-Ireland ladies football final, two goals and seven points to twelve points. Leanne Coen scored both goals and Eva Noone kicked the winning point late on. Kerry had a late effort ruled out.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [],
+   "items": [],
+   "source": "HoganStand",
+   "sourceUrl": "https://hoganstand.com/Article/Index/341258",
+   "image": null
+  },
+  {
+   "section": "county",
+   "kind": "story",
+   "kicker": "Cork",
+   "heading": "Cork win camogie before a record crowd",
+   "body": "A crowd of 33,419 came to Croke Park on 9 August for the camogie final, a record for a camogie match played on its own. Cork edged Galway by two goals and fourteen points to nineteen points. Saoirse McCarthy and Orlaith Cahalane scored second half goals, and the O'Duffy Cup went to Cork for a record 31st time.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [],
+   "items": [],
+   "source": "Irish Times",
+   "sourceUrl": "https://www.irishtimes.com/sport/gaelic-games/2026/08/09/cork-edge-out-galway-in-gripping-camogie-final-on-history-making-day/",
    "image": null
   },
   {
