@@ -24,7 +24,7 @@ set content = jsonb_set(
  "kind": "awards",
  "kicker": "From UBP",
  "heading": "UBP Awards",
- "body": "Nominees are listed in no particular order. Voting opens on 26 December 2026 and closes on 3 January 2027.",
+ "body": "Nominees are listed in no particular order. Pick Other if your choice is not listed. Voting opens on 26 December 2026 and closes on 3 January 2027.",
  "stat": "",
  "statLabel": "",
  "bullets": [],
@@ -103,6 +103,13 @@ set content = jsonb_set(
      "why": "Tipperary broadcaster and Hike Life author who championed her home county.",
      "source": "RTÉ",
      "sourceUrl": "https://www.rte.ie/lifestyle/travel/2026/0508/1572374-roz-purcells-guide-to-a-great-weekend-in-tipperary/"
+    },
+    {
+     "key": "other",
+     "name": "Other",
+     "why": "Pick this if your choice is not listed.",
+     "source": "UBP",
+     "sourceUrl": ""
     }
    ]
   },
@@ -179,6 +186,13 @@ set content = jsonb_set(
      "why": "Kerry comedy creator known for skits with his dad.",
      "source": "Irish Examiner, influencer.ie",
      "sourceUrl": "https://www.irishexaminer.com/lifestyle/people/arid-41665034.html"
+    },
+    {
+     "key": "other",
+     "name": "Other",
+     "why": "Pick this if your choice is not listed.",
+     "source": "UBP",
+     "sourceUrl": ""
     }
    ]
   },
@@ -220,6 +234,13 @@ set content = jsonb_set(
      "why": "Won the 2026 IFTA Rising Star award.",
      "source": "RTÉ Entertainment",
      "sourceUrl": "https://rte.ie/entertainment/2026/0220/1559625-christy-and-hamnet-lead-winners-at-ifta-awards/"
+    },
+    {
+     "key": "other",
+     "name": "Other",
+     "why": "Pick this if your choice is not listed.",
+     "source": "UBP",
+     "sourceUrl": ""
     }
    ]
   },
@@ -261,6 +282,13 @@ set content = jsonb_set(
      "why": "Won IFTA Supporting Actor for Hamnet.",
      "source": "RTÉ Entertainment",
      "sourceUrl": "https://rte.ie/entertainment/2026/0220/1559625-christy-and-hamnet-lead-winners-at-ifta-awards/"
+    },
+    {
+     "key": "other",
+     "name": "Other",
+     "why": "Pick this if your choice is not listed.",
+     "source": "UBP",
+     "sourceUrl": ""
     }
    ]
   },
@@ -302,6 +330,13 @@ set content = jsonb_set(
      "why": "Defended her European para swimming 100m backstroke title in September.",
      "source": "Irish Times",
      "sourceUrl": "https://www.irishtimes.com/sport/2026/09/10/roisin-ni-riain-wins-gold-in-100m-backstroke-at-european-championships/"
+    },
+    {
+     "key": "other",
+     "name": "Other",
+     "why": "Pick this if your choice is not listed.",
+     "source": "UBP",
+     "sourceUrl": ""
     }
    ]
   },
@@ -343,6 +378,13 @@ set content = jsonb_set(
      "why": "Scored in the Dutch Cup final, his first senior trophy.",
      "source": "RTÉ Sport",
      "sourceUrl": "https://www.rte.ie/sport/soccer/2026/0419/1569074-parrott-helps-az-alkmaar-to-dutch-cup-glory/"
+    },
+    {
+     "key": "other",
+     "name": "Other",
+     "why": "Pick this if your choice is not listed.",
+     "source": "UBP",
+     "sourceUrl": ""
     }
    ]
   },
@@ -384,6 +426,13 @@ set content = jsonb_set(
      "why": "Carnaval De Luz is their eleventh Irish number one album.",
      "source": "IRMA",
      "sourceUrl": "https://www.irma.ie/news/carnaval-de-luz-gives-u2-their-eleventh-1-album/"
+    },
+    {
+     "key": "other",
+     "name": "Other",
+     "why": "Pick this if your choice is not listed.",
+     "source": "UBP",
+     "sourceUrl": ""
     }
    ]
   },
@@ -425,6 +474,13 @@ set content = jsonb_set(
      "why": "Dinner Party debuts at number one, his fourth in a row.",
      "source": "IRMA",
      "sourceUrl": "https://www.irma.ie/news/niall-horan-lands-his-fourth-irish-1-albu-with-dinner-party/"
+    },
+    {
+     "key": "other",
+     "name": "Other",
+     "why": "Pick this if your choice is not listed.",
+     "source": "UBP",
+     "sourceUrl": ""
     }
    ]
   },
@@ -459,12 +515,47 @@ set content = jsonb_set(
      "why": "Dublin rapper shortlisted for Choice Music Prize Breakthrough Artist of the Year.",
      "source": "RTÉ Culture",
      "sourceUrl": "https://www.rte.ie/culture/2026/0120/1554171-rte-choice-music-prize-breakthrough-artist-of-the-year-shortlist/"
+    },
+    {
+     "key": "kneecap",
+     "name": "Kneecap",
+     "why": "FENIAN gave them their first Irish number one album.",
+     "source": "IRMA",
+     "sourceUrl": "https://www.irma.ie/news/kneecap-secure-their-first-irish-1-album-with-fenian-as-ella-langley-tops-the-singles-chart/"
+    },
+    {
+     "key": "kaeyan",
+     "name": "Kaeyan",
+     "why": "North Dublin rapper tipped as one to watch in 2026.",
+     "source": "Echo",
+     "sourceUrl": "https://www.echolive.ie/entertainment/whatson/arid-41786984.html"
+    },
+    {
+     "key": "oshane",
+     "name": "Oshane",
+     "why": "Nominated by UBP.",
+     "source": "UBP",
+     "sourceUrl": ""
+    },
+    {
+     "key": "reggie",
+     "name": "Reggie",
+     "why": "Nominated by UBP.",
+     "source": "UBP",
+     "sourceUrl": ""
+    },
+    {
+     "key": "other",
+     "name": "Other",
+     "why": "Pick this if your choice is not listed.",
+     "source": "UBP",
+     "sourceUrl": ""
     }
    ]
   },
   {
-   "key": "trad-folk-dance",
-   "title": "Trad, folk and dance or electronic",
+   "key": "trad-folk",
+   "title": "Trad and folk",
    "nominees": [
     {
      "key": "amble",
@@ -473,6 +564,33 @@ set content = jsonb_set(
      "source": "RTÉ Culture",
      "sourceUrl": "https://www.rte.ie/culture/2026/0305/1561810-cmat-and-amble-win-big-at-rte-choice-music-awards"
     },
+    {
+     "key": "kingfishr",
+     "name": "Kingfishr",
+     "why": "Second Irish number one single with The Sun Will Never Settle.",
+     "source": "IRMA",
+     "sourceUrl": "https://www.irma.ie/news/kingfishr-earn-their-second-1-single-with-the-sun-will-never-settle🌞/"
+    },
+    {
+     "key": "rois",
+     "name": "RÓIS",
+     "why": "Shortlisted for Choice Music Prize Irish Artist of the Year.",
+     "source": "RTÉ Culture",
+     "sourceUrl": "https://www.rte.ie/culture/2026/0120/1554165-rte-choice-music-prize-reveals-irish-artist-of-the-year-shortlist/"
+    },
+    {
+     "key": "other",
+     "name": "Other",
+     "why": "Pick this if your choice is not listed.",
+     "source": "UBP",
+     "sourceUrl": ""
+    }
+   ]
+  },
+  {
+   "key": "dance-electronic",
+   "title": "Dance and electronic",
+   "nominees": [
     {
      "key": "jazzy",
      "name": "Jazzy",
@@ -488,18 +606,18 @@ set content = jsonb_set(
      "sourceUrl": "https://www.hotpress.com/music/jazzy-and-kettama-break-into-uks-official-trending-chart-23149759"
     },
     {
-     "key": "kingfishr",
-     "name": "Kingfishr",
-     "why": "Second Irish number one single with The Sun Will Never Settle.",
-     "source": "IRMA",
-     "sourceUrl": "https://www.irma.ie/news/kingfishr-earn-their-second-1-single-with-the-sun-will-never-settle🌞/"
+     "key": "fionn-curran",
+     "name": "Fionn Curran",
+     "why": "Nominated by UBP.",
+     "source": "UBP",
+     "sourceUrl": ""
     },
     {
-     "key": "rois",
-     "name": "RÓIS",
-     "why": "Shortlisted for Choice Music Prize Irish Artist of the Year.",
-     "source": "RTÉ Culture",
-     "sourceUrl": "https://www.rte.ie/culture/2026/0120/1554165-rte-choice-music-prize-reveals-irish-artist-of-the-year-shortlist/"
+     "key": "other",
+     "name": "Other",
+     "why": "Pick this if your choice is not listed.",
+     "source": "UBP",
+     "sourceUrl": ""
     }
    ]
   },
@@ -541,6 +659,13 @@ set content = jsonb_set(
      "why": "Amble's first Irish number one single, now platinum.",
      "source": "IRMA",
      "sourceUrl": "https://www.irma.ie/news/amble-score-their-first-irish-1-single-as-the-swell-ends-rein-me-ins-11-week-run/"
+    },
+    {
+     "key": "other",
+     "name": "Other",
+     "why": "Pick this if your choice is not listed.",
+     "source": "UBP",
+     "sourceUrl": ""
     }
    ]
   },
@@ -582,6 +707,13 @@ set content = jsonb_set(
      "why": "Final fight won before more than 80,000 fans.",
      "source": "Irish Examiner",
      "sourceUrl": "https://www.irishexaminer.com/sport/othersport/arid-41907256.html"
+    },
+    {
+     "key": "other",
+     "name": "Other",
+     "why": "Pick this if your choice is not listed.",
+     "source": "UBP",
+     "sourceUrl": ""
     }
    ]
   }
