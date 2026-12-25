@@ -731,6 +731,20 @@
   },
   {
    "section": "culture",
+   "kind": "story",
+   "kicker": "December",
+   "heading": "Ciara Mageean's book wins Sports Book of the Year",
+   "body": "Ciara Mageean's memoir, My Greatest Race, won Sports Book of the Year at the An Post Irish Book Awards. She wrote it with journalist Cliona Foley, and it is published by Gill Books. Ciara died on 1 November, aged 34. Her husband, Tommy Moran, accepted the award for her.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [],
+   "items": [],
+   "source": "Irish Examiner",
+   "sourceUrl": "https://www.irishexaminer.com/lifestyle/artsandculture/arid-41944893.html",
+   "image": null
+  },
+  {
+   "section": "culture",
    "kind": "top10",
    "kicker": "UBP picks",
    "heading": "Top 10 Irish songs and albums of 2026",
@@ -1018,6 +1032,20 @@
    "image": null
   },
   {
+   "section": "ahead",
+   "kind": "story",
+   "kicker": "26 August",
+   "heading": "CAO Round One: 90,866 offers",
+   "body": "The CAO issued 90,866 Round One offers on 26 August. Of those, 56,618 were for Level 8 courses and 34,248 were for Level 6 and 7 courses. About 48 per cent of Level 8 offers went to an applicant's first preference. Acceptances were due by 3pm on 1 September, and Round Two followed on 7 September.",
+   "stat": "90,866",
+   "statLabel": "Round One offers",
+   "bullets": [],
+   "items": [],
+   "source": "Irish Examiner",
+   "sourceUrl": "https://www.irishexaminer.com/news/arid-41902168.html",
+   "image": null
+  },
+  {
    "section": "wallet",
    "kind": "story",
    "kicker": "Budget 2027",
@@ -1029,6 +1057,20 @@
    "items": [],
    "source": "Irish Times",
    "sourceUrl": "https://www.irishtimes.com/your-money/2026/10/06/students-set-for-lower-fees-as-budget-brings-increase-in-education-spending/",
+   "image": null
+  },
+  {
+   "section": "wallet",
+   "kind": "story",
+   "kicker": "November",
+   "heading": "Rent is still high, but the rises are slowing",
+   "body": "Rents in Ireland now average 2,239 euro a month, 43 per cent higher than in 2020. The good news is that the rate of increase slowed in the third quarter to a level not seen in six years. Almost 2,800 homes were available to rent on 1 November, the highest November total since 2021.",
+   "stat": "2,239 euro",
+   "statLabel": "average monthly rent",
+   "bullets": [],
+   "items": [],
+   "source": "The Irish Times",
+   "sourceUrl": "https://www.irishtimes.com/business/2026/11/17/rate-of-rent-hikes-slows-in-third-quarter-to-level-not-seen-in-six-years/",
    "image": null
   },
   {
@@ -1057,6 +1099,20 @@
    "items": [],
    "source": "HSE YourMentalHealth",
    "sourceUrl": "https://www.yourmentalhealth.ie",
+   "image": null
+  },
+  {
+   "section": "give",
+   "kind": "story",
+   "kicker": "Darkness Into Light",
+   "heading": "Darkness Into Light walks again",
+   "body": "Darkness Into Light 2026 has now ended. At the last count we saw, the Pieta website showed 2,582,038 euro raised against a goal of 3 million euro, from 56,561 supporters. The final total is not confirmed yet. Pieta supports people in suicide crisis and people who self harm, and the dawn walk raises money for its work.",
+   "stat": "2.58m euro",
+   "statLabel": "raised at the last count",
+   "bullets": [],
+   "items": [],
+   "source": "Pieta",
+   "sourceUrl": "https://www.darknessintolight.ie",
    "image": null
   },
   {
