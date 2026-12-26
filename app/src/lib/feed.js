@@ -330,9 +330,13 @@ export async function createClip({ userId, videoUrl, caption, audience }) {
 // at all, the UBP ones show as they are so the feed is never empty. Pages are
 // mixed on their own so earlier posts do not jump when more load.
 export function mixRealAndUbp(posts, pageSize = 20) {
+  // Pinned posts (the update from UBP) always stay at the very top, in the order they came.
+  // They are taken out first so the mixing below can never move them down the feed.
+  const pinned = posts.filter(p => p && p.pinned)
+  const rest = pinned.length ? posts.filter(p => !(p && p.pinned)) : posts
   const out = []
-  for (let i = 0; i < posts.length; i += pageSize) {
-    const page = posts.slice(i, i + pageSize)
+  for (let i = 0; i < rest.length; i += pageSize) {
+    const page = rest.slice(i, i + pageSize)
     const real = page.filter(p => p.user_id)
     const ubp = page.filter(p => !p.user_id)
     if (!real.length) { out.push(...ubp); continue }
@@ -343,7 +347,7 @@ export function mixRealAndUbp(posts, pageSize = 20) {
       if ((idx + 1) % gap === 0 && b < ubp.length) out.push(ubp[b++])
     })
   }
-  return out
+  return pinned.length ? [...pinned, ...out] : out
 }
 
 // Build the render list for the main feed: reverse-chronological posts with
