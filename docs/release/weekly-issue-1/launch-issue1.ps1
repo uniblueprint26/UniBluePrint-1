@@ -32,6 +32,8 @@ $ErrorActionPreference = 'Stop'
 $here = Split-Path -Parent $MyInvocation.MyCommand.Path
 
 if (-not $env:UBP_DB_URL) { throw 'Set $env:UBP_DB_URL first (see the top of this file).' }
+if ($env:UBP_DB_URL -notmatch '^postgres(ql)?://\S+@\S+') { throw 'UBP_DB_URL is not a real connection string. It must start with postgresql:// and contain your password. Copy it from Supabase: Connect, Session pooler.' }
+if ($env:UBP_DB_URL -match 'YOURPASSWORD|\[YOUR-PASSWORD\]') { throw 'UBP_DB_URL still has the placeholder password. Put your real database password in.' }
 if (-not (Get-Command psql -ErrorAction SilentlyContinue)) { throw 'psql was not found. Install the PostgreSQL command line tools.' }
 
 function Confirm-Step([string]$what) {
