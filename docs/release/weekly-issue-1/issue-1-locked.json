@@ -1046,6 +1046,20 @@
    "image": null
   },
   {
+   "section": "ahead",
+   "kind": "story",
+   "kicker": "December",
+   "heading": "A record year for apprenticeships",
+   "body": "By mid December, a record 10,100 people had registered as apprentices in 2026, up 7.2 per cent on 2025. It is the first time registrations have passed 10,000 in a single year. Earn while you learn is now a real route, and the number of people taking it keeps growing.",
+   "stat": "10,100",
+   "statLabel": "apprentices registered by mid December",
+   "bullets": [],
+   "items": [],
+   "source": "Agriland",
+   "sourceUrl": "https://www.agriland.ie/farming-news/record-breaking-10000-apprenticeship-registrations-this-year/",
+   "image": null
+  },
+  {
    "section": "wallet",
    "kind": "story",
    "kicker": "Budget 2027",
@@ -1113,6 +1127,20 @@
    "items": [],
    "source": "Pieta",
    "sourceUrl": "https://www.darknessintolight.ie",
+   "image": null
+  },
+  {
+   "section": "give",
+   "kind": "story",
+   "kicker": "December",
+   "heading": "The Toy Show Appeal gives again",
+   "body": "The Late Late Toy Show Appeal raised 4,545,000 euro on the night for children's charities, according to the Irish Examiner. That brings the appeal to over 31 million euro in six years. The public gave in huge numbers again, and the total can still rise after the show.",
+   "stat": "4.5m euro",
+   "statLabel": "raised on the night",
+   "bullets": [],
+   "items": [],
+   "source": "Irish Examiner",
+   "sourceUrl": "https://www.irishexaminer.com/lifestyle/artsandculture/arid-41946777.html",
    "image": null
   },
   {
@@ -1257,6 +1285,20 @@
    "image": null
   },
   {
+   "section": "abroad",
+   "kind": "story",
+   "kicker": "June",
+   "heading": "Half a million passports in six months",
+   "body": "More than half a million Irish passports were issued between January and June 2026. Dublin, Cork and Antrim had the most applications, with 93,223 in Dublin alone. The Minister, Helen McEntee, asked everyone to check their passport dates before booking any trip. The Irish passport is in demand at home and abroad.",
+   "stat": "500,000+",
+   "statLabel": "passports issued in six months",
+   "bullets": [],
+   "items": [],
+   "source": "Travel Extra",
+   "sourceUrl": "https://www.travelextra.ie/half-a-million-irish-passports-issued-in-first-half-of-the-year/",
+   "image": null
+  },
+  {
    "section": "nums",
    "kind": "list",
    "kicker": "Trophy cabinet",
@@ -1316,6 +1358,20 @@
    "items": [],
    "source": "Irish Times",
    "sourceUrl": "https://www.irishtimes.com/ireland/2026/08/24/population-rises-to-55m-but-number-of-under-14s-falls-below-1m-for-first-time-since-2014/",
+   "image": null
+  },
+  {
+   "section": "nums",
+   "kind": "story",
+   "kicker": "October",
+   "heading": "More homes are being built",
+   "body": "In the first nine months of 2026, 26,833 new homes were completed in Ireland, up 10.6 per cent on the same period of 2025. The first three months of the year were the best first quarter since records began in 2011. Plenty more is needed, but the numbers are moving the right way.",
+   "stat": "26,833",
+   "statLabel": "new homes in nine months",
+   "bullets": [],
+   "items": [],
+   "source": "The Irish Times",
+   "sourceUrl": "https://www.irishtimes.com/business/2026/10/29/housing-completions-up-106-in-first-nine-months-of-2026/",
    "image": null
   },
   {
