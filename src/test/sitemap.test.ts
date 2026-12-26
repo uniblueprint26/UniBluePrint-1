@@ -14,7 +14,7 @@ const NOT_INDEXED = [
   /^\/subscription-/, /^\/admin\//, /^\/portal\//, /^\/handler\//, /^\/foundation\//,
   /^\/contributors\/(dashboard|upload)$/, /^\/priority\/(success|tickets|:slug)$/,
   /^\/elevation\//, /^\/blog\/:slug$/,
-  /^\/(coming-soon|september-trial|join-handler|join-coach|ambassadors)$/,
+  /^\/(coming-soon|september-trial|join-handler|join-coach|ambassadors|get|links)$/,
 ]
 
 describe('sitemap', () => {
