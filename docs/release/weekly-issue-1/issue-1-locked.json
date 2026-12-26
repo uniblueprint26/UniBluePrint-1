@@ -590,6 +590,34 @@
   },
   {
    "section": "sport",
+   "kind": "story",
+   "kicker": "November",
+   "heading": "A clean sweep for Ireland in November",
+   "body": "Ireland won all four of their November internationals. They beat Argentina 42 to 12, Fiji 43 to 15, South Africa 20 to 17 and Australia 38 to 14 on 27 November. Sam Prendergast praised the side's clinical finishing after the win over the Wallabies. A very good way to end the year.",
+   "stat": "4 from 4",
+   "statLabel": "November wins",
+   "bullets": [],
+   "items": [],
+   "source": "ITV News",
+   "sourceUrl": "https://www.itv.com/news/utv/2026-11-28/irelands-victory-over-australia-on-return-to-twickenham",
+   "image": null
+  },
+  {
+   "section": "sport",
+   "kind": "story",
+   "kicker": "26 March",
+   "heading": "So close in Prague",
+   "body": "Ireland lost their World Cup play off semi final to Czechia in Prague on 26 March. It finished 2 to 2 after extra time, and Czechia won the penalty shootout 4 to 3. Troy Parrott scored a penalty in the first half, and manager Heimir Hallgrimsson said he felt pain. It was heartbreak, but a proud run.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [],
+   "items": [],
+   "source": "RTE Sport",
+   "sourceUrl": "https://www.rte.ie/sport/soccer/2026/0326/1565041-prague-penalties-put-a-pin-in-irelands-world-cup-dream",
+   "image": null
+  },
+  {
+   "section": "sport",
    "kind": "top10",
    "kicker": "UBP picks",
    "heading": "Top 10 sport moments of 2026",
@@ -811,6 +839,34 @@
    "items": [],
    "source": "Screen Daily and Hot Press",
    "sourceUrl": "https://www.screendaily.com/news/uk-ireland-box-office-for-2026-up-14-year-on-year-in-first-six-months/5218401.article",
+   "image": null
+  },
+  {
+   "section": "culture",
+   "kind": "story",
+   "kicker": "15 March",
+   "heading": "Katelyn Cummins wins Dancing with the Stars",
+   "body": "The 2025 Rose of Tralee, Katelyn Cummins, won Dancing with the Stars on 15 March, dancing with her pro partner Leonardo Lini. She is the first Rose from Co Laois to win the Rose of Tralee. They finished with a freestyle to Ordinary by Alex Warren, and there were happy tears at the finale.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [],
+   "items": [],
+   "source": "RTE",
+   "sourceUrl": "https://www.rte.ie/entertainment/2026/0315/1563574-katelyn-cummins-crowned-dancing-with-the-stars-champion",
+   "image": null
+  },
+  {
+   "section": "culture",
+   "kind": "story",
+   "kicker": "28 to 30 August",
+   "heading": "Electric Picnic at Stradbally",
+   "body": "Electric Picnic ran from 28 to 30 August in Stradbally, Co Laois, with about 80,000 people expected. Gorillaz were due to headline on Saturday night, making their Stradbally debut, and Fontaines D.C. on Sunday. CMAT, Wolf Alice and The Saw Doctors were also on the line up.",
+   "stat": "80,000",
+   "statLabel": "people expected at the festival",
+   "bullets": [],
+   "items": [],
+   "source": "The Irish Times",
+   "sourceUrl": "https://www.irishtimes.com/culture/music/2026/04/17/electric-picnic-2026-wolf-alice-the-saw-doctors-and-djo-among-acts-added-to-line-up/",
    "image": null
   },
   {
@@ -1144,6 +1200,20 @@
    "image": null
   },
   {
+   "section": "ahead",
+   "kind": "story",
+   "kicker": "21 August",
+   "heading": "Leaving Cert results day",
+   "body": "On 21 August a record 70,411 students received their Leaving Cert results. Grades dropped back by an average of just over 1 per cent as the return to pre Covid grading continues. The Minister, Hildegarde Naughton, said normal results will be back in 2028. First round CAO offers followed on 26 August.",
+   "stat": "70,411",
+   "statLabel": "students got results",
+   "bullets": [],
+   "items": [],
+   "source": "The Irish Times",
+   "sourceUrl": "https://www.irishtimes.com/ireland/education/2026/08/21/balancing-act-continues-as-leaving-cert-grades-drop-back-by-an-average-of-just-over-1/",
+   "image": null
+  },
+  {
    "section": "wallet",
    "kind": "story",
    "kicker": "Budget 2027",
@@ -1200,6 +1270,20 @@
    "image": null
   },
   {
+   "section": "wallet",
+   "kind": "story",
+   "kicker": "From 2027",
+   "heading": "Fares go up, the student discount stays",
+   "body": "The National Transport Authority has announced the first public transport fares increase in eight years, from 2027. Free travel and key discounts stay. Student and Young Adult fares stay at 50 per cent of the adult fare. A Young Adult Leap Card is for anyone aged 19 to 25, up to their 26th birthday.",
+   "stat": "50%",
+   "statLabel": "student and Young Adult fares",
+   "bullets": [],
+   "items": [],
+   "source": "National Transport Authority",
+   "sourceUrl": "https://www.transportforireland.ie/news/changes-announced-to-public-transport-fares-from-2027-while-free-travel-and-key-discounts-maintained/",
+   "image": null
+  },
+  {
    "section": "mind",
    "kind": "story",
    "kicker": "Asking for help",
@@ -1225,6 +1309,20 @@
    "items": [],
    "source": "HSE YourMentalHealth",
    "sourceUrl": "https://www.yourmentalhealth.ie",
+   "image": null
+  },
+  {
+   "section": "mind",
+   "kind": "story",
+   "kicker": "October",
+   "heading": "Free contraception goes up to 36",
+   "body": "The free contraception scheme covers women from their 17th birthday up to the day before their 36th birthday. It pays for consultations, prescriptions and any fittings, removals and checks. In October, Budget 2027 raised the age limit again, to women under 37, according to the Irish Times health round up. Details are on the HSE Sexual Wellbeing website.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [],
+   "items": [],
+   "source": "The Irish Times",
+   "sourceUrl": "https://www.irishtimes.com/your-money/2026/10/06/homecare-hours-increase-free-contraception-age-rises-what-has-the-budget-done-for-health/",
    "image": null
   },
   {
@@ -1554,6 +1652,20 @@
    "items": [],
    "source": "Department of Enterprise, Tourism and Employment",
    "sourceUrl": "https://enterprise.gov.ie/en/news-and-events/department-news/2026/december/202612022.html",
+   "image": null
+  },
+  {
+   "section": "nums",
+   "kind": "story",
+   "kicker": "27 June",
+   "heading": "A record day for the Deposit Return Scheme",
+   "body": "A record 5.8 million drinks containers were returned to Re-turn machines in one day, on Saturday 27 June. By August, over 3.2 billion cans and bottles had been returned since the scheme launched in 2024. That is a lot of plastic and aluminium that did not end up in the bin.",
+   "stat": "5.8m",
+   "statLabel": "containers returned in one day",
+   "bullets": [],
+   "items": [],
+   "source": "The Irish Times",
+   "sourceUrl": "https://www.irishtimes.com/environment/2026/07/03/record-58m-drinks-containers-returned-in-one-day-under-deposit-return-scheme/",
    "image": null
   },
   {
