@@ -733,7 +733,7 @@ set content = jsonb_set(
 from public.weekly_issues wi
 where wi.id = c.issue_id and wi.issue_number = 1 and c.page_key = 'wrapped';
 
--- Check: should list the awards page with 12 categories, straight after the creators lists.
+-- Check: should list the awards page with 13 categories, straight after the creators lists.
 select e.ord as page_in_file, e.elem ->> 'section' as section, e.elem ->> 'kind' as kind,
        coalesce(e.elem ->> 'heading', '') as heading
 from public.weekly_issues wi
