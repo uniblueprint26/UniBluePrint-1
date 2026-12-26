@@ -4,7 +4,7 @@
 # Setup (once):
 #   1. Install the PostgreSQL command line tools so that "psql" works in PowerShell.
 #   2. Copy the database connection string from Supabase (Project settings, Database,
-#      Connection string). Then in PowerShell, in this session only:
+#      Connection string, "Session pooler"). Then in PowerShell, in this session only:
 #        $env:UBP_DB_URL = "paste the connection string here"
 #      Never save it in a file or send it to anyone.
 #
@@ -41,7 +41,7 @@ function Confirm-Step([string]$what) {
   if ($a -ne 'YES') { Write-Host 'Stopped. Nothing was changed.'; exit 0 }
 }
 
-function Run-Sql([string]$sql) { & psql $env:UBP_DB_URL -v ON_ERROR_STOP=1 -c $sql }
+function Run-Sql([string]$sql) { & psql -v ON_ERROR_STOP=1 -c $sql $env:UBP_DB_URL }
 
 $stateSql = @"
 select issue_number, week_of, theme, published, publish_at, notified_at,
@@ -80,14 +80,14 @@ switch ($Step) {
     $env:PGCLIENTENCODING = 'UTF8'
     $tmp = Join-Path ([System.IO.Path]::GetTempPath()) 'ubp-issue1-content.sql'
     [System.IO.File]::WriteAllText($tmp, $sql, (New-Object System.Text.UTF8Encoding($false)))
-    try { & psql $env:UBP_DB_URL -v ON_ERROR_STOP=1 -f $tmp } finally { Remove-Item $tmp -ErrorAction SilentlyContinue }
+    try { & psql -v ON_ERROR_STOP=1 -f $tmp $env:UBP_DB_URL } finally { Remove-Item $tmp -ErrorAction SilentlyContinue }
     Run-Sql $stateSql
   }
 
   'Awards' {
     # Adds the UBP Awards page (13 categories, each with Other) to issue 1. Safe to run twice.
     Confirm-Step 'Add the awards page to issue 1 from launch-day-add-awards.sql.'
-    & psql $env:UBP_DB_URL -v ON_ERROR_STOP=1 -f (Join-Path $here 'launch-day-add-awards.sql')
+    & psql -v ON_ERROR_STOP=1 -f (Join-Path $here 'launch-day-add-awards.sql') $env:UBP_DB_URL
     Run-Sql $stateSql
   }
 
