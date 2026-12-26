@@ -548,6 +548,34 @@
   },
   {
    "section": "sport",
+   "kind": "story",
+   "kicker": "13 September",
+   "heading": "Shane Lowry wins the Irish Open by 11",
+   "body": "Shane Lowry won the Amgen Irish Open at Doonbeg on 13 September by a record 11 shots, finishing on 23 under par. His second round of 62 set a new course record. It is his second Irish Open title, 17 years after the first, and the crowd loved every minute of it.",
+   "stat": "11",
+   "statLabel": "shot winning margin",
+   "bullets": [],
+   "items": [],
+   "source": "The Irish Times",
+   "sourceUrl": "https://www.irishtimes.com/sport/golf/2026/09/13/it-all-clicked-this-week-shane-lowrys-irish-open-win-a-reminder-of-his-golfing-genius/",
+   "image": null
+  },
+  {
+   "section": "sport",
+   "kind": "story",
+   "kicker": "17 January",
+   "heading": "Kellie Harrington wins number 12",
+   "body": "In January, Kellie Harrington won her 12th elite national boxing title with a 5 to 0 decision at the National Elite Championships. She is the two time Olympic champion who won back to back golds in Paris in 2024. Twelve national titles is a very long run at the top.",
+   "stat": "12",
+   "statLabel": "elite national titles",
+   "bullets": [],
+   "items": [],
+   "source": "RTE Sport",
+   "sourceUrl": "https://www.rte.ie/sport/boxing/2026/0117/1553689-harrington-proves-elite-at-nationals-for-a-12th-time",
+   "image": null
+  },
+  {
+   "section": "sport",
    "kind": "top10",
    "kicker": "UBP picks",
    "heading": "Top 10 sport moments of 2026",
@@ -741,6 +769,20 @@
    "items": [],
    "source": "Irish Examiner",
    "sourceUrl": "https://www.irishexaminer.com/lifestyle/artsandculture/arid-41944893.html",
+   "image": null
+  },
+  {
+   "section": "culture",
+   "kind": "story",
+   "kicker": "5 March",
+   "heading": "CMAT sweeps the Choice Music Prize",
+   "body": "On 5 March at Vicar Street, CMAT won the RTE Choice Music Prize Irish Album of the Year for Euro-Country, and Irish Artist of the Year as well. Amble won Irish Song of the Year for Schoolyard Days by public vote. Horslips took the Classic Irish Album award for The Tain.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [],
+   "items": [],
+   "source": "RTE",
+   "sourceUrl": "https://www.rte.ie/culture/2026/0305/1561810-cmat-and-amble-win-big-at-rte-choice-music-awards",
    "image": null
   },
   {
@@ -1088,6 +1130,34 @@
    "image": null
   },
   {
+   "section": "wallet",
+   "kind": "story",
+   "kicker": "1 January 2027",
+   "heading": "The minimum wage goes up to 14.94 euro",
+   "body": "Budget 2027 raised the national minimum wage to 14.94 euro an hour from 1 January 2027, up 79 cent from 14.15 euro. That is about 5.6 per cent. The rates for under 20s are not final yet, so check Citizens Information in January.",
+   "stat": "14.94 euro",
+   "statLabel": "an hour from 1 January",
+   "bullets": [],
+   "items": [],
+   "source": "Bloomberg Tax",
+   "sourceUrl": "https://news.bloombergtax.com/payroll/ireland-sets-2027-minimum-wage",
+   "image": null
+  },
+  {
+   "section": "wallet",
+   "kind": "story",
+   "kicker": "October",
+   "heading": "More help for students and families",
+   "body": "The first ever permanent cut to the student contribution fee came with a 34 million euro package of student supports. SUSI maintenance grants go up and the income threshold rises. A new 500 euro grant for households with more than one student in higher education starts in September 2027.",
+   "stat": "34m euro",
+   "statLabel": "in student supports",
+   "bullets": [],
+   "items": [],
+   "source": "gov.ie and Irish Examiner",
+   "sourceUrl": "https://www.gov.ie/en/department-of-further-and-higher-education-research-innovation-and-science/press-releases/minister-lawless-announces-first-ever-permanent-cut-to-student-contribution-fee-major-increase-in-susi-grants-and-the-income-threshold-and-record-investment-in-apprenticeships",
+   "image": null
+  },
+  {
    "section": "mind",
    "kind": "story",
    "kicker": "Asking for help",
@@ -1372,6 +1442,20 @@
    "items": [],
    "source": "The Irish Times",
    "sourceUrl": "https://www.irishtimes.com/business/2026/10/29/housing-completions-up-106-in-first-nine-months-of-2026/",
+   "image": null
+  },
+  {
+   "section": "nums",
+   "kind": "story",
+   "kicker": "July to December",
+   "heading": "Ireland runs the EU for six months",
+   "body": "Ireland held the Presidency of the Council of the EU from July to December. It meant 2 leaders' summits, 22 informal ministerial meetings and more than 250 other events in Ireland. The Taoiseach said the focus was competitiveness, EU values and security. Lithuania takes over in January.",
+   "stat": "250+",
+   "statLabel": "events held in Ireland",
+   "bullets": [],
+   "items": [],
+   "source": "Irish Presidency and The Irish Times",
+   "sourceUrl": "https://irish-presidency.consilium.europa.eu/en/",
    "image": null
   },
   {
