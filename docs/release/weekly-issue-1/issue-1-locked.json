@@ -2753,14 +2753,7 @@
    "items": [],
    "source": "RTÉ Sport",
    "sourceUrl": "https://www.rte.ie/sport/athletics/2026/1101/1597514-irish-olympian-and-european-champion-ciara-mageean-dies/",
-   "image": {
-    "url": "images/sport/ciara-mageean.jpg",
-    "credit": "Ciara Mageean. Photo supplied by UniBlueprint.",
-    "licence": "Supplied by UniBlueprint",
-    "licenceUrl": "",
-    "author": "",
-    "note": "Photographer credit to be added before it goes live. Upload this file in the editor."
-   },
+   "image": null,
    "bulletSources": [
     {
      "source": "RTÉ Sport",
@@ -2783,7 +2776,7 @@
      "url": "https://www.sportsjoe.ie/world-of-sport/irish-strongman-champion-pa-odwyer-dies-aged-40-354167"
     }
    ],
-   "note": "Ciara photo only. Add photos of the others when supplied, with credit."
+   "note": "Add photos of the people here when supplied, with credit."
   },
   {
    "section": "mem",
