@@ -262,10 +262,10 @@
     },
     {
      "kicker": "December",
-     "heading": "December is already in the diary",
-     "body": "December has a few dates already confirmed. Dublin gets a week of film concerts at the RDS from 1 December. The Newgrange sun is due to be livestreamed on 21 December. Ireland's EU Presidency ends on 31 December, and Dublin sees in the new year with a three day festival. We will see you there.",
-     "source": "Heritage Ireland, dublin.ie, Discover Ireland, Visit Dublin, Irish Presidency",
-     "sourceUrl": "https://www.heritageireland.ie/en/east/newgrange"
+     "heading": "December: giving, books and a presidency ends",
+     "body": "December was a month for giving. The Late Late Toy Show Appeal raised 4,545,000 euro on the night. Ciara Mageean's memoir won Sports Book of the Year at the Irish Book Awards. Ireland's six month EU Presidency ends on 31 December, and Lithuania takes over in January. Happy Christmas from all of us at UBP.",
+     "source": "Irish Examiner and The Irish Times",
+     "sourceUrl": "https://www.irishexaminer.com/lifestyle/artsandculture/arid-41946777.html"
     }
    ],
    "note": "December text was written on 23 November from confirmed dates. Refresh it before 26 December."
@@ -576,6 +576,20 @@
   },
   {
    "section": "sport",
+   "kind": "story",
+   "kicker": "5 June",
+   "heading": "Amber Barrett gives Ireland a famous win",
+   "body": "Ireland beat the Netherlands 3 to 2 at Pairc Ui Chaoimh in Cork in a Women's World Cup qualifier. Amber Barrett scored the late winner, and the win lifted Ireland to second place in their qualifying group. A big night for the women in green, in front of a Cork crowd.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [],
+   "items": [],
+   "source": "The Irish Times",
+   "sourceUrl": "https://www.irishtimes.com/sport/soccer/2026/06/05/ireland-v-netherlands-live-updates-follow-the-action-from-womens-world-cup-qualifier/",
+   "image": null
+  },
+  {
+   "section": "sport",
    "kind": "top10",
    "kicker": "UBP picks",
    "heading": "Top 10 sport moments of 2026",
@@ -783,6 +797,20 @@
    "items": [],
    "source": "RTE",
    "sourceUrl": "https://www.rte.ie/culture/2026/0305/1561810-cmat-and-amble-win-big-at-rte-choice-music-awards",
+   "image": null
+  },
+  {
+   "section": "culture",
+   "kind": "story",
+   "kicker": "First half of 2026",
+   "heading": "Cinemas are busy again",
+   "body": "Box office takings across the UK and Ireland were up 14 per cent in the first six months of 2026 compared with the same period of 2025, according to Screen Daily. At home, the Irish film Saipan took more than 500,000 euro in its first week, one of the best starts for an Irish film in years.",
+   "stat": "14%",
+   "statLabel": "box office rise in six months",
+   "bullets": [],
+   "items": [],
+   "source": "Screen Daily and Hot Press",
+   "sourceUrl": "https://www.screendaily.com/news/uk-ireland-box-office-for-2026-up-14-year-on-year-in-first-six-months/5218401.article",
    "image": null
   },
   {
@@ -1102,6 +1130,20 @@
    "image": null
   },
   {
+   "section": "ahead",
+   "kind": "story",
+   "kicker": "November",
+   "heading": "Three million people are now in work or looking",
+   "body": "Ireland's labour force reached 3 million people, the highest level since records began, according to CSO figures reported by the Irish Times in November. Unemployment has stayed near a historic low, at 4.8 per cent in October. For anyone starting out, there are more jobs around than in any earlier year on record.",
+   "stat": "3 million",
+   "statLabel": "people in the labour force",
+   "bullets": [],
+   "items": [],
+   "source": "The Irish Times",
+   "sourceUrl": "https://www.irishtimes.com/business/2026/11/19/states-labour-force-reaches-3m-people-highest-level-since-records/",
+   "image": null
+  },
+  {
    "section": "wallet",
    "kind": "story",
    "kicker": "Budget 2027",
@@ -1341,6 +1383,34 @@
    "image": null
   },
   {
+   "section": "life",
+   "kind": "story",
+   "kicker": "April",
+   "heading": "Ten young Irish people on Forbes 30 Under 30",
+   "body": "Ten young Irish people were named in the Forbes 30 Under 30 lists in April, from business, science and culture. They include Aine Kennedy, founder of The Smooth Company, Laura Murphy of Oatco, biotech founder Donnacha Fitzgerald and the actor Hazel Doupe. Every one of them is under 30.",
+   "stat": "10",
+   "statLabel": "young Irish names on the lists",
+   "bullets": [],
+   "items": [],
+   "source": "The Irish Times",
+   "sourceUrl": "https://www.irishtimes.com/business/2026/04/15/from-ai-to-beauty-products-the-irish-on-forbes-30-under-30-list/",
+   "image": null
+  },
+  {
+   "section": "life",
+   "kind": "story",
+   "kicker": "2025 results",
+   "heading": "TG4 keeps growing",
+   "body": "TG4 marked five years in a row of audience share growth in 2025, its strongest sustained run in 16 years. Streams on the TG4 Player rose by 28 per cent. Nollai was the most watched original Irish language film for young audiences on TG4 and Cula4 at Christmas. More people are watching in Irish than before.",
+   "stat": "28%",
+   "statLabel": "rise in TG4 Player streams",
+   "bullets": [],
+   "items": [],
+   "source": "TG4",
+   "sourceUrl": "https://www.tg4.ie/en/information/press/press-releases/2026-2/tg4-marks-five-consecutive-years-of-audience-growth-in-2025/",
+   "image": null
+  },
+  {
    "section": "abroad",
    "kind": "story",
    "kicker": "Irish passports",
@@ -1366,6 +1436,20 @@
    "items": [],
    "source": "Travel Extra",
    "sourceUrl": "https://www.travelextra.ie/half-a-million-irish-passports-issued-in-first-half-of-the-year/",
+   "image": null
+  },
+  {
+   "section": "abroad",
+   "kind": "story",
+   "kicker": "August",
+   "heading": "More Irish left than came home",
+   "body": "In the year to April 2026, about 30,200 Irish citizens returned to live in Ireland and 35,400 left. That is a net outflow of 5,200. The population still grew by 66,900 to 5,525,600, helped by 110,600 people arriving and 62,500 leaving. Plenty of us are still heading abroad.",
+   "stat": "35,400",
+   "statLabel": "Irish citizens left in a year",
+   "bullets": [],
+   "items": [],
+   "source": "CSO",
+   "sourceUrl": "https://www-cloud.cso.ie/en/releasesandpublications/ep/p-pme/populationandmigrationestimatesapril2026/keyfindings/",
    "image": null
   },
   {
@@ -1456,6 +1540,20 @@
    "items": [],
    "source": "Irish Presidency and The Irish Times",
    "sourceUrl": "https://irish-presidency.consilium.europa.eu/en/",
+   "image": null
+  },
+  {
+   "section": "nums",
+   "kind": "story",
+   "kicker": "January to October",
+   "heading": "5.9 million overseas visitors",
+   "body": "From January to October 2026, Ireland welcomed an estimated 5.9 million overseas visitors, up 9 per cent on the same period of 2025. October alone brought 607,600 visitors, up 7 per cent on last October, and Dublin Airport had its busiest October on record. Tourism is a big part of the jobs around us.",
+   "stat": "5.9m",
+   "statLabel": "overseas visitors by October",
+   "bullets": [],
+   "items": [],
+   "source": "Department of Enterprise, Tourism and Employment",
+   "sourceUrl": "https://enterprise.gov.ie/en/news-and-events/department-news/2026/december/202612022.html",
    "image": null
   },
   {
