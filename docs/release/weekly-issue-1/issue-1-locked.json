@@ -618,6 +618,20 @@
   },
   {
    "section": "sport",
+   "kind": "story",
+   "kicker": "14 February",
+   "heading": "Ireland smash a T20 World Cup record",
+   "body": "At the T20 World Cup in Sri Lanka, Ireland beat Oman by 96 runs on 14 February. They scored 235 for 5, their highest ever T20 total and the second highest in the history of the tournament. Lorcan Tucker, standing in as captain, led the way with an unbeaten knock.",
+   "stat": "235",
+   "statLabel": "for 5, a T20 record for Ireland",
+   "bullets": [],
+   "items": [],
+   "source": "RTE Sport",
+   "sourceUrl": "https://www.rte.ie/sport/cricket/2026/0214/1558490-tucker-magic-helps-ireland-to-crucial-t20-world-cup-win",
+   "image": null
+  },
+  {
+   "section": "sport",
    "kind": "top10",
    "kicker": "UBP picks",
    "heading": "Top 10 sport moments of 2026",
@@ -867,6 +881,20 @@
    "items": [],
    "source": "The Irish Times",
    "sourceUrl": "https://www.irishtimes.com/culture/music/2026/04/17/electric-picnic-2026-wolf-alice-the-saw-doctors-and-djo-among-acts-added-to-line-up/",
+   "image": null
+  },
+  {
+   "section": "culture",
+   "kind": "story",
+   "kicker": "April",
+   "heading": "Dermot Kennedy makes chart history",
+   "body": "Dermot Kennedy's third album, The Weight of the Woods, went to number one in Ireland and the UK in April. That makes him the first Irish solo act to top the UK charts with his first three albums, and it was the biggest Irish chart debut by an Irish artist this year.",
+   "stat": "3 from 3",
+   "statLabel": "number one albums",
+   "bullets": [],
+   "items": [],
+   "source": "Official Charts Company",
+   "sourceUrl": "https://www.officialcharts.com/chart-news/dermot-kennedy-the-weight-of-the-woods-number-1-album-uk/",
    "image": null
   },
   {
@@ -1214,6 +1242,20 @@
    "image": null
   },
   {
+   "section": "ahead",
+   "kind": "story",
+   "kicker": "14 May",
+   "heading": "Research Ireland backs new discoveries",
+   "body": "UCC researchers, including teams at the Tyndall National Institute, received 4.1 million euro to lead new scientific discoveries under Research Ireland's Frontiers for the Future programme. The funding was announced on 14 May. It pays for early stage ideas that could turn into the technology and medicine of the next decade.",
+   "stat": "4.1m euro",
+   "statLabel": "for new research at UCC",
+   "bullets": [],
+   "items": [],
+   "source": "University College Cork",
+   "sourceUrl": "https://www.ucc.ie/en/research/news/2026/ucc-researchers-receive-41m-to-lead-transformative-scientific-discoveries.html",
+   "image": null
+  },
+  {
    "section": "wallet",
    "kind": "story",
    "kicker": "Budget 2027",
@@ -1284,6 +1326,20 @@
    "image": null
   },
   {
+   "section": "wallet",
+   "kind": "story",
+   "kicker": "From 1 January 2027",
+   "heading": "Rent a room: more tax free income",
+   "body": "From 1 January 2027 the rent a room relief ceiling rises from 14,000 euro to 16,000 euro a year per taxpayer. That means homeowners can earn more tax free from a spare room. The Irish Times reports that digs have grown from about 2,000 places in 2022 to more than 5,000 by September 2026.",
+   "stat": "16,000 euro",
+   "statLabel": "new tax free ceiling",
+   "bullets": [],
+   "items": [],
+   "source": "The Irish Times",
+   "sourceUrl": "https://www.irishtimes.com/ireland/2026/10/11/will-rent-a-room-scheme-increase-encourage-more-landlords-to-participate/",
+   "image": null
+  },
+  {
    "section": "mind",
    "kind": "story",
    "kicker": "Asking for help",
@@ -1351,6 +1407,20 @@
    "items": [],
    "source": "Irish Examiner",
    "sourceUrl": "https://www.irishexaminer.com/lifestyle/artsandculture/arid-41946777.html",
+   "image": null
+  },
+  {
+   "section": "give",
+   "kind": "story",
+   "kicker": "2026",
+   "heading": "26 hours for 26",
+   "body": "The United Nations named 2026 International Volunteer Year. Volunteer Ireland marked it with a campaign called 26 for 26, asking people to pledge 26 hours of volunteering during the year. About 27 per cent of people over 15 in Ireland already volunteer, which is around 1.1 million people. National Volunteering Week ran from 18 to 24 May.",
+   "stat": "1.1m",
+   "statLabel": "people volunteer in Ireland",
+   "bullets": [],
+   "items": [],
+   "source": "Volunteer Ireland and UNRIC",
+   "sourceUrl": "https://unric.org/en/volunteering-ireland-one-million-volunteers-2026/",
    "image": null
   },
   {
@@ -1467,6 +1537,20 @@
    "image": null
   },
   {
+   "section": "made",
+   "kind": "story",
+   "kicker": "2026",
+   "heading": "Irish whiskey wins at the World Whiskies Awards",
+   "body": "At the World Whiskies Awards 2026, Midleton's Red Spot 15 Year Old was named the world's best pot still whiskey. It follows Redbreast 27 Year Old's win in 2025. Fercullen 15 Year Old successfully defended its title as the world's best grain whiskey. Two Irish names at the top of the world.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [],
+   "items": [],
+   "source": "The Whiskey Wash",
+   "sourceUrl": "https://thewhiskeywash.com/whiskey-awards/the-worlds-best-irish-whiskey-according-to-the-world-whiskies-awards-2026/",
+   "image": null
+  },
+  {
    "section": "life",
    "kind": "story",
    "kicker": "13 November",
@@ -1506,6 +1590,20 @@
    "items": [],
    "source": "TG4",
    "sourceUrl": "https://www.tg4.ie/en/information/press/press-releases/2026-2/tg4-marks-five-consecutive-years-of-audience-growth-in-2025/",
+   "image": null
+  },
+  {
+   "section": "life",
+   "kind": "story",
+   "kicker": "18 September",
+   "heading": "Culture Night turns 21",
+   "body": "Culture Night took place on Friday 18 September, in its 21st year, with more than a thousand free things to do across the country. More than 300 free events were planned in Dublin, and more than 70 across Limerick city and county. Museums, studios and theatres opened their doors to everyone for the evening.",
+   "stat": "1,000+",
+   "statLabel": "free events nationwide",
+   "bullets": [],
+   "items": [],
+   "source": "The Irish Times",
+   "sourceUrl": "https://www.irishtimes.com/culture/2026/09/15/culture-night-2026-12-events-to-catch-off-the-beaten-track/",
    "image": null
   },
   {
