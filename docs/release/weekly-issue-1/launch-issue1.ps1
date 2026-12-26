@@ -10,17 +10,20 @@
 #
 # Run from the repo root, for example:
 #   .\docs\release\weekly-issue-1\launch-issue1.ps1 -Step Check
+#   .\docs\release\weekly-issue-1\launch-issue1.ps1 -Step Content
 #   .\docs\release\weekly-issue-1\launch-issue1.ps1 -Step Awards
 #   .\docs\release\weekly-issue-1\launch-issue1.ps1 -Step Flags
 #   .\docs\release\weekly-issue-1\launch-issue1.ps1 -Step Schedule
 #   .\docs\release\weekly-issue-1\launch-issue1.ps1 -Step Schedule -Silent
 #
-# Before Schedule: paste issue-1-locked.json into the Weekly Blueprint editor,
-# "Wrapped pages (JSON)", and press Save. Upload the photos there too.
+# Order: Check, Content, Awards, Flags, Schedule.
+# Content saves issue-1-locked.json into issue 1 (unpublished). You can also paste it into the
+# Weekly Blueprint editor, "Wrapped pages (JSON)". Photos are not in the database: upload them in
+# the editor. Until then pages show a colour block instead of a picture.
 
 param(
   [Parameter(Mandatory = $true)]
-  [ValidateSet('Check', 'Awards', 'Flags', 'Schedule')]
+  [ValidateSet('Check', 'Content', 'Awards', 'Flags', 'Schedule')]
   [string]$Step,
   [switch]$Silent
 )
@@ -60,6 +63,27 @@ switch ($Step) {
     Run-Sql 'select issue_number from public.get_current_weekly_issue();'
   }
 
+  'Content' {
+    # Saves the issue pages into issue 1 as the 'wrapped' content. Issue 1 stays unpublished.
+    $file = Join-Path $here 'issue-1-locked.json'
+    if (-not (Test-Path $file)) { throw "Not found: $file. Pull the latest branch first." }
+    $json = [System.IO.File]::ReadAllText($file, [System.Text.Encoding]::UTF8)
+    $obj = $json | ConvertFrom-Json
+    $n = @($obj.pages).Count
+    if ($json.Contains('$ubpjson$')) { throw 'The file contains the marker $ubpjson$. Stopped.' }
+    Confirm-Step "Save $n pages into issue 1 (unpublished). This replaces any pages already saved in issue 1."
+    $sql = "with i as (select id from public.weekly_issues where issue_number = 1), " +
+           "upd as (update public.weekly_issue_content c set content = `$ubpjson`$" + $json + "`$ubpjson`$::jsonb, updated_at = now() " +
+           "from i where c.issue_id = i.id and c.page_key = 'wrapped' returning c.id) " +
+           "insert into public.weekly_issue_content (issue_id, page_key, content) " +
+           "select i.id, 'wrapped', `$ubpjson`$" + $json + "`$ubpjson`$::jsonb from i where not exists (select 1 from upd);"
+    $env:PGCLIENTENCODING = 'UTF8'
+    $tmp = Join-Path ([System.IO.Path]::GetTempPath()) 'ubp-issue1-content.sql'
+    [System.IO.File]::WriteAllText($tmp, $sql, (New-Object System.Text.UTF8Encoding($false)))
+    try { & psql $env:UBP_DB_URL -v ON_ERROR_STOP=1 -f $tmp } finally { Remove-Item $tmp -ErrorAction SilentlyContinue }
+    Run-Sql $stateSql
+  }
+
   'Awards' {
     # Adds the UBP Awards page (13 categories, each with Other) to issue 1. Safe to run twice.
     Confirm-Step 'Add the awards page to issue 1 from launch-day-add-awards.sql.'
@@ -83,18 +107,18 @@ on conflict (key) do update set value = excluded.value;
   'Schedule' {
     # Needs the four weekly migrations applied first (writer-guide.md section 9).
     # Publishing notifies every member. -Silent marks it as already notified first.
-    $note = if ($Silent) { 'SILENT: no notification will be sent.' } else { 'Every member gets "The Weekly Blueprint is out" at 09:00.' }
-    Confirm-Step "Schedule issue 1 to go live at 09:00 Dublin time. $note"
+    $note = if ($Silent) { 'SILENT: no notification will be sent.' } else { 'Every member gets "The Weekly Blueprint is out" when it goes live.' }
+    Confirm-Step "Publish issue 1 at 09:00 Dublin time, or straight away if 09:00 has passed. $note"
     if ($Silent) {
       Run-Sql "update public.weekly_issues set notified_at = now() where issue_number = 1 and notified_at is null;"
     }
     Run-Sql @"
 update public.weekly_issues
-   set publish_at = '2026-12-26 09:00:00 Europe/Dublin',
+   set publish_at = greatest(now(), '2026-12-26 09:00:00 Europe/Dublin'::timestamptz),
        published  = true
  where issue_number = 1;
 "@
     Run-Sql $stateSql
-    Write-Host 'Until 09:00 members still see the Preview (issue 0). Check with: -Step Check'
+    Write-Host 'Members see issue 1 within about a minute of publish_at. Check with: -Step Check'
   }
 }
