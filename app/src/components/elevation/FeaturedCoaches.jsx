@@ -38,6 +38,7 @@ export function CoachHeroCard({ coach, width, aspect = HERO_ASPECT, onPress, sty
   const chips = coachChips(coach)
   const status = coachAvailability(coach)
   const big = width >= 220
+  const soon = coach.comingSoon === true
   const body = (
     <View style={[styles.card, { width, height, borderRadius: 22, backgroundColor: contain ? (coach.cardBg || '#1E1B2E') : '#1E1B2E' }, style]}>
       {src ? (
@@ -58,7 +59,7 @@ export function CoachHeroCard({ coach, width, aspect = HERO_ASPECT, onPress, sty
         locations={[0.3, 0.6, 1]}
         style={StyleSheet.absoluteFill}
       />
-      {!!status && <AvailabilityBadge coach={coach} variant="photo" style={styles.status} />}
+      {!!status && !soon && <AvailabilityBadge coach={coach} variant="photo" style={styles.status} />}
       <View style={[styles.text, { padding: big ? 18 : 14 }]}>
         <NameWithTick
           name={name}
@@ -80,8 +81,22 @@ export function CoachHeroCard({ coach, width, aspect = HERO_ASPECT, onPress, sty
           </View>
         )}
       </View>
+      {soon && (
+        <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.soonVeil]}>
+          <View style={styles.soonPill}>
+            <Text style={styles.soonText}>Coming soon</Text>
+          </View>
+        </View>
+      )}
     </View>
   )
+  if (soon) {
+    return (
+      <View accessible accessibilityLabel={`${name}. Coming soon.`} style={{ opacity: 0.95 }}>
+        {body}
+      </View>
+    )
+  }
   if (!onPress) return body
   return (
     <Pressable onPress={onPress} accessible accessibilityRole={Platform.OS === 'web' ? undefined : 'button'} accessibilityLabel={`${name}. ${tagline}.${status ? ` ${status.label}.` : ""} View profile`}>
@@ -120,7 +135,7 @@ export default function FeaturedCoaches({ coaches, onOpen }) {
         {coaches.map((c, i) => (
           Math.abs(i - index) <= 2 ? (
             <View key={c.id} style={{ opacity: i === index ? 1 : 0.72 }}>
-              <CoachHeroCard coach={c} width={cardW} onPress={() => onOpen(c)} />
+              <CoachHeroCard coach={c} width={cardW} onPress={c.comingSoon === true ? undefined : () => onOpen(c)} />
             </View>
           ) : (
             <View key={c.id} style={{ width: cardW }} />
@@ -134,19 +149,32 @@ export default function FeaturedCoaches({ coaches, onOpen }) {
         ))}
       </View>
 
-      <Pressable
-        onPress={() => onOpen(current)}
-        accessibilityRole="button"
-        accessibilityLabel={`Meet ${coachFirstName(current)}`}
-        style={[styles.btn, { width: cardW, backgroundColor: colors.accentBg }]}
-      >
-        <Text style={{ fontFamily: fonts.sansBold, fontSize: 16, color: colors.accentFg }}>{`Meet ${coachFirstName(current)}`}</Text>
-      </Pressable>
+      {current.comingSoon === true ? (
+        <View
+          accessibilityRole="text"
+          accessibilityLabel={`${coachFirstName(current)} is coming soon`}
+          style={[styles.btn, { width: cardW, backgroundColor: colors.border, opacity: 0.7 }]}
+        >
+          <Text style={{ fontFamily: fonts.sansBold, fontSize: 16, color: colors.textSecondary }}>Coming soon</Text>
+        </View>
+      ) : (
+        <Pressable
+          onPress={() => onOpen(current)}
+          accessibilityRole="button"
+          accessibilityLabel={`Meet ${coachFirstName(current)}`}
+          style={[styles.btn, { width: cardW, backgroundColor: colors.accentBg }]}
+        >
+          <Text style={{ fontFamily: fonts.sansBold, fontSize: 16, color: colors.accentFg }}>{`Meet ${coachFirstName(current)}`}</Text>
+        </Pressable>
+      )}
     </View>
   )
 }
 
 const styles = StyleSheet.create({
+  soonVeil: { backgroundColor: 'rgba(10,10,20,0.62)', alignItems: 'center', justifyContent: 'center' },
+  soonPill: { paddingHorizontal: 18, paddingVertical: 9, borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.94)' },
+  soonText: { fontFamily: fonts.sansBold, fontSize: 15, color: '#1E1B2E' },
   card: { overflow: 'hidden', shadowColor: '#000', shadowOpacity: 0.22, shadowRadius: 14, shadowOffset: { width: 0, height: 8 }, elevation: 6 },
   text: { position: 'absolute', left: 0, right: 0, bottom: 0 },
   status: { position: 'absolute', top: 12, left: 12 },

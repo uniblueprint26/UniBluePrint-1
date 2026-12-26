@@ -1,8 +1,9 @@
 import os
 HERE = os.path.dirname(os.path.abspath(__file__))
-COLORS = {'lifestyle': ((193,74,94),(105,34,49)), 'elevation': ((92,75,138),(44,33,73)), 'adboard': ((30,58,94),(17,35,61)), 'wellbeing': ((193,74,94),(105,34,49)),
+COLORS = {'cover': ((17,35,61),(8,18,34)), 'lifestyle': ((193,74,94),(105,34,49)), 'elevation': ((92,75,138),(44,33,73)), 'adboard': ((30,58,94),(17,35,61)), 'wellbeing': ((193,74,94),(105,34,49)),
  'foundation': ((38,86,104),(17,42,56)), 'campus': ((184,92,62),(98,46,30)), 'course': ((44,110,98),(20,56,50))}
 SL = [
+ ('cover','Ireland 2026,<br>Issue 1.','The Weekly Blueprint, our first magazine'),
  ('adboard','Read the Weekly Blueprint.','A weekly magazine for students and workers'),
  ('elevation','Find a coach in a swipe.','Fitness, careers, creative and more'),
  ('foundation','Checked by a real person.','Career documents: evidence bank, outputs and blueprints'),
