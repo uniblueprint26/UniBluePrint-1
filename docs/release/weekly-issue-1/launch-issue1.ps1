@@ -98,8 +98,8 @@ switch ($Step) {
     Confirm-Step 'Set the awards voting window and keep results hidden. Needs the award_votes migration applied.'
     Run-Sql @"
 insert into public.app_flags (key, value) values
-  ('awards_voting_opens',   '"2026-12-26T00:00:00Z"'::jsonb),
-  ('awards_voting_closes',  '"2027-01-03T23:59:59Z"'::jsonb),
+  ('awards_voting_opens',   to_jsonb('2026-12-26T00:00:00Z'::text)),
+  ('awards_voting_closes',  to_jsonb('2027-01-03T23:59:59Z'::text)),
   ('awards_results_visible', 'false'::jsonb)
 on conflict (key) do update set value = excluded.value;
 "@
