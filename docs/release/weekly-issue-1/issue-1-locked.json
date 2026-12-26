@@ -5,8 +5,13 @@
   },
   "sections": [
     {
-      "key": "welcome",
+      "key": "front",
       "title": "Welcome",
+      "accent": "#2F5D8A"
+    },
+    {
+      "key": "ubp",
+      "title": "From UBP",
       "accent": "#2F5D8A"
     },
     {
@@ -25,6 +30,11 @@
       "accent": "#5B4B8A"
     },
     {
+      "key": "u30",
+      "title": "Under 30",
+      "accent": "#C26A3E"
+    },
+    {
       "key": "ahead",
       "title": "Getting Ahead",
       "accent": "#3F7F8C"
@@ -33,6 +43,11 @@
       "key": "wallet",
       "title": "Home and Wallet",
       "accent": "#B58A2E"
+    },
+    {
+      "key": "body",
+      "title": "Body and Mind",
+      "accent": "#3E8E7E"
     },
     {
       "key": "mind",
@@ -70,12 +85,22 @@
       "accent": "#8A5A9E"
     },
     {
+      "key": "quiz",
+      "title": "Quiz",
+      "accent": "#8A5CC2"
+    },
+    {
+      "key": "next",
+      "title": "Looking ahead",
+      "accent": "#2F5D8A"
+    },
+    {
       "key": "county",
       "title": "County by county",
       "accent": "#7A5BA6"
     },
     {
-      "key": "remember",
+      "key": "mem",
       "title": "In memory",
       "accent": "#6B7A8F"
     },
@@ -87,7 +112,7 @@
   ],
   "pages": [
     {
-      "section": "welcome",
+      "section": "front",
       "kind": "list",
       "kicker": "Inside",
       "heading": "What is in Issue 1",
@@ -154,7 +179,7 @@
       ]
     },
     {
-      "section": "welcome",
+      "section": "front",
       "kind": "story",
       "kicker": "A note from the founder",
       "heading": "Welcome to Issue 1",
@@ -169,6 +194,76 @@
       "note": "Draft written for Desmond to edit and approve."
     },
     {
+      "section": "ubp",
+      "kind": "story",
+      "kicker": "From UBP",
+      "heading": "Share your 2026 on Course Connect",
+      "body": "Course Connect is the nationwide network across Ireland, and it is the default place a post goes. Share your 2026 as a Take, a Post, a Clip or a Live. You can post to Course Connect, to Campus Connect, your own community in the same situation, or to friends only. Tell us what you want in Issue 2.",
+      "stat": "",
+      "statLabel": "",
+      "bullets": [],
+      "items": [],
+      "source": "UBP",
+      "sourceUrl": "https://uniblueprint.ie",
+      "image": null
+    },
+    {
+      "section": "ubp",
+      "kind": "story",
+      "kicker": "From UBP",
+      "heading": "Issue 2 is on the way",
+      "body": "The Weekly Blueprint comes out every week. Issue 2 will bring the UBP Awards winners, announced after voting closes on 3 January, plus new stories, new Top 10s and your photos. Send us the moments you want us to include, and we will check them before they go in.",
+      "stat": "",
+      "statLabel": "",
+      "bullets": [],
+      "items": [],
+      "source": "UBP",
+      "sourceUrl": "https://uniblueprint.ie",
+      "image": null
+    },
+    {
+      "section": "ubp",
+      "kind": "story",
+      "kicker": "From UBP",
+      "heading": "Course Connect: one network across Ireland",
+      "body": "Course Connect is a nationwide network across Ireland, and it is the default place a post goes. People on it may be students, apprentices or workers, in different places and doing different things. Everyone is on the same course, working toward getting better and a common goal. Post a Take, a Post, a Clip or a Live.",
+      "stat": "",
+      "statLabel": "",
+      "bullets": [],
+      "items": [],
+      "source": "UBP",
+      "sourceUrl": "https://uniblueprint.ie",
+      "image": null
+    },
+    {
+      "section": "ubp",
+      "kind": "story",
+      "kicker": "From UBP",
+      "heading": "Campus Connect: your own community",
+      "body": "Campus Connect is your own community, in the same situation as you. For college students it is their campus. Apprentices have their own version, such as a trade based group, and workers have theirs by industry. Posts can go to Course Connect, to Campus Connect, or to friends only, which means people who follow you back.",
+      "stat": "",
+      "statLabel": "",
+      "bullets": [],
+      "items": [],
+      "source": "UBP",
+      "sourceUrl": "https://uniblueprint.ie",
+      "image": null
+    },
+    {
+      "section": "ubp",
+      "kind": "story",
+      "kicker": "From UBP",
+      "heading": "The Ad Board: the Weekly Blueprint and more",
+      "body": "The Ad Board is where you find the Weekly Blueprint magazine at the top, then this week's blogs. You can post a listing, and browse the Marketplace in baskets such as Deals, Jobs and Tutors. Everything on the Ad Board is separate from your Campus Connect community, which keeps its own ride shares and lost and found.",
+      "stat": "",
+      "statLabel": "",
+      "bullets": [],
+      "items": [],
+      "source": "UBP",
+      "sourceUrl": "https://uniblueprint.ie",
+      "image": null
+    },
+    {
       "section": "months",
       "kind": "timeline",
       "kicker": "Month by month",
@@ -177,62 +272,62 @@
         {
           "date": "January",
           "text": "A 15 year old from Tralee wins the Young Scientist",
-          "page": 6
+          "page": 11
         },
         {
           "date": "February",
           "text": "Ben Lynch skis into an Olympic final",
-          "page": 6
+          "page": 11
         },
         {
           "date": "March",
           "text": "Jessie Buckley wins Best Actress at the Oscars",
-          "page": 7
+          "page": 12
         },
         {
           "date": "April",
           "text": "Rory McIlroy wins the Masters again",
-          "page": 7
+          "page": 12
         },
         {
           "date": "May",
           "text": "Irish students win on the world stage",
-          "page": 8
+          "page": 13
         },
         {
           "date": "June",
           "text": "Irish creatives take a top prize at Cannes Lions",
-          "page": 8
+          "page": 13
         },
         {
           "date": "July",
           "text": "Mayo end a 75 year wait",
-          "page": 9
+          "page": 14
         },
         {
           "date": "August",
           "text": "Mark English wins European gold in Birmingham",
-          "page": 9
+          "page": 14
         },
         {
           "date": "September",
           "text": "Katie Taylor says goodbye at Croke Park",
-          "page": 10
+          "page": 15
         },
         {
           "date": "October",
           "text": "Fontaines D.C. go to number one",
-          "page": 10
+          "page": 15
         },
         {
           "date": "November",
           "text": "Youth Night lights up clubs across the country",
-          "page": 11
+          "page": 16
         },
         {
           "date": "December",
           "text": "December is already in the diary",
-          "page": 11
+          "page": 16
         }
       ]
     },
@@ -1273,6 +1368,62 @@
       "note": "The Feb, Apr and May dates are months, because the opened articles give the month and not the day. March and October dates match the Months pages."
     },
     {
+      "section": "u30",
+      "kind": "story",
+      "kicker": "Under 30",
+      "heading": "Aine Kennedy: a beauty brand from a bedroom",
+      "body": "Aine Kennedy, 28, started The Smooth Company in 2022 from her bedroom, using her 12,000 dollar house deposit. Today the Irish beauty brand is sold in 92 countries. She was named on the Forbes 30 Under 30 Europe list in April, and says she wrote down that goal every single year.",
+      "stat": "92",
+      "statLabel": "countries selling The Smooth Company",
+      "bullets": [],
+      "items": [],
+      "source": "The Irish Times",
+      "sourceUrl": "https://www.irishtimes.com/business/2026/09/25/the-smooth-path-to-success-building-a-beauty-brand-sold-in-92-countries/",
+      "image": null
+    },
+    {
+      "section": "u30",
+      "kind": "story",
+      "kicker": "Under 30",
+      "heading": "Laura Murphy: oat snacks from Omagh",
+      "body": "Laura Murphy, 29, founded Oatco Superfuel in Omagh, making oat based energy snacks such as Super Bites and Overnight Oats. She pitched on Dragons' Den and Steven Bartlett took a stake in the business. In April she was named on the Forbes 30 Under 30 Europe list.",
+      "stat": "",
+      "statLabel": "",
+      "bullets": [],
+      "items": [],
+      "source": "The Irish News",
+      "sourceUrl": "https://www.irishnews.com/news/business/diary-of-a-ceo-host-steven-bartlett-takes-15-stake-in-co-tyrone-entrepreneurs-superfuel-snack-company-following-dragons-den-pitch-HPQHHU3BIREQRL5KYZWZ6CEAYA/",
+      "image": null
+    },
+    {
+      "section": "u30",
+      "kind": "story",
+      "kicker": "Under 30",
+      "heading": "Donnacha Fitzgerald uses AI to design cells",
+      "body": "Donnacha Fitzgerald founded Origenity, a company that uses artificial intelligence to design new cells with chosen traits. He was named in the Science and Healthcare category of the Forbes 30 Under 30 Europe list in April. He also co founded Nucleate Germany, the country's largest student biotech entrepreneurship network.",
+      "stat": "",
+      "statLabel": "",
+      "bullets": [],
+      "items": [],
+      "source": "EMBL",
+      "sourceUrl": "https://www.embl.org/about/info/alumni/blog/2026/04/embl-alumnus-named-on-forbes-30-under-30-list/",
+      "image": null
+    },
+    {
+      "section": "u30",
+      "kind": "story",
+      "kicker": "Under 30",
+      "heading": "Hazel Doupe: the actor from Dublin",
+      "body": "Hazel Doupe, 24, from Dublin, was named in the Forbes 30 Under 30 Europe list in April. She played the title role in the 2024 film Kathleen Is Here. She first starred in the film Michael Inside in 2017. She is one of ten young Irish people on the 2026 lists.",
+      "stat": "",
+      "statLabel": "",
+      "bullets": [],
+      "items": [],
+      "source": "Irish Examiner",
+      "sourceUrl": "https://www.irishexaminer.com/lifestyle/people/arid-41829218.html",
+      "image": null
+    },
+    {
       "section": "ahead",
       "kind": "story",
       "kicker": "Apprenticeships",
@@ -1466,6 +1617,62 @@
       "items": [],
       "source": "The Irish Times",
       "sourceUrl": "https://www.irishtimes.com/ireland/2026/10/11/will-rent-a-room-scheme-increase-encourage-more-landlords-to-participate/",
+      "image": null
+    },
+    {
+      "section": "body",
+      "kind": "story",
+      "kicker": "13 May",
+      "heading": "A record number of us play sport",
+      "body": "More than 2.12 million people aged 16 and over now take part in sport every week in Ireland, the highest since the Irish Sports Monitor began. About 40 per cent of adults are classed as highly active, and around 8 per cent, roughly 350,000 people, swim regularly. Get moving and join in.",
+      "stat": "2.12m",
+      "statLabel": "people play sport weekly",
+      "bullets": [],
+      "items": [],
+      "source": "The Irish Times",
+      "sourceUrl": "https://www.irishtimes.com/sport/2026/05/13/record-numbers-now-participating-in-sport-in-ireland/",
+      "image": null
+    },
+    {
+      "section": "body",
+      "kind": "story",
+      "kicker": "October",
+      "heading": "Cost is a barrier to mental health support",
+      "body": "Almost half of young adults say cost is an issue when looking for mental health support, according to a survey reported in October. Among 25 to 34 year olds, 44 per cent named cost. Free help exists. Text About It is free, and you can text HELLO to 50808 any time.",
+      "stat": "44%",
+      "statLabel": "of 25 to 34 year olds named cost",
+      "bullets": [],
+      "items": [],
+      "source": "The Irish Times",
+      "sourceUrl": "https://www.irishtimes.com/ireland/2026/10/06/almost-half-of-young-adults-cite-cost-issue-in-seeking-mental-health-support-says-survey/",
+      "image": null
+    },
+    {
+      "section": "body",
+      "kind": "story",
+      "kicker": "December",
+      "heading": "81 per cent say their health is good",
+      "body": "The latest Healthy Ireland survey found that 81 per cent of people rate their health as good or very good. About 7,500 people were interviewed between November 2025 and May 2026. The Minister called the trends positive, with many key indicators improving, though the Chief Medical Officer flagged antibiotic use as a priority.",
+      "stat": "81%",
+      "statLabel": "rate their health good or very good",
+      "bullets": [],
+      "items": [],
+      "source": "ITV News",
+      "sourceUrl": "https://www.itv.com/news/2026-12-20/national-survey-finds-81-rate-their-health-good-or-very-good",
+      "image": null
+    },
+    {
+      "section": "body",
+      "kind": "story",
+      "kicker": "2026",
+      "heading": "One in ten of us is signed up to parkrun",
+      "body": "One in ten people in Ireland are now registered for parkrun, a major milestone for free community activity. Parkrun first came to the island of Ireland at the Waterworks in Belfast in November 2010. Glengarriff in Co Cork celebrated its tenth birthday on 3 January 2026. It is free, and you can walk it.",
+      "stat": "1 in 10",
+      "statLabel": "people in Ireland registered for parkrun",
+      "bullets": [],
+      "items": [],
+      "source": "Nenagh Guardian",
+      "sourceUrl": "https://www.nenaghguardian.ie/?p=76830",
       "image": null
     },
     {
@@ -2136,6 +2343,137 @@
       "image": null
     },
     {
+      "section": "quiz",
+      "kind": "list",
+      "kicker": "Quiz",
+      "heading": "The 2026 quiz, part one: sport and culture",
+      "body": "",
+      "stat": "",
+      "statLabel": "",
+      "bullets": [
+        "Who won the Oscar for Best Actress for Hamnet? Answer: Jessie Buckley.",
+        "Which county ended a 75 year wait for the Sam Maguire Cup? Answer: Mayo.",
+        "Who won the Masters on 12 April? Answer: Rory McIlroy.",
+        "Which Dublin band took Dopamine Chamber to number one? Answer: Fontaines D.C.",
+        "Where did Katie Taylor fight her last fight? Answer: Croke Park."
+      ],
+      "items": [],
+      "source": "The Irish Times",
+      "sourceUrl": "https://www.irishtimes.com/culture/film/2026/03/15/oscars-2026-live-updates-jessie-buckley-academy-awards/",
+      "image": null,
+      "bulletSources": [
+        {
+          "source": "The Irish Times",
+          "url": "https://www.irishtimes.com/culture/film/2026/03/15/oscars-2026-live-updates-jessie-buckley-academy-awards/"
+        },
+        {
+          "source": "Irish Echo",
+          "url": "https://www.irishecho.com/2026/7/mayo-beat-kerry-to-win-4th-title-75-years-after-3rd-all-ireland"
+        },
+        {
+          "source": "The National",
+          "url": "https://www.thenationalnews.com/sport/2026/04/13/how-2026-masters-champion-rory-mcilroy-won-his-six-majors"
+        },
+        {
+          "source": "Official Charts Company",
+          "url": "https://www.officialcharts.com/chart-news/fontaines-dc-dopamine-chamber-number-1-album/"
+        },
+        {
+          "source": "Irish Examiner",
+          "url": "https://www.irishexaminer.com/sport/othersport/arid-41907256.html"
+        }
+      ]
+    },
+    {
+      "section": "quiz",
+      "kind": "list",
+      "kicker": "Quiz",
+      "heading": "The 2026 quiz, part two: everyday Ireland",
+      "body": "",
+      "stat": "",
+      "statLabel": "",
+      "bullets": [
+        "What does the minimum wage go up to on 1 January 2027? Answer: 14.94 euro an hour.",
+        "Which Westmeath village won Tidy Towns? Answer: Ballinahown.",
+        "Who won the 2026 Rose of Tralee? Answer: Caoilfhinn Ni Choiligh, the Westmeath Rose.",
+        "Which country takes over the EU Presidency from Ireland in January? Answer: Lithuania.",
+        "How many drinks containers were returned in one record day? Answer: 5.8 million."
+      ],
+      "items": [],
+      "source": "Bloomberg Tax",
+      "sourceUrl": "https://news.bloombergtax.com/payroll/ireland-sets-2027-minimum-wage",
+      "image": null,
+      "bulletSources": [
+        {
+          "source": "Bloomberg Tax",
+          "url": "https://news.bloombergtax.com/payroll/ireland-sets-2027-minimum-wage"
+        },
+        {
+          "source": "Travel Extra",
+          "url": "https://www.travelextra.ie/ballinahown-in-co-westmeath-named-2026-tidy-towns-champion/"
+        },
+        {
+          "source": "Echo",
+          "url": "https://www.echolive.ie/nationalnews/arid-41898112.html"
+        },
+        {
+          "source": "The Irish Times",
+          "url": "https://irishtimes.com/politics/2026/12/17/how-did-ireland-do-during-its-eu-presidency/"
+        },
+        {
+          "source": "The Irish Times",
+          "url": "https://www.irishtimes.com/environment/2026/07/03/record-58m-drinks-containers-returned-in-one-day-under-deposit-return-scheme/"
+        }
+      ]
+    },
+    {
+      "section": "next",
+      "kind": "list",
+      "kicker": "Looking ahead",
+      "heading": "Coming up in 2027",
+      "body": "",
+      "stat": "",
+      "statLabel": "",
+      "bullets": [
+        "1 January: the minimum wage rises to 14.94 euro an hour.",
+        "1 January: the rent a room ceiling rises to 16,000 euro a year.",
+        "January: Lithuania takes over the EU Presidency from Ireland.",
+        "From 2027: public transport fares rise, but student and Young Adult fares stay at 50 per cent.",
+        "January: fee and SUSI maintenance grant rises start.",
+        "September: a new 500 euro grant for households with more than one student starts."
+      ],
+      "items": [],
+      "source": "Bloomberg Tax",
+      "sourceUrl": "https://news.bloombergtax.com/payroll/ireland-sets-2027-minimum-wage",
+      "image": null,
+      "bulletSources": [
+        {
+          "source": "Bloomberg Tax",
+          "url": "https://news.bloombergtax.com/payroll/ireland-sets-2027-minimum-wage"
+        },
+        {
+          "source": "The Irish Times",
+          "url": "https://www.irishtimes.com/ireland/2026/10/11/will-rent-a-room-scheme-increase-encourage-more-landlords-to-participate/"
+        },
+        {
+          "source": "The Irish Times",
+          "url": "https://irishtimes.com/politics/2026/12/17/how-did-ireland-do-during-its-eu-presidency/"
+        },
+        {
+          "source": "National Transport Authority",
+          "url": "https://www.transportforireland.ie/news/changes-announced-to-public-transport-fares-from-2027-while-free-travel-and-key-discounts-maintained/"
+        },
+        {
+          "source": "gov.ie",
+          "url": "https://www.gov.ie/en/department-of-further-and-higher-education-research-innovation-and-science/press-releases/minister-lawless-announces-first-ever-permanent-cut-to-student-contribution-fee-major-increase-in-susi-grants-and-the-income-threshold-and-record-investment-in-apprenticeships"
+        },
+        {
+          "source": "gov.ie",
+          "url": "https://www.gov.ie/en/department-of-further-and-higher-education-research-innovation-and-science/press-releases/minister-lawless-announces-first-ever-permanent-cut-to-student-contribution-fee-major-increase-in-susi-grants-and-the-income-threshold-and-record-investment-in-apprenticeships"
+        }
+      ]
+    },
+    {
       "section": "county",
       "kind": "story",
       "kicker": "Westmeath",
@@ -2248,7 +2586,7 @@
       }
     },
     {
-      "section": "remember",
+      "section": "mem",
       "kind": "list",
       "kicker": "In memory",
       "heading": "We remember",
@@ -2296,165 +2634,6 @@
         }
       ],
       "note": "Ciara photo only. Add a photo of PJ Gallagher and others when supplied, with credit."
-    },
-    {
-      "section": "fin",
-      "kind": "list",
-      "kicker": "Quiz",
-      "heading": "The 2026 quiz, part one: sport and culture",
-      "body": "",
-      "stat": "",
-      "statLabel": "",
-      "bullets": [
-        "Who won the Oscar for Best Actress for Hamnet? Answer: Jessie Buckley.",
-        "Which county ended a 75 year wait for the Sam Maguire Cup? Answer: Mayo.",
-        "Who won the Masters on 12 April? Answer: Rory McIlroy.",
-        "Which Dublin band took Dopamine Chamber to number one? Answer: Fontaines D.C.",
-        "Where did Katie Taylor fight her last fight? Answer: Croke Park."
-      ],
-      "items": [],
-      "source": "The Irish Times",
-      "sourceUrl": "https://www.irishtimes.com/culture/film/2026/03/15/oscars-2026-live-updates-jessie-buckley-academy-awards/",
-      "image": null,
-      "bulletSources": [
-        {
-          "source": "The Irish Times",
-          "url": "https://www.irishtimes.com/culture/film/2026/03/15/oscars-2026-live-updates-jessie-buckley-academy-awards/"
-        },
-        {
-          "source": "Irish Echo",
-          "url": "https://www.irishecho.com/2026/7/mayo-beat-kerry-to-win-4th-title-75-years-after-3rd-all-ireland"
-        },
-        {
-          "source": "The National",
-          "url": "https://www.thenationalnews.com/sport/2026/04/13/how-2026-masters-champion-rory-mcilroy-won-his-six-majors"
-        },
-        {
-          "source": "Official Charts Company",
-          "url": "https://www.officialcharts.com/chart-news/fontaines-dc-dopamine-chamber-number-1-album/"
-        },
-        {
-          "source": "Irish Examiner",
-          "url": "https://www.irishexaminer.com/sport/othersport/arid-41907256.html"
-        }
-      ]
-    },
-    {
-      "section": "fin",
-      "kind": "list",
-      "kicker": "Quiz",
-      "heading": "The 2026 quiz, part two: everyday Ireland",
-      "body": "",
-      "stat": "",
-      "statLabel": "",
-      "bullets": [
-        "What does the minimum wage go up to on 1 January 2027? Answer: 14.94 euro an hour.",
-        "Which Westmeath village won Tidy Towns? Answer: Ballinahown.",
-        "Who won the 2026 Rose of Tralee? Answer: Caoilfhinn Ni Choiligh, the Westmeath Rose.",
-        "Which country takes over the EU Presidency from Ireland in January? Answer: Lithuania.",
-        "How many drinks containers were returned in one record day? Answer: 5.8 million."
-      ],
-      "items": [],
-      "source": "Bloomberg Tax",
-      "sourceUrl": "https://news.bloombergtax.com/payroll/ireland-sets-2027-minimum-wage",
-      "image": null,
-      "bulletSources": [
-        {
-          "source": "Bloomberg Tax",
-          "url": "https://news.bloombergtax.com/payroll/ireland-sets-2027-minimum-wage"
-        },
-        {
-          "source": "Travel Extra",
-          "url": "https://www.travelextra.ie/ballinahown-in-co-westmeath-named-2026-tidy-towns-champion/"
-        },
-        {
-          "source": "Echo",
-          "url": "https://www.echolive.ie/nationalnews/arid-41898112.html"
-        },
-        {
-          "source": "The Irish Times",
-          "url": "https://irishtimes.com/politics/2026/12/17/how-did-ireland-do-during-its-eu-presidency/"
-        },
-        {
-          "source": "The Irish Times",
-          "url": "https://www.irishtimes.com/environment/2026/07/03/record-58m-drinks-containers-returned-in-one-day-under-deposit-return-scheme/"
-        }
-      ]
-    },
-    {
-      "section": "fin",
-      "kind": "list",
-      "kicker": "Looking ahead",
-      "heading": "Coming up in 2027",
-      "body": "",
-      "stat": "",
-      "statLabel": "",
-      "bullets": [
-        "1 January: the minimum wage rises to 14.94 euro an hour.",
-        "1 January: the rent a room ceiling rises to 16,000 euro a year.",
-        "January: Lithuania takes over the EU Presidency from Ireland.",
-        "From 2027: public transport fares rise, but student and Young Adult fares stay at 50 per cent.",
-        "January: fee and SUSI maintenance grant rises start.",
-        "September: a new 500 euro grant for households with more than one student starts."
-      ],
-      "items": [],
-      "source": "Bloomberg Tax",
-      "sourceUrl": "https://news.bloombergtax.com/payroll/ireland-sets-2027-minimum-wage",
-      "image": null,
-      "bulletSources": [
-        {
-          "source": "Bloomberg Tax",
-          "url": "https://news.bloombergtax.com/payroll/ireland-sets-2027-minimum-wage"
-        },
-        {
-          "source": "The Irish Times",
-          "url": "https://www.irishtimes.com/ireland/2026/10/11/will-rent-a-room-scheme-increase-encourage-more-landlords-to-participate/"
-        },
-        {
-          "source": "The Irish Times",
-          "url": "https://irishtimes.com/politics/2026/12/17/how-did-ireland-do-during-its-eu-presidency/"
-        },
-        {
-          "source": "National Transport Authority",
-          "url": "https://www.transportforireland.ie/news/changes-announced-to-public-transport-fares-from-2027-while-free-travel-and-key-discounts-maintained/"
-        },
-        {
-          "source": "gov.ie",
-          "url": "https://www.gov.ie/en/department-of-further-and-higher-education-research-innovation-and-science/press-releases/minister-lawless-announces-first-ever-permanent-cut-to-student-contribution-fee-major-increase-in-susi-grants-and-the-income-threshold-and-record-investment-in-apprenticeships"
-        },
-        {
-          "source": "gov.ie",
-          "url": "https://www.gov.ie/en/department-of-further-and-higher-education-research-innovation-and-science/press-releases/minister-lawless-announces-first-ever-permanent-cut-to-student-contribution-fee-major-increase-in-susi-grants-and-the-income-threshold-and-record-investment-in-apprenticeships"
-        }
-      ]
-    },
-    {
-      "section": "fin",
-      "kind": "story",
-      "kicker": "From UBP",
-      "heading": "Share your 2026 on Course Connect",
-      "body": "Course Connect is the nationwide network across Ireland, and it is the default place a post goes. Share your 2026 as a Take, a Post, a Clip or a Live. You can post to Course Connect, to Campus Connect, your own community in the same situation, or to friends only. Tell us what you want in Issue 2.",
-      "stat": "",
-      "statLabel": "",
-      "bullets": [],
-      "items": [],
-      "source": "UBP",
-      "sourceUrl": "https://uniblueprint.ie",
-      "image": null
-    },
-    {
-      "section": "fin",
-      "kind": "story",
-      "kicker": "From UBP",
-      "heading": "Issue 2 is on the way",
-      "body": "The Weekly Blueprint comes out every week. Issue 2 will bring the UBP Awards winners, announced after voting closes on 3 January, plus new stories, new Top 10s and your photos. Send us the moments you want us to include, and we will check them before they go in.",
-      "stat": "",
-      "statLabel": "",
-      "bullets": [],
-      "items": [],
-      "source": "UBP",
-      "sourceUrl": "https://uniblueprint.ie",
-      "image": null
     },
     {
       "section": "fin",
