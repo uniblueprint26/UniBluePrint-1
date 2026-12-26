@@ -632,6 +632,20 @@
   },
   {
    "section": "sport",
+   "kind": "story",
+   "kicker": "2026",
+   "heading": "Para swimmer Roisin Ni Riain retains her crown",
+   "body": "Roisin Ni Riain successfully defended her European 100m backstroke S13 title at the World Para Swimming European Championships. Dearbhaile Brady won silver at the same meet and later added bronze. Irish para athletes have had a very strong year in the pool, on the track and on the road.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [],
+   "items": [],
+   "source": "Irish Examiner",
+   "sourceUrl": "https://www.irishexaminer.com/sport/othersport/arid-41909437.html",
+   "image": null
+  },
+  {
+   "section": "sport",
    "kind": "top10",
    "kicker": "UBP picks",
    "heading": "Top 10 sport moments of 2026",
@@ -895,6 +909,34 @@
    "items": [],
    "source": "Official Charts Company",
    "sourceUrl": "https://www.officialcharts.com/chart-news/dermot-kennedy-the-weight-of-the-woods-number-1-album-uk/",
+   "image": null
+  },
+  {
+   "section": "culture",
+   "kind": "story",
+   "kicker": "22 February",
+   "heading": "Jessie Buckley wins the BAFTA",
+   "body": "A month before the Oscars, Jessie Buckley won Best Leading Actress at the BAFTAs on 22 February for Hamnet. Her fellow Irish actor Cillian Murphy presented her with the award. Paul Mescal was nominated for Best Supporting Actor but lost out to Sean Penn. It was a big night for Irish film.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [],
+   "items": [],
+   "source": "The Irish Times",
+   "sourceUrl": "https://www.irishtimes.com/culture/2026/02/22/jessie-buckley-wins-best-actress-at-2026-baftas/",
+   "image": null
+  },
+  {
+   "section": "culture",
+   "kind": "story",
+   "kicker": "10 December",
+   "heading": "Paul Howard wins Irish Book of the Year",
+   "body": "Paul Howard's A Nation Once Again was named the An Post Irish Book of the Year 2026 on a one hour RTE One special on 10 December, hosted by Oliver Callan. It had already won the WHSmith Popular Fiction Book of the Year. Maggie O'Farrell's Land was named Novel of the Year.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [],
+   "items": [],
+   "source": "An Post",
+   "sourceUrl": "https://www.anpost.com/About/Readers-Wanted-Irish/Shortlist/Book-of-the-year-Winner-2025",
    "image": null
   },
   {
@@ -1382,6 +1424,34 @@
    "image": null
   },
   {
+   "section": "mind",
+   "kind": "story",
+   "kicker": "September",
+   "heading": "The first online safety investigation",
+   "body": "In September, Coimisiun na Mean started its first formal investigation under Ireland's Online Safety Code, into the platform X. The concern is whether X is checking users' ages properly. The fine can reach 10 per cent of turnover or 20 million euro. The Government is also exploring age limits on social media for under 16s.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [],
+   "items": [],
+   "source": "Law Society Gazette",
+   "sourceUrl": "https://www.lawsociety.ie/gazette/top-stories/2026/september/cnams-first-probe-under-online-safety-code/",
+   "image": null
+  },
+  {
+   "section": "mind",
+   "kind": "story",
+   "kicker": "17 December",
+   "heading": "Nicotine sales to under 18s are banned",
+   "body": "Selling nicotine products to anyone under 18 is now banned in Ireland. The Minister for Health signed the commencement order on 17 December 2026. The law covers all nicotine products. It is aimed at cutting the number of young people who start using nicotine, and shops now have to check age.",
+   "stat": "18",
+   "statLabel": "minimum age to buy nicotine",
+   "bullets": [],
+   "items": [],
+   "source": "Law Society Gazette",
+   "sourceUrl": "https://www.lawsociety.ie/gazette/top-stories/2026/december/selling-nicotine-to-under-18s-now-banned/",
+   "image": null
+  },
+  {
    "section": "give",
    "kind": "story",
    "kicker": "Darkness Into Light",
@@ -1548,6 +1618,20 @@
    "items": [],
    "source": "The Whiskey Wash",
    "sourceUrl": "https://thewhiskeywash.com/whiskey-awards/the-worlds-best-irish-whiskey-according-to-the-world-whiskies-awards-2026/",
+   "image": null
+  },
+  {
+   "section": "made",
+   "kind": "story",
+   "kicker": "July",
+   "heading": "Ryanair breaks its passenger record",
+   "body": "Ryanair carried a record 22.2 million passengers in July, up from 20.8 million a year earlier. It was the first month the Irish airline passed 22 million. In the financial year to March 2026 profit rose 40 per cent to a record 2.26 billion euro, and 208.4 million passengers flew with the airline.",
+   "stat": "22.2m",
+   "statLabel": "passengers in July",
+   "bullets": [],
+   "items": [],
+   "source": "Air Journal",
+   "sourceUrl": "https://www.air-journal.fr/en/2026-08-05-ryanair-carries-over-22-million-passengers-in-a-month-and-sets-a-new-record-in-july-5282433.html",
    "image": null
   },
   {
@@ -1764,6 +1848,20 @@
    "items": [],
    "source": "The Irish Times",
    "sourceUrl": "https://www.irishtimes.com/environment/2026/07/03/record-58m-drinks-containers-returned-in-one-day-under-deposit-return-scheme/",
+   "image": null
+  },
+  {
+   "section": "nums",
+   "kind": "story",
+   "kicker": "October",
+   "heading": "Storm Austen and Storm Boelo",
+   "body": "Storm Austen was the first named storm of the 2026 to 2027 season, arriving in Ireland on 22 October with rain and wind warnings. Storm Boelo followed on its heels, with an orange wind warning for Donegal, Leitrim, Mayo and Sligo. Two storms in a week meant a lot of clean up.",
+   "stat": "",
+   "statLabel": "",
+   "bullets": [],
+   "items": [],
+   "source": "The Irish Times",
+   "sourceUrl": "https://www.irishtimes.com/environment/2026/10/23/storm-boelo-ireland-braces-for-second-storm-as-cleanup-continues-after-austen/",
    "image": null
   },
   {
