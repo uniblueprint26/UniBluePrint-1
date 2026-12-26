@@ -13,6 +13,9 @@ Read this before writing any user-facing copy or designing any screen.
 ## Pillars, names and icons
 Foundation = file/envelope, Elevation = arrow, Lifestyle = heart, Campus Connect = building, Course Connect = Irish flag. Post types are Take, Post, Clip, Live. "Take" was called Mood Board before. The word Mood Board now only means the mood picker that goes with a Take. Never use the word "Thread" in the UI.
 
+## Tagline (locked, never change)
+The one tagline is: **The structure behind your success.** Use it everywhere (stories, posters, store pages, emails, the website, the app). Never use "Your course of life, together" or any other tagline. Where a place has a hard character limit that this does not fit (for example the 30 character App Store subtitle), do not swap in a different tagline. Tell the founder and let him choose the wording.
+
 ## Copy and look
 Plain, short sentences. No em-dashes. Clean, never bunched up. Gold is only for money. Light and dark must both work. Seeded content is labelled "From UBP" or "Posted by UBP".
 
