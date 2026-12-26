@@ -3052,6 +3052,34 @@
       "source": "UBP",
       "sourceUrl": "https://uniblueprint.ie",
       "image": null
+    },
+    {
+      "section": "close",
+      "kind": "story",
+      "kicker": "From the founder",
+      "heading": "A word from the founder",
+      "body": "This is one of those special once in a lifetime moments for me. What this app contains goes far beyond cool features, if used correctly and to its entirety, UBP will give you the structure behind the success you've been aiming for since you decided what you wanted to do in life and maybe even help you decide what that something is.",
+      "stat": "",
+      "statLabel": "",
+      "bullets": [],
+      "items": [],
+      "source": "Desmond Yobouet, Founder, UniBlueprint",
+      "sourceUrl": "https://uniblueprint.ie",
+      "image": null
+    },
+    {
+      "section": "close",
+      "kind": "story",
+      "kicker": "From the founder",
+      "heading": "A word from the founder, part two",
+      "body": "That's the single aim of our platform and team. The hardest thing about being a new standard, is that we have been setting that new standard. As hard as it was the process was so enjoyable and our product is the proof of all of our hard work. Hope you all had a Merry Christmas, and we will most definitely have a happy new year. Desmond Yobouet, Founder, UniBlueprint",
+      "stat": "",
+      "statLabel": "",
+      "bullets": [],
+      "items": [],
+      "source": "Desmond Yobouet, Founder, UniBlueprint",
+      "sourceUrl": "https://uniblueprint.ie",
+      "image": null
     }
   ]
 }
