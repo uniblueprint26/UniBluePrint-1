@@ -197,8 +197,8 @@
       "section": "ubp",
       "kind": "story",
       "kicker": "From UBP",
-      "heading": "Share your 2026 on Course Connect",
-      "body": "Course Connect is the nationwide network across Ireland, and it is the default place a post goes. Share your 2026 as a Take, a Post, a Clip or a Live. You can post to Course Connect, to Campus Connect, your own community in the same situation, or to friends only. Tell us what you want in Issue 2.",
+      "heading": "Elevation: meet a coach",
+      "body": "Elevation is where you meet coaches in fitness, academic grinds, finance and marketing. Swipe through the featured coaches, read their profiles, see who is taking clients and send a message. Whether you want to get stronger, catch up on a subject or sort your money, there is someone to ask.",
       "stat": "",
       "statLabel": "",
       "bullets": [],
@@ -211,22 +211,8 @@
       "section": "ubp",
       "kind": "story",
       "kicker": "From UBP",
-      "heading": "Issue 2 is on the way",
-      "body": "The Weekly Blueprint comes out every week. Issue 2 will bring the UBP Awards winners, announced after voting closes on 3 January, plus new stories, new Top 10s and your photos. Send us the moments you want us to include, and we will check them before they go in.",
-      "stat": "",
-      "statLabel": "",
-      "bullets": [],
-      "items": [],
-      "source": "UBP",
-      "sourceUrl": "https://uniblueprint.ie",
-      "image": null
-    },
-    {
-      "section": "ubp",
-      "kind": "story",
-      "kicker": "From UBP",
-      "heading": "Course Connect: one network across Ireland",
-      "body": "Course Connect is a nationwide network across Ireland, and it is the default place a post goes. People on it may be students, apprentices or workers, in different places and doing different things. Everyone is on the same course, working toward getting better and a common goal. Post a Take, a Post, a Clip or a Live.",
+      "heading": "Lifestyle: discounts and wellbeing",
+      "body": "Lifestyle lets you collect discount cards from Irish partners. Open a card to see the offer, show your member code or QR at the till, save your favourites and get directions. A UBP card is a discount card, and it cannot be used to pay. You will also find wellbeing support.",
       "stat": "",
       "statLabel": "",
       "bullets": [],
@@ -253,8 +239,64 @@
       "section": "ubp",
       "kind": "story",
       "kicker": "From UBP",
+      "heading": "Course Connect: one network across Ireland",
+      "body": "Course Connect is a nationwide network across Ireland, and it is the default place a post goes. People on it may be students, apprentices or workers, in different places and doing different things. Everyone is on the same course, working toward getting better and a common goal. Post a Take, a Post, a Clip or a Live.",
+      "stat": "",
+      "statLabel": "",
+      "bullets": [],
+      "items": [],
+      "source": "UBP",
+      "sourceUrl": "https://uniblueprint.ie",
+      "image": null
+    },
+    {
+      "section": "ubp",
+      "kind": "story",
+      "kicker": "From UBP",
       "heading": "The Ad Board: the Weekly Blueprint and more",
       "body": "The Ad Board is where you find the Weekly Blueprint magazine at the top, then this week's blogs. You can post a listing, and browse the Marketplace in baskets such as Deals, Jobs and Tutors. Everything on the Ad Board is separate from your Campus Connect community, which keeps its own ride shares and lost and found.",
+      "stat": "",
+      "statLabel": "",
+      "bullets": [],
+      "items": [],
+      "source": "UBP",
+      "sourceUrl": "https://uniblueprint.ie",
+      "image": null
+    },
+    {
+      "section": "ubp",
+      "kind": "story",
+      "kicker": "From UBP",
+      "heading": "Budgeting: built around what life costs",
+      "body": "Budgeting is a tool built around what life really costs. Split the Bill helps you keep track of shared bills and subscriptions with friends: who paid, who is in and who has settled. UniBlueprint never moves money, so it is only a tracker. Your Calendar keeps your week and your goal dates in one place.",
+      "stat": "",
+      "statLabel": "",
+      "bullets": [],
+      "items": [],
+      "source": "UBP",
+      "sourceUrl": "https://uniblueprint.ie",
+      "image": null
+    },
+    {
+      "section": "ubp",
+      "kind": "story",
+      "kicker": "From UBP",
+      "heading": "Share your 2026 on Course Connect",
+      "body": "Course Connect is the nationwide network across Ireland, and it is the default place a post goes. Share your 2026 as a Take, a Post, a Clip or a Live. You can post to Course Connect, to Campus Connect, your own community in the same situation, or to friends only. Tell us what you want in Issue 2.",
+      "stat": "",
+      "statLabel": "",
+      "bullets": [],
+      "items": [],
+      "source": "UBP",
+      "sourceUrl": "https://uniblueprint.ie",
+      "image": null
+    },
+    {
+      "section": "ubp",
+      "kind": "story",
+      "kicker": "From UBP",
+      "heading": "Issue 2 is on the way",
+      "body": "The Weekly Blueprint comes out every week. Issue 2 will bring the UBP Awards winners, announced after voting closes on 3 January, plus new stories, new Top 10s and your photos. Send us the moments you want us to include, and we will check them before they go in.",
       "stat": "",
       "statLabel": "",
       "bullets": [],
@@ -272,62 +314,62 @@
         {
           "date": "January",
           "text": "A 15 year old from Tralee wins the Young Scientist",
-          "page": 11
+          "page": 14
         },
         {
           "date": "February",
           "text": "Ben Lynch skis into an Olympic final",
-          "page": 11
+          "page": 14
         },
         {
           "date": "March",
           "text": "Jessie Buckley wins Best Actress at the Oscars",
-          "page": 12
+          "page": 15
         },
         {
           "date": "April",
           "text": "Rory McIlroy wins the Masters again",
-          "page": 12
+          "page": 15
         },
         {
           "date": "May",
           "text": "Irish students win on the world stage",
-          "page": 13
+          "page": 16
         },
         {
           "date": "June",
           "text": "Irish creatives take a top prize at Cannes Lions",
-          "page": 13
+          "page": 16
         },
         {
           "date": "July",
           "text": "Mayo end a 75 year wait",
-          "page": 14
+          "page": 17
         },
         {
           "date": "August",
           "text": "Mark English wins European gold in Birmingham",
-          "page": 14
+          "page": 17
         },
         {
           "date": "September",
           "text": "Katie Taylor says goodbye at Croke Park",
-          "page": 15
+          "page": 18
         },
         {
           "date": "October",
           "text": "Fontaines D.C. go to number one",
-          "page": 15
+          "page": 18
         },
         {
           "date": "November",
           "text": "Youth Night lights up clubs across the country",
-          "page": 16
+          "page": 19
         },
         {
           "date": "December",
           "text": "December is already in the diary",
-          "page": 16
+          "page": 19
         }
       ]
     },
