@@ -2645,19 +2645,19 @@
       "section": "mem",
       "kind": "list",
       "kicker": "In memory",
-      "heading": "We remember",
+      "heading": "We remember: sport",
       "body": "Some of the people Ireland lost in 2026. If this page is hard to read, the helplines are on the Mind Matters page.",
       "stat": "",
       "statLabel": "",
       "bullets": [
         "Ciara Mageean, from Portaferry in Co Down, died on 1 November, aged 34. She was the 2024 European 1500m champion.",
-        "PJ Gallagher, the comedian and broadcaster best known for Naked Camera, died on 27 November, aged 51. He spoke openly about depression and anxiety, and helped many people talk.",
-        "Moya Brennan of Clannad died on 14 April, aged 73. She was hailed as one of Ireland's jewels.",
-        "Donal Lunny, the traditional musician, died in October, aged 79.",
-        "Barrai Mescall, the TG4 journalist, died in Cork in April. He was praised for his work in journalism and for the Irish language."
+        "Ronnie Delany, the 1956 Olympic 1500m gold medallist, died in March, aged 91.",
+        "Sé O'Hanlon, the Rás great with four overall wins and 24 stage wins, died in August, aged 84.",
+        "Donie Nealon, who won five All-Ireland hurling titles with Tipperary, died aged 90.",
+        "Pa O'Dwyer, the Limerick strongman who won Ireland's Strongest Man five times, died suddenly in January, aged 40."
       ],
       "items": [],
-      "source": "RTE Sport",
+      "source": "RTÉ Sport",
       "sourceUrl": "https://www.rte.ie/sport/athletics/2026/1101/1597514-irish-olympian-and-european-champion-ciara-mageean-dies/",
       "image": {
         "url": "images/sport/ciara-mageean.jpg",
@@ -2669,27 +2669,118 @@
       },
       "bulletSources": [
         {
-          "source": "RTE Sport",
+          "source": "RTÉ Sport",
           "url": "https://www.rte.ie/sport/athletics/2026/1101/1597514-irish-olympian-and-european-champion-ciara-mageean-dies/"
         },
         {
-          "source": "Irish Examiner",
-          "url": "https://www.irishexaminer.com/news/arid-41943612.html"
+          "source": "Today FM",
+          "url": "https://www.todayfm.com/news/olympic-champion-ronnie-delany-dies-age-91-2240978"
         },
         {
-          "source": "RTE",
+          "source": "The Irish Times",
+          "url": "https://www.irishtimes.com/sport/cycling/2026/08/31/tributes-paid-to-ras-great-se-ohanlon-who-has-died-aged-84/"
+        },
+        {
+          "source": "Irish Examiner",
+          "url": "https://www.irishexaminer.com/sport/gaa/arid-41942700.html"
+        },
+        {
+          "source": "Sportsjoe",
+          "url": "https://www.sportsjoe.ie/world-of-sport/irish-strongman-champion-pa-odwyer-dies-aged-40-354167"
+        }
+      ],
+      "note": "Ciara photo only. Add photos of the others when supplied, with credit."
+    },
+    {
+      "section": "mem",
+      "kind": "list",
+      "kicker": "In memory",
+      "heading": "We remember: music",
+      "body": "Singers and musicians who gave Ireland its sound.",
+      "stat": "",
+      "statLabel": "",
+      "bullets": [
+        "Glen Hansard, the Frames singer who won an Oscar for Falling Slowly, died on 29 July, aged 56.",
+        "Moya Brennan of Clannad died on 14 April, aged 73. She was hailed as one of Ireland's jewels.",
+        "Dolores Keane, the folk singer and founder member of De Danann, died in March, aged 72.",
+        "Dónal Lunny, the traditional musician and producer, died in October, aged 79.",
+        "Paddy Keenan, the uilleann piper and founder member of The Bothy Band, died aged 76."
+      ],
+      "items": [],
+      "source": "The Irish Times",
+      "sourceUrl": "https://www.irishtimes.com/culture/music/2026/07/29/tributes-paid-to-glen-hansard-a-troubadour-whose-gift-for-storytelling-brought-so-much-joy/",
+      "image": null,
+      "bulletSources": [
+        {
+          "source": "The Irish Times",
+          "url": "https://www.irishtimes.com/culture/music/2026/07/29/tributes-paid-to-glen-hansard-a-troubadour-whose-gift-for-storytelling-brought-so-much-joy/"
+        },
+        {
+          "source": "RTÉ",
           "url": "https://rte.ie/entertainment/2026/0414/1565945-moya-brennan-hailed-as-one-of-irelands-jewels/"
+        },
+        {
+          "source": "The Irish Times",
+          "url": "https://www.irishtimes.com/culture/music/2026/03/16/dolores-keane-distinctive-irish-folk-singer-dies-aged-72/"
         },
         {
           "source": "ITV News",
           "url": "https://www.itv.com/news/2026-10-23/irish-traditional-musician-dnal-lunny-dies-aged-79"
         },
         {
-          "source": "The Irish Times",
-          "url": "https://www.irishtimes.com/ireland/2026/04/27/tributes-paid-to-tg4-journalist-barrai-mescall-following-death-in-cork/"
+          "source": "Hot Press",
+          "url": "https://www.hotpress.com/music/paddy-keenan-tributes-paid-to-the-legendary-irish-musician-and-founding-member-of-the-bothy-band-who-has-died-aged-76-23160526"
         }
       ],
-      "note": "Ciara photo only. Add a photo of PJ Gallagher and others when supplied, with credit."
+      "note": ""
+    },
+    {
+      "section": "mem",
+      "kind": "list",
+      "kicker": "In memory",
+      "heading": "We remember: media and public life",
+      "body": "Voices from the screen, the radio and public life.",
+      "stat": "",
+      "statLabel": "",
+      "bullets": [
+        "PJ Gallagher, the comedian and broadcaster best known for Naked Camera, died on 27 November, aged 51. He spoke openly about depression and anxiety, and helped many people talk.",
+        "Michael Murphy, the former RTÉ newsreader known for his calm, died on 1 December, aged 79.",
+        "Barraí Mescall, the TG4 journalist, died in Cork in April. He was praised for his work in journalism and for the Irish language.",
+        "Rory O'Hanlon, the former health minister and Ceann Comhairle, died on 31 March, aged 92.",
+        "Seán Barrett, the former Ceann Comhairle and Fine Gael minister, died on 6 April, aged 81.",
+        "Gerry Collins, the former Fianna Fáil minister and MEP, died aged 88."
+      ],
+      "items": [],
+      "source": "Irish Examiner",
+      "sourceUrl": "https://www.irishexaminer.com/news/arid-41943612.html",
+      "image": null,
+      "bulletSources": [
+        {
+          "source": "Irish Examiner",
+          "url": "https://www.irishexaminer.com/news/arid-41943612.html"
+        },
+        {
+          "source": "The Irish Times",
+          "url": "https://www.irishtimes.com/obituaries/2026/12/19/michael-murphy-obituary-respected-newsreader-renowned-for-his-calmness-and-composure/"
+        },
+        {
+          "source": "The Irish Times",
+          "url": "https://www.irishtimes.com/ireland/2026/04/27/tributes-paid-to-tg4-journalist-barrai-mescall-following-death-in-cork/"
+        },
+        {
+          "source": "The Irish Times",
+          "url": "https://www.irishtimes.com/politics/2026/03/31/rory-ohanlon-former-minister-and-ceann-comhairle-dies-aged-92"
+        },
+        {
+          "source": "The Irish Times",
+          "url": "https://www.irishtimes.com/ireland/2026/04/06/former-ceann-comhairle-and-fg-minister-sean-barrett-dies-aged-81/"
+        },
+        {
+          "source": "The Irish Times",
+          "url": "https://www.irishtimes.com/politics/2026/11/01/former-minister-and-mep-gerry-collins-dies-aged-88/"
+        }
+      ],
+      "note": ""
     },
     {
       "section": "fin",
