@@ -1,25 +1,52 @@
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
+import { Newspaper, Users, GraduationCap, Handshake, Globe, ChevronRight } from 'lucide-react'
 import { useLaunch } from '../../config/useLaunch'
-import '../../components/newlook/newlook.css'
+import { ICONS } from './linksIcons'
 
 // One page for every bio, poster and QR code: uniblueprint.ie/links
-// The store buttons follow the launch switch in app_flags (via useLaunch), so they are never
-// out of step with the real store links. Leaders and titles match the team dashboards (user_roles, is_lead). The five
-// teams are always listed in this order: Outreach, Marketing, Finance, Tech, Legal.
+// Link-in-bio style. Profile and round social icons on top, the two store buttons, big link cards
+// with a featured Weekly Blueprint card, then the five teams. Store buttons follow the launch
+// switch in app_flags (via useLaunch) and fall back to the real store pages, so they never go dead.
+// Leaders match the team dashboards (user_roles, is_lead). The five teams are always listed in this
+// order: Outreach, Marketing, Finance, Tech, Legal. The signature on each plaque is the team's name.
 const HANDLE = 'uniblueprint26'
 const APP_STORE = 'https://apps.apple.com/ie/app/id6841933019'
 const GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=com.uniblueprint.app'
 
-// Both buttons are always real links. The launch switch can change where they point, but they never
-// go dead. Cream UBP buttons with the Apple and Google Play logos.
-const APPLE_VB = '0 0 384 512'
-const APPLE_D = "M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"
-const PLAY_VB = '0 0 512 512'
-const PLAY_D = "M325.3 234.3L104.6 13l280.8 161.2-60.1 60.1zM47 0C34 6.8 25.3 19.2 25.3 35.3v441.3c0 16.1 8.7 28.5 21.7 35.3l256.6-256L47 0zm425.2 225.6l-58.9-34.1-65.7 64.5 65.7 64.5 60.1-34.1c18-14.3 18-46.5-1.2-60.8zM104.6 499l280.8-161.2-60.1-60.1L104.6 499z"
+const SOCIALS = [
+  { key: 'instagram', label: 'Instagram', href: `https://www.instagram.com/${HANDLE}` },
+  { key: 'tiktok', label: 'TikTok', href: `https://www.tiktok.com/@${HANDLE}` },
+  { key: 'youtube', label: 'YouTube', href: `https://www.youtube.com/@${HANDLE}` },
+  { key: 'linkedin', label: 'LinkedIn', href: `https://www.linkedin.com/company/${HANDLE}` },
+  { key: 'x', label: 'X', href: `https://x.com/${HANDLE}` },
+  { key: 'facebook', label: 'Facebook', href: `https://www.facebook.com/${HANDLE}` },
+  { key: 'snapchat', label: 'Snapchat', href: `https://www.snapchat.com/add/${HANDLE}` },
+]
 
-function Logo({ vb, d }) {
-  return <svg viewBox={vb} width="22" height="22" fill="currentColor" aria-hidden="true"><path d={d} /></svg>
+const LINKS = [
+  { label: 'Join a UBP team', sub: 'Five teams. Real work, a team lead and a mentor.', to: '/join-team', Icon: Users },
+  { label: 'Placements', sub: 'For colleges and students.', to: '/placements', Icon: GraduationCap },
+  { label: 'Partner with us', sub: 'For businesses.', to: '/for-businesses', Icon: Handshake },
+  { label: 'Our website', sub: 'uniblueprint.ie', to: '/', Icon: Globe },
+]
+
+const TEAMS = [
+  { name: 'Outreach', color: '#2F7F6F', leaders: ['Ethan', 'Sienna', 'Fabz'], body: 'Community, campus growth and partnerships. Event planning, and building relationships with colleges, student groups and business partners.' },
+  { name: 'Marketing', color: '#C24A5E', leaders: ['Emily', 'Alex', 'Bene', 'Elizabeth'], body: 'Brand and creative, content and social media, and digital campaigns, across creative, digital and content.' },
+  { name: 'Finance', color: '#B4572F', leaders: ['Wami'], body: 'Budgeting and financial planning, reporting, and partner payments for a young company.' },
+  { name: 'Tech', color: '#5B4B8A', leaders: ['Tayyab', 'Zafir', 'Eman'], body: 'Building and improving the live app and platform: features, testing, security, databases and infrastructure.' },
+  { name: 'Legal', color: '#4F7DB8', leaders: ['Rachel', 'Basmala'], body: 'Data protection, contracts, terms and policies for a platform that holds student data.' },
+]
+
+function names(list) {
+  if (list.length === 1) return list[0]
+  return `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}`
+}
+
+function Brand({ k, size = 20 }) {
+  const i = ICONS[k]
+  return <svg viewBox={i.vb} width={size} height={size} fill="currentColor" aria-hidden="true"><path d={i.d} /></svg>
 }
 
 function StoreButtons() {
@@ -29,93 +56,81 @@ function StoreButtons() {
   return (
     <div className="lk-stores">
       <a href={ios} target="_blank" rel="noopener noreferrer" aria-label="Download UniBlueprint on the App Store">
-        <Logo vb={APPLE_VB} d={APPLE_D} /><span><small>Download on the</small>App Store</span>
+        <Brand k="apple" size={24} /><span><small>Download on the</small>App Store</span>
       </a>
       <a href={android} target="_blank" rel="noopener noreferrer" aria-label="Get UniBlueprint on Google Play">
-        <Logo vb={PLAY_VB} d={PLAY_D} /><span><small>Get it on</small>Google Play</span>
+        <Brand k="play" size={22} /><span><small>Get it on</small>Google Play</span>
       </a>
     </div>
   )
 }
 
-const SOCIALS = [
-  { label: 'Instagram', href: `https://www.instagram.com/${HANDLE}` },
-  { label: 'TikTok', href: `https://www.tiktok.com/@${HANDLE}` },
-  { label: 'YouTube', href: `https://www.youtube.com/@${HANDLE}` },
-  { label: 'LinkedIn', href: `https://www.linkedin.com/company/${HANDLE}` },
-  { label: 'X', href: `https://x.com/${HANDLE}` },
-  { label: 'Facebook', href: `https://www.facebook.com/${HANDLE}` },
-  { label: 'Snapchat', href: `https://www.snapchat.com/add/${HANDLE}` },
-]
-
-const LINKS = [
-  { label: 'The Weekly Blueprint', sub: 'Issue 1, Ireland 2026. Read it free, and vote in the UBP Awards in the app.', to: '/weekly-blueprint' },
-  { label: 'Join a UBP team', sub: 'Five teams. Real work, a team lead and a mentor.', to: '/join-team' },
-  { label: 'Placements', sub: 'For colleges and students.', to: '/placements' },
-  { label: 'Partner with us', sub: 'For businesses.', to: '/for-businesses' },
-  { label: 'Our website', sub: 'uniblueprint.ie', to: '/' },
-]
-
-const TEAMS = [
-  { name: 'Outreach', color: '#2F7F6F', body: 'Community, campus growth and partnerships. Event planning, and building relationships with colleges, student groups and business partners.',
-    leaders: [{ n: 'Ethan', t: 'Commercial Outreach Lead' }, { n: 'Sienna', t: 'Community Outreach Lead and Placement Officer' }, { n: 'Fabz', t: 'Outreach Lead for Marketing' }] },
-  { name: 'Marketing', color: '#C24A5E', body: 'Brand and creative, content and social media, and digital campaigns, across creative, digital and content.',
-    leaders: [{ n: 'Emily', t: 'Feature Specialist and Marketing Lead' }, { n: 'Alex', t: 'Digital Marketing Lead' }, { n: 'Bene', t: 'Creative and Marketing Lead' }, { n: 'Elizabeth', t: 'Content and Social Lead' }] },
-  { name: 'Finance', color: '#B4572F', body: 'Budgeting and financial planning, reporting, and partner payments for a young company.',
-    leaders: [{ n: 'Wami', t: 'Finance Lead' }] },
-  { name: 'Tech', color: '#5B4B8A', body: 'Building and improving the live app and platform: features, testing, security, databases and infrastructure.',
-    leaders: [{ n: 'Tayyab', t: 'Technology and Development Lead' }, { n: 'Zafir', t: 'Platform and Development Lead' }, { n: 'Eman', t: 'Strategy and Technology Lead' }] },
-  { name: 'Legal', color: '#4F7DB8', body: 'Data protection, contracts, terms and policies for a platform that holds student data.',
-    leaders: [{ n: 'Rachel', t: 'Compliance Lead' }, { n: 'Basmala', t: 'Legal Lead' }] },
-]
-
-function names(list) {
-  if (list.length === 1) return list[0]
-  return `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}`
+function Plaque({ name, color, leaders, body, label, sigSize }) {
+  return (
+    <details className="lk-team" style={{ '--tc': color }}>
+      <summary>
+        <div className="lk-plate">
+          <div className="lk-pname">{label || name}</div>
+          <div className="lk-sig" style={sigSize ? { fontSize: sigSize } : undefined}>{name}</div>
+        </div>
+        <span className="lk-tap">Who leads it<ChevronRight size={14} aria-hidden="true" /></span>
+      </summary>
+      <div className="lk-open">
+        <p className="lk-led"><small>Led by</small>{names(leaders)}</p>
+        <p className="lk-does">{body}</p>
+      </div>
+    </details>
+  )
 }
 
 const CSS = `
-.lk{--bg:#0B1730;--ink:#F5F0E8;--mut:#B9C3D3;--cream:#F5F0E8;--navy:#14243B;--navy-mut:#4A5A70;min-height:100vh;background:radial-gradient(1200px 600px at 50% -10%,#1B3566 0%,#0B1730 60%);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;padding:40px 18px 64px}
+.lk{--cream:#F5F0E8;--navy:#14243B;--mut:#B9C3D3;--navy-mut:#4A5A70;min-height:100vh;background:radial-gradient(1200px 640px at 50% -10%,#1E3C70 0%,#0B1730 62%);color:var(--cream);font-family:'DM Sans',system-ui,sans-serif;padding:44px 16px 64px}
 .lk *{box-sizing:border-box}
-.lk-wrap{max-width:560px;margin:0 auto}
+.lk-wrap{max-width:520px;margin:0 auto}
 .lk-top{text-align:center}
-.lk-icon{display:block;margin:0 auto;width:84px;height:84px;border-radius:20px;box-shadow:0 10px 30px rgba(0,0,0,.35)}
-.lk h1{font:400 38px/1.1 'DM Serif Display',Georgia,serif;margin:18px 0 6px}
-.lk-tag{font-size:17px;color:var(--mut);margin:0}
-.lk-handle{display:inline-block;margin-top:10px;font-weight:600;font-size:14px;color:var(--mut)}
-.lk h2{font:400 26px/1.15 'DM Serif Display',Georgia,serif;margin:44px 0 6px;text-align:center}
-.lk-lead{text-align:center;color:var(--mut);font-size:15px;line-height:1.5;margin:0 0 18px}
-.lk-get{margin-top:28px;display:flex;justify-content:center}
-.lk-stores{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:100%}
-.lk-stores a{flex:1 1 200px;max-width:260px;display:flex;align-items:center;justify-content:center;gap:12px;height:60px;padding:0 20px;border-radius:30px;background:var(--cream);color:var(--navy);text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.28)}
-.lk-stores a span{display:flex;flex-direction:column;line-height:1.1;font-weight:700;font-size:18px}
-.lk-stores a small{font-weight:500;font-size:11px;color:var(--navy-mut)}
-.lk-stores a:focus-visible{outline:3px solid #fff;outline-offset:3px}
-.lk-links{display:flex;flex-direction:column;gap:10px;margin-top:26px}
-.lk a.lk-btn{display:block;padding:15px 20px;border-radius:18px;background:var(--cream);color:var(--navy);text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.22)}
-.lk a.lk-btn b{display:block;font-size:16px;color:var(--navy)}
-.lk a.lk-btn span{display:block;font-size:13.5px;color:var(--navy-mut);margin-top:2px;line-height:1.4}
-.lk-btn:hover,.lk-btn:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.lk-soc{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:18px}
-.lk-soc a{padding:10px 18px;border-radius:999px;background:var(--cream);color:var(--navy);font-weight:600;font-size:14px;text-decoration:none}
-.lk-soc a:hover,.lk-soc a:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.lk-plaques{display:flex;flex-direction:column;gap:22px;margin-top:22px}
-.lk-plq{text-align:center}
-.lk-plate{position:relative;border-radius:18px;padding:22px 18px 20px;color:#F5F0E8;background:linear-gradient(160deg,#16294D,#0C1A36);box-shadow:0 14px 34px rgba(0,0,0,.4),inset 0 0 0 1px rgba(245,240,232,.18)}
-.lk-plate::before{content:"";position:absolute;inset:8px;border-radius:12px;border:1px solid var(--tc);opacity:.85;pointer-events:none}
-.lk-pname{font:700 12px/1 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--tc);filter:brightness(1.7)}
-.lk-sigs{display:grid;gap:4px 18px;margin:12px 0 4px;grid-template-columns:repeat(2,1fr)}
-.lk-sigs.one{grid-template-columns:1fr}
-.lk-sg{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0}
-.lk-sg:last-child:nth-child(odd):not(:only-child){grid-column:1/-1}
-.lk-ttl{font:600 10px/1.3 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#B9C3D3;max-width:150px}
-.lk-sig{font-family:'Mrs Saint Delafield','Homemade Apple',cursive;font-size:44px;line-height:1.05;color:#F5F0E8;transform:rotate(-3deg);padding:2px 0}
-.lk-led{margin:12px 6px 0;font-size:15px;font-weight:600}
-.lk-led small{display:block;font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
-.lk-does{margin:8px 8px 0;font-size:14.5px;line-height:1.5;color:var(--mut)}
-.lk-founder .lk-sig{font-size:56px}
-.lk-foot{margin-top:48px;text-align:center;font-size:12.5px;color:var(--mut);line-height:1.6}
+.lk-avatar{display:block;margin:0 auto;width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #0B1730,0 0 0 5px rgba(245,240,232,.85),0 14px 34px rgba(0,0,0,.45)}
+.lk h1{font:400 30px/1.1 'DM Serif Display',Georgia,serif;margin:16px 0 4px}
+.lk-handle{font-weight:600;font-size:14px;color:var(--mut)}
+.lk-bio{font-size:16px;line-height:1.4;margin:10px auto 0;max-width:320px}
+.lk-soc{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.lk-soc a{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--cream);color:var(--navy);text-decoration:none}
+.lk-soc a:hover,.lk-soc a:focus-visible,.lk-stores a:focus-visible,.lk a.lk-card:hover,.lk a.lk-card:focus-visible,.lk a.lk-feat:hover,.lk a.lk-feat:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lk-stores{display:flex;gap:10px;margin-top:26px}
+.lk-stores a{flex:1;display:flex;align-items:center;justify-content:center;gap:10px;height:60px;padding:0 12px;border-radius:30px;background:var(--cream);color:var(--navy);text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.3)}
+.lk-stores a span{display:flex;flex-direction:column;line-height:1.1;font-weight:700;font-size:16px}
+.lk-stores a small{font-weight:500;font-size:10.5px;color:var(--navy-mut)}
+.lk-stack{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.lk a.lk-feat{display:block;position:relative;height:210px;border-radius:24px;overflow:hidden;color:var(--cream);text-decoration:none;background:#0B1730 url('/images/weekly-issue-1-cover-photo.jpg') center 18%/cover;box-shadow:0 12px 30px rgba(0,0,0,.4)}
+.lk-feat::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(5,12,24,0) 30%,rgba(5,12,24,.92))}
+.lk-feat div{position:absolute;left:18px;right:18px;bottom:16px;z-index:1}
+.lk-feat small{display:block;font:700 10px 'DM Sans',sans-serif;letter-spacing:.22em;color:#C9D3E4}
+.lk-feat b{display:block;font:400 28px/1.1 'DM Serif Display',Georgia,serif;margin-top:4px}
+.lk-feat span{display:inline-block;margin-top:10px;padding:8px 16px;border-radius:99px;background:var(--cream);color:var(--navy);font-weight:700;font-size:13px}
+.lk a.lk-card{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:20px;background:var(--cream);color:var(--navy);text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.lk-ic{flex:none;width:46px;height:46px;border-radius:14px;background:var(--navy);color:var(--cream);display:flex;align-items:center;justify-content:center}
+.lk-card div{flex:1;min-width:0}
+.lk-card b{display:block;font-size:16px}
+.lk-card div span{display:block;font-size:13px;color:var(--navy-mut);margin-top:1px;line-height:1.35}
+.lk-card svg.chev{flex:none;color:var(--navy-mut)}
+.lk h2{font:400 24px/1.15 'DM Serif Display',Georgia,serif;margin:40px 0 4px;text-align:center}
+.lk-lead{text-align:center;color:var(--mut);font-size:14.5px;line-height:1.5;margin:0 0 14px}
+.lk-team{margin-top:14px}
+.lk-team summary{list-style:none;cursor:pointer;display:block}
+.lk-team summary::-webkit-details-marker{display:none}
+.lk-team summary:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:18px}
+.lk-plate{position:relative;border-radius:18px;padding:22px 18px 14px;text-align:center;color:#F5F0E8;background:linear-gradient(160deg,#16294D,#0C1A36);box-shadow:0 12px 30px rgba(0,0,0,.4),inset 0 0 0 1px rgba(245,240,232,.18)}
+.lk-plate::before{content:"";position:absolute;inset:8px;border-radius:12px;border:1px solid var(--tc);pointer-events:none}
+.lk-pname{font:700 11px/1 'DM Sans',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--tc);filter:brightness(1.7)}
+.lk-sig{font-family:'Mrs Saint Delafield','Homemade Apple',cursive;font-size:72px;line-height:1.05;margin-top:18px;padding:0 4px;transform:rotate(-3deg)}
+.lk-tap{display:flex;align-items:center;justify-content:center;gap:2px;margin-top:8px;font-size:12px;font-weight:600;color:var(--mut)}
+.lk-team[open] .lk-tap svg{transform:rotate(90deg)}
+.lk-open{text-align:center;padding:6px 10px 0}
+.lk-led{margin:0;font-size:16px;font-weight:700}
+.lk-led small{display:block;font-weight:500;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.lk-does{margin:8px 6px 0;font-size:14.5px;line-height:1.5;color:var(--mut)}
+.lk-foot{margin-top:44px;text-align:center;font-size:12.5px;color:var(--mut);line-height:1.7}
 .lk-foot a{color:var(--mut);text-decoration:underline}
+@media (max-width:380px){.lk-stores a span{font-size:14px}}
 `
 
 export default function NwLinks() {
@@ -133,58 +148,40 @@ export default function NwLinks() {
       <div className="lk nw-root">
         <main className="lk-wrap">
           <header className="lk-top">
-            <img className="lk-icon" src="/icon-192.png" alt="UniBlueprint" width="84" height="84" />
+            <img className="lk-avatar" src="/icon-192.png" alt="UniBlueprint" width="96" height="96" />
             <h1>UniBlueprint</h1>
-            <p className="lk-tag">The structure behind your success.</p>
             <span className="lk-handle">@{HANDLE}</span>
+            <p className="lk-bio">The structure behind your success.</p>
+            <div className="lk-soc">
+              {SOCIALS.map((s) => (
+                <a key={s.key} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`UniBlueprint on ${s.label}`}><Brand k={s.key} size={19} /></a>
+              ))}
+            </div>
           </header>
 
-          <div className="lk-get"><StoreButtons /></div>
+          <StoreButtons />
 
-          <nav className="lk-links" aria-label="Links">
-            {LINKS.map((l) => (
-              <Link key={l.to} className="lk-btn" to={l.to}><b>{l.label}</b><span>{l.sub}</span></Link>
+          <nav className="lk-stack" aria-label="Links">
+            <Link className="lk-feat" to="/weekly-blueprint" aria-label="The Weekly Blueprint, Issue 1, Ireland 2026">
+              <div>
+                <small>ISSUE 1 · IRELAND 2026</small>
+                <b>The Weekly Blueprint</b>
+                <span>Read it free</span>
+              </div>
+            </Link>
+            {LINKS.map(({ label, sub, to, Icon }) => (
+              <Link key={to} className="lk-card" to={to}>
+                <span className="lk-ic"><Icon size={22} aria-hidden="true" /></span>
+                <div><b>{label}</b><span>{sub}</span></div>
+                <ChevronRight className="chev" size={20} aria-hidden="true" />
+              </Link>
             ))}
           </nav>
 
-          <h2>Follow us</h2>
-          <div className="lk-soc">
-            {SOCIALS.map((s) => (
-              <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer">{s.label}</a>
-            ))}
-          </div>
-
           <h2>The five teams</h2>
-          <p className="lk-lead">Every team is led by students and young people who use the thing they build.</p>
-          <div className="lk-plaques">
-            <div className="lk-plq lk-founder">
-              <div className="lk-plate" style={{ '--tc': '#9FB3D6' }}>
-                <div className="lk-pname" style={{ color: '#9FB3D6' }}>UniBlueprint Limited</div>
-                <div className="lk-sigs">
-                  <div className="lk-sg"><span className="lk-sig">Desmond</span><span className="lk-ttl">Founder</span></div>
-                  <div className="lk-sg"><span className="lk-sig">Ross</span><span className="lk-ttl">Co-Director</span></div>
-                </div>
-              </div>
-              <p className="lk-led"><small>Founded by</small>Desmond</p>
-              <p className="lk-does">Started this whole adventure after a conversation at a birthday dinner in Belfast, and brought the team together.</p>
-            </div>
-            {TEAMS.map((t) => (
-              <div className="lk-plq" key={t.name}>
-                <div className="lk-plate" style={{ '--tc': t.color }}>
-                  <div className="lk-pname">{t.name}</div>
-                  <div className={`lk-sigs${t.leaders.length === 1 ? ' one' : ''}`}>
-                    {t.leaders.map((l) => (
-                      <div className="lk-sg" key={l.n}><span className="lk-sig">{l.n}</span><span className="lk-ttl">{l.t}</span></div>
-                    ))}
-                  </div>
-                </div>
-                <p className="lk-led"><small>Led by</small>{names(t.leaders.map((l) => l.n))}</p>
-                <p className="lk-does">{t.body}</p>
-              </div>
-            ))}
-          </div>
-
-          
+          <p className="lk-lead">Tap a plaque to see who leads the team.</p>
+          <Plaque name="UniBlueprint" sigSize={50} label="UniBlueprint Limited" color="#9FB3D6" leaders={['Desmond', 'Ross']} body="Started after a conversation at a birthday dinner in Belfast. Desmond is the founder and Ross is the Co-Director." />
+          {TEAMS.map((t) => <Plaque key={t.name} {...t} />)}
 
           <footer className="lk-foot">
             UniBlueprint Limited<br />
