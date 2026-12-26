@@ -5,7 +5,7 @@ import '../../components/newlook/newlook.css'
 
 // One page for every bio, poster and QR code: uniblueprint.ie/links
 // The store buttons follow the launch switch in app_flags (via useLaunch), so they are never
-// out of step with the real store links. Leaders are the names already public on /about. The five
+// out of step with the real store links. Leaders and titles match the team dashboards (user_roles, is_lead). The five
 // teams are always listed in this order: Outreach, Marketing, Finance, Tech, Legal.
 const HANDLE = 'uniblueprint26'
 const APP_STORE = 'https://apps.apple.com/ie/app/id6841933019'
@@ -57,11 +57,16 @@ const LINKS = [
 ]
 
 const TEAMS = [
-  { name: 'Outreach', color: '#2F7F6F', leaders: ['Sienna', 'Fabz'], body: 'Community, campus growth and partnerships. Event planning, and building relationships with colleges, student groups and business partners.' },
-  { name: 'Marketing', color: '#C24A5E', leaders: ['Ethan', 'Bene', 'Elizabeth', 'Alex'], body: 'Brand and creative, content and social media, and digital campaigns, across creative, digital and content.' },
-  { name: 'Finance', color: '#B4572F', leaders: ['Wami'], body: 'Budgeting and financial planning, reporting, and partner payments for a young company.' },
-  { name: 'Tech', color: '#5B4B8A', leaders: ['Tayyab', 'Eman', 'Zafir', 'Aidan'], body: 'Building and improving the live app and platform: features, testing, security, databases and infrastructure.' },
-  { name: 'Legal', color: '#4F7DB8', leaders: ['Basmali', 'Rachel'], body: 'Data protection, contracts, terms and policies for a platform that holds student data.' },
+  { name: 'Outreach', color: '#2F7F6F', body: 'Community, campus growth and partnerships. Event planning, and building relationships with colleges, student groups and business partners.',
+    leaders: [{ n: 'Ethan', t: 'Commercial Outreach Lead' }, { n: 'Sienna', t: 'Community Outreach Lead and Placement Officer' }, { n: 'Fabz', t: 'Outreach Lead for Marketing' }] },
+  { name: 'Marketing', color: '#C24A5E', body: 'Brand and creative, content and social media, and digital campaigns, across creative, digital and content.',
+    leaders: [{ n: 'Emily', t: 'Feature Specialist and Marketing Lead' }, { n: 'Alex', t: 'Digital Marketing Lead' }, { n: 'Bene', t: 'Creative and Marketing Lead' }, { n: 'Elizabeth', t: 'Content and Social Lead' }] },
+  { name: 'Finance', color: '#B4572F', body: 'Budgeting and financial planning, reporting, and partner payments for a young company.',
+    leaders: [{ n: 'Wami', t: 'Finance Lead' }] },
+  { name: 'Tech', color: '#5B4B8A', body: 'Building and improving the live app and platform: features, testing, security, databases and infrastructure.',
+    leaders: [{ n: 'Tayyab', t: 'Technology and Development Lead' }, { n: 'Zafir', t: 'Platform and Development Lead' }, { n: 'Eman', t: 'Strategy and Technology Lead' }] },
+  { name: 'Legal', color: '#4F7DB8', body: 'Data protection, contracts, terms and policies for a platform that holds student data.',
+    leaders: [{ n: 'Rachel', t: 'Compliance Lead' }, { n: 'Basmala', t: 'Legal Lead' }] },
 ]
 
 function names(list) {
@@ -101,23 +106,14 @@ const CSS = `
 .lk-pname{font:700 12px/1 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--tc);filter:brightness(1.7)}
 .lk-sigs{display:grid;gap:4px 18px;margin:12px 0 4px;grid-template-columns:repeat(2,1fr)}
 .lk-sigs.one{grid-template-columns:1fr}
+.lk-sg{display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0}
+.lk-sg:last-child:nth-child(odd):not(:only-child){grid-column:1/-1}
+.lk-ttl{font:600 10px/1.3 'DM Sans',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#B9C3D3;max-width:150px}
 .lk-sig{font-family:'Mrs Saint Delafield','Homemade Apple',cursive;font-size:44px;line-height:1.05;color:#F5F0E8;transform:rotate(-3deg);padding:2px 0}
 .lk-led{margin:12px 6px 0;font-size:15px;font-weight:600}
 .lk-led small{display:block;font-weight:500;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
 .lk-does{margin:8px 8px 0;font-size:14.5px;line-height:1.5;color:var(--mut)}
 .lk-founder .lk-sig{font-size:56px}
-.lk-wall{margin-top:22px;border-radius:22px;padding:24px 14px 22px;background:#0A1428;color:#F5F0E8;box-shadow:inset 0 0 0 1px rgba(245,240,232,.12),0 14px 34px rgba(8,16,34,.28)}
-.lk-wall h3{font:400 28px/1.1 'DM Serif Display',Georgia,serif;margin:0;text-align:center}
-.lk-wall p.cap{font:700 11px/1 'DM Sans',sans-serif;letter-spacing:.24em;text-transform:uppercase;text-align:center;color:#9FB3D6;margin:0 0 10px}
-.lk-wall p.sub{text-align:center;font-size:14.5px;line-height:1.5;color:#C9D3E4;margin:10px 8px 20px}
-.lk-frames{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 14px}
-.lk-frame{text-align:center}
-.lk-art{aspect-ratio:4/5;border-radius:4px;padding:9px;background:#1B2B4E;box-shadow:0 8px 18px rgba(0,0,0,.45),inset 0 0 0 2px rgba(245,240,232,.22)}
-.lk-mat{height:100%;border-radius:2px;background:var(--tc);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25);background-image:radial-gradient(rgba(255,255,255,.16) 1.4px,transparent 1.6px);background-size:16px 16px}
-.lk-mat b{font:400 34px/1 'DM Serif Display',Georgia,serif;color:#fff}
-.lk-mat i{font:600 10px/1 'DM Sans',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.85);font-style:normal}
-.lk-frame:last-child:nth-child(odd){grid-column:1/-1;width:calc(50% - 7px);margin:0 auto}
-.lk-tag2{margin-top:9px;font:700 10.5px/1.3 'DM Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#C9D3E4}
 .lk-foot{margin-top:48px;text-align:center;font-size:12.5px;color:var(--mut);line-height:1.6}
 .lk-foot a{color:var(--mut);text-decoration:underline}
 `
@@ -164,7 +160,10 @@ export default function NwLinks() {
             <div className="lk-plq lk-founder">
               <div className="lk-plate" style={{ '--tc': '#9FB3D6' }}>
                 <div className="lk-pname" style={{ color: '#9FB3D6' }}>UniBlueprint Limited</div>
-                <div className="lk-sigs one"><span className="lk-sig">Desmond</span></div>
+                <div className="lk-sigs">
+                  <div className="lk-sg"><span className="lk-sig">Desmond</span><span className="lk-ttl">Founder</span></div>
+                  <div className="lk-sg"><span className="lk-sig">Ross</span><span className="lk-ttl">Co-Director</span></div>
+                </div>
               </div>
               <p className="lk-led"><small>Founded by</small>Desmond</p>
               <p className="lk-does">Started this whole adventure after a conversation at a birthday dinner in Belfast, and brought the team together.</p>
@@ -174,30 +173,18 @@ export default function NwLinks() {
                 <div className="lk-plate" style={{ '--tc': t.color }}>
                   <div className="lk-pname">{t.name}</div>
                   <div className={`lk-sigs${t.leaders.length === 1 ? ' one' : ''}`}>
-                    {t.leaders.map((n) => <span className="lk-sig" key={n}>{n}</span>)}
+                    {t.leaders.map((l) => (
+                      <div className="lk-sg" key={l.n}><span className="lk-sig">{l.n}</span><span className="lk-ttl">{l.t}</span></div>
+                    ))}
                   </div>
                 </div>
-                <p className="lk-led"><small>Led by</small>{names(t.leaders)}</p>
+                <p className="lk-led"><small>Led by</small>{names(t.leaders.map((l) => l.n))}</p>
                 <p className="lk-does">{t.body}</p>
               </div>
             ))}
           </div>
 
-          <section className="lk-wall" aria-label="UBP Placement 001">
-            <p className="cap">The gallery</p>
-            <h3>UBP Placement 001</h3>
-            <p className="sub">Our first placement cohort. Real work on the live app and platform, with a team lead and a mentor. This wall fills as each student starts.</p>
-            <div className="lk-frames">
-              {TEAMS.map((t) => (
-                <div className="lk-frame" key={t.name}>
-                  <div className="lk-art" style={{ '--tc': t.color }}>
-                    <div className="lk-mat"><b>001</b><i>{t.name}</i></div>
-                  </div>
-                  <div className="lk-tag2">Placement 001<br />{t.name}</div>
-                </div>
-              ))}
-            </div>
-          </section>
+          
 
           <footer className="lk-foot">
             UniBlueprint Limited<br />
