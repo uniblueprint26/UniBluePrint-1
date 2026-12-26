@@ -1929,6 +1929,20 @@
       "image": null
     },
     {
+      "section": "made",
+      "kind": "story",
+      "kicker": "3 March",
+      "heading": "Irish Food Writers Guild picks its 2026 winners",
+      "body": "The Irish Food Writers Guild named its top Irish food and drink products for 2026 in March. Winners included Coolattin Cheddar from Co Carlow and Irish Moiled Beef from Moyletra Moileds in Co Derry. Separately, 37 Irish products won coveted three star Great Taste awards. Plenty to try at home.",
+      "stat": "37",
+      "statLabel": "Irish three star Great Taste winners",
+      "bullets": [],
+      "items": [],
+      "source": "The Irish Times",
+      "sourceUrl": "https://www.irishtimes.com/food/2026/03/03/top-irish-food-and-drink-products-for-2026-recognised-by-irish-food-writers-guild/",
+      "image": null
+    },
+    {
       "section": "life",
       "kind": "story",
       "kicker": "13 November",
@@ -2634,6 +2648,20 @@
         }
       ],
       "note": "Ciara photo only. Add a photo of PJ Gallagher and others when supplied, with credit."
+    },
+    {
+      "section": "fin",
+      "kind": "story",
+      "kicker": "From UBP",
+      "heading": "Thank you for reading Issue 1",
+      "body": "That is Ireland in 2026, from Young Scientist in January to the Toy Show in December. Thank you for reading the first Weekly Blueprint. Vote in the UBP Awards until 3 January. Send us your photos and your stories for Issue 2, and tell us what you want more of. See you next week.",
+      "stat": "",
+      "statLabel": "",
+      "bullets": [],
+      "items": [],
+      "source": "UBP",
+      "sourceUrl": "https://uniblueprint.ie",
+      "image": null
     },
     {
       "section": "fin",
