@@ -1,7 +1,8 @@
 /**
  * AdBoardScreen — the Ad Board tab.
  *
- * Top to bottom: the Weekly Blueprint magazine, this week's blogs, a Post a
+ * Top to bottom: the Weekly Blueprint magazine, this week's blogs, the Partner
+ * spotlight (Orbits), a Post a
  * listing button, then the Marketplace as a grid of baskets (Deals, Jobs,
  * Tutors, Buy and sell, From UBP). Each basket opens its own list
  * (AdBoardBasketScreen). Posting and the paid-ad flow live in
@@ -22,6 +23,7 @@ import { Plus, WifiOff } from 'lucide-react-native'
 import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import WeeklyHero from '../components/ads/WeeklyHero'
 import BlogRow from '../components/ads/BlogRow'
+import PartnerSpotlight from '../components/ads/PartnerSpotlight'
 import BasketShape from '../components/ads/BasketShape'
 import Notice from '../components/ads/Notice'
 import useListingActions from '../components/ads/useListingActions'
@@ -100,6 +102,10 @@ export default function AdBoardScreen({ navigation }) {
 
         <View style={s.gapTop}>
           <BlogRow onOpenPost={slug => navigation.navigate('Article', { slug })} onSeeAll={() => navigation.navigate('Blog')} />
+        </View>
+
+        <View style={[s.pad, s.gapTop]}>
+          <PartnerSpotlight onPress={() => navigation.navigate('OrbitsPartner')} />
         </View>
 
         <View style={[s.pad, s.gapTop]}>
