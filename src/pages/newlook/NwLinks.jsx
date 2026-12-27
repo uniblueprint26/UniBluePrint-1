@@ -1,13 +1,13 @@
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
-import { ChevronDown, ChevronRight, FileText, Heart, Mail, Newspaper, TrendingUp, Users } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, ChevronRight, FileText, Heart, Mail, Newspaper, Share2, TrendingUp, Users } from 'lucide-react'
 import { useLaunch } from '../../config/useLaunch'
 import { ICONS } from './linksIcons'
 
 // One page for every bio, poster and QR code: uniblueprint.ie/links
 // Layout: the UBP mark and the tagline, then four glass groups: Get the app, Explore (Weekly
-// Blueprint, Join a UBP team which opens to the five teams), Get involved and Follow us (socials
-// and email). Store links follow the launch switch in app_flags (via useLaunch) and fall back to
+// Blueprint, Join a UBP team which opens to the five teams), Get involved and Follow us (one row that
+// opens to email first, then the socials). Store links follow the launch switch in app_flags (via useLaunch) and fall back to
 // the real store pages, so they never go dead. The five teams are always listed in this order:
 // Outreach, Marketing, Finance, Tech, Legal. No team leaders on this page.
 const HANDLE = 'uniblueprint26'
@@ -84,6 +84,32 @@ function JoinTeam() {
   )
 }
 
+function Follow() {
+  return (
+    <details className="lk-join lk-follow">
+      <summary className="lk-row">
+        <span className="lk-ri"><Share2 size={20} aria-hidden="true" /></span>
+        <span className="lk-rt"><b>Socials and email</b></span>
+        <ChevronDown className="lk-rc lk-turn" size={18} aria-hidden="true" />
+      </summary>
+      <div className="lk-links">
+        <a className="lk-row" href={`mailto:${EMAIL}`} aria-label={`Email UniBlueprint at ${EMAIL}`}>
+          <span className="lk-ri"><Mail size={19} aria-hidden="true" /></span>
+          <span className="lk-rt"><b>Email</b><small>{EMAIL}</small></span>
+          <ArrowUpRight className="lk-rc" size={17} aria-hidden="true" />
+        </a>
+        {SOCIALS.map((s) => (
+          <a key={s.key} className="lk-row" href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`UniBlueprint on ${s.label}`}>
+            <span className="lk-ri"><Brand k={s.key} size={18} /></span>
+            <span className="lk-rt"><b>{s.label}</b></span>
+            <ArrowUpRight className="lk-rc" size={17} aria-hidden="true" />
+          </a>
+        ))}
+      </div>
+    </details>
+  )
+}
+
 const CSS = `
 .lk{--cream:#F5F0E8;--navy:#14243B;--mut:#B9C3D3;min-height:100vh;background:radial-gradient(560px 360px at 50% -4%,#1B3566 0%,#0B1730 62%) #0B1730;color:var(--cream);font-family:'DM Sans',system-ui,sans-serif;padding:36px 16px 64px}
 .lk *{box-sizing:border-box}
@@ -92,9 +118,6 @@ const CSS = `
 .lk-mark{display:block;margin:0 auto;width:150px;height:auto}
 .lk-bio{font-size:15px;line-height:1.4;margin:6px auto 0;max-width:320px}
 .lk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.lk-follow{padding:14px 10px}
-.lk-soc{display:flex;justify-content:center;gap:8px}
-.lk .lk-soc a{flex:none;width:40px;height:40px;min-height:0;min-width:0;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--cream);text-decoration:none;border:1px solid rgba(245,240,232,.55);background:rgba(245,240,232,.06)}
 .lk-label{margin:26px 0 8px;text-align:center;font:700 11px/1 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
 .lk-group{display:block;border-radius:18px;border:1px solid rgba(245,240,232,.42);background:linear-gradient(180deg,rgba(245,240,232,.10),rgba(245,240,232,.03));box-shadow:0 8px 24px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow:hidden}
 .lk-group>*+*{border-top:1px solid rgba(245,240,232,.16)}
@@ -104,10 +127,12 @@ const CSS = `
 .lk-rt b{font-size:15.5px;font-weight:700}
 .lk-rt small{font-size:12.5px;color:var(--mut)}
 .lk-rc{flex:none;opacity:.65}
-.lk .lk-row:hover,.lk .lk-row:focus-visible,.lk .lk-soc a:hover,.lk .lk-soc a:focus-visible,.lk-go:hover,.lk-go:focus-visible{outline:3px solid #fff;outline-offset:-3px}
+.lk .lk-row:hover,.lk .lk-row:focus-visible,.lk-go:hover,.lk-go:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 .lk-join summary::-webkit-details-marker{display:none}
 .lk-turn{transition:transform .2s}
 .lk-join[open] .lk-turn{transform:rotate(180deg)}
+.lk-links{border-top:1px solid rgba(245,240,232,.16);background:rgba(245,240,232,.04)}
+.lk-links>*+*{border-top:1px solid rgba(245,240,232,.12)}
 .lk-teams{padding:2px 16px 16px;border-top:1px solid rgba(245,240,232,.16);background:rgba(245,240,232,.04)}
 .lk-teams ul{list-style:none;margin:0;padding:0}
 .lk-teams li{padding:11px 0;border-bottom:1px solid rgba(245,240,232,.14);display:grid;grid-template-columns:12px 1fr;column-gap:10px;align-items:start}
@@ -117,7 +142,7 @@ const CSS = `
 .lk .lk-go{display:flex;align-items:center;justify-content:center;min-height:44px;margin-top:14px;border-radius:22px;border:1px solid rgba(245,240,232,.55);background:rgba(245,240,232,.1);color:var(--cream);font-weight:700;font-size:14.5px;text-decoration:none}
 .lk-foot{margin-top:40px;text-align:center;font-size:12.5px;color:var(--mut);line-height:1.7}
 .lk-foot a{color:var(--mut);text-decoration:underline}
-@media (max-width:370px){.lk .lk-soc a{width:36px;height:36px}.lk-soc{gap:6px}.lk-rt b{font-size:14.5px}}
+@media (max-width:370px){.lk-rt b{font-size:14.5px}}
 @media (prefers-reduced-motion:reduce){.lk-turn{transition:none}}
 `
 
@@ -155,14 +180,7 @@ export default function NwLinks() {
           </nav>
 
           <p className="lk-label">Follow us</p>
-          <div className="lk-group lk-follow">
-            <div className="lk-soc" role="group" aria-label="Socials and email">
-              {SOCIALS.map((s) => (
-                <a key={s.key} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`UniBlueprint on ${s.label}`}><Brand k={s.key} size={17} /></a>
-              ))}
-              <a href={`mailto:${EMAIL}`} aria-label={`Email UniBlueprint at ${EMAIL}`}><Mail size={17} aria-hidden="true" /></a>
-            </div>
-          </div>
+          <nav className="lk-group" aria-label="Follow us"><Follow /></nav>
 
           <footer className="lk-foot">
             UniBlueprint Limited<br />
