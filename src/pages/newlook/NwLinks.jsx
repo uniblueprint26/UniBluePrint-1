@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { useLaunch } from '../../config/useLaunch'
@@ -20,7 +21,6 @@ const SOCIALS = [
   { key: 'linkedin', label: 'LinkedIn', href: `https://www.linkedin.com/company/${HANDLE}` },
   { key: 'x', label: 'X', href: `https://x.com/${HANDLE}` },
   { key: 'facebook', label: 'Facebook', href: `https://www.facebook.com/${HANDLE}` },
-  { key: 'snapchat', label: 'Snapchat', href: `https://www.snapchat.com/add/${HANDLE}` },
 ]
 
 const LINKS = [
@@ -65,9 +65,26 @@ function StoreButtons() {
   )
 }
 
+function Socials() {
+  const [open, setOpen] = useState(false)
+  return (
+    <div className={`lk-socwrap${open ? ' open' : ''}`}>
+      <button type="button" className="lk-soct" aria-expanded={open} aria-controls="lk-socials" onClick={() => setOpen((o) => !o)}>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+        <span className="lk-sr">{open ? 'Hide social links' : 'Show social links'}</span>
+      </button>
+      <div id="lk-socials" className="lk-soc" aria-hidden={!open}>
+        {SOCIALS.map((s) => (
+          <a key={s.key} tabIndex={open ? 0 : -1} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`UniBlueprint on ${s.label}`}><Brand k={s.key} size={19} /></a>
+        ))}
+      </div>
+    </div>
+  )
+}
+
 function Plaque({ name, color, leaders, body, label, sigSize }) {
   return (
-    <section className="lk-team" style={{ '--tc': color }} aria-label={`${label || name} team`}>
+    <section className="lk-team" role="listitem" style={{ '--tc': color }} aria-label={`${label || name} team`}>
       <div className="lk-plate">
         <div className="lk-pname">{label || name}</div>
         <div className="lk-sig" style={sigSize ? { fontSize: sigSize } : undefined}>{name}</div>
@@ -90,10 +107,21 @@ const CSS = `
 .lk-stack{display:flex;flex-direction:column;gap:12px;margin-top:24px}
 .lk a.lk-pill,.lk-stack>a{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 18px;border-radius:30px;background:var(--cream);color:var(--navy);text-decoration:none;font-weight:700;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .lk a.lk-pill:hover,.lk a.lk-pill:focus-visible,.lk-stack>a:hover,.lk-stack>a:focus-visible,.lk-soc a:hover,.lk-soc a:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.lk-soc{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
-.lk-soc a{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--cream);color:var(--navy);text-decoration:none}
+.lk-socwrap{display:flex;align-items:center;gap:10px;margin-top:24px;justify-content:center}
+.lk-soct{flex:none;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;background:var(--cream);color:var(--navy);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:transform .25s}
+.lk-socwrap.open .lk-soct{transform:rotate(45deg)}
+.lk-soct:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.lk-soc{display:flex;gap:9px;overflow:hidden;padding:4px;margin:-4px;max-width:0;opacity:0;transition:max-width .35s ease,opacity .25s ease}
+.lk-socwrap.open .lk-soc{max-width:360px;opacity:1}
+.lk-soc a{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--cream);color:var(--navy);text-decoration:none}
+.lk-soc a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.lk-soc,.lk-soct{transition:none}}
 .lk h2{font:400 22px/1.15 'DM Serif Display',Georgia,serif;margin:40px 0 14px;text-align:center}
-.lk-team{margin-top:22px;text-align:center}
+.lk-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.lk-row::-webkit-scrollbar{display:none}
+.lk-team{flex:none;width:82%;max-width:360px;scroll-snap-align:center;text-align:center}
+.lk-swipe{text-align:center;font-size:12.5px;color:var(--mut);margin-top:4px}
 .lk-plate{position:relative;border-radius:18px;padding:22px 18px 16px;color:#F5F0E8;background:linear-gradient(160deg,#16294D,#0C1A36);box-shadow:0 12px 30px rgba(0,0,0,.4),inset 0 0 0 1px rgba(245,240,232,.18)}
 .lk-plate::before{content:"";position:absolute;inset:8px;border-radius:12px;border:1px solid var(--tc);pointer-events:none}
 .lk-pname{font:700 11px/1 'DM Sans',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--tc);filter:brightness(1.7)}
@@ -131,15 +159,13 @@ export default function NwLinks() {
             {LINKS.map(({ label, to }) => <Link key={to} className="lk-pill" to={to}>{label}</Link>)}
           </nav>
 
-          <div className="lk-soc">
-            {SOCIALS.map((s) => (
-              <a key={s.key} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`UniBlueprint on ${s.label}`}><Brand k={s.key} size={19} /></a>
-            ))}
-          </div>
+          <Socials />
 
           <h2>Meet the teams</h2>
-          <Plaque name="UniBlueprint" sigSize={50} label="UniBlueprint Limited" color="#9FB3D6" leaders={['Desmond', 'Ross']} body="Started after a conversation at a birthday dinner in Belfast. Desmond is the founder and Ross is the Co-Director." />
-          {TEAMS.map((t) => <Plaque key={t.name} {...t} />)}
+          <div className="lk-row" role="list" aria-label="The five teams">
+            {TEAMS.map((t) => <Plaque key={t.name} {...t} />)}
+          </div>
+          <p className="lk-swipe">Swipe to see every team</p>
 
           <footer className="lk-foot">
             UniBlueprint Limited<br />
