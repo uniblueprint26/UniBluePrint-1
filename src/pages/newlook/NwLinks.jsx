@@ -26,11 +26,11 @@ const SOCIALS = [
 ]
 
 const TEAMS = [
-  { name: 'Outreach', color: '#2F7F6F', body: "We take UBP to colleges, clubs and businesses. If it's happening, we're there." },
-  { name: 'Marketing', color: '#C24A5E', body: 'We make UBP impossible to miss. Brand, content, socials and campaigns.' },
-  { name: 'Finance', color: '#B4572F', body: 'We keep the money honest. Budgets, reports and partner payments.' },
-  { name: 'Tech', color: '#5B4B8A', body: 'We build the app in your hand. Features, security and everything under the hood.' },
-  { name: 'Legal', color: '#4F7DB8', body: 'We keep your data safe and the rules clear. Contracts, terms and privacy.' },
+  { name: 'Outreach', color: '#2F7F6F', body: 'Take UBP into colleges, clubs and businesses. You pitch, build real relationships and open doors.', fit: 'sales, events, business, communications' },
+  { name: 'Marketing', color: '#C24A5E', body: 'Make UBP impossible to miss. You run real campaigns and create content people actually share.', fit: 'media, design, social, content, creative work' },
+  { name: 'Finance', color: '#B4572F', body: 'Keep the money honest. You work on real budgets, reports and partner payments.', fit: 'accounting, business, economics, data' },
+  { name: 'Tech', color: '#5B4B8A', body: 'Build the app in your hand. You ship features, protect data and learn how a live product runs.', fit: 'computing, software, data, cyber security' },
+  { name: 'Legal', color: '#4F7DB8', body: 'Keep your data safe and the rules clear. You handle real contracts, terms and privacy.', fit: 'law, compliance, policy, business' },
 ]
 
 function Brand({ k, size = 20 }) {
@@ -71,11 +71,13 @@ function JoinTeam() {
         <ChevronDown className="lk-rc lk-turn" size={18} aria-hidden="true" />
       </summary>
       <div className="lk-teams">
+        <p className="lk-intro">Free to join. Hands on from day one. Real work on a live product, for students, apprentices and workers.</p>
         <ul>
           {TEAMS.map((t) => (
             <li key={t.name} style={{ '--tc': t.color }}>
               <b>{t.name}</b>
               <span>{t.body}</span>
+              <em>Good if you like: {t.fit}</em>
             </li>
           ))}
         </ul>
@@ -147,6 +149,8 @@ const CSS = `
 .lk-links{border-top:1px solid rgba(245,240,232,.16);background:rgba(245,240,232,.04)}
 .lk-links>*+*{border-top:1px solid rgba(245,240,232,.12)}
 .lk-teams{padding:2px 16px 16px;border-top:1px solid rgba(245,240,232,.16);background:rgba(245,240,232,.04)}
+.lk-intro{margin:12px 0 2px;font-size:13.5px;line-height:1.45;font-weight:700;color:var(--cream)}
+.lk-teams em{grid-column:2;font-style:normal;font-size:12.5px;line-height:1.4;color:var(--cream);opacity:.8;margin-top:4px}
 .lk-teams ul{list-style:none;margin:0;padding:0}
 .lk-teams li{padding:11px 0;border-bottom:1px solid rgba(245,240,232,.14);display:grid;grid-template-columns:12px 1fr;column-gap:10px;align-items:start}
 .lk-teams li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--tc);margin-top:5px;grid-row:1/3}
