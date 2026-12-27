@@ -1,14 +1,15 @@
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
+import { ChevronDown } from 'lucide-react'
 import { useLaunch } from '../../config/useLaunch'
 import { ICONS } from './linksIcons'
 
 // One page for every bio, poster and QR code: uniblueprint.ie/links
-// Link-in-bio style. Profile and round social icons on top, the two store buttons, big link cards
-// with a featured Weekly Blueprint card, then the five teams. Store buttons follow the launch
-// switch in app_flags (via useLaunch) and fall back to the real store pages, so they never go dead.
-// Leaders match the team dashboards (user_roles, is_lead). The five teams are always listed in this
-// order: Outreach, Marketing, Finance, Tech, Legal. The signature on each plaque is the team's name.
+// Layout: the UBP mark and the tagline, the two store buttons, the Weekly Blueprint, Join a UBP team
+// (opens to show the five teams), a labelled Socials strip, then three on-brand links.
+// Store buttons follow the launch switch in app_flags (via useLaunch) and fall back to the real store
+// pages, so they never go dead. The five teams are always listed in this order: Outreach, Marketing,
+// Finance, Tech, Legal. No team leaders on this page.
 const HANDLE = 'uniblueprint26'
 const APP_STORE = 'https://apps.apple.com/ie/app/id6841933019'
 const GOOGLE_PLAY = 'https://play.google.com/store/apps/details?id=com.uniblueprint.app'
@@ -22,30 +23,19 @@ const SOCIALS = [
   { key: 'facebook', label: 'Facebook', href: `https://www.facebook.com/${HANDLE}` },
 ]
 
-// Order of importance: get the app, read the issue, join the team, follow, meet the teams, then the
-// partner and college links and the website for the people who need them.
-const TOP_LINKS = [
-  { label: 'The Weekly Blueprint', to: '/weekly-blueprint' },
-  { label: 'Join a UBP team', to: '/join-team' },
-]
-const MORE_LINKS = [
-  { label: 'Placements for colleges', to: '/placements' },
-  { label: 'Partner with us', to: '/for-businesses' },
-  { label: 'uniblueprint.ie', to: '/' },
+const JOIN_LINKS = [
+  { title: 'Enroll in our placement', note: '(for colleges)', to: '/placements' },
+  { title: 'Become an Elevation coach', note: '(for coaches)', to: '/join#coach-form' },
+  { title: 'Become a Lifestyle partner', note: '(for businesses)', to: '/for-businesses' },
 ]
 
 const TEAMS = [
-  { name: 'Outreach', color: '#2F7F6F', leaders: ['Ethan', 'Sienna', 'Fabz'], body: "We take UBP to colleges, clubs and businesses. If it's happening, we're there." },
-  { name: 'Marketing', color: '#C24A5E', leaders: ['Emily', 'Alex', 'Bene', 'Elizabeth'], body: "We make UBP impossible to miss. Brand, content, socials and campaigns." },
-  { name: 'Finance', color: '#B4572F', leaders: ['Wami'], body: "We keep the money honest. Budgets, reports and partner payments." },
-  { name: 'Tech', color: '#5B4B8A', leaders: ['Tayyab', 'Zafir', 'Eman'], body: "We build the app in your hand. Features, security and everything under the hood." },
-  { name: 'Legal', color: '#4F7DB8', leaders: ['Rachel', 'Basmala'], body: "We keep your data safe and the rules clear. Contracts, terms and privacy." },
+  { name: 'Outreach', color: '#2F7F6F', body: "We take UBP to colleges, clubs and businesses. If it's happening, we're there." },
+  { name: 'Marketing', color: '#C24A5E', body: 'We make UBP impossible to miss. Brand, content, socials and campaigns.' },
+  { name: 'Finance', color: '#B4572F', body: 'We keep the money honest. Budgets, reports and partner payments.' },
+  { name: 'Tech', color: '#5B4B8A', body: 'We build the app in your hand. Features, security and everything under the hood.' },
+  { name: 'Legal', color: '#4F7DB8', body: 'We keep your data safe and the rules clear. Contracts, terms and privacy.' },
 ]
-
-function names(list) {
-  if (list.length === 1) return list[0]
-  return `${list.slice(0, -1).join(', ')} and ${list[list.length - 1]}`
-}
 
 function Brand({ k, size = 20 }) {
   const i = ICONS[k]
@@ -58,13 +48,35 @@ function StoreButtons() {
   const android = state.android.href || GOOGLE_PLAY
   return (
     <>
-      <a href={ios} target="_blank" rel="noopener noreferrer" aria-label="Download UniBlueprint on the App Store">
+      <a className="lk-pill" href={ios} target="_blank" rel="noopener noreferrer" aria-label="Download UniBlueprint on the App Store">
         <Brand k="apple" size={20} />Download on the App Store
       </a>
-      <a href={android} target="_blank" rel="noopener noreferrer" aria-label="Get UniBlueprint on Google Play">
+      <a className="lk-pill" href={android} target="_blank" rel="noopener noreferrer" aria-label="Get UniBlueprint on Google Play">
         <Brand k="play" size={18} />Get it on Google Play
       </a>
     </>
+  )
+}
+
+function JoinTeam() {
+  return (
+    <details className="lk-join">
+      <summary className="lk-pill">
+        Join a UBP team
+        <ChevronDown className="lk-chev" size={20} aria-hidden="true" />
+      </summary>
+      <div className="lk-panel">
+        <ul>
+          {TEAMS.map((t) => (
+            <li key={t.name} style={{ '--tc': t.color }}>
+              <b>{t.name}</b>
+              <span>{t.body}</span>
+            </li>
+          ))}
+        </ul>
+        <Link className="lk-go" to="/join-team">See the roles and join</Link>
+      </div>
+    </details>
   )
 }
 
@@ -81,51 +93,38 @@ function Socials() {
   )
 }
 
-function Plaque({ name, color, leaders, body, label, sigSize }) {
-  return (
-    <section className="lk-team" role="listitem" style={{ '--tc': color }} aria-label={`${label || name} team`}>
-      <div className="lk-plate">
-        <div className="lk-pname">{label || name}</div>
-        <div className="lk-sig" style={sigSize ? { fontSize: sigSize } : undefined}>{name}</div>
-      </div>
-      <p className="lk-names">{names(leaders)}</p>
-      <p className="lk-does">{body}</p>
-    </section>
-  )
-}
-
 const CSS = `
-.lk{--cream:#F5F0E8;--navy:#14243B;--mut:#B9C3D3;--navy-mut:#4A5A70;min-height:100vh;background:#0B1730;color:var(--cream);font-family:'DM Sans',system-ui,sans-serif;padding:44px 16px 64px}
+.lk{--cream:#F5F0E8;--navy:#14243B;--mut:#B9C3D3;--navy-mut:#4A5A70;min-height:100vh;background:#0B1730;color:var(--cream);font-family:'DM Sans',system-ui,sans-serif;padding:36px 16px 64px}
 .lk *{box-sizing:border-box}
 .lk-wrap{max-width:480px;margin:0 auto}
 .lk-top{text-align:center}
-.lk-avatar{display:block;margin:0 auto;width:96px;height:96px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 3px #0B1730,0 0 0 5px rgba(245,240,232,.85)}
-.lk h1{font:400 28px/1.1 'DM Serif Display',Georgia,serif;margin:14px 0 4px}
-.lk-handle{font-weight:600;font-size:14px;color:var(--mut)}
-.lk-bio{font-size:15px;line-height:1.4;margin:8px auto 0;max-width:320px;color:var(--cream)}
-.lk-stack{display:flex;flex-direction:column;gap:12px;margin-top:24px}
-.lk a.lk-pill,.lk-stack>a{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 18px;border-radius:30px;background:var(--cream);color:var(--navy);text-decoration:none;font-weight:700;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.lk a.lk-pill:hover,.lk a.lk-pill:focus-visible,.lk-stack>a:hover,.lk-stack>a:focus-visible,.lk-soc a:hover,.lk-soc a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lk-mark{display:block;margin:0 auto;width:150px;height:auto}
+.lk-bio{font-size:15px;line-height:1.4;margin:6px auto 0;max-width:320px;color:var(--cream)}
+.lk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.lk-stack{display:flex;flex-direction:column;gap:12px;margin-top:26px}
+.lk .lk-pill{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 18px;border-radius:30px;background:var(--cream);color:var(--navy);text-decoration:none;font-weight:700;font-size:16px;line-height:1.2;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
+.lk .lk-pill:hover,.lk .lk-pill:focus-visible,.lk-soc a:hover,.lk-soc a:focus-visible,.lk-go:hover,.lk-go:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lk .lk-two{flex-direction:column;gap:1px;padding:9px 18px}
+.lk-two small{font-size:12.5px;font-weight:500;color:var(--navy-mut)}
+.lk-join summary{list-style:none;position:relative}
+.lk-join summary::-webkit-details-marker{display:none}
+.lk-chev{position:absolute;right:18px;transition:transform .2s}
+.lk-join[open] .lk-chev{transform:rotate(180deg)}
+.lk-panel{margin-top:8px;padding:6px 16px 16px;border-radius:22px;background:rgba(245,240,232,.07);box-shadow:inset 0 0 0 1px rgba(245,240,232,.16)}
+.lk-panel ul{list-style:none;margin:0;padding:0}
+.lk-panel li{padding:11px 0;border-bottom:1px solid rgba(245,240,232,.14);display:grid;grid-template-columns:12px 1fr;column-gap:10px;align-items:start}
+.lk-panel li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--tc);margin-top:5px;grid-row:1/3}
+.lk-panel b{font-size:15px}
+.lk-panel li span{font-size:13.5px;line-height:1.45;color:var(--mut);grid-column:2}
+.lk .lk-go{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:14px;border-radius:24px;background:var(--cream);color:var(--navy);font-weight:700;font-size:14.5px;text-decoration:none}
 .lk-strip{display:flex;align-items:center;gap:10px;height:56px;padding:0 7px 0 18px;border-radius:30px;background:var(--cream);color:var(--navy);box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .lk-strip-l{flex:none;font-weight:700;font-size:16px}
 .lk-soc{flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:4px}
 .lk .lk-soc a{flex:none;width:38px;height:38px;min-height:0;min-width:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--navy);color:var(--cream);text-decoration:none}
-.lk-soc a:hover,.lk-soc a:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
-@media (max-width:370px){.lk-strip{padding-left:14px;gap:6px}.lk-soc{gap:2px}.lk .lk-soc a{width:34px;height:34px}}
-.lk h2{font:400 22px/1.15 'DM Serif Display',Georgia,serif;margin:40px 0 14px;text-align:center}
-.lk-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.lk-row::-webkit-scrollbar{display:none}
-.lk-team{flex:none;width:82%;max-width:360px;scroll-snap-align:center;text-align:center}
-.lk-swipe{text-align:center;font-size:12.5px;color:var(--mut);margin:4px 0 8px}
-.lk-plate{position:relative;border-radius:18px;padding:22px 18px 16px;color:#F5F0E8;background:linear-gradient(160deg,#16294D,#0C1A36);box-shadow:0 12px 30px rgba(0,0,0,.4),inset 0 0 0 1px rgba(245,240,232,.18)}
-.lk-plate::before{content:"";position:absolute;inset:8px;border-radius:12px;border:1px solid var(--tc);pointer-events:none}
-.lk-pname{font:700 11px/1 'DM Sans',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--tc);filter:brightness(1.7)}
-.lk-sig{font-family:'Mrs Saint Delafield','Homemade Apple',cursive;font-size:72px;line-height:1.05;margin-top:18px;padding:0 4px;transform:rotate(-3deg)}
-.lk-names{margin:12px 6px 0;font-size:16px;font-weight:700}
-.lk-does{margin:6px 8px 0;font-size:14px;line-height:1.5;color:var(--mut)}
-.lk-foot{margin-top:44px;text-align:center;font-size:12.5px;color:var(--mut);line-height:1.7}
+.lk-foot{margin-top:40px;text-align:center;font-size:12.5px;color:var(--mut);line-height:1.7}
 .lk-foot a{color:var(--mut);text-decoration:underline}
-@media (max-width:380px){.lk a.lk-pill,.lk-stack>a{font-size:15px}}
+@media (max-width:370px){.lk .lk-pill{font-size:15px}.lk-strip{padding-left:14px;gap:6px}.lk-soc{gap:2px}.lk .lk-soc a{width:34px;height:34px}}
+@media (prefers-reduced-motion:reduce){.lk-chev{transition:none}}
 `
 
 export default function NwLinks() {
@@ -135,34 +134,27 @@ export default function NwLinks() {
         <title>UniBlueprint links</title>
         <meta name="robots" content="noindex" />
         <meta name="description" content="Get the UniBlueprint app and find everything UBP in one place." />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href="https://fonts.googleapis.com/css2?family=Mrs+Saint+Delafield&display=swap" rel="stylesheet" />
       </Helmet>
       <style>{CSS}</style>
       <div className="lk nw-root">
         <main className="lk-wrap">
           <header className="lk-top">
-            <img className="lk-avatar" src="/icon-192.png" alt="UniBlueprint" width="96" height="96" />
-            <h1>UniBlueprint</h1>
-            <span className="lk-handle">@{HANDLE}</span>
+            <h1 className="lk-sr">UniBlueprint</h1>
+            <img className="lk-mark" src="/images/ubp-mark.png" alt="UBP" width="150" height="74" />
             <p className="lk-bio">The structure behind your success.</p>
           </header>
 
           <nav className="lk-stack" aria-label="Links">
             <StoreButtons />
-            {TOP_LINKS.map(({ label, to }) => <Link key={to} className="lk-pill" to={to}>{label}</Link>)}
+            <Link className="lk-pill" to="/weekly-blueprint">The Weekly Blueprint</Link>
+            <JoinTeam />
             <Socials />
-          </nav>
-
-          <h2>Meet the teams</h2>
-          <div className="lk-row" role="list" aria-label="The five teams">
-            {TEAMS.map((t) => <Plaque key={t.name} {...t} />)}
-          </div>
-          <p className="lk-swipe">Swipe to see every team</p>
-
-          <nav className="lk-stack" aria-label="More links">
-            {MORE_LINKS.map(({ label, to }) => <Link key={to} className="lk-pill" to={to}>{label}</Link>)}
+            {JOIN_LINKS.map((l) => (
+              <Link key={l.to} className="lk-pill lk-two" to={l.to}>
+                <span>{l.title}</span>
+                <small>{l.note}</small>
+              </Link>
+            ))}
           </nav>
 
           <footer className="lk-foot">
