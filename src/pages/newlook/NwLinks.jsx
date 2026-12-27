@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { useLaunch } from '../../config/useLaunch'
@@ -23,20 +22,24 @@ const SOCIALS = [
   { key: 'facebook', label: 'Facebook', href: `https://www.facebook.com/${HANDLE}` },
 ]
 
-const LINKS = [
+// Order of importance: get the app, read the issue, join the team, follow, meet the teams, then the
+// partner and college links and the website for the people who need them.
+const TOP_LINKS = [
   { label: 'The Weekly Blueprint', to: '/weekly-blueprint' },
   { label: 'Join a UBP team', to: '/join-team' },
-  { label: 'Placements', to: '/placements' },
+]
+const MORE_LINKS = [
+  { label: 'Placements for colleges', to: '/placements' },
   { label: 'Partner with us', to: '/for-businesses' },
-  { label: 'Our website', to: '/' },
+  { label: 'uniblueprint.ie', to: '/' },
 ]
 
 const TEAMS = [
-  { name: 'Outreach', color: '#2F7F6F', leaders: ['Ethan', 'Sienna', 'Fabz'], body: 'Community, campus growth and partnerships. Event planning, and building relationships with colleges, student groups and business partners.' },
-  { name: 'Marketing', color: '#C24A5E', leaders: ['Emily', 'Alex', 'Bene', 'Elizabeth'], body: 'Brand and creative, content and social media, and digital campaigns, across creative, digital and content.' },
-  { name: 'Finance', color: '#B4572F', leaders: ['Wami'], body: 'Budgeting and financial planning, reporting, and partner payments for a young company.' },
-  { name: 'Tech', color: '#5B4B8A', leaders: ['Tayyab', 'Zafir', 'Eman'], body: 'Building and improving the live app and platform: features, testing, security, databases and infrastructure.' },
-  { name: 'Legal', color: '#4F7DB8', leaders: ['Rachel', 'Basmala'], body: 'Data protection, contracts, terms and policies for a platform that holds student data.' },
+  { name: 'Outreach', color: '#2F7F6F', leaders: ['Ethan', 'Sienna', 'Fabz'], body: "We take UBP to colleges, clubs and businesses. If it's happening, we're there." },
+  { name: 'Marketing', color: '#C24A5E', leaders: ['Emily', 'Alex', 'Bene', 'Elizabeth'], body: "We make UBP impossible to miss. Brand, content, socials and campaigns." },
+  { name: 'Finance', color: '#B4572F', leaders: ['Wami'], body: "We keep the money honest. Budgets, reports and partner payments." },
+  { name: 'Tech', color: '#5B4B8A', leaders: ['Tayyab', 'Zafir', 'Eman'], body: "We build the app in your hand. Features, security and everything under the hood." },
+  { name: 'Legal', color: '#4F7DB8', leaders: ['Rachel', 'Basmala'], body: "We keep your data safe and the rules clear. Contracts, terms and privacy." },
 ]
 
 function names(list) {
@@ -66,16 +69,12 @@ function StoreButtons() {
 }
 
 function Socials() {
-  const [open, setOpen] = useState(false)
   return (
-    <div className={`lk-socwrap${open ? ' open' : ''}`}>
-      <button type="button" className="lk-soct" aria-expanded={open} aria-controls="lk-socials" onClick={() => setOpen((o) => !o)}>
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
-        <span className="lk-sr">{open ? 'Hide social links' : 'Show social links'}</span>
-      </button>
-      <div id="lk-socials" className="lk-soc" aria-hidden={!open}>
+    <div className="lk-strip" role="group" aria-label="Socials">
+      <span className="lk-strip-l">Socials</span>
+      <div className="lk-soc">
         {SOCIALS.map((s) => (
-          <a key={s.key} tabIndex={open ? 0 : -1} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`UniBlueprint on ${s.label}`}><Brand k={s.key} size={19} /></a>
+          <a key={s.key} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`UniBlueprint on ${s.label}`}><Brand k={s.key} size={17} /></a>
         ))}
       </div>
     </div>
@@ -107,21 +106,17 @@ const CSS = `
 .lk-stack{display:flex;flex-direction:column;gap:12px;margin-top:24px}
 .lk a.lk-pill,.lk-stack>a{display:flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 18px;border-radius:30px;background:var(--cream);color:var(--navy);text-decoration:none;font-weight:700;font-size:16px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .lk a.lk-pill:hover,.lk a.lk-pill:focus-visible,.lk-stack>a:hover,.lk-stack>a:focus-visible,.lk-soc a:hover,.lk-soc a:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.lk-socwrap{display:flex;align-items:center;gap:10px;margin-top:24px;justify-content:center}
-.lk-soct{flex:none;width:46px;height:46px;border-radius:50%;border:0;cursor:pointer;background:var(--cream);color:var(--navy);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 18px rgba(0,0,0,.3);transition:transform .25s}
-.lk-socwrap.open .lk-soct{transform:rotate(45deg)}
-.lk-soct:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.lk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.lk-soc{display:flex;gap:9px;overflow:hidden;padding:4px;margin:-4px;max-width:0;opacity:0;transition:max-width .35s ease,opacity .25s ease}
-.lk-socwrap.open .lk-soc{max-width:360px;opacity:1}
-.lk-soc a{flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--cream);color:var(--navy);text-decoration:none}
-.lk-soc a:focus-visible{outline:3px solid #fff;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.lk-soc,.lk-soct{transition:none}}
+.lk-strip{display:flex;align-items:center;gap:10px;height:56px;padding:0 7px 0 18px;border-radius:30px;background:var(--cream);color:var(--navy);box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.lk-strip-l{flex:none;font-weight:700;font-size:16px}
+.lk-soc{flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:4px}
+.lk .lk-soc a{flex:none;width:38px;height:38px;min-height:0;min-width:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--navy);color:var(--cream);text-decoration:none}
+.lk-soc a:hover,.lk-soc a:focus-visible{outline:3px solid var(--navy);outline-offset:2px}
+@media (max-width:370px){.lk-strip{padding-left:14px;gap:6px}.lk-soc{gap:2px}.lk .lk-soc a{width:34px;height:34px}}
 .lk h2{font:400 22px/1.15 'DM Serif Display',Georgia,serif;margin:40px 0 14px;text-align:center}
 .lk-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:4px 16px 14px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .lk-row::-webkit-scrollbar{display:none}
 .lk-team{flex:none;width:82%;max-width:360px;scroll-snap-align:center;text-align:center}
-.lk-swipe{text-align:center;font-size:12.5px;color:var(--mut);margin-top:4px}
+.lk-swipe{text-align:center;font-size:12.5px;color:var(--mut);margin:4px 0 8px}
 .lk-plate{position:relative;border-radius:18px;padding:22px 18px 16px;color:#F5F0E8;background:linear-gradient(160deg,#16294D,#0C1A36);box-shadow:0 12px 30px rgba(0,0,0,.4),inset 0 0 0 1px rgba(245,240,232,.18)}
 .lk-plate::before{content:"";position:absolute;inset:8px;border-radius:12px;border:1px solid var(--tc);pointer-events:none}
 .lk-pname{font:700 11px/1 'DM Sans',sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--tc);filter:brightness(1.7)}
@@ -156,16 +151,19 @@ export default function NwLinks() {
 
           <nav className="lk-stack" aria-label="Links">
             <StoreButtons />
-            {LINKS.map(({ label, to }) => <Link key={to} className="lk-pill" to={to}>{label}</Link>)}
+            {TOP_LINKS.map(({ label, to }) => <Link key={to} className="lk-pill" to={to}>{label}</Link>)}
+            <Socials />
           </nav>
-
-          <Socials />
 
           <h2>Meet the teams</h2>
           <div className="lk-row" role="list" aria-label="The five teams">
             {TEAMS.map((t) => <Plaque key={t.name} {...t} />)}
           </div>
           <p className="lk-swipe">Swipe to see every team</p>
+
+          <nav className="lk-stack" aria-label="More links">
+            {MORE_LINKS.map(({ label, to }) => <Link key={to} className="lk-pill" to={to}>{label}</Link>)}
+          </nav>
 
           <footer className="lk-foot">
             UniBlueprint Limited<br />
