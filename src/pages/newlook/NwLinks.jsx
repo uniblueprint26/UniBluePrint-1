@@ -1,6 +1,6 @@
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
-import { ChevronDown } from 'lucide-react'
+import { ChevronDown, FileText, TrendingUp, Heart } from 'lucide-react'
 import { useLaunch } from '../../config/useLaunch'
 import { ICONS } from './linksIcons'
 
@@ -23,10 +23,13 @@ const SOCIALS = [
   { key: 'facebook', label: 'Facebook', href: `https://www.facebook.com/${HANDLE}` },
 ]
 
+// Soft tints borrowed from the pillar button: Foundation, Elevation, Lifestyle.
+const TINTS = ['#F28BA8', '#B7A6F5', '#F2997A', '#8FB1F0', '#B7A6F5', '#F28BA8']
+
 const JOIN_LINKS = [
-  { title: 'Enroll in our placement', note: '(for colleges)', to: '/placements' },
-  { title: 'Become an Elevation coach', note: '(for coaches)', to: '/join#coach-form' },
-  { title: 'Become a Lifestyle partner', note: '(for businesses)', to: '/for-businesses' },
+  { title: 'Enroll in our placement', note: '(for colleges)', to: '/placements', Icon: FileText, tint: '#8FB1F0' },
+  { title: 'Become an Elevation coach', note: '(for coaches)', to: '/join#coach-form', Icon: TrendingUp, tint: '#B7A6F5' },
+  { title: 'Become a Lifestyle partner', note: '(for businesses)', to: '/for-businesses', Icon: Heart, tint: '#F28BA8' },
 ]
 
 const TEAMS = [
@@ -82,14 +85,25 @@ function JoinTeam() {
 
 function Socials() {
   return (
-    <div className="lk-strip" role="group" aria-label="Socials">
-      <span className="lk-strip-l">Socials</span>
-      <div className="lk-soc">
-        {SOCIALS.map((s) => (
-          <a key={s.key} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`UniBlueprint on ${s.label}`}><Brand k={s.key} size={17} /></a>
+    <details className="lk-socials">
+      <summary className="lk-pill lk-sumsoc">
+        <span className="lk-sl">Socials</span>
+        <span className="lk-cluster" aria-hidden="true">
+          {SOCIALS.slice(0, 4).map((x, i) => (
+            <span key={x.key} style={{ color: TINTS[i] }}><Brand k={x.key} size={12} /></span>
+          ))}
+        </span>
+        <ChevronDown className="lk-chev" size={20} aria-hidden="true" />
+      </summary>
+      <div className="lk-panel lk-socgrid">
+        {SOCIALS.map((x, i) => (
+          <a key={x.key} href={x.href} target="_blank" rel="noopener noreferrer" aria-label={`UniBlueprint on ${x.label}`}>
+            <span style={{ color: TINTS[i] }}><Brand k={x.key} size={18} /></span>
+            {x.label}
+          </a>
         ))}
       </div>
-    </div>
+    </details>
   )
 }
 
@@ -101,29 +115,39 @@ const CSS = `
 .lk-mark{display:block;margin:0 auto;width:150px;height:auto}
 .lk-bio{font-size:15px;line-height:1.4;margin:6px auto 0;max-width:320px;color:var(--cream)}
 .lk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.lk-stack{display:flex;flex-direction:column;gap:12px;margin-top:26px}
-.lk .lk-pill{display:flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 18px;border-radius:30px;background:var(--cream);color:var(--navy);text-decoration:none;font-weight:700;font-size:16px;line-height:1.2;box-shadow:0 6px 18px rgba(0,0,0,.25);cursor:pointer}
+.lk-stack{display:flex;flex-direction:column;gap:12px;margin-top:30px}
+.lk .lk-pill{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 18px;border-radius:28px;background:var(--cream);color:var(--navy);text-decoration:none;font-weight:700;font-size:15.5px;line-height:1.2;box-shadow:0 4px 14px rgba(0,0,0,.28);cursor:pointer}
 .lk .lk-pill:hover,.lk .lk-pill:focus-visible,.lk-soc a:hover,.lk-soc a:focus-visible,.lk-go:hover,.lk-go:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.lk .lk-two{flex-direction:column;gap:1px;padding:9px 18px}
 .lk-two small{font-size:12.5px;font-weight:500;color:var(--navy-mut)}
 .lk-join summary{list-style:none;position:relative}
 .lk-join summary::-webkit-details-marker{display:none}
 .lk-chev{position:absolute;right:18px;transition:transform .2s}
 .lk-join[open] .lk-chev{transform:rotate(180deg)}
-.lk-panel{margin-top:8px;padding:6px 16px 16px;border-radius:22px;background:rgba(245,240,232,.07);box-shadow:inset 0 0 0 1px rgba(245,240,232,.16)}
+.lk-panel{margin-top:10px;padding:6px 16px 16px;border-radius:22px;background:rgba(245,240,232,.07);box-shadow:inset 0 0 0 1px rgba(245,240,232,.16)}
 .lk-panel ul{list-style:none;margin:0;padding:0}
 .lk-panel li{padding:11px 0;border-bottom:1px solid rgba(245,240,232,.14);display:grid;grid-template-columns:12px 1fr;column-gap:10px;align-items:start}
 .lk-panel li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--tc);margin-top:5px;grid-row:1/3}
 .lk-panel b{font-size:15px}
 .lk-panel li span{font-size:13.5px;line-height:1.45;color:var(--mut);grid-column:2}
 .lk .lk-go{display:flex;align-items:center;justify-content:center;min-height:46px;margin-top:14px;border-radius:24px;background:var(--cream);color:var(--navy);font-weight:700;font-size:14.5px;text-decoration:none}
-.lk-strip{display:flex;align-items:center;gap:10px;height:56px;padding:0 7px 0 18px;border-radius:30px;background:var(--cream);color:var(--navy);box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.lk-strip-l{flex:none;font-weight:700;font-size:16px}
-.lk-soc{flex:1;min-width:0;display:flex;align-items:center;justify-content:flex-end;gap:4px}
-.lk .lk-soc a{flex:none;width:38px;height:38px;min-height:0;min-width:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--navy);color:var(--cream);text-decoration:none}
+.lk-sumsoc{justify-content:flex-start!important}
+.lk-sl{font-weight:700}
+.lk-cluster{margin-left:auto;margin-right:30px;width:46px;height:46px;border-radius:50%;background:var(--navy);box-shadow:0 0 0 1.5px rgba(20,36,59,.35);display:grid;grid-template-columns:1fr 1fr;place-items:center;gap:5px 7px;padding:10px 9px}
+.lk-cluster span{display:flex}
+.lk-socgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px}
+.lk .lk-socgrid a{display:flex;align-items:center;gap:10px;min-height:46px;padding:0 14px;border-radius:14px;background:rgba(245,240,232,.08);box-shadow:inset 0 0 0 1px rgba(245,240,232,.14);color:var(--cream);text-decoration:none;font-weight:600;font-size:14.5px}
+.lk .lk-socgrid a span{display:flex}
+.lk .lk-socgrid a:hover,.lk .lk-socgrid a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.lk-label{margin:26px 0 -2px;text-align:center;font:700 11px/1 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
+.lk-label:first-child{margin-top:0}
+.lk-group{display:flex;flex-direction:column;gap:10px}
+.lk-ic{display:flex;flex:none}
+.lk .lk-two{flex-direction:row!important;justify-content:flex-start!important;gap:14px!important;padding:8px 16px!important;text-align:left}
+.lk-two .lk-t{display:flex;flex-direction:column;gap:1px}
+.lk-two .lk-ic{width:36px;height:36px;border-radius:50%;background:var(--navy);align-items:center;justify-content:center}
 .lk-foot{margin-top:40px;text-align:center;font-size:12.5px;color:var(--mut);line-height:1.7}
 .lk-foot a{color:var(--mut);text-decoration:underline}
-@media (max-width:370px){.lk .lk-pill{font-size:15px}.lk-strip{padding-left:14px;gap:6px}.lk-soc{gap:2px}.lk .lk-soc a{width:34px;height:34px}}
+@media (max-width:370px){.lk .lk-pill{font-size:14.5px}.lk-socgrid{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.lk-chev{transition:none}}
 `
 
@@ -145,16 +169,24 @@ export default function NwLinks() {
           </header>
 
           <nav className="lk-stack" aria-label="Links">
-            <StoreButtons />
-            <Link className="lk-pill" to="/weekly-blueprint">The Weekly Blueprint</Link>
-            <JoinTeam />
-            <Socials />
-            {JOIN_LINKS.map((l) => (
-              <Link key={l.to} className="lk-pill lk-two" to={l.to}>
-                <span>{l.title}</span>
-                <small>{l.note}</small>
-              </Link>
-            ))}
+            <p className="lk-label">Get the app</p>
+            <div className="lk-group"><StoreButtons /></div>
+            <p className="lk-label">Explore</p>
+            <div className="lk-group">
+              <Link className="lk-pill" to="/weekly-blueprint">The Weekly Blueprint</Link>
+              <JoinTeam />
+            </div>
+            <p className="lk-label">Follow us</p>
+            <div className="lk-group"><Socials /></div>
+            <p className="lk-label">Get involved</p>
+            <div className="lk-group">
+              {JOIN_LINKS.map(({ title, note, to, Icon, tint }) => (
+                <Link key={to} className="lk-pill lk-two" to={to}>
+                  <span className="lk-ic"><Icon size={19} color={tint} strokeWidth={2} aria-hidden="true" /></span>
+                  <span className="lk-t"><span>{title}</span><small>{note}</small></span>
+                </Link>
+              ))}
+            </div>
           </nav>
 
           <footer className="lk-foot">
