@@ -128,12 +128,17 @@ const CSS = `
 .lk{--cream:#F5F0E8;--navy:#14243B;--mut:#B9C3D3;min-height:100vh;background:radial-gradient(560px 360px at 50% -4%,#1B3566 0%,#0B1730 62%) #0B1730;color:var(--cream);font-family:'DM Sans',system-ui,sans-serif;padding:36px 16px 64px}
 .lk *{box-sizing:border-box}
 .lk-wrap{max-width:480px;margin:0 auto}
-.lk-top{text-align:center;margin-bottom:6px}
-.lk-mark{display:block;margin:0 auto;width:150px;height:auto}
-.lk-bio{font-size:15px;line-height:1.4;margin:6px auto 0;max-width:320px}
+.lk-top{position:relative;text-align:center;margin-bottom:6px}
+.lk-top::before{content:'';position:absolute;left:50%;top:-30px;width:300px;height:190px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(120,160,235,.30),rgba(120,160,235,0));filter:blur(8px);pointer-events:none;animation:lkGlow 6s ease-in-out infinite}
+.lk-top>*{position:relative}
+.lk-mark{display:block;margin:0 auto;width:150px;height:auto;filter:drop-shadow(0 6px 18px rgba(0,0,0,.45))}
+.lk-bio{font-size:15px;line-height:1.4;margin:8px auto 0;max-width:320px;letter-spacing:.03em;opacity:.92}
 .lk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.lk-label{margin:26px 0 8px;text-align:center;font:700 11px/1 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
-.lk-group{display:block;border-radius:18px;border:1px solid rgba(245,240,232,.42);background:linear-gradient(180deg,rgba(245,240,232,.10),rgba(245,240,232,.03));box-shadow:0 8px 24px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow:hidden}
+.lk-label{margin:26px 0 8px;text-align:center;font:700 11px/1 'DM Sans',sans-serif;letter-spacing:.26em;text-transform:uppercase;color:var(--mut);display:flex;align-items:center;gap:12px}
+.lk-label::before,.lk-label::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(245,240,232,0),rgba(245,240,232,.28))}
+.lk-label::after{background:linear-gradient(270deg,rgba(245,240,232,0),rgba(245,240,232,.28))}
+.lk-group{display:block;border-radius:18px;position:relative;border:1px solid rgba(245,240,232,.34);background:linear-gradient(180deg,rgba(245,240,232,.11),rgba(245,240,232,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 30px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow:hidden}
+.lk-group::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:40%;background:linear-gradient(100deg,rgba(255,255,255,0),rgba(255,255,255,.07),rgba(255,255,255,0));transform:skewX(-18deg);pointer-events:none;animation:lkSheen 1.6s ease-out 1s 1 both}
 .lk-group>*+*{border-top:1px solid rgba(245,240,232,.16)}
 .lk .lk-row{display:flex;align-items:center;gap:14px;min-height:56px;padding:9px 16px;color:var(--cream);text-decoration:none;cursor:pointer;list-style:none}
 .lk-ri{display:flex;flex:none;width:22px;justify-content:center}
@@ -160,6 +165,8 @@ const CSS = `
 .lk-foot{margin-top:40px;text-align:center;font-size:12.5px;color:var(--mut);line-height:1.7}
 .lk-foot a{color:var(--mut);text-decoration:underline}
 @media (max-width:370px){.lk-rt b{font-size:14.5px}}
+@keyframes lkGlow{0%,100%{opacity:.7}50%{opacity:1}}
+@keyframes lkSheen{from{left:-60%}to{left:130%}}
 @keyframes lkIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes lkOpen{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .lk-wrap>*{animation:lkIn .6s cubic-bezier(.2,.7,.2,1) both}
@@ -167,7 +174,7 @@ const CSS = `
 .lk-join[open]>.lk-teams,.lk-join[open]>.lk-links{animation:lkOpen .28s ease both}
 .lk .lk-row{transition:background-color .15s}
 .lk .lk-row:active{background:rgba(245,240,232,.12)}
-@media (prefers-reduced-motion:reduce){.lk-turn,.lk .lk-row{transition:none}.lk-wrap>*,.lk-join[open]>.lk-teams,.lk-join[open]>.lk-links{animation:none}}
+@media (prefers-reduced-motion:reduce){.lk-top::before,.lk-group::after{animation:none}.lk-group::after{display:none}.lk-turn,.lk .lk-row{transition:none}.lk-wrap>*,.lk-join[open]>.lk-teams,.lk-join[open]>.lk-links{animation:none}}
 `
 
 export default function NwLinks() {
