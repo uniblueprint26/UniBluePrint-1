@@ -3,6 +3,7 @@ import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight, Check, ChevronDown, ChevronRight, Copy, FileText, Heart, Mail, Newspaper, Share2, TrendingUp, Users } from 'lucide-react'
 import { useLaunch } from '../../config/useLaunch'
+import { useAppFlag } from '../../lib/appFlags'
 import { ICONS } from './linksIcons'
 
 // One page for every bio, poster and QR code: uniblueprint.ie/links
@@ -23,6 +24,7 @@ const SOCIALS = [
   { key: 'linkedin', label: 'LinkedIn', href: `https://www.linkedin.com/company/${HANDLE}` },
   { key: 'x', label: 'X', href: `https://x.com/${HANDLE}` },
   { key: 'facebook', label: 'Facebook', href: `https://www.facebook.com/${HANDLE}` },
+  { key: 'priority', icon: 'instagram', label: 'Priority Events', note: '@priorityevents.ie on Instagram', href: 'https://www.instagram.com/priorityevents.ie' },
 ]
 
 const TEAMS = [
@@ -87,15 +89,31 @@ function JoinTeam() {
   )
 }
 
+// The social links and email can be changed without a deploy: put a JSON row in public.app_flags with
+// key links_socials, for example {"instagram":"https://www.instagram.com/name","email":"hi@example.com"}.
+// Only https links and a plain email address are used. Anything else is ignored, and the defaults
+// above apply, so a bad value can never break the page.
+function useSocials() {
+  const { value } = useAppFlag('links_socials', null)
+  const o = value && typeof value === 'object' && !Array.isArray(value) ? value : {}
+  const okUrl = (u) => typeof u === 'string' && /^https:\/\/[^\s]+$/i.test(u.trim())
+  const okMail = (m) => typeof m === 'string' && /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$/.test(m.trim())
+  return {
+    socials: SOCIALS.map((x) => ({ ...x, href: okUrl(o[x.key]) ? o[x.key].trim() : x.href })),
+    email: okMail(o.email) ? o.email.trim() : EMAIL,
+  }
+}
+
 function Follow() {
+  const { socials, email } = useSocials()
   const [copied, setCopied] = useState(false)
   const copyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(EMAIL)
+      await navigator.clipboard.writeText(email)
       setCopied(true)
       setTimeout(() => setCopied(false), 2200)
     } catch {
-      window.location.href = `mailto:${EMAIL}`
+      window.location.href = `mailto:${email}`
     }
   }
   return (
@@ -106,16 +124,16 @@ function Follow() {
         <ChevronDown className="lk-rc lk-turn" size={18} aria-hidden="true" />
       </summary>
       <div className="lk-links">
-        <button type="button" className="lk-row lk-copy" onClick={copyEmail} aria-label={`Copy our email address, ${EMAIL}`}>
+        <button type="button" className="lk-row lk-copy" onClick={copyEmail} aria-label={`Copy our email address, ${email}`}>
           <span className="lk-ri"><Mail size={19} aria-hidden="true" /></span>
-          <span className="lk-rt"><b>Email</b><small>{copied ? 'Copied' : EMAIL}</small></span>
+          <span className="lk-rt"><b>Email</b><small>{copied ? 'Copied' : email}</small></span>
           {copied ? <Check className="lk-rc" size={17} aria-hidden="true" /> : <Copy className="lk-rc" size={17} aria-hidden="true" />}
           <span className="lk-sr" role="status">{copied ? 'Email address copied' : ''}</span>
         </button>
-        {SOCIALS.map((s) => (
-          <a key={s.key} className="lk-row" href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`UniBlueprint on ${s.label}`}>
-            <span className="lk-ri"><Brand k={s.key} size={17} /></span>
-            <span className="lk-rt"><b>{s.label}</b></span>
+        {socials.map((s) => (
+          <a key={s.key} className="lk-row" href={s.href} target="_blank" rel="noopener noreferrer" aria-label={s.note ? `${s.label}, ${s.note}` : `UniBlueprint on ${s.label}`}>
+            <span className="lk-ri"><Brand k={s.icon || s.key} size={17} /></span>
+            <span className="lk-rt"><b>{s.label}</b>{s.note && <small>{s.note}</small>}</span>
             <ArrowUpRight className="lk-rc" size={17} aria-hidden="true" />
           </a>
         ))}
