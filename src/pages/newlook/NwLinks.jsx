@@ -1,6 +1,7 @@
+import { useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { Link } from 'react-router-dom'
-import { ArrowUpRight, ChevronDown, ChevronRight, FileText, Heart, Mail, Newspaper, Share2, TrendingUp, Users } from 'lucide-react'
+import { ArrowUpRight, Check, ChevronDown, ChevronRight, Copy, FileText, Heart, Mail, Newspaper, Share2, TrendingUp, Users } from 'lucide-react'
 import { useLaunch } from '../../config/useLaunch'
 import { ICONS } from './linksIcons'
 
@@ -63,7 +64,7 @@ function StoreRows() {
 
 function JoinTeam() {
   return (
-    <details className="lk-join">
+    <details className="lk-join" open>
       <summary className="lk-row">
         <span className="lk-ri"><Users size={20} aria-hidden="true" /></span>
         <span className="lk-rt"><b>Join a UBP team</b></span>
@@ -85,6 +86,16 @@ function JoinTeam() {
 }
 
 function Follow() {
+  const [copied, setCopied] = useState(false)
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(EMAIL)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2200)
+    } catch {
+      window.location.href = `mailto:${EMAIL}`
+    }
+  }
   return (
     <details className="lk-join lk-follow">
       <summary className="lk-row">
@@ -93,11 +104,12 @@ function Follow() {
         <ChevronDown className="lk-rc lk-turn" size={18} aria-hidden="true" />
       </summary>
       <div className="lk-links">
-        <a className="lk-row" href={`mailto:${EMAIL}`} aria-label={`Email UniBlueprint at ${EMAIL}`}>
+        <button type="button" className="lk-row lk-copy" onClick={copyEmail} aria-label={`Copy our email address, ${EMAIL}`}>
           <span className="lk-ri"><Mail size={19} aria-hidden="true" /></span>
-          <span className="lk-rt"><b>Email</b><small>{EMAIL}</small></span>
-          <ArrowUpRight className="lk-rc" size={17} aria-hidden="true" />
-        </a>
+          <span className="lk-rt"><b>Email</b><small>{copied ? 'Copied' : EMAIL}</small></span>
+          {copied ? <Check className="lk-rc" size={17} aria-hidden="true" /> : <Copy className="lk-rc" size={17} aria-hidden="true" />}
+          <span className="lk-sr" role="status">{copied ? 'Email address copied' : ''}</span>
+        </button>
         {SOCIALS.map((s) => (
           <a key={s.key} className="lk-row" href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`UniBlueprint on ${s.label}`}>
             <span className="lk-ri"><Brand k={s.key} size={18} /></span>
@@ -131,6 +143,7 @@ const CSS = `
 .lk-join summary::-webkit-details-marker{display:none}
 .lk-turn{transition:transform .2s}
 .lk-join[open] .lk-turn{transform:rotate(180deg)}
+.lk .lk-copy{width:100%;background:none;border:0;font:inherit;text-align:left}
 .lk-links{border-top:1px solid rgba(245,240,232,.16);background:rgba(245,240,232,.04)}
 .lk-links>*+*{border-top:1px solid rgba(245,240,232,.12)}
 .lk-teams{padding:2px 16px 16px;border-top:1px solid rgba(245,240,232,.16);background:rgba(245,240,232,.04)}
