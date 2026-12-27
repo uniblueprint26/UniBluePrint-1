@@ -38,11 +38,12 @@ function Brand({ k, size = 20 }) {
   return <svg viewBox={i.vb} width={size} height={size} fill="currentColor" aria-hidden="true"><path d={i.d} /></svg>
 }
 
-function Row({ to, href, icon, title, note, label }) {
+function Row({ to, href, icon, title, note, label, tag }) {
   const inner = (
     <>
       <span className="lk-ri">{icon}</span>
       <span className="lk-rt"><b>{title}</b>{note && <small>{note}</small>}</span>
+      {tag && <span className="lk-tag">{tag}</span>}
       <ChevronRight className="lk-rc" size={18} aria-hidden="true" />
     </>
   )
@@ -145,6 +146,12 @@ const CSS = `
 .lk-rt{flex:1;display:flex;flex-direction:column;gap:1px;line-height:1.25}
 .lk-rt b{font-size:15.5px;font-weight:700}
 .lk-rt small{font-size:12.5px;color:var(--mut)}
+.lk-tag{flex:none;font-size:11px;font-weight:700;letter-spacing:.04em;padding:4px 9px;border-radius:999px;border:1px solid rgba(245,240,232,.5);background:rgba(245,240,232,.08)}
+.lk-hd{display:flex;flex-direction:column;align-items:center;gap:3px;padding:15px 16px 13px;text-align:center}
+.lk-hd b{font-size:16.5px;font-weight:700}
+.lk-hd small{font-size:12.5px;color:var(--mut)}
+.lk-store .lk-row{min-height:60px}
+.lk::after{content:'';position:fixed;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1 0'/></filter><rect width='160' height='160' filter='url(%23n)'/></svg>")}
 .lk-rc{flex:none;opacity:.65}
 .lk .lk-row:hover,.lk .lk-row:focus-visible,.lk-go:hover,.lk-go:focus-visible{outline:3px solid #fff;outline-offset:-3px}
 .lk-join summary::-webkit-details-marker{display:none}
@@ -195,14 +202,17 @@ export default function NwLinks() {
           </header>
 
           <p className="lk-label">Get the app</p>
-          <nav className="lk-group" aria-label="Get the app"><StoreRows /></nav>
+          <nav className="lk-group lk-store" aria-label="Get the app">
+            <div className="lk-hd"><b>Get UniBlueprint</b><small>Free on iPhone and Android</small></div>
+            <StoreRows />
+          </nav>
 
           <p className="lk-label">Follow us</p>
           <nav className="lk-group" aria-label="Follow us"><Follow /></nav>
 
           <p className="lk-label">Explore</p>
           <nav className="lk-group" aria-label="Explore">
-            <Row to="/weekly-blueprint" icon={<Newspaper size={20} aria-hidden="true" />} title="The Weekly Blueprint" />
+            <Row to="/weekly-blueprint" icon={<Newspaper size={20} aria-hidden="true" />} title="The Weekly Blueprint" tag="Issue 1" />
             <JoinTeam />
           </nav>
 
