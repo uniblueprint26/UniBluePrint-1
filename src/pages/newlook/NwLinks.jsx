@@ -143,7 +143,14 @@ const CSS = `
 .lk-foot{margin-top:40px;text-align:center;font-size:12.5px;color:var(--mut);line-height:1.7}
 .lk-foot a{color:var(--mut);text-decoration:underline}
 @media (max-width:370px){.lk-rt b{font-size:14.5px}}
-@media (prefers-reduced-motion:reduce){.lk-turn{transition:none}}
+@keyframes lkIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes lkOpen{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.lk-wrap>*{animation:lkIn .6s cubic-bezier(.2,.7,.2,1) both}
+.lk-wrap>*:nth-child(2){animation-delay:.08s}.lk-wrap>*:nth-child(3){animation-delay:.14s}.lk-wrap>*:nth-child(4){animation-delay:.2s}.lk-wrap>*:nth-child(5){animation-delay:.26s}.lk-wrap>*:nth-child(6){animation-delay:.32s}.lk-wrap>*:nth-child(7){animation-delay:.38s}.lk-wrap>*:nth-child(8){animation-delay:.44s}.lk-wrap>*:nth-child(9){animation-delay:.5s}
+.lk-join[open]>.lk-teams,.lk-join[open]>.lk-links{animation:lkOpen .28s ease both}
+.lk .lk-row{transition:background-color .15s}
+.lk .lk-row:active{background:rgba(245,240,232,.12)}
+@media (prefers-reduced-motion:reduce){.lk-turn,.lk .lk-row{transition:none}.lk-wrap>*,.lk-join[open]>.lk-teams,.lk-join[open]>.lk-links{animation:none}}
 `
 
 export default function NwLinks() {
