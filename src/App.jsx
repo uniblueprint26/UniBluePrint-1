@@ -70,6 +70,7 @@ const NwCompass = lazy(() => import('./pages/newlook/NwCompass'))
 const NwDownload = lazy(() => import('./pages/newlook/NwDownload'))
 const NwGet = lazy(() => import('./pages/newlook/NwGet'))
 const NwLinks = lazy(() => import('./pages/newlook/NwLinks'))
+const NwApp = lazy(() => import('./pages/newlook/NwApp'))
 const NwPartners = lazy(() => import('./pages/newlook/NwPartners'))
 const NwUniversities = lazy(() => import('./pages/newlook/NwUniversities'))
 const NwContact = lazy(() => import('./pages/newlook/NwContact'))
@@ -108,6 +109,7 @@ function AppRoutes() {
   return (
     <Routes>
       <Route path="/links" element={<NwLinks />} />
+      <Route path="/app" element={<NwApp />} />
       <Route element={<Layout />}>
         <Route path="/" element={<NwHome />} />
         <Route path="/about" element={<NwAbout />} />
