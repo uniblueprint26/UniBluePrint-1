@@ -5,9 +5,9 @@ import { useLaunch } from '../../config/useLaunch'
 import { ICONS } from './linksIcons'
 
 // One page for every bio, poster and QR code: uniblueprint.ie/links
-// Layout: the UBP mark and the tagline, then four glass groups: Get the app, Explore (Weekly
-// Blueprint, Join a UBP team which opens to the five teams), Get involved and Follow us (one row that
-// opens to email first, then the socials). Store links follow the launch switch in app_flags (via useLaunch) and fall back to
+// Layout: the UBP mark and the tagline, then four glass groups: Get the app, Follow us (one row
+// that opens to email first, then the socials), Explore (Weekly Blueprint, Join a UBP team which opens
+// to the five teams) and Get involved. Store links follow the launch switch in app_flags (via useLaunch) and fall back to
 // the real store pages, so they never go dead. The five teams are always listed in this order:
 // Outreach, Marketing, Finance, Tech, Legal. No team leaders on this page.
 const HANDLE = 'uniblueprint26'
@@ -166,6 +166,9 @@ export default function NwLinks() {
           <p className="lk-label">Get the app</p>
           <nav className="lk-group" aria-label="Get the app"><StoreRows /></nav>
 
+          <p className="lk-label">Follow us</p>
+          <nav className="lk-group" aria-label="Follow us"><Follow /></nav>
+
           <p className="lk-label">Explore</p>
           <nav className="lk-group" aria-label="Explore">
             <Row to="/weekly-blueprint" icon={<Newspaper size={20} aria-hidden="true" />} title="The Weekly Blueprint" />
@@ -178,9 +181,6 @@ export default function NwLinks() {
             <Row to="/join#coach-form" icon={<TrendingUp size={20} aria-hidden="true" />} title="Become an Elevation coach" note="(for coaches)" />
             <Row to="/for-businesses" icon={<Heart size={20} aria-hidden="true" />} title="Become a Lifestyle partner" note="(for businesses)" />
           </nav>
-
-          <p className="lk-label">Follow us</p>
-          <nav className="lk-group" aria-label="Follow us"><Follow /></nav>
 
           <footer className="lk-foot">
             UniBlueprint Limited<br />
