@@ -5,9 +5,9 @@ import { useLaunch } from '../../config/useLaunch'
 import { ICONS } from './linksIcons'
 
 // One page for every bio, poster and QR code: uniblueprint.ie/links
-// Layout: the UBP mark and the tagline, a row of socials and email, then three glass groups:
-// Get the app, Explore (Weekly Blueprint, Join a UBP team which opens to the five teams) and
-// Get involved. Store links follow the launch switch in app_flags (via useLaunch) and fall back to
+// Layout: the UBP mark and the tagline, then four glass groups: Get the app, Explore (Weekly
+// Blueprint, Join a UBP team which opens to the five teams), Get involved and Follow us (socials
+// and email). Store links follow the launch switch in app_flags (via useLaunch) and fall back to
 // the real store pages, so they never go dead. The five teams are always listed in this order:
 // Outreach, Marketing, Finance, Tech, Legal. No team leaders on this page.
 const HANDLE = 'uniblueprint26'
@@ -88,11 +88,12 @@ const CSS = `
 .lk{--cream:#F5F0E8;--navy:#14243B;--mut:#B9C3D3;min-height:100vh;background:radial-gradient(560px 360px at 50% -4%,#1B3566 0%,#0B1730 62%) #0B1730;color:var(--cream);font-family:'DM Sans',system-ui,sans-serif;padding:36px 16px 64px}
 .lk *{box-sizing:border-box}
 .lk-wrap{max-width:480px;margin:0 auto}
-.lk-top{text-align:center}
+.lk-top{text-align:center;margin-bottom:6px}
 .lk-mark{display:block;margin:0 auto;width:150px;height:auto}
 .lk-bio{font-size:15px;line-height:1.4;margin:6px auto 0;max-width:320px}
 .lk-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.lk-soc{display:flex;justify-content:center;gap:8px;margin:22px 0 0}
+.lk-follow{padding:14px 10px}
+.lk-soc{display:flex;justify-content:center;gap:8px}
 .lk .lk-soc a{flex:none;width:40px;height:40px;min-height:0;min-width:0;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--cream);text-decoration:none;border:1px solid rgba(245,240,232,.55);background:rgba(245,240,232,.06)}
 .lk-label{margin:26px 0 8px;text-align:center;font:700 11px/1 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--mut)}
 .lk-group{display:block;border-radius:18px;border:1px solid rgba(245,240,232,.42);background:linear-gradient(180deg,rgba(245,240,232,.10),rgba(245,240,232,.03));box-shadow:0 8px 24px rgba(0,0,0,.3);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow:hidden}
@@ -137,13 +138,6 @@ export default function NwLinks() {
             <p className="lk-bio">The structure behind your success.</p>
           </header>
 
-          <div className="lk-soc" role="group" aria-label="Socials and email">
-            {SOCIALS.map((s) => (
-              <a key={s.key} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`UniBlueprint on ${s.label}`}><Brand k={s.key} size={17} /></a>
-            ))}
-            <a href={`mailto:${EMAIL}`} aria-label={`Email UniBlueprint at ${EMAIL}`}><Mail size={17} aria-hidden="true" /></a>
-          </div>
-
           <p className="lk-label">Get the app</p>
           <nav className="lk-group" aria-label="Get the app"><StoreRows /></nav>
 
@@ -159,6 +153,16 @@ export default function NwLinks() {
             <Row to="/join#coach-form" icon={<TrendingUp size={20} aria-hidden="true" />} title="Become an Elevation coach" note="(for coaches)" />
             <Row to="/for-businesses" icon={<Heart size={20} aria-hidden="true" />} title="Become a Lifestyle partner" note="(for businesses)" />
           </nav>
+
+          <p className="lk-label">Follow us</p>
+          <div className="lk-group lk-follow">
+            <div className="lk-soc" role="group" aria-label="Socials and email">
+              {SOCIALS.map((s) => (
+                <a key={s.key} href={s.href} target="_blank" rel="noopener noreferrer" aria-label={`UniBlueprint on ${s.label}`}><Brand k={s.key} size={17} /></a>
+              ))}
+              <a href={`mailto:${EMAIL}`} aria-label={`Email UniBlueprint at ${EMAIL}`}><Mail size={17} aria-hidden="true" /></a>
+            </div>
+          </div>
 
           <footer className="lk-foot">
             UniBlueprint Limited<br />
