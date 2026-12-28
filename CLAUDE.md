@@ -2,6 +2,9 @@
 
 Read this before writing any user-facing copy or designing any screen.
 
+## How to start any document or design (locked)
+Before making any document, sheet, deck, poster, post set or page, do not start building. First agree the look and every detail with the founder, using multiple choice questions or a short conversation. Ask about format, look, audience, content and the facts that go in it. Only start once he has answered. He cares about details and guessing misses what he wants. This applies to every doc and design, including quick ones.
+
 ## Course Connect is not about academic courses
 "Course" here means a course of life, a journey, and it is wordplay: everyone on Course Connect is on the same course, working toward getting better and a common goal. It is a nationwide, cross-Ireland network and the default place a post goes. People on it may be students, apprentices or workers, in different places and doing different things. Never describe it as "people on your course" or tie it to a subject, degree or module.
 
