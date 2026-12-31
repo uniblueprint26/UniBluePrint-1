@@ -5,9 +5,11 @@ import { ToolScreen, Card, Body, Btn, Field, FormSheet, Eyebrow } from '../../co
 import Press from '../../components/ui/Press'
 import { Pill, ChipRow, Empty, SampleBanner, useHubData } from '../../components/hub/HubBits'
 import { Meter, CHART } from '../../components/hub/Charts'
-import { addProject, patchProject, removeProject, startIdea, addTask, fetchTeam, isSample, sampleTeam } from '../../lib/hubStore'
+import { addProject, patchProject, removeProject, startIdea, setProfile, addTask, fetchTeam, isSample, sampleTeam } from '../../lib/hubStore'
 import { projectProgress, twoProjectCheck } from '../../lib/hubStats'
 import { PROJECT_IDEAS } from '../../constants/placementIdeas'
+import { UNITS, projectsForSeat, seatLabel } from '../../constants/placementSquadProjects'
+import { libraryModule } from '../../constants/placementLibrary'
 import { TEAMS, teamOf, LABELS } from '../../constants/placementCurriculum'
 import { useTheme } from '../../context/ThemeContext'
 import { fonts } from '../../constants/theme'
@@ -29,6 +31,9 @@ export default function HubProjectsScreen({ navigation }) {
   const [others, setOthers] = useState({ rows: null, missing: false })
   const two = twoProjectCheck(s.projects)
   const project = s.projects.find(p => p.id === open)
+  const seat = s.profile.seat || ''
+  const [unit, setUnit] = useState(null)
+  const startedIds = new Set(s.projects.map(p => p.ideaId).filter(Boolean))
 
   useEffect(() => {
     if (tab !== 'team') return
@@ -66,7 +71,7 @@ export default function HubProjectsScreen({ navigation }) {
   return (
     <ToolScreen navigation={navigation} title="Projects" subtitle="Two projects each, plus add-ons">
       <SampleBanner sample={sample} />
-      <ChipRow options={[{ key: 'mine', label: 'Mine' }, { key: 'ideas', label: `Ideas (${PROJECT_IDEAS.length})` }, { key: 'team', label: 'In progress' }]} value={tab} onChange={setTab} />
+      <ChipRow options={[{ key: 'mine', label: 'Mine' }, ...(team === 'tech' ? [{ key: 'set', label: 'Set for me' }] : []), { key: 'ideas', label: `Ideas (${PROJECT_IDEAS.length})` }, { key: 'team', label: 'In progress' }]} value={tab} onChange={setTab} />
 
       {tab === 'mine' && (
         <View style={{ marginTop: 16 }}>
@@ -105,6 +110,48 @@ export default function HubProjectsScreen({ navigation }) {
             </View>
           )}
           <Btn label="Add my own project" Icon={Plus} kind="secondary" onPress={() => setAdding(true)} style={{ marginTop: 14 }} />
+        </View>
+      )}
+
+      {tab === 'set' && (
+        <View style={{ marginTop: 16 }}>
+          {!seat ? (
+            <Card>
+              <Eyebrow>Your seat</Eyebrow>
+              <Body secondary style={{ marginTop: 6, marginBottom: 12 }}>Pick your unit, then your side. Both are in your offer email. If you are not sure, ask your lead.</Body>
+              <ChipRow options={UNITS.map(u => ({ key: u.key, label: u.label }))} value={unit} onChange={setUnit} />
+              {!!unit && (
+                <>
+                  <Body secondary style={{ marginTop: 14, marginBottom: 10 }}>{UNITS.find(u => u.key === unit).what}.</Body>
+                  <ChipRow options={UNITS.find(u => u.key === unit).sides.map(x => ({ key: x, label: `${x.toUpperCase()} side` }))} value={null} onChange={x => setProfile({ seat: `${unit}-${x}` })} />
+                </>
+              )}
+            </Card>
+          ) : (
+            <>
+              <Body secondary style={{ marginBottom: 10 }}>{seatLabel(seat)}. These were picked for you. Tap a skill to open its module.</Body>
+              <View style={{ gap: 10 }}>
+                {projectsForSeat(seat).map(p => (
+                  <Card key={p.id}>
+                    <View style={st.pills}><Pill label={p.kind} color={colors.textPrimary} /></View>
+                    <Text style={[st.title, { color: colors.textPrimary }]}>{p.title}</Text>
+                    {!!p.brief && <Body secondary style={{ marginTop: 4 }}>{p.brief}</Body>}
+                    <View style={[st.pills, { marginTop: 10 }]}>
+                      {p.skills.map(id => (
+                        <TouchableOpacity key={id} hitSlop={8} accessibilityRole="button" accessibilityLabel={`Open ${libraryModule(id).title}`} onPress={() => navigation.navigate('HubLibrary', { module: id })}>
+                          <Pill label={libraryModule(id).title} color={CHART.blue} />
+                        </TouchableOpacity>
+                      ))}
+                    </View>
+                    {startedIds.has(p.id) ? <Body secondary style={{ marginTop: 12 }}>Added to Mine</Body> : (
+                      <Btn label="Start this" kind="secondary" onPress={() => setPick({ id: p.id, title: p.title, brief: p.brief, pod: 'tech', label: 'free_roam' })} style={{ marginTop: 12 }} />
+                    )}
+                  </Card>
+                ))}
+              </View>
+              <Btn label="Change my seat" kind="ghost" onPress={() => { setUnit(null); setProfile({ seat: '' }) }} style={{ marginTop: 10 }} />
+            </>
+          )}
         </View>
       )}
 

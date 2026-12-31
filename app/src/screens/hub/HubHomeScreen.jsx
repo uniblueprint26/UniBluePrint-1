@@ -44,6 +44,7 @@ export default function HubHomeScreen({ navigation }) {
     { key: 'HubProjects', label: 'Projects', sub: `${s.projects.filter(p => p.status !== 'done').length} live`, Icon: FolderOpen },
     { key: 'HubSprint', label: 'Sprint', sub: `${st.sprint.done} of ${st.sprint.total} done`, Icon: ListChecks },
     { key: 'HubLearn', label: 'Learn', sub: `${st.learn.done} of ${st.learn.total} modules`, Icon: GraduationCap },
+    ...(team === 'tech' ? [{ key: 'HubLibrary', label: 'Library', sub: 'Languages, tools, skills', Icon: BookMarked }] : []),
     { key: 'HubSkills', label: 'Skills', sub: `Level ${st.skill.toFixed(1)} of 4`, Icon: Sparkles },
     { key: 'HubEvidence', label: 'Evidence bank', sub: `${s.evidence.length} entries`, Icon: BookMarked },
     { key: 'HubLockers', label: 'Lockers', sub: `${Object.keys(s.lockers || {}).length} industries claimed`, Icon: Layers },

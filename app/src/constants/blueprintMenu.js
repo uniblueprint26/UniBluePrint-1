@@ -143,6 +143,7 @@ function sectionsFor(audience, roles = {}) {
         { key: 'hub-projects', label: 'Projects', Icon: FolderOpen, ...H('HubProjects') },
         { key: 'hub-sprint', label: 'Sprint', Icon: ListChecks, ...H('HubSprint') },
         { key: 'hub-learn', label: 'Learn', Icon: GraduationCap, ...H('HubLearn') },
+        { key: 'hub-library', label: 'Library', Icon: BookMarked, ...H('HubLibrary') },
         { key: 'hub-skills', label: 'Skills', Icon: Sparkles, ...H('HubSkills') },
         { key: 'hub-evidence', label: 'Evidence bank', Icon: BookMarked, ...H('HubEvidence') },
         { key: 'hub-lockers', label: 'Lockers', Icon: BookMarked, ...H('HubLockers') },

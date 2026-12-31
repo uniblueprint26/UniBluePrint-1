@@ -72,6 +72,7 @@ export const linking = {
               HubProjects:   'hub/projects',
               HubSprint:     'hub/sprint',
               HubLearn:      'hub/learn',
+              HubLibrary:    'hub/library',
               HubSkills:     'hub/skills',
               HubEvidence:   'hub/evidence',
               HubBuddy:      'hub/buddy',

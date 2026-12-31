@@ -1,6 +1,6 @@
 # UBP placement: decided projects
 
-Source: the projects the founder ticked on 28 Dec 2026 ("Individual standards: my picks"). 77 projects, 20 people. The project lines are the founder's. The type and the skills after each one are suggestions, not yet approved. Work facts only. No personal details belong in this file.
+Source: the projects the founder ticked on 28 Dec 2026 ("Individual standards: my picks"). 77 projects, 20 people. The project lines are the founder's. The type and the skills after each one were added by Claude. Work facts only. No personal details belong in this file.
 
 Praise is a team member, not on the placement. Temitayo starts 18 Jan 2027.
 
@@ -135,14 +135,16 @@ Praise is a team member, not on the placement. Temitayo starts 18 Jan 2027.
 - Write down how the data flows today (Write: How UBP fits together, Data dictionary)
 - Share the app's history with the squad (Teach: How UBP fits together, Short demos)
 
-## Suggested splits where jobs overlap (waiting for approval)
+## Who owns what where jobs overlap
+
+The founder asked Claude to make these calls on 31 Dec 2026. He can change any of them.
 
 - **The weekly numbers.** Michael, Jacob, Marie and Praise are each down to build them. Khoi and Efstathios are on the summary too. Marie owns the numbers. Michael writes the scripts, Jacob makes them run on their own, Praise writes the one page. Khoi and Efstathios feed it later.
 - **The release checklist.** Nathan has it. So do Michalis and Jacob. Nathan owns the list. Michalis and Jacob write the release steps inside it.
 - **Access rule tests.** Namitha and John Ivan both test the same rules. Namitha owns the set. John Ivan writes the tests for people who should be kept out.
 - **Browser tests.** Gabriel, Nathan, Keelan and Ben all write them. Gabriel's pattern comes first. The others copy it.
 
-## Suggested order (waiting for approval)
+## What comes first
 
 1. Practice database and made up data (Keelan's generator). Everyone needs it, so it goes first.
 2. Basic code checks (Jacob). Before anyone's first change goes in.

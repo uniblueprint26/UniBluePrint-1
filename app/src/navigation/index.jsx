@@ -149,6 +149,7 @@ import HubHomeScreen from '../screens/hub/HubHomeScreen'
 import HubProjectsScreen from '../screens/hub/HubProjectsScreen'
 import HubSprintScreen from '../screens/hub/HubSprintScreen'
 import HubLearnScreen from '../screens/hub/HubLearnScreen'
+import HubLibraryScreen from '../screens/hub/HubLibraryScreen'
 import HubSkillsScreen from '../screens/hub/HubSkillsScreen'
 import HubEvidenceScreen from '../screens/hub/HubEvidenceScreen'
 import HubBuddyScreen from '../screens/hub/HubBuddyScreen'
@@ -349,6 +350,7 @@ function HomeStack() {
       <Stack.Screen name="HubProjects" component={HubProjectsScreen} />
       <Stack.Screen name="HubSprint" component={HubSprintScreen} />
       <Stack.Screen name="HubLearn" component={HubLearnScreen} />
+      <Stack.Screen name="HubLibrary" component={HubLibraryScreen} />
       <Stack.Screen name="HubSkills" component={HubSkillsScreen} />
       <Stack.Screen name="HubEvidence" component={HubEvidenceScreen} />
       <Stack.Screen name="HubBuddy" component={HubBuddyScreen} />
