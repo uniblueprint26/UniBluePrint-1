@@ -22,7 +22,11 @@ Source: the offer emails sent 21 Dec 2026 and the two squad posters attached to 
 | Validator | Tests, checks and release readiness | Nathan Willers | Keelan Mcgrane | Ben Mohan-Moore |
 | Pipeline | APIs, AI tools and analysis | Efstathios Panagiotou | Khoi Nguyen | |
 
-Relay sides: Michael's offer says B side and pairs him with Martin, so Martin is A side. Confirm which of the two is the lead.
+Relay lead: Martin (A side). Michael is B side.
+
+Also working with units, on top of the 17: Temitayo Bright Oyewole with Stack (from 18 Jan 2027), Marie Noela Abuin with Index, Praise with Pipeline (team member, not on the placement).
+
+Projects per person: `placement-projects.md`.
 
 ## Pods
 - Platform and Data (8): Ryan Coleman, Michael Soyemi, Jacob Bocotan, Efstathios Panagiotou, Khoi Nguyen, Namitha Dsouza, John Ivan Fitzpatrick, Grace Malumba
