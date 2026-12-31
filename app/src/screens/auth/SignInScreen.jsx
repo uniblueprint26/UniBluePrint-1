@@ -4,11 +4,11 @@ import {
 } from 'react-native'
 import KeyboardView from '../../components/ui/KeyboardView'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { Mail, Lock, Eye, EyeOff, AlertCircle, ChevronLeft } from 'lucide-react-native'
+import { Mail, Lock, Eye, EyeOff, AlertCircle } from 'lucide-react-native'
 import { useAuth } from '../../context/AuthContext'
 import { fonts, spacing, radius, shadows } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
-import UBPLogo from '../../components/ui/UBPLogo'
+import AuthBar from '../../components/auth/AuthBar'
 import { useSafeGoBack } from '../../hooks/useSafeGoBack'
 
 export default function SignInScreen({ navigation }) {
@@ -49,18 +49,7 @@ export default function SignInScreen({ navigation }) {
         keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
       >
-        <View style={[styles.header, { paddingTop: insets.top + 20 }]}>
-          <TouchableOpacity hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
-            onPress={safeGoBack}
-            style={styles.backBtn}
-            activeOpacity={0.7}
-            accessibilityRole="button"
-            accessibilityLabel="Go back"
-          >
-            <ChevronLeft size={20} color={colors.chromeFg} strokeWidth={2} />
-          </TouchableOpacity>
-          <UBPLogo height={33} color={colors.chromeFg} />
-        </View>
+        <AuthBar onBack={safeGoBack} />
 
         <View style={styles.body}>
           <Text style={styles.title}>Welcome back.</Text>
@@ -165,22 +154,8 @@ function __gs_styles(colors) {
   screen: { flex: 1, backgroundColor: colors.background },
   scroll: { flexGrow: 1 },
 
-  header: {
-    backgroundColor: colors.chromeBg,
-    paddingHorizontal: spacing.md,
-    paddingBottom: 32,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 14,
-  },
-  backBtn: {
-    width: 32, height: 32, borderRadius: 16,
-    backgroundColor: 'rgba(245,240,232,0.10)',
-    borderWidth: 1, borderColor: 'rgba(245,240,232,0.16)',
-    alignItems: 'center', justifyContent: 'center',
-  },
 
-  body: { paddingHorizontal: spacing.md, paddingTop: spacing.xl },
+  body: { paddingHorizontal: spacing.md, paddingTop: spacing.md },
 
   title: { fontFamily: fonts.serif, fontSize: 34, color: colors.textPrimary },
   sub: { fontFamily: fonts.sans, fontSize: 15, color: colors.muted, marginTop: 6, lineHeight: 22 },

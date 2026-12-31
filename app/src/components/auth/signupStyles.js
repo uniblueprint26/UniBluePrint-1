@@ -16,16 +16,6 @@ export function signupStyles(colors) {
   screen: { flex: 1, backgroundColor: colors.background },
   scroll: { flexGrow: 1 },
 
-  header: {
-    backgroundColor: colors.background,
-    paddingHorizontal: spacing.md,
-    paddingBottom: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  headerLogo: { flex: 1, alignItems: 'center' },
-  backBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-  logo: { fontFamily: fonts.serif, fontSize: 20, color: colors.chromeFg },
 
   body: { paddingHorizontal: spacing.md, paddingTop: spacing.md },
 
@@ -61,7 +51,7 @@ export function signupStyles(colors) {
   // above for why not a native picker)
   dobRow:       { flexDirection: 'row', gap: 10 },
   dobInputWrap: { justifyContent: 'center', paddingHorizontal: 0, minWidth: 0 },
-  dobInput:     { flex: 1, minWidth: 0, width: '100%', fontSize: 16, fontFamily: fonts.sansSemiBold, paddingVertical: 14 },
+  dobInput:     { textAlign: 'center', flex: 1, minWidth: 0, width: '100%', fontSize: 16, fontFamily: fonts.sansSemiBold, paddingVertical: 14 },
   dobHint:      { fontFamily: fonts.sans, fontSize: 12, color: colors.muted, marginTop: 8, lineHeight: 17 },
 
   shortBadge: {

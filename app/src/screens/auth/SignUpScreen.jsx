@@ -2,11 +2,11 @@ import { useState, useRef, useEffect } from 'react'
 import { View, Text, TextInput, TouchableOpacity, ScrollView, Linking } from 'react-native'
 import KeyboardView from '../../components/ui/KeyboardView'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { User, Mail, Lock, GraduationCap, BookOpen, Briefcase, MapPin, Calendar, Eye, EyeOff, AlertCircle, ChevronLeft, Check, Users } from 'lucide-react-native'
+import { User, Mail, Lock, GraduationCap, BookOpen, Briefcase, MapPin, Calendar, Eye, EyeOff, AlertCircle, Check, Users } from 'lucide-react-native'
 import { useAuth } from '../../context/AuthContext'
 import { spacing } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
-import UBPLogo from '../../components/ui/UBPLogo'
+import AuthBar from '../../components/auth/AuthBar'
 import { searchInstitutions } from '../../data/institutions'
 import { searchTrades, searchProviders } from '../../data/apprenticeships'
 import { INTERESTS, MAX_INTERESTS } from '../../data/interests'
@@ -318,22 +318,7 @@ export default function SignUpScreen({ navigation }) {
         showsVerticalScrollIndicator={false}
       >
         {/* Header */}
-        <View style={[styles.header, { paddingTop: insets.top + 20 }]}>
-          <TouchableOpacity
-            onPress={goBack}
-            style={styles.backBtn}
-            activeOpacity={0.7}
-            hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }}
-            accessibilityRole="button"
-            accessibilityLabel="Go back"
-          >
-            <ChevronLeft size={24} color={colors.textPrimary} strokeWidth={2} />
-          </TouchableOpacity>
-          <View style={styles.headerLogo}>
-            <UBPLogo height={30} color={colors.textPrimary} />
-          </View>
-          <View style={styles.backBtn} />
-        </View>
+        <AuthBar onBack={goBack} />
 
         <View style={styles.body}>
           <StepDots current={step} total={3} />

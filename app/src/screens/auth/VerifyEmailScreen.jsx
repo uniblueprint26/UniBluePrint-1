@@ -3,12 +3,12 @@ import {
   View, Text, TouchableOpacity, StyleSheet, ScrollView,
 } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { Mail, CheckCircle, AlertCircle, ChevronLeft } from 'lucide-react-native'
+import { Mail, CheckCircle, AlertCircle } from 'lucide-react-native'
 import { useAuth } from '../../context/AuthContext'
 import { fonts, spacing, radius } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
+import AuthBar from '../../components/auth/AuthBar'
 import { useLightBackgroundStatusBar } from '../../hooks/useStatusBarStyle'
-import UBPLogo from '../../components/ui/UBPLogo'
 import { useSafeGoBack } from '../../hooks/useSafeGoBack'
 
 export default function VerifyEmailScreen({ route, navigation }) {
@@ -42,28 +42,14 @@ export default function VerifyEmailScreen({ route, navigation }) {
   return (
     <ScrollView
       style={styles.screen}
-      contentContainerStyle={[styles.scroll, { paddingTop: insets.top + 20, paddingBottom: insets.bottom + 32 }]}
+      contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 32 }]}
       showsVerticalScrollIndicator={false}
     >
-      <View style={[styles.header]}>
-        <TouchableOpacity hitSlop={{ top: 6, bottom: 6, left: 6, right: 6 }}
-          onPress={safeGoBack}
-          style={styles.backBtn}
-          activeOpacity={0.7}
-          accessibilityRole="button"
-          accessibilityLabel="Go back"
-        >
-          <ChevronLeft size={20} color={colors.chromeFg} strokeWidth={2} />
-        </TouchableOpacity>
-        <UBPLogo height={33} color={colors.chromeFg} />
-      </View>
+      <AuthBar onBack={safeGoBack} />
 
       <View style={styles.body}>
         <View style={styles.iconWrap}>
-          {/* iconWrap's background is a fixed pale blue in both modes —
-              needs a fixed dark icon color, not textPrimary (cream in dark
-              mode, invisible against this still-pale background). */}
-          <Mail size={40} color={colors.navy} />
+          <Mail size={40} color={colors.textPrimary} />
         </View>
 
         <Text style={styles.title}>Check your inbox.</Text>
@@ -117,23 +103,8 @@ function __gs_styles(colors) {
   screen: { flex: 1, backgroundColor: colors.background },
   scroll: { flexGrow: 1 },
 
-  header: {
-    backgroundColor: colors.chromeBg,
-    paddingHorizontal: spacing.md,
-    paddingTop: 20,
-    paddingBottom: 32,
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 14,
-  },
-  backBtn: {
-    width: 32, height: 32, borderRadius: 16,
-    backgroundColor: 'rgba(245,240,232,0.10)',
-    borderWidth: 1, borderColor: 'rgba(245,240,232,0.16)',
-    alignItems: 'center', justifyContent: 'center',
-  },
 
-  body: { paddingHorizontal: spacing.md, paddingTop: spacing.xl, alignItems: 'center' },
+  body: { paddingHorizontal: spacing.md, paddingTop: spacing.md, alignItems: 'center' },
 
   iconWrap: {
     width: 80, height: 80, borderRadius: 40,
