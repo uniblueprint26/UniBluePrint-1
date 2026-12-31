@@ -18,9 +18,12 @@ export default function VerifyEmailScreen({ route, navigation }) {
   // here without this (L3).
   useLightBackgroundStatusBar()
   const email = route?.params?.email || ''
+  const fromSignIn = !!route?.params?.fromSignIn
   const [resending, setResending] = useState(false)
   const [resent, setResent] = useState(false)
   const [error, setError] = useState('')
+  // Sent here from sign in: asking for a new link is the main thing to do.
+  const needsLink = fromSignIn && !resent
   const insets = useSafeAreaInsets()
   const { resendVerification } = useAuth()
   const safeGoBack = useSafeGoBack(navigation, 'SignUp')
@@ -52,9 +55,9 @@ export default function VerifyEmailScreen({ route, navigation }) {
           <Mail size={40} color={colors.textPrimary} />
         </View>
 
-        <Text style={styles.title}>Check your inbox.</Text>
+        <Text style={styles.title}>{needsLink ? 'Confirm your email.' : 'Check your inbox.'}</Text>
         <Text style={styles.sub}>
-          We've sent a verification link to{'\n'}
+          {needsLink ? 'Your email is not confirmed yet. Tap the button and we will send a new link to' : "We've sent a verification link to"}{'\n'}
           <Text style={styles.emailText}>{email || 'your email address'}</Text>
           {'\n\n'}Click the link in the email to activate your account before signing in.
         </Text>
@@ -75,23 +78,23 @@ export default function VerifyEmailScreen({ route, navigation }) {
 
         {!!email && (
         <TouchableOpacity accessibilityRole="button"
-          style={[styles.resendBtn, resending && { opacity: 0.7 }]}
+          style={[needsLink ? styles.signInBtn : styles.resendBtn, needsLink && { marginTop: spacing.xl }, resending && { opacity: 0.7 }]}
           activeOpacity={0.8}
           onPress={handleResend}
           disabled={resending || resent}
         >
-          <Text style={styles.resendBtnText}>
-            {resending ? 'Sending…' : resent ? 'Email Resent' : 'Resend Verification Email'}
+          <Text style={needsLink ? styles.signInBtnText : styles.resendBtnText}>
+            {resending ? 'Sending…' : resent ? 'Email Resent' : fromSignIn ? 'Send a new link' : 'Resend Verification Email'}
           </Text>
         </TouchableOpacity>
         )}
 
         <TouchableOpacity accessibilityRole="button"
-          style={styles.signInBtn}
+          style={needsLink ? [styles.resendBtn, { marginTop: spacing.sm }] : styles.signInBtn}
           activeOpacity={0.8}
           onPress={() => navigation.navigate('SignIn')}
         >
-          <Text style={styles.signInBtnText}>Go to Sign In →</Text>
+          <Text style={needsLink ? styles.resendBtnText : styles.signInBtnText}>Go to Sign In →</Text>
         </TouchableOpacity>
       </View>
     </ScrollView>

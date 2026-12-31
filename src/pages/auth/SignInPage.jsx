@@ -52,6 +52,11 @@ export default function SignInPage() {
       if (err) throw err
       navigate(from, { replace: true })
     } catch (err) {
+      // Never confirmed: take them to the page that can send a new link.
+      if (err?.code === 'email_not_confirmed' || /not confirmed/i.test(err?.message || '')) {
+        navigate('/verify-email', { state: { email: form.email.trim(), fromSignIn: true } })
+        return
+      }
       setError(err.message || 'Invalid email or password. Please try again.')
     } finally {
       setLoading(false)

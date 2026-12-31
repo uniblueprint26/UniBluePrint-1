@@ -7,6 +7,7 @@ import AuthLayout from '../../components/auth/AuthLayout'
 export default function VerifyEmailPage() {
   const location = useLocation()
   const email = location.state?.email || ''
+  const fromSignIn = !!location.state?.fromSignIn
 
   const [resending, setResending] = useState(false)
   const [resent, setResent] = useState(false)
@@ -49,7 +50,7 @@ export default function VerifyEmailPage() {
           color: '#1E3A5F',
           marginBottom: '12px',
         }}>
-          Check your inbox
+          {fromSignIn && !resent ? 'Confirm your email' : 'Check your inbox'}
         </h2>
 
         <p style={{
@@ -59,7 +60,9 @@ export default function VerifyEmailPage() {
           lineHeight: 1.6,
           marginBottom: '24px',
         }}>
-          We sent a verification link to your email address. Click the link to activate your account.
+          {fromSignIn && !resent
+            ? 'Your email is not confirmed yet. Tap the button and we will send you a new link.'
+            : 'We sent a verification link to your email address. Click the link to activate your account.'}
         </p>
 
         {resendError && (
@@ -108,7 +111,7 @@ export default function VerifyEmailPage() {
                 <Loader2 size={15} style={{ animation: 'spin 1s linear infinite' }} />
                 Sending...
               </>
-            ) : 'Resend email'}
+            ) : fromSignIn ? 'Send a new link' : 'Resend email'}
           </button>
         )}
 
