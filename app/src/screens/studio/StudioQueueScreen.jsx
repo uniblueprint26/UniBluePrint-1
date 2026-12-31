@@ -7,7 +7,7 @@ import {
 } from 'lucide-react-native'
 
 import Card from '../../components/ui/Card'
-import ScreenHeader from '../../components/ui/ScreenHeader'
+import AppHeader, { PageTitle } from '../../components/ui/AppHeader'
 import StudioTabBar from '../../components/ui/StudioTabBar'
 import { fonts, spacing, radius } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
@@ -117,13 +117,15 @@ export default function StudioQueueScreen({ navigation }) {
 
   return (
     <View style={styles.screen}>
-      <ScreenHeader
-        variant="navy"
-        eyebrow="THE BLUEPRINT STUDIO"
-        title="Your Queue"
-        style={styles.header}
-        titleStyle={styles.headerTitle}
+      <AppHeader navigation={navigation} showBack />
+
+      <ScrollView
+        style={styles.scrollView}
+        contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 40 }]}
+        showsVerticalScrollIndicator={false}
       >
+        <PageTitle title="Your queue" subtitle="The Blueprint Studio" />
+        <StudioTabBar navigation={navigation} active="StudioQueue" />
         <View style={styles.headerRow}>
           <StatusChip online={clockedIn} />
           <TouchableOpacity accessibilityRole="button"
@@ -136,15 +138,6 @@ export default function StudioQueueScreen({ navigation }) {
             <Text style={styles.clockBtnText}>{clockedIn ? 'Clock Out' : 'Clock In'}</Text>
           </TouchableOpacity>
         </View>
-
-        <StudioTabBar navigation={navigation} active="StudioQueue" />
-      </ScreenHeader>
-
-      <ScrollView
-        style={styles.scrollView}
-        contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 40 }]}
-        showsVerticalScrollIndicator={false}
-      >
         {loading ? (
           <View style={styles.emptyState}>
             <ActivityIndicator size="small" color={colors.textPrimary} />
@@ -183,29 +176,18 @@ function __gs_styles(colors) {
   screen: { flex: 1, backgroundColor: colors.background },
   scrollView: { flex: 1 },
 
-  header: {
-    backgroundColor: colors.chromeBg,
-    paddingHorizontal: spacing.md,
-    paddingBottom: spacing.md,
-  },
-  headerEyebrow: {
-    fontFamily: fonts.sansSemiBold, fontSize: 11,
-    color: 'rgba(245,240,232,0.55)', letterSpacing: 1.2,
-    textTransform: 'uppercase', marginBottom: 6,
-  },
-  headerTitle: { fontFamily: fonts.serif, fontSize: 30, color: colors.chromeFg, marginBottom: 14 },
 
-  headerRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  headerRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 16 },
   statusChip: {
     flexDirection: 'row', alignItems: 'center', gap: 6,
     paddingHorizontal: 12, paddingVertical: 7, borderRadius: radius.pill,
     borderWidth: 1,
   },
   statusChipOn:  { backgroundColor: 'rgba(22,163,74,0.14)', borderColor: 'rgba(22,163,74,0.3)' },
-  statusChipOff: { backgroundColor: 'rgba(245,240,232,0.08)', borderColor: 'rgba(245,240,232,0.18)' },
+  statusChipOff: { backgroundColor: colors.surface, borderColor: colors.border },
   statusDot:     { width: 7, height: 7, borderRadius: 3.5 },
-  statusChipText:   { fontFamily: fonts.sansSemiBold, fontSize: 12, color: 'rgba(245,240,232,0.7)' },
-  statusChipTextOn: { color: '#4ADE80' },
+  statusChipText:   { fontFamily: fonts.sansSemiBold, fontSize: 12, color: colors.textSecondary },
+  statusChipTextOn: { color: colors.success },
 
   clockBtn: {
     flexDirection: 'row', alignItems: 'center', gap: 6,
@@ -214,7 +196,7 @@ function __gs_styles(colors) {
   },
   clockBtnText: { fontFamily: fonts.sansSemiBold, fontSize: 12, color: colors.textPrimary },
 
-  scroll: { paddingHorizontal: spacing.md, paddingTop: spacing.md },
+  scroll: { paddingHorizontal: spacing.md },
   countText: { fontFamily: fonts.sans, fontSize: 12, color: colors.muted },
 
   ticketCard: {

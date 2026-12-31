@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Text, View } from 'react-native'
-import { CheckCircle2, Euro, Eye, HeartHandshake, Inbox, Landmark, MousePointerClick, PiggyBank, TrendingUp, UserCheck } from 'lucide-react-native'
+import { CheckCircle2, Euro, Eye, HeartHandshake, Inbox, Landmark, MousePointerClick, PiggyBank, TrendingUp } from 'lucide-react-native'
 import { useTheme } from '../../context/ThemeContext'
 import {
   getFinanceRevenueSnapshot, getFinanceMarginSummary, getLegalContracts, getTechAdvisorSnapshot,

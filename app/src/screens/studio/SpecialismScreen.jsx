@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Info, Star } from 'lucide-react-native'
 
 import Card from '../../components/ui/Card'
+import AppHeader, { PageTitle } from '../../components/ui/AppHeader'
 import StudioTabBar from '../../components/ui/StudioTabBar'
 import EmptyState from '../../components/ui/EmptyState'
 import { fonts, spacing, radius } from '../../constants/theme'
@@ -102,21 +103,15 @@ export default function SpecialismScreen({ navigation }) {
 
   return (
     <View style={styles.screen}>
-      <View style={[styles.header, { paddingTop: insets.top + 12 }]}>
-        <Text style={styles.headerEyebrow}>THE BLUEPRINT STUDIO</Text>
-        <Text style={styles.headerTitle}>Specialisms</Text>
-        <Text style={styles.headerSub}>
-          Your declared confidence levels and real performance, by service type.
-        </Text>
-
-        <StudioTabBar navigation={navigation} active="Specialism" />
-      </View>
+      <AppHeader navigation={navigation} showBack />
 
       <ScrollView
         style={styles.scrollView}
         contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 40 }]}
         showsVerticalScrollIndicator={false}
       >
+        <PageTitle title="Specialisms" subtitle="Your confidence levels and real performance, by service." />
+        <StudioTabBar navigation={navigation} active="Specialism" />
         <Card style={styles.infoCard}>
           <View style={styles.infoIconWrap}>
             <Info size={15} color={colors.textPrimary} />
@@ -154,20 +149,8 @@ function __gs_styles(colors) {
   screen: { flex: 1, backgroundColor: colors.background },
   scrollView: { flex: 1 },
 
-  header: {
-    backgroundColor: colors.chromeBg,
-    paddingHorizontal: spacing.md,
-    paddingBottom: spacing.md,
-  },
-  headerEyebrow: {
-    fontFamily: fonts.sansSemiBold, fontSize: 11,
-    color: 'rgba(245,240,232,0.55)', letterSpacing: 1.2,
-    textTransform: 'uppercase', marginBottom: 6,
-  },
-  headerTitle: { fontFamily: fonts.serif, fontSize: 28, color: colors.chromeFg, marginBottom: 8 },
-  headerSub: { fontFamily: fonts.sans, fontSize: 13, color: 'rgba(245,240,232,0.7)', lineHeight: 19 },
 
-  scroll: { paddingHorizontal: spacing.md, paddingTop: spacing.lg },
+  scroll: { paddingHorizontal: spacing.md },
 
   infoCard: {
     flexDirection: 'row', alignItems: 'flex-start', gap: 12,
@@ -182,7 +165,7 @@ function __gs_styles(colors) {
   // mode-aware) — this text needs a fixed dark color too, not textPrimary,
   // which flips to near-white cream in dark mode and becomes nearly
   // unreadable against the still-pale fixed background.
-  infoText: { flex: 1, fontFamily: fonts.sans, fontSize: 12, color: colors.navy, lineHeight: 18 },
+  infoText: { flex: 1, fontFamily: fonts.sans, fontSize: 13, color: colors.textPrimary, lineHeight: 19 },
   emptyText: { fontFamily: fonts.sans, fontSize: 13, color: colors.muted, textAlign: 'center', marginTop: 30, lineHeight: 19, paddingHorizontal: 10 },
 
   specCard: {},

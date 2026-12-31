@@ -4,7 +4,7 @@ import { useFocusEffect } from '@react-navigation/native'
 import { Bookmark, WifiOff } from 'lucide-react-native'
 import EmptyState from '../components/ui/EmptyState'
 import { showChoices } from '../components/ui/ChoiceSheet'
-import ScreenHeader from '../components/ui/ScreenHeader'
+import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import { fonts, spacing } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
@@ -131,7 +131,8 @@ export default function SavedPostsScreen({ navigation }) {
 
   return (
     <View style={[styles.screen, { backgroundColor: colors.background }]}>
-      <ScreenHeader compact onBack={safeGoBack} title="Saved Posts" />
+      <AppHeader navigation={navigation} showBack />
+      <PageTitle title="Saved posts" />
 
       {loading ? (
         <View style={styles.centerWrap}>

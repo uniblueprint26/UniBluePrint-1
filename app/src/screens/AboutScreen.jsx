@@ -15,7 +15,7 @@ import { UserCheck, MapPin, Heart, ArrowRight } from 'lucide-react-native'
 import Card from '../components/ui/Card'
 import { useSafeGoBack } from '../hooks/useSafeGoBack'
 import { useFoundationEnabled } from '../hooks/useAppFlags'
-import ScreenHeader from '../components/ui/ScreenHeader'
+import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import { fonts, spacing, radius } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
 import { WEBSITE_LINKS } from '../constants/site'
@@ -81,23 +81,20 @@ export default function AboutScreen({ navigation }) {
   const differentiators = foundationOpen ? DIFFERENTIATORS : DIFFERENTIATORS.slice(1)
   const safeGoBack = useSafeGoBack(navigation)
   return (
+    <View style={[styles.screen, { backgroundColor: colors.background }]}>
+      <AppHeader navigation={navigation} showBack />
     <ScrollView
-      style={[styles.screen, { backgroundColor: colors.background }]}
+      style={{ flex: 1 }}
       contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 40 }]}
       showsVerticalScrollIndicator={false}
     >
       {/* Hero */}
-      <ScreenHeader
-        variant="navy"
-        onBack={safeGoBack}
-        eyebrow="OUR STORY"
-        title="Built from a birthday dinner in Belfast."
-        subtitle="An 18-year-old founder from Ballyhaunis, County Mayo. A conversation at a Belfast birthday dinner that changed everything. This is how UniBlueprint started."
-        style={styles.hero}
-        titleStyle={styles.heroTitle}
-      />
+      <PageTitle title="Our story" subtitle="Built from a birthday dinner in Belfast." />
 
       <View style={styles.body}>
+        <Text style={[styles.para, { color: colors.textSecondary, marginBottom: spacing.lg }]}>
+          An 18-year-old founder from Ballyhaunis, County Mayo. A conversation at a Belfast birthday dinner that changed everything. This is how UniBlueprint started.
+        </Text>
         {/* Founder's note */}
         <Text style={[styles.sectionEyebrow, { color: colors.textTertiary }]}>BEHIND THE BLUEPRINT</Text>
         <Text style={[styles.sectionTitle, { color: colors.textPrimary }]}>A note from the founder</Text>
@@ -212,6 +209,7 @@ export default function AboutScreen({ navigation }) {
         <Text style={[styles.legalText, { color: colors.textTertiary }]}>{LEGAL_ENTITY_LINE}</Text>
       </View>
     </ScrollView>
+    </View>
   )
 }
 
@@ -219,10 +217,8 @@ const styles = StyleSheet.create({
   screen: { flex: 1 },
   scroll: {},
 
-  hero: { paddingHorizontal: spacing.md, paddingBottom: spacing.xl },
-  heroTitle: { fontFamily: fonts.serif, fontSize: 28, marginTop: 6, lineHeight: 35 },
 
-  body: { paddingHorizontal: spacing.md, paddingTop: spacing.xl },
+  body: { paddingHorizontal: spacing.md, paddingTop: spacing.sm },
 
   sectionEyebrow: { fontFamily: fonts.sansSemiBold, fontSize: 11, letterSpacing: 1, textTransform: 'uppercase' },
   sectionTitle: { fontFamily: fonts.serif, fontSize: 22, marginTop: 8, marginBottom: spacing.sm, lineHeight: 28 },

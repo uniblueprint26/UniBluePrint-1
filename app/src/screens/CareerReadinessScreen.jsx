@@ -9,12 +9,10 @@ import {
   FileText, Linkedin, Mail, PenLine, MessageSquare, Briefcase, Search, Award,
   CheckCircle2, Circle as CircleIcon, Sparkles,
 } from 'lucide-react-native'
-import UBPLogo from '../components/ui/UBPLogo'
 import Card from '../components/ui/Card'
-import ScreenHeader from '../components/ui/ScreenHeader'
+import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import { fonts, spacing, radius, shadows } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
-import { goToHome } from '../navigation/helpers'
 import { useAuth } from '../context/AuthContext'
 import { supabase } from '../lib/supabase'
 import { useSafeGoBack } from '../hooks/useSafeGoBack'
@@ -245,17 +243,7 @@ export default function CareerReadinessScreen({ navigation }) {
 
   return (
     <View style={styles.screen}>
-      <ScreenHeader
-        variant="navy"
-        onBack={safeGoBack}
-        backLabel="Foundation"
-        logoCenter={<UBPLogo height={33} color={colors.chromeFg} onPress={() => goToHome(navigation)} />}
-        eyebrow="CAREER READINESS"
-        title="Your Blueprint Progress"
-        subtitle="Your progress across all 8 Foundation Blueprint builders, in one place, no leaderboard, nothing comparing you to anyone else."
-        style={styles.heroBlock}
-        titleStyle={styles.heroTitle}
-      />
+      <AppHeader navigation={navigation} showBack />
 
       <ScrollView
         style={styles.scrollView}
@@ -263,6 +251,7 @@ export default function CareerReadinessScreen({ navigation }) {
         showsVerticalScrollIndicator={false}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { pullTap(); onRefresh() }} tintColor={colors.textPrimary} />}
       >
+        <PageTitle title="Career Readiness" subtitle="Your progress across all 8 Foundation Blueprint builders. No leaderboard, and nothing comparing you to anyone else." />
         {loading ? (
           <ActivityIndicator color={colors.textPrimary} style={{ marginTop: 40 }} />
         ) : (
@@ -370,11 +359,9 @@ function __gs_styles(colors) {
   return StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
 
-  heroBlock: { backgroundColor: colors.chromeBg, paddingHorizontal: spacing.md, paddingBottom: spacing.lg },
-  heroTitle: { fontFamily: fonts.serif, fontSize: 28, color: colors.chromeFg, marginTop: 6, marginBottom: 8 },
 
   scrollView: { flex: 1 },
-  scroll: { paddingHorizontal: spacing.md, paddingTop: spacing.lg },
+  scroll: { paddingHorizontal: spacing.md },
 
   overallCard: { padding: 18 },
   overallTop: { flexDirection: 'row', alignItems: 'center', gap: 18 },

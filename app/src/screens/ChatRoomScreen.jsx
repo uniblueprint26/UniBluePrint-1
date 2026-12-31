@@ -24,7 +24,7 @@ import {
   Flag, UserX,
 } from 'lucide-react-native'
 
-import ScreenHeader, { HeaderIconButton } from '../components/ui/ScreenHeader'
+import ChatBar from '../components/messages/ChatBar'
 import { fonts, spacing, radius, shadows } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
 import { useSafeGoBack } from '../hooks/useSafeGoBack'
@@ -188,22 +188,7 @@ export default function ChatRoomScreen({ navigation, route }) {
     >
 
       {/* ── Header ── */}
-      <ScreenHeader
-        compact
-        variant="navy"
-        onBack={safeGoBack}
-        title={roomName || 'Chat'}
-        subtitle={subtitle}
-        rightAccessory={
-          <HeaderIconButton
-            icon={MoreVertical}
-            size={18}
-            color="rgba(245,240,232,0.65)"
-            onPress={() => setMoreVisible(true)}
-            accessibilityLabel="More options"
-          />
-        }
-      />
+      <ChatBar title={roomName || 'Chat'} subtitle={subtitle} personId={posterId} personName={posterName} onBack={safeGoBack} onMore={() => setMoreVisible(true)} />
 
       {/* ── Messages ── */}
       <ScrollView

@@ -71,9 +71,10 @@ export function ChipRow({ options, value, onChange, scroll = false }) {
 }
 
 export function Empty({ title, body, actionLabel, onAction }) {
+  const { colors } = useTheme()
   return (
     <Card style={{ alignItems: 'center', paddingVertical: 24 }}>
-      <Text style={{ fontFamily: fonts.serif, fontSize: 19, textAlign: 'center' }}>{title}</Text>
+      <Text style={{ fontFamily: fonts.serif, fontSize: 19, textAlign: 'center', color: colors.textPrimary }}>{title}</Text>
       {!!body && <Body secondary style={{ textAlign: 'center', marginTop: 6 }}>{body}</Body>}
       {!!actionLabel && <Btn label={actionLabel} onPress={onAction} kind="secondary" style={{ marginTop: 14 }} />}
     </Card>

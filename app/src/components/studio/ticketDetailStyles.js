@@ -5,7 +5,7 @@ export function ticketDetailStyles(colors, isDark) {
   return StyleSheet.create({
     screen: { flex: 1, backgroundColor: colors.background },
     scrollView: { flex: 1 },
-    scroll: { paddingHorizontal: spacing.md, paddingTop: spacing.lg, paddingBottom: spacing.xl },
+    scroll: { paddingHorizontal: spacing.md, paddingBottom: spacing.xl },
 
     heroBlock: { backgroundColor: colors.chromeBg, paddingHorizontal: spacing.md, paddingBottom: spacing.lg },
     heroTitle: { fontFamily: fonts.serif, fontSize: 24, color: colors.chromeFg, marginTop: 6 },

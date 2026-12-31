@@ -5,6 +5,7 @@ import { Search, Copy, Check } from 'lucide-react-native'
 import * as Clipboard from 'expo-clipboard'
 
 import Card from '../../components/ui/Card'
+import AppHeader, { PageTitle } from '../../components/ui/AppHeader'
 import StudioTabBar from '../../components/ui/StudioTabBar'
 import { fonts, spacing, radius } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
@@ -88,13 +89,16 @@ export default function PromptLibraryScreen({ navigation }) {
 
   return (
     <View style={styles.screen}>
-      <View style={[styles.header, { paddingTop: insets.top + 12 }]}>
-        <Text style={styles.headerEyebrow}>THE BLUEPRINT STUDIO</Text>
-        <Text style={styles.headerTitle}>Prompt Library</Text>
-        <Text style={styles.headerSub}>
-          Structured prompts for working tickets, shared across all Handlers.
-        </Text>
+      <AppHeader navigation={navigation} showBack />
 
+      <ScrollView
+        style={styles.scrollView}
+        contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 40 }]}
+        showsVerticalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+      >
+        <PageTitle title="Prompt library" subtitle="Prompts for working tickets, shared by every Handler." />
+        <StudioTabBar navigation={navigation} active="PromptLibrary" />
         <View style={styles.searchBar}>
           <Search size={15} color={colors.light} />
           <TextInput
@@ -107,16 +111,6 @@ export default function PromptLibraryScreen({ navigation }) {
             returnKeyType="search"
           />
         </View>
-
-        <StudioTabBar navigation={navigation} active="PromptLibrary" />
-      </View>
-
-      <ScrollView
-        style={styles.scrollView}
-        contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 40 }]}
-        showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
-      >
         {loading ? (
           <ActivityIndicator size="small" color={colors.textPrimary} style={{ marginTop: 40 }} />
         ) : loadError ? (
@@ -145,29 +139,17 @@ function __gs_styles(colors) {
   screen: { flex: 1, backgroundColor: colors.background },
   scrollView: { flex: 1 },
 
-  header: {
-    backgroundColor: colors.chromeBg,
-    paddingHorizontal: spacing.md,
-    paddingBottom: spacing.md,
-  },
-  headerEyebrow: {
-    fontFamily: fonts.sansSemiBold, fontSize: 11,
-    color: 'rgba(245,240,232,0.55)', letterSpacing: 1.2,
-    textTransform: 'uppercase', marginBottom: 6,
-  },
-  headerTitle: { fontFamily: fonts.serif, fontSize: 28, color: colors.chromeFg, marginBottom: 8 },
-  headerSub: { fontFamily: fonts.sans, fontSize: 13, color: 'rgba(245,240,232,0.7)', lineHeight: 19, marginBottom: 16 },
 
   searchBar: {
     flexDirection: 'row', alignItems: 'center', gap: 8,
-    backgroundColor: 'rgba(245,240,232,0.1)',
-    borderWidth: 1, borderColor: 'rgba(245,240,232,0.2)',
+    backgroundColor: colors.surface, marginBottom: spacing.lg,
+    borderWidth: 1, borderColor: colors.border,
     borderRadius: radius.button,
     paddingHorizontal: 14, paddingVertical: 11,
   },
-  searchInput: { flex: 1, fontFamily: fonts.sans, fontSize: 14, color: colors.chromeFg },
+  searchInput: { flex: 1, fontFamily: fonts.sans, fontSize: 14, color: colors.textPrimary },
 
-  scroll: { paddingHorizontal: spacing.md, paddingTop: spacing.lg },
+  scroll: { paddingHorizontal: spacing.md },
 
   groupLabel: {
     fontFamily: fonts.sansSemiBold, fontSize: 11,

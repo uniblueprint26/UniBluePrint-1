@@ -6,7 +6,7 @@ import { useFocusEffect } from '@react-navigation/native'
 import { AlertCircle, CheckCircle2, Clock, FileText, Flag, ShieldAlert, Sparkles, X } from 'lucide-react-native'
 import Card from '../../components/ui/Card'
 import Button from '../../components/ui/Button'
-import ScreenHeader from '../../components/ui/ScreenHeader'
+import AppHeader, { PageTitle } from '../../components/ui/AppHeader'
 import { ChoiceGrid, FieldLabel, FormTextArea } from '../../components/forms/FormControls'
 import { spacing } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
@@ -305,7 +305,8 @@ export default function TicketDetailScreen({ navigation, route }) {
   if (status === 'loading') {
     return (
       <View style={styles.screen}>
-        <ScreenHeader variant="navy" onBack={safeGoBack} backLabel="Queue" eyebrow="TICKET" title="Loading…" style={styles.heroBlock} titleStyle={styles.heroTitle} />
+        <AppHeader navigation={navigation} showBack />
+        <PageTitle title="Ticket" subtitle="Loading…" />
         <ActivityIndicator color={colors.textPrimary} style={{ marginTop: 40 }} />
       </View>
     )
@@ -314,7 +315,8 @@ export default function TicketDetailScreen({ navigation, route }) {
   if (status === 'error' || !submission) {
     return (
       <View style={styles.screen}>
-        <ScreenHeader variant="navy" onBack={safeGoBack} backLabel="Queue" eyebrow="TICKET" title="Ticket" style={styles.heroBlock} titleStyle={styles.heroTitle} />
+        <AppHeader navigation={navigation} showBack />
+        <PageTitle title="Ticket" />
         <Card style={[styles.messageCard, { margin: spacing.md }]}>
           <AlertCircle size={32} color={colors.destructive} />
           <Text style={styles.messageTitle}>Couldn't load this ticket</Text>
@@ -345,18 +347,10 @@ export default function TicketDetailScreen({ navigation, route }) {
 
   return (
     <View style={styles.screen}>
-      <ScreenHeader
-        variant="navy"
-        onBack={safeGoBack}
-        backLabel="Queue"
-        eyebrow="THE BLUEPRINT STUDIO"
-        title={serviceName}
-        subtitle={`${displayName} · ${tierLabel}`}
-        style={styles.heroBlock}
-        titleStyle={styles.heroTitle}
-      />
+      <AppHeader navigation={navigation} showBack />
 
       <ScrollView style={styles.scrollView} contentContainerStyle={styles.scroll} showsVerticalScrollIndicator={false}>
+        <PageTitle title={serviceName} subtitle={`${displayName}, ${tierLabel}`} />
         {/* Status row */}
         <View style={styles.statusRow}>
           <View style={styles.urgencyRow}>

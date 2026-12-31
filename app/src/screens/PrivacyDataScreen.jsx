@@ -3,7 +3,7 @@ import { ScrollView, View, Text, TouchableOpacity, StyleSheet, Linking, Activity
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Download, Trash2, ExternalLink, Clock, ShieldAlert } from 'lucide-react-native'
 import Card from '../components/ui/Card'
-import ScreenHeader from '../components/ui/ScreenHeader'
+import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import { fonts, spacing, radius } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
@@ -120,16 +120,10 @@ export default function PrivacyDataScreen({ navigation }) {
 
   return (
     <View style={styles.screen}>
-      <ScreenHeader
-        variant="navy"
-        onBack={safeGoBack}
-        title="Privacy and Data"
-        subtitle="Your rights over your personal data under GDPR."
-        style={styles.header}
-        titleStyle={styles.headerTitle}
-      />
+      <AppHeader navigation={navigation} showBack />
 
       <ScrollView style={styles.scrollView} contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 40 }]} showsVerticalScrollIndicator={false}>
+        <PageTitle title="Privacy and Data" subtitle="Your rights over your personal data under GDPR." />
 
         <TouchableOpacity accessibilityRole="button"
           style={styles.policyLink}
@@ -234,10 +228,8 @@ function getStyles(colors) {
   return StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   scrollView: { flex: 1 },
-  header: { backgroundColor: colors.chromeBg, paddingHorizontal: spacing.md, paddingBottom: spacing.md },
-  headerTitle: { fontFamily: fonts.serif, fontSize: 26, color: colors.chromeFg },
 
-  scroll: { paddingHorizontal: spacing.md, paddingTop: spacing.lg },
+  scroll: { paddingHorizontal: spacing.md },
 
   policyLink: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8,

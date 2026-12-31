@@ -3,7 +3,8 @@ import { ActivityIndicator, ScrollView, Text, TouchableOpacity, View } from 'rea
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { BarChart3, Calendar, ChevronDown, ChevronUp, Clock, Ticket, TrendingUp } from 'lucide-react-native'
 import Card from '../../components/ui/Card'
-import ScreenHeader from '../../components/ui/ScreenHeader'
+import AccountPill from '../../components/ui/AccountPill'
+import AppHeader, { PageTitle } from '../../components/ui/AppHeader'
 import { spacing } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { useAuth } from '../../context/AuthContext'
@@ -31,16 +32,16 @@ export default function CoachStudioScreen({ navigation, embedded }) {
 
   return (
     <View style={styles.screen}>
-      <ScreenHeader
-        variant="navy"
-        eyebrow="ELEVATION STUDIO"
-        {...(embedded
-          ? { exitTo: { label: 'My account', onPress: () => navigation.navigate('ProfileAccount') } }
-          : { onBack: backToMyBlueprint, backLabel: 'My Blueprint' })}
-        title="Your profile"
-        style={styles.header}
-        titleStyle={styles.headerTitle}
+      <AppHeader navigation={navigation} showBack={!embedded} />
+
+      <ScrollView
+        automaticallyAdjustKeyboardInsets
+        keyboardShouldPersistTaps="handled"
+        style={styles.scrollView}
+        contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 40 }]}
+        showsVerticalScrollIndicator={false}
       >
+        <PageTitle title="Your profile" subtitle="Your Elevation page and coach tools" right={embedded ? <AccountPill navigation={navigation} /> : null} />
         <View style={styles.headerStatsRow}>
           <View style={styles.headerStat}>
             <Text style={styles.headerStatValue}>{activeClientCount}</Text>
@@ -51,15 +52,6 @@ export default function CoachStudioScreen({ navigation, embedded }) {
             <Text style={styles.headerStatLabel}>Bookings This Month</Text>
           </View>
         </View>
-      </ScreenHeader>
-
-      <ScrollView
-        automaticallyAdjustKeyboardInsets
-        keyboardShouldPersistTaps="handled"
-        style={styles.scrollView}
-        contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 40 }]}
-        showsVerticalScrollIndicator={false}
-      >
 
         {/* Your Elevation profile: what students see, editable */}
         <EditProfileSection userId={user?.id} />

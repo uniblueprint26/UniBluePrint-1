@@ -215,10 +215,10 @@ function makeStyles(colors) {
     err: { fontFamily: fonts.sansMedium, fontSize: 12.5, color: colors.destructive, marginBottom: 10 },
     inputRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 10 },
     input: {
-      flex: 1, minHeight: 44, borderRadius: radius.button, borderWidth: 1, borderColor: 'rgba(30,58,95,0.15)',
+      flex: 1, minHeight: 44, borderRadius: radius.button, borderWidth: 1, borderColor: colors.border,
       paddingHorizontal: 12, fontFamily: fonts.sans, fontSize: 14, color: colors.textPrimary,
     },
     save: { minHeight: 44, paddingHorizontal: 16, borderRadius: radius.button, backgroundColor: colors.accentBg, alignItems: 'center', justifyContent: 'center' },
-    saveText: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.textPrimary },
+    saveText: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.accentFg },
   })
 }

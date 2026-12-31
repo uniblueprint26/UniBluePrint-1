@@ -220,33 +220,13 @@ function __gs_styles(colors) {
   disclaimer: { fontFamily: fonts.sans, fontSize: 13, lineHeight: 19, color: colors.textSecondary, paddingHorizontal: 16, marginTop: 4 },
   screen: { flex: 1, backgroundColor: colors.background },
 
-  heroBlock: {
-    backgroundColor: colors.chromeBg,
-    paddingHorizontal: spacing.md,
-    paddingBottom: spacing.xl + spacing.sm,
-  },
-  navRow: {
-    flexDirection: 'row', alignItems: 'center',
-    justifyContent: 'space-between', marginBottom: spacing.lg,
-  },
-  backBtn: {
-    flexDirection: 'row', alignItems: 'center', gap: 4,
-    paddingVertical: 6, paddingRight: 10,
-  },
-  backBtnText: { fontFamily: fonts.sansMedium, fontSize: 14, color: colors.chromeFg },
-  heroEyebrow: {
-    fontFamily: fonts.sansSemiBold, fontSize: 11,
-    color: 'rgba(245,240,232,0.55)', letterSpacing: 1.2, marginBottom: 6,
-  },
-  heroTitle: { fontFamily: fonts.serif, fontSize: 34, color: colors.chromeFg, marginBottom: 10 },
-  heroSub:   { fontFamily: fonts.sans, fontSize: 14, color: 'rgba(245,240,232,0.72)', lineHeight: 22 },
 
   scrollView: { flex: 1 },
   scroll: {},
   content: { paddingHorizontal: spacing.md, paddingTop: spacing.lg },
 
   crisisBanner: {
-    backgroundColor: colors.destructive, borderRadius: radius.button,
+    backgroundColor: '#B91C1C', borderRadius: radius.button,
     flexDirection: 'row', alignItems: 'center', gap: 10, padding: 14,
   },
   crisisBannerText: { fontFamily: fonts.sansMedium, fontSize: 13, color: colors.white, flex: 1, lineHeight: 19 },

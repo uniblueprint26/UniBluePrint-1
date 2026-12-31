@@ -70,7 +70,7 @@ const SECONDARY_FEATURES = [
   },
   {
     key: 'budgeting', label: 'Budgeting', Icon: PiggyBank,
-    screen: 'LifestyleBudgetingPreview',
+    screen: 'Budgeting',
   },
 ]
 

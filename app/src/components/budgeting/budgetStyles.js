@@ -207,7 +207,7 @@ export function budgetStyles(colors) {
   goalCardReached: { backgroundColor: colors.successBg, borderWidth: 1, borderColor: colors.success },
   goalHeader:     { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 },
   goalLabel:      { fontFamily: fonts.sansSemiBold, fontSize: 14, color: colors.textPrimary, flex: 1 },
-  goalDoneBadge:  { backgroundColor: colors.success, borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 3 },
+  goalDoneBadge:  { backgroundColor: '#15803D', borderRadius: radius.pill, paddingHorizontal: 8, paddingVertical: 3 },
   goalDoneText:   { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.white },
   progressTrack:  { height: 6, backgroundColor: colors.surfaceAlt, borderRadius: 3, overflow: 'hidden' },
   progressFill:   { height: 6, borderRadius: 3 },
@@ -223,7 +223,7 @@ export function budgetStyles(colors) {
 
   // Tip card
   tipCard:    { marginTop: spacing.lg, backgroundColor: colors.accentBg, padding: 18 },
-  tipEyebrow: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: 'rgba(245,240,232,0.55)', letterSpacing: 1, marginBottom: 6 },
+  tipEyebrow: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.accentFg, opacity: 0.75, letterSpacing: 1, marginBottom: 6 },
   tipText:    { fontFamily: fonts.sans, fontSize: 14, color: colors.accentFg, lineHeight: 21 },
 
   // CourseCompass funding link

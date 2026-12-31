@@ -25,7 +25,7 @@ import { useRef, useState } from 'react'
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Dimensions, Linking, Animated } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Check, CheckCircle } from 'lucide-react-native'
-import ScreenHeader from '../components/ui/ScreenHeader'
+import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import { fonts, spacing, radius, shadows } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
 import { useLightBackgroundStatusBar } from '../hooks/useStatusBarStyle'
@@ -123,17 +123,10 @@ export default function PricingScreen({ navigation }) {
 
   return (
     <View style={styles.screen}>
-      <ScreenHeader
-        variant="navy"
-        onBack={safeGoBack}
-        eyebrow="TRANSPARENT PRICING"
-        title="Simple. Honest. No surprises."
-        subtitle={IS_IOS ? 'Free to join. See what each plan includes below.' : "Free to join. Upgrade only when you're ready."}
-        style={styles.heroBlock}
-        titleStyle={styles.heroTitle}
-      />
+      <AppHeader navigation={navigation} showBack />
 
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: insets.bottom + 40 }} showsVerticalScrollIndicator={false}>
+        <PageTitle title="Pricing" subtitle={IS_IOS ? 'Simple. Honest. Free to join.' : "Simple. Honest. Free to join, and upgrade only when you're ready."} />
         <ProFreeNotice style={{ marginHorizontal: spacing.md, marginTop: spacing.lg }} />
         <Animated.ScrollView
           ref={scrollRef}
@@ -281,8 +274,6 @@ function getStyles(colors) {
   return StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
 
-  heroBlock: { backgroundColor: colors.chromeBg, paddingHorizontal: spacing.md, paddingBottom: spacing.lg },
-  heroTitle: { fontFamily: fonts.serif, fontSize: 28, color: colors.chromeFg, marginTop: 6, lineHeight: 34 },
 
   card: {
     backgroundColor: colors.surface, borderRadius: radius.card,

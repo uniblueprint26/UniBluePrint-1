@@ -10,8 +10,9 @@
  */
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import { ChevronLeft, ChevronRight, Sparkles, ShoppingBag } from 'lucide-react-native'
+import { ChevronRight, Sparkles, ShoppingBag } from 'lucide-react-native'
 import Card from '../components/ui/Card'
+import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import { fonts, spacing } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
 import { useLightBackgroundStatusBar } from '../hooks/useStatusBarStyle'
@@ -30,19 +31,11 @@ export default function MarketplaceScreen({ navigation }) {
   const safeGoBack = useSafeGoBack(navigation)
 
   return (
-    <View style={[styles.screen, { paddingTop: insets.top }]}>
-      <View style={styles.heroBlock}>
-        <View style={styles.navRow}>
-          <TouchableOpacity style={styles.backBtn} onPress={safeGoBack} activeOpacity={0.7} accessibilityRole="button" accessibilityLabel="Go back">
-            <ChevronLeft size={20} color={colors.chromeFg} strokeWidth={2} />
-            <Text style={styles.backBtnText}>Ad Board</Text>
-          </TouchableOpacity>
-        </View>
-        <Text style={styles.heroTitle}>Marketplace</Text>
-        <Text style={styles.heroSub}>Offer a skill, find one, or buy and sell with people across Ireland. No auto-expiry, you mark your own listing sold whenever it's done.</Text>
-      </View>
+    <View style={styles.screen}>
+      <AppHeader navigation={navigation} showBack />
 
-      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ padding: spacing.md, paddingBottom: insets.bottom + 40 }} showsVerticalScrollIndicator={false}>
+      <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: spacing.md, paddingBottom: insets.bottom + 40 }} showsVerticalScrollIndicator={false}>
+        <PageTitle title="Marketplace" subtitle="Offer a skill, find one, or buy and sell with people across Ireland." />
         {MARKETPLACE_BOARDS.map(board => {
           const Icon = ICONS[board.key] || ShoppingBag
           return (
@@ -73,12 +66,6 @@ export default function MarketplaceScreen({ navigation }) {
 function __gs_styles(colors) {
   return StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
-  heroBlock: { backgroundColor: colors.chromeBg, paddingHorizontal: spacing.md, paddingBottom: spacing.lg },
-  navRow: { flexDirection: 'row', alignItems: 'center', marginBottom: spacing.md, paddingTop: 8 },
-  backBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 6, paddingRight: 10 },
-  backBtnText: { fontFamily: fonts.sansMedium, fontSize: 14, color: colors.chromeFg },
-  heroTitle: { fontFamily: fonts.serif, fontSize: 28, color: colors.chromeFg, lineHeight: 34 },
-  heroSub: { fontFamily: fonts.sans, fontSize: 13.5, color: 'rgba(245,240,232,0.72)', marginTop: 8, lineHeight: 20 },
 
   modeCard: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 18 },
   modeIconWrap: { width: 48, height: 48, borderRadius: 12, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },

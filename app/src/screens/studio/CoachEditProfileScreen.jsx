@@ -1,6 +1,6 @@
 import { ScrollView, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
-import ScreenHeader from '../../components/ui/ScreenHeader'
+import AppHeader, { PageTitle } from '../../components/ui/AppHeader'
 import { EditProfileSection } from '../../components/studio/coachStudioParts'
 import { coachStudioStyles } from '../../components/studio/coachStudioStyles'
 import { useTheme } from '../../context/ThemeContext'
@@ -16,7 +16,7 @@ export default function CoachEditProfileScreen({ navigation }) {
   const back = () => navigation.goBack()
   return (
     <View style={styles.screen}>
-      <ScreenHeader variant="navy" onBack={back} backLabel="Back" title="Edit your profile" style={styles.header} titleStyle={styles.headerTitle} />
+      <AppHeader navigation={navigation} showBack />
       <ScrollView
         automaticallyAdjustKeyboardInsets
         keyboardShouldPersistTaps="handled"
@@ -24,6 +24,7 @@ export default function CoachEditProfileScreen({ navigation }) {
         contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 40 }]}
         showsVerticalScrollIndicator={false}
       >
+        <PageTitle title="Edit your profile" subtitle="What students see on your Elevation page." />
         <EditProfileSection userId={user?.id} startEditing onSaved={back} onCancel={back} />
       </ScrollView>
     </View>

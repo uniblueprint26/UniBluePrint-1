@@ -5,7 +5,7 @@ import KeyboardView from '../components/ui/KeyboardView'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useFocusEffect } from '@react-navigation/native'
 import { Send, Trash2 } from 'lucide-react-native'
-import ScreenHeader from '../components/ui/ScreenHeader'
+import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import PersonPhoto from '../components/ui/PersonPhoto'
 import { fonts, spacing, radius } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
@@ -91,7 +91,7 @@ function previewStyles(colors) {
     },
     headerRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
     avatar: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center', flexShrink: 0 },
-    avatarText: { fontFamily: fonts.sansBold, fontSize: 12, color: colors.navy },
+    avatarText: { fontFamily: fonts.sansBold, fontSize: 12, color: colors.textPrimary },
     nameMoodRow: { flexDirection: 'row', alignItems: 'center', gap: 7, flexWrap: 'wrap' },
     name: { fontFamily: fonts.sansSemiBold, fontSize: 13.5, color: colors.textPrimary },
     moodBadge: { borderRadius: 10, paddingHorizontal: 9, paddingVertical: 3 },
@@ -148,7 +148,7 @@ function rowStyles(colors) {
   return StyleSheet.create({
     row: { flexDirection: 'row', gap: 10, paddingHorizontal: spacing.md, paddingVertical: 10 },
     avatar: { width: 30, height: 30, borderRadius: 16, alignItems: 'center', justifyContent: 'center', flexShrink: 0, marginTop: 2 },
-    avatarText: { fontFamily: fonts.sansBold, fontSize: 11, color: colors.navy },
+    avatarText: { fontFamily: fonts.sansBold, fontSize: 11, color: colors.textPrimary },
     bubble: {
       backgroundColor: colors.surfaceAlt, borderRadius: radius.card,
       paddingHorizontal: 12, paddingVertical: 9,
@@ -230,12 +230,8 @@ export default function CommentThreadScreen({ navigation, route }) {
     <KeyboardView
       style={[styles.screen, { backgroundColor: colors.background }]}
     >
-      <ScreenHeader
-        compact
-        onBack={safeGoBack}
-        title="Comments"
-        subtitle={comments.length > 0 ? `${comments.length} comment${comments.length === 1 ? '' : 's'}` : null}
-      />
+      <AppHeader navigation={navigation} showBack />
+      <PageTitle title="Comments" subtitle={comments.length > 0 ? `${comments.length} comment${comments.length === 1 ? '' : 's'}` : null} />
 
       {loading ? (
         <View style={styles.centerWrap}>

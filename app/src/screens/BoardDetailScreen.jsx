@@ -245,7 +245,8 @@ function BoardDetailInner({ navigation, route }) {
   if (!board) {
     return (
       <View style={styles.screen}>
-        <ScreenHeader compact variant="cream" onBack={safeGoBack} backLabel="" title="Board" />
+        <AppHeader navigation={navigation} showBack />
+        <PageTitle title="Board" />
         <Text style={styles.notFound}>Board not found.</Text>
       </View>
     )
@@ -974,24 +975,9 @@ function BoardDetailInner({ navigation, route }) {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       keyboardVerticalOffset={Platform.OS === 'ios' ? 0 : 24}
     >
-      {newLook && <AppHeader navigation={navigation} showBack />}
+      <AppHeader navigation={navigation} showBack />
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: insets.bottom + 120 }} keyboardShouldPersistTaps="handled">
-        {newLook ? (
-          <PageTitle title={board.title} subtitle={board.tagline} />
-        ) : (
-          <ScreenHeader
-            variant="navy"
-            onBack={safeGoBack}
-            backLabel={backLabel}
-            icon={board.Icon
-              ? <board.Icon size={28} color={colors.chromeFg} strokeWidth={1.8} />
-              : <Text style={styles.heroIcon}>{board.icon}</Text>}
-            title={board.title}
-            subtitle={board.tagline}
-            style={styles.heroBlock}
-            titleStyle={styles.heroTitle}
-          />
-        )}
+        <PageTitle title={board.title} subtitle={board.tagline} />
 
         <View style={styles.content}>
           {customView && (loading

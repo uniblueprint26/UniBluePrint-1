@@ -48,10 +48,8 @@ import CampusRankedScreen from '../screens/CampusRankedScreen'
 import LifestyleScreen     from '../screens/LifestyleScreen'
 import LifestylePartnersScreen from '../screens/LifestylePartnersScreen'
 import PartnersHubScreen from '../screens/PartnersHubScreen'
-import LifestyleFeaturedDealsScreen from '../screens/LifestyleFeaturedDealsScreen'
 import PartnerProfileScreen from '../screens/PartnerProfileScreen'
 import LifestyleWellbeingScreen from '../screens/LifestyleWellbeingScreen'
-import LifestyleBudgetingPreviewScreen from '../screens/LifestyleBudgetingPreviewScreen'
 import AdBoardScreen       from '../screens/AdBoardScreen'
 import AdBoardBasketScreen from '../screens/AdBoardBasketScreen'
 import WeeklyBlueprintScreen from '../screens/WeeklyBlueprintScreen'
@@ -265,7 +263,8 @@ function HomeStack() {
       <Stack.Screen name="Lifestyle"     component={LifestyleScreen}     />
       <Stack.Screen name="LifestylePartners" component={LifestylePartnersScreen} />
       <Stack.Screen name="PartnersHub" component={PartnersHubScreen} />
-      <Stack.Screen name="LifestyleFeaturedDeals" component={LifestyleFeaturedDealsScreen} />
+      {/* Old names, kept so a saved link still opens the current page. */}
+      <Stack.Screen name="LifestyleFeaturedDeals" component={LifestyleScreen} />
       <Stack.Screen name="PartnerProfile" component={PartnerProfileScreen} />
       {/* The UBP card in the Lifestyle wallet opens Pricing, Course Compass links to For parents,
           and Home suggestions open a member profile. Each lives in another tab's stack, and an
@@ -274,7 +273,7 @@ function HomeStack() {
       <Stack.Screen name="ParentInfo" component={ParentInfoScreen} />
       <Stack.Screen name="StudentProfile" component={StudentProfileScreen} />
       <Stack.Screen name="LifestyleWellbeing" component={LifestyleWellbeingScreen} />
-      <Stack.Screen name="LifestyleBudgetingPreview" component={LifestyleBudgetingPreviewScreen} />
+      <Stack.Screen name="LifestyleBudgetingPreview" component={BudgetingScreen} />
       <Stack.Screen name="Budgeting"     component={BudgetingScreen}    />
       <Stack.Screen name="SplitBill"     component={SplitBillScreen}    />
       <Stack.Screen name="Notifications" component={NotificationsScreen}/>

@@ -6,8 +6,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { ArrowLeft } from 'lucide-react-native'
 import { useTheme } from '../../context/ThemeContext'
 import { LAYOUTS, layoutById, DEFAULT_LAYOUT, emptySlotCount } from '../../lib/weekly/collage'
-import { cleanCover, COVER_LIMITS } from '../../lib/weekly/cover'
-import { buildLayoutPages } from '../../lib/weekly/layout'
+import { COVER_LIMITS } from '../../lib/weekly/cover'
+import { buildLayoutPages, normaliseLayout } from '../../lib/weekly/layout'
 import { TEMPLATES, instantiateTemplate } from '../../lib/weekly/templates'
 import { layoutFrom, photoPlaces, setPhotoAt, swapPhotos, updatePage, saveExtras } from '../../lib/weekly/editorState'
 import { loadIssueLayout, saveLayout, uploadPicture } from '../../lib/weekly/editorApi'
@@ -64,7 +64,7 @@ export default function WeeklyCoverScreen({ navigation, route }) {
   const preview = useMemo(() => {
     if (!layout || coverIndex < 0) return null
     try {
-      const built = buildLayoutPages(layout, { content: {}, foundationOpen: true })
+      const built = buildLayoutPages(normaliseLayout(layout), { content: {}, foundationOpen: true })
       return built.find(p => p.type === 'cover-v2') || null
     } catch { return null }
   }, [layout, coverIndex])

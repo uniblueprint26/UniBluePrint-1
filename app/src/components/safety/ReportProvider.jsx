@@ -194,7 +194,7 @@ function ReportSheet({ target, mode, userId, onClose }) {
         <View style={s.iconCircle}><UserX size={20} color={colors.destructive} strokeWidth={1.8} /></View>
         <Text style={s.title}>{`Block ${who}?`}</Text>
         <Text style={s.sub}>You will not see their posts, comments or messages, and they cannot message you.</Text>
-        <TouchableOpacity style={[s.primaryBtn, { backgroundColor: colors.destructive }]} onPress={doBlock} accessibilityRole="button" accessibilityLabel="Block">
+        <TouchableOpacity style={[s.primaryBtn, { backgroundColor: '#C81E1E' }]} onPress={doBlock} accessibilityRole="button" accessibilityLabel="Block">
           <Text style={[s.primaryText, { color: '#FFFFFF' }]}>Block</Text>
         </TouchableOpacity>
         <TouchableOpacity style={s.ghostBtn} onPress={onClose} accessibilityRole="button" accessibilityLabel="Cancel">

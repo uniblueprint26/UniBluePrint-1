@@ -3,7 +3,7 @@ import { ScrollView, View, Text, TouchableOpacity, StyleSheet, Linking } from 'r
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { ChevronRight } from 'lucide-react-native'
 import Card from '../components/ui/Card'
-import ScreenHeader from '../components/ui/ScreenHeader'
+import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import { fonts, spacing } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
 import { WEBSITE_LINKS } from '../constants/site'
@@ -92,20 +92,14 @@ export default function FAQsScreen({ navigation }) {
   const safeGoBack = useSafeGoBack(navigation)
 
   return (
+    <View style={[styles.screen, { backgroundColor: colors.background }]}>
+      <AppHeader navigation={navigation} showBack />
     <ScrollView
-      style={styles.screen}
+      style={{ flex: 1 }}
       contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 40 }]}
       showsVerticalScrollIndicator={false}
     >
-      <ScreenHeader
-        variant="navy"
-        onBack={safeGoBack}
-        eyebrow="SUPPORT"
-        title="FAQs"
-        subtitle="Common questions, answered."
-        style={styles.hero}
-        titleStyle={styles.heroTitle}
-      />
+      <PageTitle title="FAQs" subtitle="Common questions, answered." />
 
       <View style={styles.body}>
         <View style={{ gap: 10 }}>
@@ -159,6 +153,7 @@ export default function FAQsScreen({ navigation }) {
         </Card>
       </View>
     </ScrollView>
+    </View>
   )
 }
 
@@ -167,14 +162,8 @@ function getStyles(colors) {
   screen: { flex: 1, backgroundColor: colors.background },
   scroll: {},
 
-  hero: {
-    backgroundColor: colors.chromeBg,
-    paddingHorizontal: spacing.md,
-    paddingBottom: spacing.xl,
-  },
-  heroTitle: { fontFamily: fonts.serif, fontSize: 34, color: colors.chromeFg, marginTop: 4 },
 
-  body: { paddingHorizontal: spacing.md, paddingTop: spacing.lg },
+  body: { paddingHorizontal: spacing.md, paddingTop: spacing.sm },
 
   faqCard: { padding: 16 },
   faqCardOpen: { borderWidth: 1.5, borderColor: colors.accentBg },
@@ -187,7 +176,7 @@ function getStyles(colors) {
     backgroundColor: colors.accentBg, padding: 18, marginTop: spacing.xl,
   },
   contactTitle: { fontFamily: fonts.sansSemiBold, fontSize: 16, color: colors.accentFg },
-  contactSub: { fontFamily: fonts.sans, fontSize: 14, color: 'rgba(245,240,232,0.7)', marginTop: 6, lineHeight: 21 },
+  contactSub: { fontFamily: fonts.sans, fontSize: 14, color: colors.accentFg, opacity: 0.75, marginTop: 6, lineHeight: 21 },
   contactEmail: { fontFamily: fonts.sansSemiBold, color: colors.accentFg, textDecorationLine: 'underline' },
   })
 }

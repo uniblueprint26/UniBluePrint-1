@@ -3,7 +3,7 @@ import { ScrollView, View, Text, TouchableOpacity, StyleSheet, Linking } from 'r
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Mail, MessageCircle, FileText, Shield, ChevronRight } from 'lucide-react-native'
 import Card from '../components/ui/Card'
-import ScreenHeader from '../components/ui/ScreenHeader'
+import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import { fonts, spacing, radius } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
 import { useSafeGoBack } from '../hooks/useSafeGoBack'
@@ -76,20 +76,14 @@ export default function HelpScreen({ navigation }) {
   const [openKey, setOpenKey] = useState(null)
 
   return (
+    <View style={[styles.screen, { backgroundColor: colors.background }]}>
+      <AppHeader navigation={navigation} showBack />
     <ScrollView
-      style={styles.screen}
+      style={{ flex: 1 }}
       contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 40 }]}
       showsVerticalScrollIndicator={false}
     >
-      <ScreenHeader
-        variant="navy"
-        onBack={safeGoBack}
-        eyebrow="SUPPORT"
-        title="Help and Support"
-        subtitle="Everything you need to get the most out of UniBlueprint."
-        style={styles.hero}
-        titleStyle={styles.heroTitle}
-      />
+      <PageTitle title="Help and Support" subtitle="Everything you need to get the most out of UniBlueprint." />
 
       <View style={styles.body}>
 
@@ -160,6 +154,7 @@ export default function HelpScreen({ navigation }) {
 
       </View>
     </ScrollView>
+    </View>
   )
 }
 
@@ -168,14 +163,8 @@ function getStyles(colors) {
   screen: { flex: 1, backgroundColor: colors.background },
   scroll: {},
 
-  hero: {
-    backgroundColor: colors.chromeBg,
-    paddingHorizontal: spacing.md,
-    paddingBottom: spacing.xl,
-  },
-  heroTitle: { fontFamily: fonts.serif, fontSize: 34, color: colors.chromeFg, marginTop: 4 },
 
-  body: { paddingHorizontal: spacing.md, paddingTop: spacing.lg },
+  body: { paddingHorizontal: spacing.md, paddingTop: spacing.sm },
 
   contactCard: {
     flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16,
@@ -208,7 +197,7 @@ function getStyles(colors) {
     backgroundColor: colors.accentBg, padding: 20, marginTop: spacing.xl,
   },
   footerTitle: { fontFamily: fonts.sansSemiBold, fontSize: 16, color: colors.accentFg },
-  footerSub: { fontFamily: fonts.sans, fontSize: 13, color: 'rgba(245,240,232,0.75)', marginTop: 8, lineHeight: 21 },
+  footerSub: { fontFamily: fonts.sans, fontSize: 13, color: colors.accentFg, opacity: 0.75, marginTop: 8, lineHeight: 21 },
   footerLink: { fontFamily: fonts.sansSemiBold, color: colors.accentFg },
   })
 }

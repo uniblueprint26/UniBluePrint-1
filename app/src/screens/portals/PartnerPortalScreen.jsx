@@ -4,7 +4,8 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { TrendingUp, Eye, Tag, Award, Percent, Ticket, BarChart3 } from 'lucide-react-native'
 
 import Card from '../../components/ui/Card'
-import ScreenHeader from '../../components/ui/ScreenHeader'
+import AccountPill from '../../components/ui/AccountPill'
+import AppHeader, { PageTitle } from '../../components/ui/AppHeader'
 import StatTile, { StatTileRow } from '../../components/ui/StatTile'
 import PartnerTierBadge from '../../components/ui/PartnerTierBadge'
 import FoundingPartnerBadge from '../../components/ui/FoundingPartnerBadge'
@@ -145,16 +146,7 @@ export default function PartnerPortalScreen({ navigation, embedded }) {
 
   return (
     <View style={styles.screen}>
-      <ScreenHeader
-        variant="navy"
-        eyebrow="PARTNER PORTAL"
-        {...(embedded
-          ? { exitTo: { label: 'My account', onPress: () => navigation.navigate('ProfileAccount') } }
-          : { onBack: backToMyBlueprint, backLabel: 'My Blueprint' })}
-        title={stats?.partner_name || 'Your Performance'}
-        style={styles.header}
-        titleStyle={styles.headerTitle}
-      />
+      <AppHeader navigation={navigation} showBack={!embedded} />
 
       <ScrollView
         automaticallyAdjustKeyboardInsets
@@ -163,6 +155,7 @@ export default function PartnerPortalScreen({ navigation, embedded }) {
         contentContainerStyle={[styles.scroll, { paddingBottom: insets.bottom + 40 }]}
         showsVerticalScrollIndicator={false}
       >
+        <PageTitle title={stats?.partner_name || 'Your performance'} subtitle="Your partner page" right={embedded ? <AccountPill navigation={navigation} /> : null} />
         <View style={styles.toolRow}>
           <TouchableOpacity style={styles.toolBtn} onPress={() => navigation.navigate('PartnerCodes')} activeOpacity={0.8} accessibilityRole="button">
             <Tag size={16} color={colors.textPrimary} strokeWidth={2} />
@@ -393,10 +386,8 @@ function __gs_styles(colors) {
   return StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   scrollView: { flex: 1 },
-  header: { backgroundColor: colors.chromeBg, paddingHorizontal: spacing.md, paddingBottom: spacing.md },
-  headerTitle: { fontFamily: fonts.serif, fontSize: 26, color: colors.chromeFg },
 
-  scroll: { paddingHorizontal: spacing.md, paddingTop: spacing.lg },
+  scroll: { paddingHorizontal: spacing.md },
   sectionRow: { flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 10 },
   sectionEyebrow: { fontFamily: fonts.sansSemiBold, fontSize: 11, color: colors.muted, letterSpacing: 0.8, textTransform: 'uppercase' },
 

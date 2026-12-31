@@ -297,7 +297,7 @@ function getStyles(colors) {
       paddingVertical: 12, borderRadius: radius.button,
       backgroundColor: colors.accentBg,
     },
-    regenBtnUrgent: { backgroundColor: colors.destructive },
+    regenBtnUrgent: { backgroundColor: '#C81E1E' },
     regenBtnText: { fontFamily: fonts.sansSemiBold, fontSize: 13, color: colors.accentFg },
     regenBtnTextUrgent: { color: '#FFFFFF' },
   })

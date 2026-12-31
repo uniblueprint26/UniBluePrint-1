@@ -21,13 +21,13 @@ export function coachStudioStyles(colors) {
   },
   headerTitle: { fontFamily: fonts.serif, fontSize: 28, color: colors.chromeFg, marginBottom: 16 },
 
-  headerStatsRow: { flexDirection: 'row' },
+  headerStatsRow: { flexDirection: 'row', backgroundColor: colors.surface, borderRadius: 16, borderWidth: 1, borderColor: colors.border, padding: 16, marginBottom: 16 },
   headerStat: { flex: 1 },
-  headerStatBorder: { borderLeftWidth: 1, borderLeftColor: 'rgba(245,240,232,0.15)', paddingLeft: 16, marginLeft: 4 },
-  headerStatValue: { fontFamily: fonts.serif, fontSize: 24, color: colors.chromeFg },
-  headerStatLabel: { fontFamily: fonts.sans, fontSize: 11, color: 'rgba(245,240,232,0.6)', marginTop: 2 },
+  headerStatBorder: { borderLeftWidth: 1, borderLeftColor: colors.border, paddingLeft: 16, marginLeft: 4 },
+  headerStatValue: { fontFamily: fonts.serif, fontSize: 24, color: colors.textPrimary },
+  headerStatLabel: { fontFamily: fonts.sans, fontSize: 12.5, color: colors.textSecondary, marginTop: 2 },
 
-  scroll: { paddingHorizontal: spacing.md, paddingTop: spacing.lg },
+  scroll: { paddingHorizontal: spacing.md },
 
   sectionRow: { flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 10 },
   sectionEyebrow: {

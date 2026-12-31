@@ -2,7 +2,7 @@ import { useEffect, useState, useCallback } from 'react'
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, Alert, ActivityIndicator, Switch, KeyboardAvoidingView, Platform } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { usePreventRemove } from '@react-navigation/native'
-import { ChevronLeft, Plus, Save, CheckCircle2, Newspaper } from 'lucide-react-native'
+import { Plus, Save, CheckCircle2, Newspaper } from 'lucide-react-native'
 import Card from '../../components/ui/Card'
 import EmptyState from '../../components/ui/EmptyState'
 import { fonts, spacing, radius } from '../../constants/theme'
@@ -10,6 +10,7 @@ import { useTheme } from '../../context/ThemeContext'
 import { useAuth } from '../../context/AuthContext'
 import { supabase } from '../../lib/supabase'
 import { useSafeGoBack } from '../../hooks/useSafeGoBack'
+import PortalBar from '../../components/portals/PortalBar'
 import { issueStatus, STATUS_LABELS } from '../../lib/weekly/publish'
 
 // Editorial content for the 10 Weekly Blueprint content sections that have
@@ -314,22 +315,7 @@ export default function WeeklyIssueEditorScreen({ navigation }) {
 
   return (
     <View style={s.screen}>
-      <View style={[s.header, { paddingTop: insets.top + 12 }]}>
-        <TouchableOpacity accessibilityRole="button"
-          style={s.backBtn}
-          onPress={() => activeIssue ? closeIssue() : safeGoBack()}
-          activeOpacity={0.7}
-        >
-          <ChevronLeft size={20} color={colors.chromeFg} strokeWidth={2} />
-          <Text style={s.backBtnText}>{activeIssue ? 'All Issues' : 'Founder Dashboard'}</Text>
-        </TouchableOpacity>
-        <Text style={s.headerTitle}>{activeIssue ? `Issue ${activeIssue.issue_number}` : 'The Weekly Blueprint'}</Text>
-        <Text style={s.headerSub}>
-          {activeIssue
-            ? 'Editorial content for this week’s issue. Everything else pulls from real platform data automatically.'
-            : 'Manage weekly issues of the in-app magazine.'}
-        </Text>
-      </View>
+      <PortalBar title={activeIssue ? `Issue ${activeIssue.issue_number}` : 'The Weekly Blueprint'} onBack={() => activeIssue ? closeIssue() : safeGoBack()} />
 
       {loading ? (
         <ActivityIndicator size="small" color={colors.textPrimary} style={{ marginTop: 40 }} />
@@ -464,11 +450,6 @@ function __gs_s(colors) {
   return StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   scrollView: { flex: 1 },
-  header: { backgroundColor: colors.chromeBg, paddingHorizontal: spacing.md, paddingBottom: spacing.md },
-  backBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 20 },
-  backBtnText: { fontFamily: fonts.sansMedium, fontSize: 14, color: colors.chromeFg },
-  headerTitle: { fontFamily: fonts.serif, fontSize: 24, color: colors.chromeFg, marginBottom: 6 },
-  headerSub: { fontFamily: fonts.sans, fontSize: 12.5, color: 'rgba(245,240,232,0.65)', lineHeight: 18 },
 
   scroll: { paddingHorizontal: spacing.md, paddingTop: spacing.lg },
 

@@ -49,7 +49,7 @@ const BASE = [
   { path: ['Elevation Blueprint'], words: 'coach coaching mentor sessions book', nav: H('Elevation'), pillar: 'elevation', about: 'Coaches and sessions' },
   { path: ['Lifestyle Blueprint'], words: 'partners wellbeing deals gym food', nav: H('Lifestyle'), pillar: 'lifestyle', about: 'Our partners and local offers' },
   { path: ['Lifestyle Blueprint', 'Partners'], words: 'partner places local', nav: H('LifestylePartners'), pillar: 'lifestyle', about: 'Places and people we work with' },
-  { path: ['Lifestyle Blueprint', 'Featured deals'], words: 'deals discounts offers', nav: H('LifestyleFeaturedDeals'), pillar: 'lifestyle', about: 'Offers from our partners' },
+  { path: ['Lifestyle Blueprint', 'Featured deals'], words: 'deals discounts offers', nav: H('Lifestyle'), pillar: 'lifestyle', about: 'Offers from our partners' },
   { path: ['Lifestyle Blueprint', 'Wellbeing'], words: 'wellbeing mental health support helpline', nav: H('LifestyleWellbeing'), pillar: 'lifestyle', about: 'Support and healthy habits' },
 
   // Campus Connect
