@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { Text, View } from 'react-native'
-import { CheckCircle2, Euro, Eye, HeartHandshake, Inbox, Landmark, MousePointerClick, PiggyBank, TrendingUp } from 'lucide-react-native'
+import { Euro, Eye, HeartHandshake, Inbox, Landmark, MousePointerClick, PiggyBank, TrendingUp } from 'lucide-react-native'
 import { useTheme } from '../../context/ThemeContext'
 import {
   getFinanceRevenueSnapshot, getFinanceMarginSummary, getLegalContracts, getTechAdvisorSnapshot,
@@ -9,7 +9,7 @@ import {
 } from '../../lib/studioMetrics'
 import {
   HUB_ACCENTS, HUB_LABELS, HubScreen, Panel, SectionTitle, Glance, Stats, Bars, Note, Callout, TaskBoard, RequestPanel, Faq,
-  useTeamBlock, useStatus, fmt, fmtEuro, fmtDate,
+  useTeamBlock, useStatus, fmt, fmtEuro,
 } from '../../components/hub/hubKit'
 
 const TEAM = 'co_director'

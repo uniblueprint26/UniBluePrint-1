@@ -20,7 +20,7 @@ import KeyboardView from '../components/ui/KeyboardView'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useFocusEffect } from '@react-navigation/native'
 import {
-  MoreVertical, Send, MessageSquare,
+  Send, MessageSquare,
   Flag, UserX,
 } from 'lucide-react-native'
 
