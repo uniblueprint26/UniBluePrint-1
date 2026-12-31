@@ -3,6 +3,7 @@ import { View, Text, FlatList, StyleSheet, Share, ScrollView, TouchableOpacity, 
 import { useFocusEffect } from '@react-navigation/native'
 import { Bookmark, WifiOff } from 'lucide-react-native'
 import EmptyState from '../components/ui/EmptyState'
+import { showChoices } from '../components/ui/ChoiceSheet'
 import ScreenHeader from '../components/ui/ScreenHeader'
 import { fonts, spacing } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
@@ -113,10 +114,9 @@ export default function SavedPostsScreen({ navigation }) {
       setPosts(list => list.map(p => p.id === post.id ? { ...p, _collectionId: id } : p))
       try { await moveSavedPost(user.id, post.id, id) } catch { load() }
     }
-    Alert.alert('Move to a folder', undefined, [
+    showChoices('Move to a folder', [
       ...collections.map(c => ({ text: c.name, onPress: () => move(c.id) })),
       ...(post._collectionId ? [{ text: 'Back to All saved', onPress: () => move(null) }] : []),
-      { text: 'Cancel', style: 'cancel' },
     ])
   }
 

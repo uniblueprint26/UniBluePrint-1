@@ -28,10 +28,11 @@ function fmtDT(d) { return d ? new Date(d).toLocaleString('en-IE', { day: 'numer
 
 export function HubBadge({ hub, label }) {
   const c = HUB_ACCENTS[hub] || ACCENT
+  const { colors, isDark } = useTheme()
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, alignSelf: 'flex-start', borderRadius: 999, borderWidth: 1, borderColor: `${c}33`, backgroundColor: `${c}14`, paddingHorizontal: 10, paddingVertical: 3 }}>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, alignSelf: 'flex-start', borderRadius: 999, borderWidth: 1, borderColor: `${c}${isDark ? '80' : '33'}`, backgroundColor: `${c}${isDark ? '33' : '14'}`, paddingHorizontal: 10, paddingVertical: 3 }}>
       <View style={{ width: 6, height: 6, borderRadius: 3, backgroundColor: c }} />
-      <Text style={{ fontFamily: 'DMSans_700Bold', fontSize: 10, color: c, textTransform: 'uppercase', letterSpacing: 0.5 }}>{label}</Text>
+      <Text style={{ fontFamily: 'DMSans_700Bold', fontSize: 11, color: isDark ? colors.textPrimary : c }}>{label}</Text>
     </View>
   )
 }

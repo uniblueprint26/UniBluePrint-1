@@ -171,7 +171,7 @@ export default function CampusConnectScreen({ navigation }) {
           )}
         </TouchableOpacity>
 
-        <ComposerBar onPress={() => setPickerOpen(true)} initial={(user?.user_metadata?.full_name || user?.email || 'U').trim()} />
+        <ComposerBar userId={user?.id} onPress={() => setPickerOpen(true)} initial={(user?.user_metadata?.full_name || user?.email || 'U').trim()} />
 
         <View style={s.body}>
           <SectionRow title="Boards" action={`All ${boardCount}`} onAction={() => navigation.navigate('CampusBoards')} />

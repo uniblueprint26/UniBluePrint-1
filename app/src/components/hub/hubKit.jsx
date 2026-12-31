@@ -1,27 +1,35 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { ActivityIndicator, RefreshControl, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
 import { AlertCircle, ArrowRightLeft, Check, ChevronDown, ChevronUp, KeyRound, ListChecks, Plus, Send, Target, Trophy, TrendingUp, Users, X } from 'lucide-react-native'
-import ScreenHeader from '../ui/ScreenHeader'
-import { fonts, radius, shadows, smooth, spacing } from '../../constants/theme'
+import PortalBar from '../portals/PortalBar'
+import { PALETTE } from '../../lib/portal/hubs'
+import { fonts, radius, smooth } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
+import { goToHome } from '../../navigation/helpers'
 import { useAuth } from '../../context/AuthContext'
-import { supabase } from '../../lib/supabase'
 import {
-  getActiveStudioGreeting, getTeamTasks, getTeamRoster, createTeamTask, setTeamTaskStatus,
+  getTeamTasks, getTeamRoster, createTeamTask, setTeamTaskStatus,
   listStudioRequests, createStudioRequest, approveStudioRequest, denyStudioRequest,
   getIsTeamLead, listStudioGoals, createStudioGoal, updateStudioGoal,
   getTaskDueDateDensity, getTeamActivityHeatmap,
 } from '../../lib/studioMetrics'
-import { getQuotePool } from '../../constants/hub/quotes'
 import { buildComparisonCopy } from '../../constants/hub/comparisonCopy'
 import { GENERAL_FAQS, getFaqPool } from '../../constants/hub/faqs'
 
 // The phone version of the website's Studio dashboards. Same sections, same
 // order, same real data. Layout is one column with two-up stat tiles.
 
+// The same team colours as the dashboards (lib/portal/hubs.js). Gold is only for money, so the
+// Founder is blue, and Priority's silver is too pale for white text, so it is charcoal.
 export const HUB_ACCENTS = {
-  finance: '#A21CAF', founder: '#2F5D9B', operations: '#2563EB', legal: '#0F766E', tech: '#EA580C',
-  outreach: '#DB2777', marketing: '#4F46E5', co_director: '#475569', handler: '#B45309',
+  ...Object.fromEntries(Object.entries(PALETTE).map(([k, v]) => [k, v.a])),
+  founder: '#2F5D9B', co_director: '#5E5E5A',
+}
+const TEAM_COLOURS = new Set(Object.values(HUB_ACCENTS))
+// A team colour is for bars and buttons. Words and numbers in it are hard to read on navy.
+function useInk() {
+  const { colors, isDark } = useTheme()
+  return c => (!c || (isDark && TEAM_COLOURS.has(c)) ? colors.textPrimary : c)
 }
 export const HUB_LABELS = {
   finance: 'Finance', legal: 'Legal', tech: 'Tech', outreach: 'Outreach',
@@ -52,7 +60,7 @@ export function useStatus() {
 }
 
 // ── Shell ────────────────────────────────────────────────────────────────
-export function HubScreen({ hubKey, title, subtitle, accent, navigation, error, loading, onRefresh, glance, children }) {
+export function HubScreen({ hubKey, accent, navigation, error, loading, onRefresh, glance, children }) {
   const { colors } = useTheme()
   const [refreshing, setRefreshing] = useState(false)
   async function refresh() {
@@ -62,21 +70,15 @@ export function HubScreen({ hubKey, title, subtitle, accent, navigation, error, 
   }
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
-      <ScreenHeader
-        title={title}
-        subtitle={subtitle}
-        onBack={() => navigation.goBack()}
-        backLabel="Home"
-        titleStyle={{ fontFamily: fonts.serif, fontSize: 28 }}
-      />
+      <PortalBar title={HUB_LABELS[hubKey]} onBack={() => { if (navigation.canGoBack?.()) navigation.goBack(); else goToHome(navigation) }} />
       <ScrollView
         style={{ flex: 1 }}
-        contentContainerStyle={{ padding: spacing.md, paddingBottom: 96, gap: 16 }}
+        contentContainerStyle={{ padding: 16, paddingBottom: 96, gap: 14 }}
         automaticallyAdjustKeyboardInsets
         keyboardShouldPersistTaps="handled"
         refreshControl={onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={refresh} tintColor={colors.textSecondary} /> : undefined}
       >
-        <Greeting hubKey={hubKey} accent={accent} />
+        <Text style={{ fontFamily: fonts.serif, fontSize: 28, color: colors.textPrimary }}>Detailed numbers</Text>
         {glance}
         {!!error && (
           <View style={[s.errorBox, { backgroundColor: colors.errorBg, borderColor: colors.destructive }]}>
@@ -91,57 +93,20 @@ export function HubScreen({ hubKey, title, subtitle, accent, navigation, error, 
   )
 }
 
-// ── Greeting ─────────────────────────────────────────────────────────────
-export function Greeting({ hubKey, accent }) {
-  const { colors } = useTheme()
-  const { user } = useAuth()
-  const [msg, setMsg] = useState({ message: null, source: 'quote' })
-  const [roleTitle, setRoleTitle] = useState('')
-  useEffect(() => {
-    if (!user?.id) return
-    let off = false
-    supabase.from('user_roles').select('role, role_title').eq('user_id', user.id).then(({ data, error }) => {
-      if (off || error) return
-      const rows = (data || []).filter(r => r.role_title)
-      setRoleTitle((rows.find(r => r.role === hubKey) || rows[0])?.role_title || '')
-    })
-    return () => { off = true }
-  }, [user?.id, hubKey])
-  useEffect(() => {
-    let off = false
-    getActiveStudioGreeting(hubKey)
-      .then(res => { if (!off) setMsg(res?.value?.message ? { message: res.value.message, source: res.value.source } : { message: getQuotePool(hubKey)[0], source: 'quote' }) })
-      .catch(() => { if (!off) setMsg({ message: getQuotePool(hubKey)[0], source: 'quote' }) })
-    return () => { off = true }
-  }, [hubKey])
-  return (
-    <View style={[s.greet, { backgroundColor: tint(accent, 0.1), borderColor: tint(accent, 0.28) }, smooth]}>
-      <View style={[s.greetIcon, { backgroundColor: accent }]}><Text style={s.greetQuote}>{'\u201C'}</Text></View>
-      <View style={{ flex: 1 }}>
-        <Text style={[s.eyebrow, { color: accent, marginBottom: 4 }]}>
-          {(msg.source === 'user' ? 'A note for you' : msg.source === 'team' ? 'From the team' : 'Welcome back') + (roleTitle ? ` \u00B7 ${roleTitle}` : '')}
-        </Text>
-        <Text style={[s.greetText, { color: colors.textPrimary }]}>{msg.message || ' '}</Text>
-      </View>
-    </View>
-  )
-}
-
 // ── Surfaces ─────────────────────────────────────────────────────────────
 export function Panel({ children, style }) {
-  const { colors, isDark } = useTheme()
+  const { colors } = useTheme()
   return (
-    <View style={[{ backgroundColor: colors.surface, borderRadius: radius.card, padding: 16, ...smooth }, isDark ? { borderWidth: 1, borderColor: colors.border } : shadows.card, style]}>
+    <View style={[{ backgroundColor: colors.surface, borderRadius: radius.card, padding: 16, borderWidth: 1, borderColor: colors.border, ...smooth }, style]}>
       {children}
     </View>
   )
 }
 
-export function SectionTitle({ eyebrow, title, caption }) {
+export function SectionTitle({ title, caption }) {
   const { colors } = useTheme()
   return (
     <View style={{ marginBottom: 12 }}>
-      {!!eyebrow && <Text style={[s.eyebrow, { color: colors.textSecondary }]}>{eyebrow}</Text>}
       <Text accessibilityRole="header" style={[s.sectionTitle, { color: colors.textPrimary }]}>{title}</Text>
       {!!caption && <Text style={[s.caption, { color: colors.textSecondary }]}>{caption}</Text>}
     </View>
@@ -164,19 +129,18 @@ export function Dot({ status, size = 8 }) {
 }
 
 // ── Numbers ──────────────────────────────────────────────────────────────
-export function Glance({ items, accent }) {
+export function Glance({ items }) {
   const { colors } = useTheme()
-  const st = useStatus()
   return (
-    <View style={[s.glance, { backgroundColor: tint(accent, 0.06), borderColor: tint(accent, 0.22) }, smooth]}>
-      {items.map((it, i) => (
-        <View key={it.key || it.label} style={[s.glanceItem, i > 0 && { borderLeftWidth: 1, borderLeftColor: colors.border, paddingLeft: 12 }]}>
-          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5, marginBottom: 4 }}>
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
+      {items.map(it => (
+        <View key={it.key || it.label} style={[s.glanceCard, { backgroundColor: colors.surface, borderColor: colors.border }, smooth]}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
             {!!it.health && <Dot status={it.health === 'critical' ? 'red' : it.health === 'warn' ? 'yellow' : 'green'} size={7} />}
             <Text style={[s.glanceLabel, { color: colors.textSecondary }]} numberOfLines={2}>{it.label}</Text>
           </View>
-          <Text style={[s.glanceValue, { color: isZeroish(it.value) ? colors.textSecondary : accent }]} numberOfLines={1} adjustsFontSizeToFit>{it.value}</Text>
-          {!!it.sub && <Text style={[s.small, { color: colors.textSecondary }]} numberOfLines={2}>{it.sub}</Text>}
+          <Text style={[s.glanceValue, { color: isZeroish(it.value) ? colors.textSecondary : colors.textPrimary }]} numberOfLines={1} adjustsFontSizeToFit>{it.value}</Text>
+          {!!it.sub && <Text style={[s.glanceLabel, { color: colors.textSecondary }]} numberOfLines={2}>{it.sub}</Text>}
         </View>
       ))}
     </View>
@@ -185,12 +149,13 @@ export function Glance({ items, accent }) {
 
 export function Stats({ cells, columns = 2 }) {
   const { colors } = useTheme()
+  const ink = useInk()
   const gap = 10
   return (
     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap }}>
       {cells.map(c => {
         const zero = isZeroish(c.value)
-        const tone = c.accent || colors.textPrimary
+        const tone = ink(c.accent)
         const Icon = c.icon
         return (
           <View key={c.key || c.label} style={[s.cell, { backgroundColor: colors.surfaceAlt, borderColor: colors.border, flexBasis: columns === 1 ? '100%' : columns === 3 ? '31%' : '47.5%', flexGrow: 1 }, smooth]}>
@@ -260,6 +225,7 @@ export function Trend({ data = [], accent, empty = 'Not enough real data yet to 
 // Table rows, stacked for a phone. `cols` is [primary, ...secondary].
 export function Rows({ rows = [], empty = 'Nothing here yet.', accent }) {
   const { colors } = useTheme()
+  const ink = useInk()
   if (!rows.length) return <Text style={[s.caption, { color: colors.textSecondary, marginTop: 0 }]}>{empty}</Text>
   return (
     <View style={{ gap: 8 }}>
@@ -270,7 +236,7 @@ export function Rows({ rows = [], empty = 'Nothing here yet.', accent }) {
             {!!r.sub && <Text style={[s.small, { color: colors.textSecondary }]}>{r.sub}</Text>}
             {(r.meta || []).map((m, j) => <Text key={j} style={[s.small, { color: colors.textSecondary }]}>{m}</Text>)}
           </View>
-          {r.value !== undefined && <Text style={[s.rowValue, { color: accent || colors.textPrimary }]}>{r.value}</Text>}
+          {r.value !== undefined && <Text style={[s.rowValue, { color: ink(accent) }]}>{r.value}</Text>}
           {!!r.right && r.right}
         </View>
       ))}
@@ -351,19 +317,19 @@ const WINDOWS = [{ key: 'day', label: 'Day' }, { key: 'week', label: 'Week' }, {
 
 export function Comparison({ entityLabel, value, topValue, lowestValue, lastPeriodValue, unit = '', higherIsBetter = true, window: win, onWindowChange, accent, emptyNote }) {
   const { colors } = useTheme()
+  const ink = useInk()
   const noun = win === 'day' ? 'today' : win === 'week' ? 'this week' : win === 'month' ? 'this month' : 'this year'
   const copy = buildComparisonCopy({ value, topValue, lowestValue, lastPeriodValue, unit, higherIsBetter, noun, periodLabel: `last ${win}` })
   const rows = [[Trophy, copy.vsTop], [Users, copy.vsLowest], [TrendingUp, copy.vsSelf]]
   return (
     <Panel>
-      <Text style={[s.eyebrow, { color: colors.textSecondary }]}>{'What You\u2019ve Got vs What You\u2019re Missing'}</Text>
       <Text style={[s.sectionTitle, { color: colors.textPrimary, marginBottom: 10 }]}>{entityLabel || 'This period'}</Text>
       <Chips options={WINDOWS} value={win} onChange={onWindowChange} accent={accent} />
       {!!emptyNote && <Text style={[s.caption, { color: colors.textSecondary }]}>{emptyNote}</Text>}
       <View style={{ gap: 8, marginTop: 12 }}>
         {rows.map(([Icon, text], i) => (
           <View key={i} style={[s.row, { backgroundColor: colors.surfaceAlt, borderColor: colors.border, alignItems: 'flex-start' }, smooth]}>
-            <View style={[s.cellIcon, { backgroundColor: tint(accent, 0.12), borderColor: 'transparent' }]}><Icon size={14} color={accent} /></View>
+            <View style={[s.cellIcon, { backgroundColor: tint(accent, 0.12), borderColor: 'transparent' }]}><Icon size={14} color={ink(accent)} /></View>
             <Text style={[s.rowTitle, { color: colors.textPrimary, flex: 1, fontFamily: fonts.sans, lineHeight: 20 }]}>{text}</Text>
           </View>
         ))}
@@ -680,6 +646,7 @@ export function GoalsPanel({ block, accent, team }) {
 // Month grid with a dot count per day (the website's due-date calendar).
 export function MiniCalendar({ team, accent, canViewAll }) {
   const { colors } = useTheme()
+  const ink = useInk()
   const [scope, setScope] = useState('team')
   const [counts, setCounts] = useState(new Map())
   const [cursor, setCursor] = useState(() => { const d = new Date(); return new Date(d.getFullYear(), d.getMonth(), 1) })
@@ -703,9 +670,9 @@ export function MiniCalendar({ team, accent, canViewAll }) {
     <View>
       {canViewAll && <View style={{ marginBottom: 10 }}><Chips accent={accent} value={scope} onChange={setScope} options={[{ key: 'team', label: 'This team' }, { key: 'all', label: 'UBP-wide' }]} /></View>}
       <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
-        <TouchableOpacity hitSlop={12} onPress={() => setCursor(new Date(y, mo - 1, 1))}><Text style={[s.rowTitle, { color: accent, fontSize: 18 }]}>{'\u2039'}</Text></TouchableOpacity>
+        <TouchableOpacity hitSlop={12} onPress={() => setCursor(new Date(y, mo - 1, 1))}><Text style={[s.rowTitle, { color: ink(accent), fontSize: 18 }]}>{'\u2039'}</Text></TouchableOpacity>
         <Text style={[s.rowTitle, { color: colors.textPrimary }]}>{cursor.toLocaleDateString('en-IE', { month: 'long', year: 'numeric' })}</Text>
-        <TouchableOpacity hitSlop={12} onPress={() => setCursor(new Date(y, mo + 1, 1))}><Text style={[s.rowTitle, { color: accent, fontSize: 18 }]}>{'\u203A'}</Text></TouchableOpacity>
+        <TouchableOpacity hitSlop={12} onPress={() => setCursor(new Date(y, mo + 1, 1))}><Text style={[s.rowTitle, { color: ink(accent), fontSize: 18 }]}>{'\u203A'}</Text></TouchableOpacity>
       </View>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap' }}>
         {['M', 'T', 'W', 'T', 'F', 'S', 'S'].map((d, i) => <Text key={i} style={[s.small, { width: '14.285%', textAlign: 'center', color: colors.textSecondary, marginTop: 0 }]}>{d}</Text>)}
@@ -785,7 +752,7 @@ export function Faq({ hubKey, accent }) {
   const [open, setOpen] = useState(-1)
   return (
     <Panel>
-      <SectionTitle eyebrow="Help" title="FAQ" caption="Quick answers for this dashboard. Still stuck? Use Requests to ask another team, or tell your lead." />
+      <SectionTitle title="FAQ" caption="Quick answers for this dashboard. Still stuck? Use Requests to ask another team, or tell your lead." />
       <View style={{ gap: 8 }}>
         {items.map((it, i) => (
           <TouchableOpacity key={i} activeOpacity={0.8} onPress={() => setOpen(open === i ? -1 : i)} accessibilityRole="button" accessibilityState={{ expanded: open === i }}
@@ -808,7 +775,7 @@ export function TeamSections({ team, accent, block, hubLabel, canViewAll = false
     <>
       {!hideTasks && (
         <Panel>
-          <SectionTitle eyebrow="Team" title={taskTitle} caption={taskCaption || `Targets, batches and delegated work for ${hubLabel}.`} />
+          <SectionTitle title={taskTitle} caption={taskCaption || `Targets, batches and delegated work for ${hubLabel}.`} />
           <Stats columns={3} cells={[
             { key: 'todo', label: 'To do', value: fmt(block.tasks.filter(t => t.status === 'todo').length), icon: ListChecks },
             { key: 'prog', label: 'In progress', value: fmt(block.tasks.filter(t => t.status === 'in_progress').length), icon: TrendingUp, accent: '#B45309' },
@@ -822,21 +789,21 @@ export function TeamSections({ team, accent, block, hubLabel, canViewAll = false
       {!hideActivity && (
         <>
           <Panel>
-            <SectionTitle eyebrow="Calendar" title="Due-date calendar" caption={`Tasks due for ${hubLabel}.`} />
+            <SectionTitle title="Due-date calendar" caption={`Tasks due for ${hubLabel}.`} />
             <MiniCalendar team={team} accent={accent} canViewAll={canViewAll} />
           </Panel>
           <Panel>
-            <SectionTitle eyebrow="Activity" title="Activity heatmap" caption={`Per-day activity for ${hubLabel} over the last 26 weeks.`} />
+            <SectionTitle title="Activity heatmap" caption={`Per-day activity for ${hubLabel} over the last 26 weeks.`} />
             <ActivityHeatmap team={team} accent={accent} />
           </Panel>
         </>
       )}
       <Panel>
-        <SectionTitle eyebrow="Teamwork" title="Requests" caption="Hand a task to another team, or ask for access. Approving a handoff moves it to that team's board." />
+        <SectionTitle title="Requests" caption="Hand a task to another team, or ask for access. Approving a handoff moves it to that team's board." />
         <RequestPanel team={team} block={block} accent={accent} />
       </Panel>
       <Panel>
-        <SectionTitle eyebrow="Goals" title="Goals" caption={`This month's goals for ${hubLabel}, set and tracked by a team lead.`} />
+        <SectionTitle title="Goals" caption={`This month's goals for ${hubLabel}, set and tracked by a team lead.`} />
         <GoalsPanel team={team} block={block} accent={accent} />
       </Panel>
       <Faq hubKey={team} accent={accent} />
@@ -845,22 +812,16 @@ export function TeamSections({ team, accent, block, hubLabel, canViewAll = false
 }
 
 const s = StyleSheet.create({
-  eyebrow: { fontFamily: fonts.sansBold, fontSize: 10.5, letterSpacing: 0.9, textTransform: 'uppercase' },
-  sectionTitle: { fontFamily: fonts.serif, fontSize: 21, marginTop: 2 },
+  sectionTitle: { fontFamily: fonts.serif, fontSize: 19 },
   caption: { fontFamily: fonts.sans, fontSize: 12.5, lineHeight: 18, marginTop: 6 },
   small: { fontFamily: fonts.sans, fontSize: 11.5, lineHeight: 16, marginTop: 4 },
   errorBox: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderRadius: radius.button, padding: 12 },
   errorText: { flex: 1, fontFamily: fonts.sans, fontSize: 13, lineHeight: 18 },
-  greet: { flexDirection: 'row', alignItems: 'center', gap: 14, borderWidth: 1, borderRadius: 14, padding: 16 },
-  greetIcon: { width: 38, height: 38, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
-  greetQuote: { fontFamily: fonts.serif, fontSize: 22, color: '#FFFFFF', lineHeight: 28 },
-  greetText: { fontFamily: fonts.serifItalic, fontSize: 16, lineHeight: 23 },
   note: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, borderWidth: 1, borderStyle: 'dashed', borderRadius: 10, padding: 12 },
   noteText: { flex: 1, fontFamily: fonts.sans, fontSize: 12.5, lineHeight: 18 },
-  glance: { flexDirection: 'row', borderWidth: 1, borderRadius: 14, padding: 14, gap: 12 },
-  glanceItem: { flex: 1, minWidth: 0 },
-  glanceLabel: { fontFamily: fonts.sansBold, fontSize: 10, letterSpacing: 0.6, textTransform: 'uppercase', flexShrink: 1 },
-  glanceValue: { fontFamily: fonts.serif, fontSize: 24 },
+  glanceCard: { flexBasis: '47.5%', flexGrow: 1, borderWidth: 1, borderRadius: radius.card, padding: 14 },
+  glanceLabel: { fontFamily: fonts.sans, fontSize: 12.5, lineHeight: 17, flexShrink: 1 },
+  glanceValue: { fontFamily: fonts.serif, fontSize: 28, marginTop: 4 },
   cell: { borderWidth: 1, borderRadius: 10, padding: 12, gap: 8, minWidth: 0 },
   cellIcon: { width: 26, height: 26, borderRadius: 8, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   cellLabel: { fontFamily: fonts.sansSemiBold, fontSize: 12, lineHeight: 16, flex: 1 },

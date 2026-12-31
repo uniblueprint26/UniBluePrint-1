@@ -31,6 +31,7 @@ import { navigationRef } from './src/navigation/navigationRef'
 import LoadingScreen from './src/components/ui/LoadingScreen'
 import ErrorBoundary from './src/components/ErrorBoundary'
 import ReportProvider from './src/components/safety/ReportProvider'
+import { ChoiceSheetHost } from './src/components/ui/ChoiceSheet'
 import OfflineBanner from './src/components/ui/OfflineBanner'
 import UpdateBanner from './src/components/ui/UpdateBanner'
 import { refreshAppFlags } from './src/hooks/useAppFlags'
@@ -227,6 +228,7 @@ function AppChrome() {
       <NavigationContainer ref={navigationRef} linking={linking} fallback={null} theme={navTheme}>
         <RootNavigator />
       </NavigationContainer>
+      <ChoiceSheetHost />
       <OfflineBanner />
       <UpdateBanner />
     </ReportProvider>

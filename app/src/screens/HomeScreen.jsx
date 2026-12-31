@@ -6,6 +6,7 @@ import { CheckCircle2 } from 'lucide-react-native'
 import { useFocusEffect } from '@react-navigation/native'
 import PortalSwitcher from '../components/ui/PortalSwitcher'
 import UBPLogo from '../components/ui/UBPLogo'
+import { showChoices } from '../components/ui/ChoiceSheet'
 import AppHeader from '../components/ui/AppHeader'
 import HomeHero from '../components/home/HomeHero'
 import { AudienceTabs, ComposerBar } from '../components/home/FeedControls'
@@ -124,10 +125,7 @@ export default function HomeScreen({ navigation }) {
       // the stack every time. popTo pops back to it when present and pushes
       // it when it isn't.
       if (choices.length > 1) {
-        Alert.alert('Choose a workspace', undefined, [
-          ...choices.slice(0, 8).map(c => ({ text: c.label, onPress: () => openChoice(c) })),
-          { text: 'Cancel', style: 'cancel', onPress: () => setPortalMode('personal') },
-        ])
+        showChoices('Choose a workspace', choices.map(c => ({ text: c.label, onPress: () => openChoice(c) })), { onCancel: () => setPortalMode('personal') })
         return
       }
       if (choices[0]) openChoice(choices[0])
@@ -139,7 +137,9 @@ export default function HomeScreen({ navigation }) {
   const [activeNavKey, setActiveNavKey] = useState('dashboard')
   useFocusEffect(useCallback(() => {
     setActiveNavKey('dashboard')
-  }, []))
+    // Back on Home means back on My Blueprint, however the person left their dashboard.
+    setPortalMode('personal')
+  }, [setPortalMode]))
 
   // ── Home feed state ────────────────────────────────────────────────────
   // feedPosts grows via real cursor pagination (fetchFeedPage's `before`),

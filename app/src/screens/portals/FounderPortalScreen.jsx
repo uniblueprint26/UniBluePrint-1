@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { ArrowRight, CheckCircle2, ChevronRight, Clock, Image as ImageIcon, Inbox, Newspaper, Plus, Receipt, ShieldAlert, Sparkles, Trash2, Users, X } from 'lucide-react-native'
 import Card from '../../components/ui/Card'
 import SwitchesPanel from '../../components/portals/SwitchesPanel'
-import ScreenHeader from '../../components/ui/ScreenHeader'
+import PortalBar from '../../components/portals/PortalBar'
 import StatTile, { StatTileRow } from '../../components/ui/StatTile'
 import PartnerTieringAdmin from '../../components/portals/PartnerTieringAdmin'
 import { spacing } from '../../constants/theme'
@@ -161,14 +161,7 @@ export default function FounderPortalScreen({ navigation }) {
 
   return (
     <View style={styles.screen}>
-      <ScreenHeader
-        variant="navy"
-        eyebrow="FOUNDER DASHBOARD"
-        exitTo={{ label: 'My Blueprint', onPress: backToMyBlueprint }}
-        title="Platform Overview"
-        style={styles.header}
-        titleStyle={styles.headerTitle}
-      />
+      <PortalBar title="Founder tools" onBack={() => (navigation.canGoBack?.() ? navigation.goBack() : backToMyBlueprint())} />
 
       <ScrollView
         automaticallyAdjustKeyboardInsets

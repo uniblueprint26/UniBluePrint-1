@@ -125,7 +125,7 @@ function sectionsFor(audience, roles = {}) {
       items: [
         { key: 'priority', label: 'Priority events', Icon: Ticket, ...H('Priorities') },
         { key: 'live', label: 'Live', Icon: Radio, ...H('LiveArchive') },
-        { key: 'awards', label: 'UBP Awards', Icon: Trophy, ...H('AwardsVoting') },
+        { key: 'awards', label: 'UBP Awards', Icon: Trophy, ...AD('AwardsVoting') },
       ],
     },
     {

@@ -7,7 +7,7 @@ import {
 } from 'lucide-react-native'
 
 import Card from '../../components/ui/Card'
-import ScreenHeader from '../../components/ui/ScreenHeader'
+import PortalBar from '../../components/portals/PortalBar'
 import StatTile, { StatTileRow } from '../../components/ui/StatTile'
 import PartnerTieringAdmin from '../../components/portals/PartnerTieringAdmin'
 import { fonts, spacing, radius } from '../../constants/theme'
@@ -106,14 +106,7 @@ export default function FinancePortalScreen({ navigation }) {
 
   return (
     <View style={styles.screen}>
-      <ScreenHeader
-        variant="navy"
-        eyebrow="FINANCE DASHBOARD"
-        exitTo={{ label: 'My Blueprint', onPress: backToMyBlueprint }}
-        title="Revenue & Payouts"
-        style={styles.header}
-        titleStyle={styles.headerTitle}
-      />
+      <PortalBar title="Finance tools" onBack={() => (navigation.canGoBack?.() ? navigation.goBack() : backToMyBlueprint())} />
 
       <ScrollView
         automaticallyAdjustKeyboardInsets
@@ -321,8 +314,6 @@ function __gs_styles(colors) {
   return StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   scrollView: { flex: 1 },
-  header: { backgroundColor: colors.chromeBg, paddingHorizontal: spacing.md, paddingBottom: spacing.md },
-  headerTitle: { fontFamily: fonts.serif, fontSize: 28, color: colors.chromeFg },
 
   scroll: { paddingHorizontal: spacing.md, paddingTop: spacing.lg },
   sectionRow: { flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 10 },

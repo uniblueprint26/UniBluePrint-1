@@ -447,7 +447,7 @@ function getStyles(colors) {
   headerBtn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
   headerTitle: { fontFamily: fonts.serif, fontSize: 17, color: colors.textPrimary },
 
-  scroll: { paddingHorizontal: spacing.md, paddingTop: spacing.sm },
+  scroll: { paddingHorizontal: spacing.md },
   pageSubtitle: { fontFamily: fonts.sans, fontSize: 14, color: colors.muted, marginTop: 4, lineHeight: 20 },
 
   sectionLabel: { fontFamily: fonts.sansSemiBold, fontSize: 12, color: colors.textSecondary, marginTop: spacing.xl, marginBottom: 12, textTransform: 'uppercase', letterSpacing: 0.4 },
