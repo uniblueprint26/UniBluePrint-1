@@ -6,9 +6,13 @@ import { AuthProvider } from './context/AuthContext'
 import ErrorBoundary from './components/ErrorBoundary'
 import App from './App'
 import { initErrorReporting } from './lib/errorReporting'
+import { confirmLanding } from './lib/confirmLanding'
 import './index.css'
 
 initErrorReporting()
+
+const landing = confirmLanding(window.location)
+if (landing) window.history.replaceState(null, '', landing)
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

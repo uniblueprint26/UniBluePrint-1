@@ -70,8 +70,8 @@ export default function NwApp() {
             <section className="ap-card ap-note" role="status">
               <b>{expired ? 'This link has been used or is too old' : 'Your email is confirmed'}</b>
               <span>{expired
-                ? 'You may already be confirmed. Open UBP and sign in. If that does not work, ask for a new link in the app.'
-                : 'Open UBP on your phone and sign in.'}</span>
+                ? 'You may already be confirmed. Go back to the UniBlueprint app and sign in. If that does not work, ask for a new link in the app.'
+                : 'You are all set. Go back to the UniBlueprint app and sign in.'}</span>
               <Link to="/sign-in">Sign in on the website</Link>
             </section>
           )}
