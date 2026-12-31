@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { View, Text, TouchableOpacity, StyleSheet, ScrollView, Switch, ActivityIndicator } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import AsyncStorage from '@react-native-async-storage/async-storage'
@@ -57,6 +57,7 @@ export default function OnboardingScreen({ onFinish }) {
   const { prefs, save } = useNotificationPrefs(user?.id)
   const [i, setI] = useState(0)
   const [focus, setFocus] = useState('')
+  const savedFocus = useRef('')
   const [calendar, setCalendar] = useState('')
   const [asking, setAsking] = useState(false)
 
@@ -70,9 +71,12 @@ export default function OnboardingScreen({ onFinish }) {
   const titles = ['One more thing', 'Notifications', 'Tune what you hear', 'Your calendar', `The ${placesWord} places`, 'You are set']
   const last = i === titles.length - 1
 
-  async function saveFocus(next) {
-    setFocus(next)
-    try { await supabase.auth.updateUser({ data: { home_focus: next } }) } catch { /* best effort */ }
+  // Saved once, when the person moves on. It used to save on every tap, and someone
+  // trying the options quickly was refused by the server for sending too many requests.
+  function saveFocus() {
+    if (!focus || focus === savedFocus.current) return
+    savedFocus.current = focus
+    supabase.auth.updateUser({ data: { home_focus: focus } }).catch(() => {})
   }
 
   async function connectCalendar() {
@@ -86,6 +90,7 @@ export default function OnboardingScreen({ onFinish }) {
   // There is no skip here. The person can still choose Don't Allow in the prompt.
   async function onNext() {
     if (last) return finish()
+    if (i === 0) saveFocus()
     if (i === 3 && !calendar) await connectCalendar()
     setI(v => v + 1)
   }
@@ -132,7 +137,7 @@ export default function OnboardingScreen({ onFinish }) {
                   <TouchableOpacity
                     key={o.key}
                     activeOpacity={0.8}
-                    onPress={() => saveFocus(o.key)}
+                    onPress={() => setFocus(o.key)}
                     accessibilityRole="button"
                     accessibilityState={{ selected: on }}
                     style={[s.option, { backgroundColor: on ? 'rgba(255,255,255,0.16)' : card, borderColor: on ? fg : 'transparent' }]}

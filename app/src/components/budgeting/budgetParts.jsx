@@ -1,6 +1,7 @@
 import DragSheet from '../ui/DragSheet'
 import { useState, useEffect } from 'react'
-import { ScrollView, View, Text, TextInput, TouchableOpacity, KeyboardAvoidingView, Platform, Linking, Modal, ActivityIndicator } from 'react-native'
+import { ScrollView, View, Text, TextInput, TouchableOpacity, Linking, Modal, ActivityIndicator } from 'react-native'
+import KeyboardView from '../ui/KeyboardView'
 import { Target, Plus, Minus, ChevronDown, ChevronUp, ExternalLink, CheckCircle, X } from 'lucide-react-native'
 import Card from '../ui/Card'
 import { fonts } from '../../constants/theme'
@@ -202,7 +203,7 @@ export function AddToGoalSheet({ visible, goal, onClose, onAdded }) {
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={sheet.backdrop}>
+      <KeyboardView style={sheet.backdrop}>
         <DragSheet onClose={onClose} style={sheet.sheet}>
           <View style={sheet.headerRow}>
             <Text style={sheet.title}>Add to {goal.name}</Text>
@@ -229,7 +230,7 @@ export function AddToGoalSheet({ visible, goal, onClose, onAdded }) {
             {saving ? <ActivityIndicator color={colors.accentFg} /> : <Text style={sheet.submitBtnText}>Add to Goal</Text>}
           </TouchableOpacity>
         </DragSheet>
-      </KeyboardAvoidingView>
+      </KeyboardView>
     </Modal>
   )
 }
@@ -255,7 +256,7 @@ export function AddExpenseSheet({ visible, onClose, categories, onAdd }) {
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={sheet.backdrop}>
+      <KeyboardView style={sheet.backdrop}>
         <DragSheet onClose={onClose} style={sheet.sheet}>
           <View style={sheet.headerRow}>
             <Text style={sheet.title}>Add expense</Text>
@@ -306,7 +307,7 @@ export function AddExpenseSheet({ visible, onClose, categories, onAdd }) {
             <Text style={sheet.submitBtnText}>Add expense</Text>
           </TouchableOpacity>
         </DragSheet>
-      </KeyboardAvoidingView>
+      </KeyboardView>
     </Modal>
   )
 }
@@ -341,7 +342,7 @@ export function AddGoalSheet({ visible, onClose, onCreate }) {
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={sheet.backdrop}>
+      <KeyboardView style={sheet.backdrop}>
         <DragSheet onClose={onClose} style={sheet.sheet}>
           <View style={sheet.headerRow}>
             <Text style={sheet.title}>New Goal</Text>
@@ -396,7 +397,7 @@ export function AddGoalSheet({ visible, onClose, onCreate }) {
             </TouchableOpacity>
           </ScrollView>
         </DragSheet>
-      </KeyboardAvoidingView>
+      </KeyboardView>
     </Modal>
   )
 }

@@ -23,7 +23,7 @@ async function ping() {
   try {
     const ctl = typeof AbortController !== 'undefined' ? new AbortController() : null
     const timer = ctl ? setTimeout(() => ctl.abort(), 6000) : null
-    await fetch(HEALTH_URL, { method: 'GET', signal: ctl?.signal })
+    await fetch(HEALTH_URL, { method: 'GET', headers: { apikey: process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY || '' }, signal: ctl?.signal })
     if (timer) clearTimeout(timer)
     misses = 0
     set(true)

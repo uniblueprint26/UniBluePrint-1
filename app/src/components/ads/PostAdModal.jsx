@@ -6,9 +6,9 @@
  */
 import { useState, useEffect, useRef } from 'react'
 import {
-  View, Text, TouchableOpacity, TextInput,
-  Modal, KeyboardAvoidingView, Platform, ScrollView, Alert, StyleSheet,
+  View, Text, TouchableOpacity, TextInput, Modal, ScrollView, Alert, StyleSheet,
 } from 'react-native'
+import KeyboardView from '../ui/KeyboardView'
 import { X, Globe, ShoppingBag } from 'lucide-react-native'
 import ImageUploader from '../ui/ImageUploader'
 import BoardListingCheckoutModal from '../boards/BoardListingCheckoutModal'
@@ -118,7 +118,7 @@ export default function PostAdModal({ visible, onClose }) {
 
   return (
     <Modal visible={visible} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardView style={{ flex: 1 }}>
         <View style={m.container}>
           <View style={m.header}>
             <View style={{ flex: 1 }}>
@@ -199,7 +199,7 @@ export default function PostAdModal({ visible, onClose }) {
             </Text>
           </ScrollView>
         </View>
-      </KeyboardAvoidingView>
+      </KeyboardView>
 
       <BoardListingCheckoutModal ref={checkoutRef} />
     </Modal>

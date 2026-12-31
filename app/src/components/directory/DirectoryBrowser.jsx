@@ -40,7 +40,7 @@ function PersonCard({ person, viewerInterests, query, follows, onOpenProfile }) 
   const shared = sharedInterests(viewerInterests, person)
   const hasShared = shared.length > 0
   const chips = (hasShared ? shared : (person.interests || [])).slice(0, 3)
-  const name = person.full_name || 'UniBlueprint student'
+  const name = person.full_name || 'A UBP member'
   return (
     <Card style={s.card}>
       <View style={s.cardTop}>
@@ -81,7 +81,7 @@ function CourseRow({ people, follows, onOpenProfile }) {
           <View key={p.id} style={[s.courseCard, { backgroundColor: colors.surface, borderColor: colors.border }, isDark ? null : s.courseShadow]}>
             <TouchableOpacity activeOpacity={0.7} onPress={() => onOpenProfile(p)} style={s.courseId} accessibilityRole="button">
               <Avatar person={p} size={40} />
-              <Text style={[s.courseName, { color: colors.textPrimary }]} numberOfLines={1}>{p.full_name || 'Student'}</Text>
+              <Text style={[s.courseName, { color: colors.textPrimary }]} numberOfLines={1}>{p.full_name || 'Member'}</Text>
               <Text style={[s.courseYear, { color: colors.textSecondary }]} numberOfLines={1}>{p.year_of_study || ' '}</Text>
             </TouchableOpacity>
             <FollowButton compact following={follows.isFollowing(p.id)} onPress={() => follows.toggleFollow(p.id)} name={p.full_name} />

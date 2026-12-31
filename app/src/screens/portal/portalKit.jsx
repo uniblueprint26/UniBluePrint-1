@@ -1,5 +1,6 @@
 import { createContext, useContext } from 'react'
-import { Image, Modal, Pressable, ScrollView, Text, TextInput, TouchableOpacity, View, KeyboardAvoidingView, Platform } from 'react-native'
+import { Image, Modal, Pressable, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import KeyboardView from '../../components/ui/KeyboardView'
 import Svg, { Circle, Defs, LinearGradient, Line as SvgLine, Path, Stop, Text as SvgText } from 'react-native-svg'
 import { Check } from 'lucide-react-native'
 import { fonts, radius, smooth } from '../../constants/theme'
@@ -259,13 +260,13 @@ export function Sheet({ title, onClose, children }) {
   const { colors } = useTheme()
   return (
     <Modal transparent animationType="slide" onRequestClose={onClose} visible>
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1, justifyContent: 'flex-end' }}>
+      <KeyboardView style={{ flex: 1, justifyContent: 'flex-end' }}>
         <Pressable onPress={onClose} style={{ ...StyleAbsolute, backgroundColor: 'rgba(0,0,0,0.45)' }} accessibilityLabel="Close" />
         <View style={{ maxHeight: '88%', backgroundColor: colors.surface, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 18, paddingBottom: 30 }}>
           <Txt weight="serif" size={22} style={{ marginBottom: 12 }}>{title}</Txt>
           <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>{children}</ScrollView>
         </View>
-      </KeyboardAvoidingView>
+      </KeyboardView>
     </Modal>
   )
 }

@@ -10,11 +10,13 @@
  * Props:
  *   bucket       — Supabase Storage bucket name
  *   storagePath  — path within the bucket, e.g. `${userId}/avatar.jpg`
- *   currentUrl   — existing public URL shown as preview (file deleted before re-upload
- *                  when path changes; with fixed paths + upsert, deletion is skipped)
- *   onUpload     — (url: string) => void — called with public URL on success
+ *   currentUrl   — existing public URL shown as preview
+ *   onUpload     — (url: string) => void or a promise. Called with the public URL on success.
+ *                  If it throws, the member sees the error and can retry.
  *   label        — optional label above the picker (default 'Photo')
  *   size         — preview circle diameter in px (default 80)
+ *   autoUpload   — upload as soon as a photo is picked, with no second button. Used for
+ *                  the profile photo, where the crop screen is already the confirm step.
  */
 
 import { useState } from 'react'
@@ -49,24 +51,6 @@ const MAX_DIM = {
 
 const MAX_BYTES = 5 * 1024 * 1024  // 5 MB
 
-// ── Helpers ───────────────────────────────────────────────────────────────────
-
-/**
- * Extract the storage object path from a Supabase public URL.
- * e.g. https://xxx.supabase.co/storage/v1/object/public/profile-pictures/uid/avatar.jpg
- *   → "uid/avatar.jpg"
- * Returns null if the URL doesn't match the expected pattern.
- */
-function pathFromPublicUrl(url, bucket) {
-  try {
-    const marker = `/object/public/${bucket}/`
-    const idx    = url.indexOf(marker)
-    return idx === -1 ? null : url.slice(idx + marker.length)
-  } catch {
-    return null
-  }
-}
-
 // ── Component ─────────────────────────────────────────────────────────────────
 
 export default function ImageUploader({
@@ -76,13 +60,14 @@ export default function ImageUploader({
   onUpload,
   label       = 'Photo',
   size        = 80,
+  autoUpload  = false,
 }) {
   const { colors } = useTheme()
   const s = getStyles(colors)
   const [localUri,  setLocalUri]  = useState(null)   // picked, awaiting user confirmation
   const [uploading, setUploading] = useState(false)
   const [errorMsg,  setErrorMsg]  = useState(null)
-  const [uploaded,  setUploaded]  = useState(false)  // true once this session uploaded
+  const [uploaded,  setUploaded]  = useState(null)   // the photo's URL once this session uploaded
 
   // ── Pick ────────────────────────────────────────────────────────────────────
 
@@ -112,34 +97,23 @@ export default function ImageUploader({
 
     const asset = result.assets[0]
 
-    // Pre-pick size check (fileSize may not be present on all devices)
-    if (asset.fileSize && asset.fileSize > MAX_BYTES) {
-      Alert.alert('File too large', 'Please choose an image under 5 MB.')
+    // Any picture type and any size is fine here, including iPhone HEIC photos.
+    // uploadImage() shrinks it and turns it into a JPEG, and checks the size after that.
+    if (asset.type && asset.type !== 'image') {
+      Alert.alert('Not a picture', 'Please choose a photo.')
       return
     }
 
-    // File type check — reject anything that isn't jpg/png/webp
-    const mime = (asset.mimeType || '').toLowerCase()
-    const uri  = (asset.uri     || '').toLowerCase()
-    const validType =
-      mime.startsWith('image/jpeg') || mime.startsWith('image/png') || mime.startsWith('image/webp') ||
-      uri.endsWith('.jpg') || uri.endsWith('.jpeg') || uri.endsWith('.png') || uri.endsWith('.webp')
-
-    if (!validType) {
-      Alert.alert('Unsupported format', 'Please choose a JPG, PNG, or WebP image.')
-      return
-    }
-
-    // Show local preview; user must confirm before upload
     setLocalUri(asset.uri)
     setErrorMsg(null)
-    setUploaded(false)
+    if (autoUpload) uploadImage(asset.uri)
   }
 
   // ── Upload ──────────────────────────────────────────────────────────────────
 
-  async function uploadImage() {
-    if (!localUri || uploading) return
+  async function uploadImage(pickedUri) {
+    const uri = typeof pickedUri === 'string' ? pickedUri : localUri
+    if (!uri || uploading) return
     setUploading(true)
     setErrorMsg(null)
 
@@ -147,7 +121,7 @@ export default function ImageUploader({
       // 1. Resize and compress
       const maxDim    = MAX_DIM[bucket] ?? 800
       const processed = await manipulateAsync(
-        localUri,
+        uri,
         [{ resize: { width: maxDim } }],
         { compress: 0.82, format: SaveFormat.JPEG },
       )
@@ -162,33 +136,36 @@ export default function ImageUploader({
         return
       }
 
-      // 4. Best-effort cleanup of previous file when the path will change.
-      //    For fixed-path uploads (profile avatars using upsert), skip deletion —
-      //    upsert overwrites in place and there is nothing to clean up.
-      if (currentUrl && !uploaded) {
-        const oldPath = pathFromPublicUrl(currentUrl, bucket)
-        const newPath = storagePath
-        if (oldPath && oldPath !== newPath) {
-          // Ignore errors — cleanup failure must not block the new upload
-          await supabase.storage.from(bucket).remove([oldPath]).catch(() => {})
-        }
-      }
-
-      // 5. Upload (upsert overwrites files at the same path)
+      // 4. Upload. The path can change between renders (many callers put the time in it),
+      //    so hold on to the one used here. Overwriting is only asked for on a fixed path
+      //    (…/avatar.jpg, …/photo.jpg). ad-images has no overwrite rule, so asking for it
+      //    there would be refused.
+      //    Other paths get a few extra letters, so choosing a second photo in the same
+      //    form never lands on the name of the first.
+      const fixed = !/\d{10,}/.test(storagePath.split('/').pop())
+      const path  = fixed ? storagePath : storagePath.replace(/(\.\w+)?$/, ext => `-${Math.random().toString(36).slice(2, 6)}${ext}`)
       const { error: uploadErr } = await supabase.storage
         .from(bucket)
-        .upload(storagePath, file.buffer, { contentType: 'image/jpeg', upsert: true })
+        .upload(path, file.buffer, { contentType: 'image/jpeg', upsert: fixed })
 
       if (uploadErr) throw uploadErr
 
-      // 6. Resolve public URL and report back
+      // 5. Resolve the public URL. On a fixed path the address never changes, so phones
+      //    would keep showing the old photo they already have. The version on the end
+      //    makes it a new address each time.
       const { data: { publicUrl } } = supabase.storage
         .from(bucket)
-        .getPublicUrl(storagePath)
+        .getPublicUrl(path)
+      const url = fixed ? `${publicUrl}?v=${Date.now()}` : publicUrl
 
-      setUploaded(true)
+      // 6. Hand it to the screen. A screen that saves it straight away can throw, and
+      //    then the member sees the error and Retry instead of a photo that was not saved.
+      await onUpload(url)
+
+      // The photo it replaced is left alone. Most forms only save when the member presses
+      // Save, so deleting it here left a broken picture on the live page if they did not.
+      setUploaded(url)
       setLocalUri(null)
-      onUpload(publicUrl)
 
     } catch {
       setErrorMsg('Upload failed. Please try again.')
@@ -204,8 +181,8 @@ export default function ImageUploader({
 
   // ── Render ──────────────────────────────────────────────────────────────────
 
-  // Preview hierarchy: local pick → current remote URL → empty
-  const previewUri = localUri ?? (uploaded ? null : currentUrl) ?? null
+  // Preview hierarchy: local pick → just uploaded → current remote URL → empty
+  const previewUri = localUri ?? uploaded ?? currentUrl ?? null
 
   return (
     <View style={s.root}>
@@ -231,9 +208,9 @@ export default function ImageUploader({
       </TouchableOpacity>
 
       {/* Confirm row — shown after picking, before upload */}
-      {localUri && !uploading && (
+      {localUri && !uploading && !autoUpload && (
         <View style={s.row}>
-          <TouchableOpacity accessibilityRole="button" style={s.uploadBtn} onPress={uploadImage} activeOpacity={0.8}>
+          <TouchableOpacity accessibilityRole="button" style={s.uploadBtn} onPress={() => uploadImage()} activeOpacity={0.8}>
             <Upload size={13} color={colors.accentFg} strokeWidth={2} />
             <Text style={s.uploadBtnText}>Upload</Text>
           </TouchableOpacity>
@@ -256,9 +233,16 @@ export default function ImageUploader({
       {!!errorMsg && !uploading && (
         <View style={s.errorWrap}>
           <Text style={s.errorText}>{errorMsg}</Text>
-          <TouchableOpacity accessibilityRole="button" onPress={uploadImage} activeOpacity={0.8}>
-            <Text style={s.retryText}>Retry</Text>
-          </TouchableOpacity>
+          <View style={s.row}>
+            <TouchableOpacity accessibilityRole="button" onPress={() => uploadImage()} activeOpacity={0.8} hitSlop={10}>
+              <Text style={s.retryText}>Retry</Text>
+            </TouchableOpacity>
+            {autoUpload && (
+              <TouchableOpacity accessibilityRole="button" onPress={cancelPick} activeOpacity={0.8} hitSlop={10}>
+                <Text style={s.retryText}>Cancel</Text>
+              </TouchableOpacity>
+            )}
+          </View>
         </View>
       )}
 

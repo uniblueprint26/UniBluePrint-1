@@ -334,7 +334,7 @@ export default function EvidenceBankScreen({ navigation }) {
       <AppHeader navigation={navigation} showBack />
 
       <ScrollView style={styles.scrollView} contentContainerStyle={[styles.scroll, { paddingBottom: 24 }]} keyboardShouldPersistTaps="handled">
-        <PageTitle title="Evidence Bank" subtitle="Your experiences, organised." style={{ paddingHorizontal: 0 }} />
+        <PageTitle title="Evidence Bank" subtitle="Your experiences, organised." />
 
         {/* Counts in one envelope card */}
         <View style={[styles.counts, { backgroundColor: paper.body, borderColor: paper.edge }]}>

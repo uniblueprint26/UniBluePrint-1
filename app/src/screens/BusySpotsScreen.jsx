@@ -115,7 +115,7 @@ export default function BusySpotsScreen({ navigation }) {
     return spots
       .filter(sp => !(sp.created_by && blocked.has(sp.created_by)))
       .filter(sp => filter === 'all' || sp.kind === filter)
-      .sort((a, b) => (rank[a.latest_level] ?? 3) - (rank[b.latest_level] ?? 3) || a.name.localeCompare(b.name))
+      .sort((a, b) => (rank[a.latest_level] ?? 3) - (rank[b.latest_level] ?? 3) || String(a.name || '').localeCompare(String(b.name || '')))
   }, [spots, blocked, filter])
 
   const spotReports = id => reports.filter(r => r.spot_id === id)

@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react'
-import { View, Text, TextInput, TouchableOpacity, KeyboardAvoidingView, Platform, ScrollView, Linking } from 'react-native'
+import { View, Text, TextInput, TouchableOpacity, ScrollView, Linking } from 'react-native'
+import KeyboardView from '../../components/ui/KeyboardView'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { User, Mail, Lock, GraduationCap, BookOpen, Briefcase, MapPin, Calendar, Eye, EyeOff, AlertCircle, ChevronLeft, Check, Users } from 'lucide-react-native'
 import { useAuth } from '../../context/AuthContext'
@@ -306,9 +307,8 @@ export default function SignUpScreen({ navigation }) {
   // ── Render ──────────────────────────────────────────────────────────────────
 
   return (
-    <KeyboardAvoidingView
+    <KeyboardView
       style={styles.screen}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <ScrollView
         ref={scrollRef}
@@ -1144,7 +1144,7 @@ export default function SignUpScreen({ navigation }) {
           )}
         </View>
       </ScrollView>
-    </KeyboardAvoidingView>
+    </KeyboardView>
   )
 }
 

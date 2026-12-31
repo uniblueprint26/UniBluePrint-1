@@ -1,6 +1,7 @@
 import DragSheet from '../ui/DragSheet'
 import { useState } from 'react'
-import { KeyboardAvoidingView, Modal, Platform, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { Modal, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import KeyboardView from '../ui/KeyboardView'
 import { Send, X } from 'lucide-react-native'
 import Button from '../ui/Button'
 import { useTheme } from '../../context/ThemeContext'
@@ -48,7 +49,7 @@ export function FindCoachModal({ visible, onClose, userId }) {
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={handleClose}>
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={fm.backdrop}>
+      <KeyboardView style={fm.backdrop}>
         <DragSheet onClose={handleClose} style={fm.sheet}>
           <View style={fm.headerRow}>
             <Text style={fm.title}>{sent ? 'Request sent' : 'Find Me A Coach'}</Text>
@@ -98,7 +99,7 @@ export function FindCoachModal({ visible, onClose, userId }) {
             </>
           )}
         </DragSheet>
-      </KeyboardAvoidingView>
+      </KeyboardView>
     </Modal>
   )
 }

@@ -13,10 +13,10 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react'
 import {
-  View, Text, TouchableOpacity, StyleSheet,
-  ScrollView, TextInput, KeyboardAvoidingView, Platform,
-  ActivityIndicator, Modal, Alert,
+  View, Text, TouchableOpacity, StyleSheet, ScrollView, TextInput, ActivityIndicator,
+  Modal, Alert,
 } from 'react-native'
+import KeyboardView from '../components/ui/KeyboardView'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useFocusEffect } from '@react-navigation/native'
 import {
@@ -33,7 +33,7 @@ import { useChat } from '../hooks/useChat'
 import { supabase } from '../lib/supabase'
 import ReportButton from '../components/safety/ReportButton'
 import { useReport } from '../components/safety/ReportProvider'
-import { blockUser } from '../lib/reporting'
+import { blockUser, useBlockedIds } from '../lib/reporting'
 import { moderationMessage } from '../lib/moderation'
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
@@ -67,8 +67,9 @@ export default function ChatRoomScreen({ navigation, route }) {
   const [moreVisible, setMoreVisible] = useState(false)
   const [sending,     setSending]     = useState(false)
   const scrollRef = useRef(null)
+  const blockedIds = useBlockedIds(userId)
 
-  const { roomId, messages, isLoading, error, sendMessage, markRead } = useChat({
+  const { roomId, messages: allMessages, isLoading, error, sendMessage, markRead } = useChat({
     contextType,
     contextId,
     roomName,
@@ -78,10 +79,15 @@ export default function ChatRoomScreen({ navigation, route }) {
     otherParticipantName: posterName,
   })
 
-  // Mark messages as read whenever this screen is focused
+  // Someone you blocked: their messages are hidden, here and in shared rooms.
+  const messages = blockedIds?.size ? allMessages.filter(m => !blockedIds.has(m.user_id)) : allMessages
+
+  // Mark messages as read whenever this screen is focused, and again as new ones arrive
+  // while it is open. Otherwise a chat you just read still showed as unread when you left.
+  const count = allMessages.length
   useFocusEffect(useCallback(() => {
-    markRead()
-  }, [markRead]))
+    if (count >= 0) markRead()
+  }, [markRead, count]))
 
   // Auto-scroll to bottom when new messages arrive
   useEffect(() => {
@@ -177,9 +183,8 @@ export default function ChatRoomScreen({ navigation, route }) {
   })
 
   return (
-    <KeyboardAvoidingView
+    <KeyboardView
       style={s.screen}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
 
       {/* ── Header ── */}
@@ -353,7 +358,7 @@ export default function ChatRoomScreen({ navigation, route }) {
         </View>
       </Modal>
 
-    </KeyboardAvoidingView>
+    </KeyboardView>
   )
 }
 

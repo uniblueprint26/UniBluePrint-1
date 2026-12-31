@@ -41,14 +41,13 @@ export function PhotoPickerModal({ visible, onClose, entity }) {
   useEffect(loadPhoto, [visible, entity])
 
   async function handleUpload(url) {
-    setCurrentUrl(url)
-    if (entity.kind === 'coach') {
-      await supabase.from('coach_profiles')
+    const { error } = entity.kind === 'coach'
+      ? await supabase.from('coach_profiles')
         .upsert({ coach_slug: entity.slug, photo_url: url }, { onConflict: 'coach_slug' })
-    } else {
-      await supabase.from('partners')
+      : await supabase.from('partners')
         .upsert({ partner_slug: entity.slug, name: entity.name, logo_url: url }, { onConflict: 'partner_slug' })
-    }
+    if (error) throw error // the uploader shows the error and a Retry
+    setCurrentUrl(url)
   }
 
   if (!entity) return null

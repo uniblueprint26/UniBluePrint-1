@@ -1,6 +1,7 @@
 import DragSheet from '../components/ui/DragSheet'
 import { useEffect, useState } from 'react'
-import { ActivityIndicator, Alert, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, Alert, Modal, Platform, Pressable, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import KeyboardView from '../components/ui/KeyboardView'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import * as ImagePicker from 'expo-image-picker'
 import { SaveFormat, manipulateAsync } from 'expo-image-manipulator'
@@ -9,6 +10,7 @@ import { Archive, Camera, ChevronDown, ChevronLeft, ChevronUp, Play, RefreshCw, 
 import { spacing } from '../constants/theme'
 import { success } from '../lib/haptics'
 import SuccessTick from '../components/ui/SuccessTick'
+import PersonPhoto from '../components/ui/PersonPhoto'
 import { useTheme } from '../context/ThemeContext'
 import { COMPOSER_MOODS, MOOD_FIRST_GROUPS, MOOD_MORE_GROUPS, isFirstMood, moodDef } from '../constants/moods'
 import { DEFAULT_AUDIENCE } from '../constants/pillars'
@@ -157,19 +159,15 @@ export default function ComposerScreen({ navigation, route }) {
     const added = []
     let skipped = 0
     for (const asset of result.assets.slice(0, room)) {
-      const mime = (asset.mimeType || '').toLowerCase()
-      const uri = (asset.uri || '').toLowerCase()
-      const validType =
-        mime.startsWith('image/jpeg') || mime.startsWith('image/png') || mime.startsWith('image/webp') ||
-        uri.endsWith('.jpg') || uri.endsWith('.jpeg') || uri.endsWith('.png') || uri.endsWith('.webp') ||
-        uri.startsWith('blob:') || uri.startsWith('data:image') || uri.startsWith('ph://') || uri.startsWith('content://')
-      if ((asset.fileSize && asset.fileSize > MAX_BYTES) || !validType) { skipped += 1; continue }
+      // Any picture is fine, including iPhone HEIC photos and very large ones. uploadPhoto()
+      // shrinks each one and saves it as a JPEG, and checks the size after that.
+      if (!asset.uri || (asset.type && asset.type !== 'image')) { skipped += 1; continue }
       added.push({ key: `${Date.now()}-${added.length}-${Math.random().toString(36).slice(2, 6)}`, uri: asset.uri, width: asset.width || 0 })
     }
     if (skipped > 0) {
       Alert.alert(
         skipped === 1 ? 'One picture skipped' : `${skipped} pictures skipped`,
-        'Pictures must be a JPG, PNG or WebP under 10 MB.',
+        'A post can only have photos. Use Clip for a video.',
       )
     }
     if (added.length) {
@@ -400,9 +398,8 @@ export default function ComposerScreen({ navigation, route }) {
   }
 
   return (
-    <KeyboardAvoidingView
+    <KeyboardView
       style={{ flex: 1, backgroundColor: colors.background }}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <View style={{ paddingTop: insets.top }}>
         <View style={s.header}>
@@ -428,7 +425,7 @@ export default function ComposerScreen({ navigation, route }) {
 
       <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 28 }} keyboardShouldPersistTaps="handled">
         <View style={s.postingAs}>
-          <View style={s.avatar}><Text style={s.avatarText}>{initials}</Text></View>
+          <View style={s.avatar}><Text style={s.avatarText}>{initials}</Text><PersonPhoto userId={user?.id} name={fullName} /></View>
           <Text style={s.postingAsText} numberOfLines={1}>{fullName}</Text>
           <AudienceChip value={audience} onPress={() => setAudienceSheetOpen(true)} />
         </View>
@@ -576,7 +573,7 @@ export default function ComposerScreen({ navigation, route }) {
         </Pressable>
       </Modal>
       {done ? <SuccessTick title={firstPost ? 'Your first post is up' : undefined} sub={firstPost ? 'Welcome to the network. Everyone on Course Connect can see it.' : undefined} /> : null}
-    </KeyboardAvoidingView>
+    </KeyboardView>
   )
 }
 

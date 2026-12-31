@@ -1,8 +1,8 @@
 import { useState } from 'react'
 import {
-  View, Text, TextInput, TouchableOpacity,
-  StyleSheet, KeyboardAvoidingView, Platform, ScrollView,
+  View, Text, TextInput, TouchableOpacity, StyleSheet, ScrollView,
 } from 'react-native'
+import KeyboardView from '../../components/ui/KeyboardView'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Mail, AlertCircle, CheckCircle, ChevronLeft } from 'lucide-react-native'
 import { useAuth } from '../../context/AuthContext'
@@ -37,9 +37,8 @@ export default function ForgotPasswordScreen({ navigation }) {
   }
 
   return (
-    <KeyboardAvoidingView
+    <KeyboardView
       style={styles.screen}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <ScrollView
         style={{ flex: 1 }}
@@ -123,7 +122,7 @@ export default function ForgotPasswordScreen({ navigation }) {
           </TouchableOpacity>
         </View>
       </ScrollView>
-    </KeyboardAvoidingView>
+    </KeyboardView>
   )
 }
 

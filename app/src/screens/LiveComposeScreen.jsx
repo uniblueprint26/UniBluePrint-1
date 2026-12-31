@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import {
   View, Text, TouchableOpacity, StyleSheet, ScrollView, TextInput, ActivityIndicator,
-  KeyboardAvoidingView, Platform, Switch,
+  Switch,
 } from 'react-native'
+import KeyboardView from '../components/ui/KeyboardView'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { RefreshCw, Clock, Radio, Check } from 'lucide-react-native'
@@ -92,7 +93,7 @@ export default function LiveComposeScreen({ navigation, route }) {
   const showAlso = audience !== 'course'
 
   return (
-    <KeyboardAvoidingView style={[s.screen]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardView style={[s.screen]}>
       <AppHeader navigation={navigation} showBack />
       <ScrollView
         contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 24 }}
@@ -196,7 +197,7 @@ export default function LiveComposeScreen({ navigation, route }) {
             )}
         </TouchableOpacity>
       </ScrollView>
-    </KeyboardAvoidingView>
+    </KeyboardView>
   )
 }
 

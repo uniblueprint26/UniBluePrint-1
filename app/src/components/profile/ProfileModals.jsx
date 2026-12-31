@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
-import { ScrollView, View, Text, TouchableOpacity, StyleSheet, Alert, Modal, TextInput, KeyboardAvoidingView, Platform } from 'react-native'
+import { ScrollView, View, Text, TouchableOpacity, StyleSheet, Alert, Modal, TextInput } from 'react-native'
+import KeyboardView from '../ui/KeyboardView'
 import { GraduationCap, X, Check, Briefcase, Sun, Moon, Smartphone, MapPin } from 'lucide-react-native'
 import Button from '../../components/ui/Button'
 import ImageUploader from '../../components/ui/ImageUploader'
@@ -15,6 +16,7 @@ import { USER_TYPE_STUDENT, USER_TYPE_APPRENTICE, USER_TYPE_WORKER } from '../..
 import { searchInstitutions } from '../../data/institutions'
 import { searchTrades, searchProviders } from '../../data/apprenticeships'
 import { supabase } from '../../lib/supabase'
+import { setProfileAvatarNow } from '../../lib/profileAvatar'
 
 
 // ── Edit Profile Modal ─────────────────────────────────────────────────────────
@@ -36,7 +38,8 @@ export function EditProfileModal({ visible, onClose, userId, currentName, curren
   const { user, updateEducationDetails } = useAuth()
   const { userType } = useUserType()
   const [name,      setName]      = useState(currentName || '')
-  const [avatarUrl, setAvatarUrl] = useState(null)  // URL returned by ImageUploader on upload
+  const [removingPhoto, setRemovingPhoto] = useState(false)
+  const [photoKey, setPhotoKey]   = useState(0)     // a fresh uploader after a photo is removed
   const [saving,    setSaving]    = useState(false)
 
   // Which extra section applies, same two shapes SignUpScreen's step 3
@@ -75,7 +78,6 @@ export function EditProfileModal({ visible, onClose, userId, currentName, curren
   useEffect(() => {
     if (visible) {
       setName(currentName || '')
-      setAvatarUrl(null)
       setInstitutionQuery(currentInstitutionName)
       setSelectedInstitution(null)
       setShowInstList(false)
@@ -94,13 +96,40 @@ export function EditProfileModal({ visible, onClose, userId, currentName, curren
   const tradeResults = tradeQuery.trim() ? searchTrades(tradeQuery).slice(0, 8) : []
   const providerResults = providerQuery.trim() ? searchProviders(providerQuery).slice(0, 8) : []
 
+  // The photo saves as soon as it is uploaded. It used to wait for Save changes, and a
+  // member who closed the sheet first lost it.
+  async function savePhoto(url) {
+    const { error } = await supabase.from('profiles').update({ avatar_url: url }).eq('id', userId)
+    if (error) throw error
+    setProfileAvatarNow(userId, url)
+  }
+
+  function askRemovePhoto() {
+    Alert.alert('Remove your photo?', 'Your initials will show instead.', [
+      { text: 'Keep it', style: 'cancel' },
+      { text: 'Remove', style: 'destructive', onPress: removePhoto },
+    ])
+  }
+
+  async function removePhoto() {
+    setRemovingPhoto(true)
+    try {
+      await savePhoto(null)
+      supabase.storage.from('profile-pictures').remove(['jpg', 'jpeg', 'png', 'webp'].map(ext => `${userId}/avatar.${ext}`)).catch(() => {})
+      setPhotoKey(k => k + 1)
+    } catch {
+      Alert.alert('Not removed', 'Please try again.')
+    } finally {
+      setRemovingPhoto(false)
+    }
+  }
+
   async function handleSave() {
     if (saving) return
     setSaving(true)
     try {
       const profileUpdates = {}
       if (name.trim())  profileUpdates.full_name  = name.trim()
-      if (avatarUrl)    profileUpdates.avatar_url  = avatarUrl
 
       if (Object.keys(profileUpdates).length) {
         const { error } = await supabase
@@ -129,7 +158,7 @@ export function EditProfileModal({ visible, onClose, userId, currentName, curren
         if (error) throw error
       }
 
-      onClose({ name: name.trim() || currentName, avatarUrl: avatarUrl || currentAvatar })
+      onClose({ name: name.trim() || currentName })
     } catch {
       Alert.alert('Save failed', 'Could not save your changes. Please try again.')
     } finally {
@@ -146,9 +175,8 @@ export function EditProfileModal({ visible, onClose, userId, currentName, curren
       presentationStyle="pageSheet"
       onRequestClose={() => onClose(null)}
     >
-      <KeyboardAvoidingView
+      <KeyboardView
         style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <View style={[ep.container, { backgroundColor: colors.background }]}>
 
@@ -179,13 +207,27 @@ export function EditProfileModal({ visible, onClose, userId, currentName, curren
             {/* Photo upload */}
             {storagePath && (
               <ImageUploader
+                key={photoKey}
                 bucket="profile-pictures"
                 storagePath={storagePath}
-                currentUrl={avatarUrl || currentAvatar}
-                onUpload={url => setAvatarUrl(url)}
+                currentUrl={currentAvatar}
+                onUpload={savePhoto}
                 label="Profile Photo"
                 size={96}
+                autoUpload
               />
+            )}
+            {!!currentAvatar && (
+              <TouchableOpacity
+                onPress={askRemovePhoto}
+                disabled={removingPhoto}
+                activeOpacity={0.7}
+                hitSlop={8}
+                accessibilityRole="button"
+                style={{ alignSelf: 'center', paddingVertical: 10, marginBottom: 6 }}
+              >
+                <Text style={{ fontFamily: fonts.sansMedium, fontSize: 13, color: colors.textSecondary }}>{removingPhoto ? 'Removing' : 'Remove photo'}</Text>
+              </TouchableOpacity>
             )}
 
             {/* Name field */}
@@ -358,7 +400,7 @@ export function EditProfileModal({ visible, onClose, userId, currentName, curren
 
           </ScrollView>
         </View>
-      </KeyboardAvoidingView>
+      </KeyboardView>
     </Modal>
   )
 }
@@ -687,7 +729,7 @@ export function DirectoryProfileModal({ visible, onClose }) {
       presentationStyle="pageSheet"
       onRequestClose={onClose}
     >
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardView style={{ flex: 1 }}>
         <View style={[ep.container, { backgroundColor: colors.background }]}>
           <View style={[ep.header, { backgroundColor: colors.background }]}>
             <View style={{ flex: 1 }}>
@@ -808,7 +850,7 @@ export function DirectoryProfileModal({ visible, onClose }) {
             </Text>
           </ScrollView>
         </View>
-      </KeyboardAvoidingView>
+      </KeyboardView>
     </Modal>
   )
 }

@@ -49,7 +49,7 @@ export const VISIBILITY_OPTIONS = [
   {
     key:   'public',
     label: 'Public, visible in Directory search',
-    sub:   'Other UniBlueprint students can find and message you.',
+    sub:   'Other UBP members can find you and ask to message you.',
   },
   {
     key:   'private',

@@ -158,7 +158,7 @@ export default function MyOutputsScreen({ navigation }) {
         showsVerticalScrollIndicator={false}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={() => { pullTap(); onRefresh() }} tintColor={colors.textPrimary} />}
       >
-        <PageTitle title="Outputs" subtitle="Your finished documents, checked by a real person." style={{ paddingHorizontal: 0 }} />
+        <PageTitle title="Outputs" subtitle="Your finished documents, checked by a real person." />
 
         {loading ? (
           <Text style={styles.loadingText}>Loading your outputs…</Text>

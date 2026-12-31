@@ -592,7 +592,7 @@ export default function HomeScreen({ navigation }) {
       />
 
       <AudienceTabs value={audience} onChange={setAudience} />
-      <ComposerBar onPress={() => navigation.navigate('Composer')} initial={firstName} />
+      <ComposerBar onPress={() => navigation.navigate('Composer')} initial={firstName} userId={user?.id} />
 
       <View style={{ height: 10 }} />
 

@@ -59,7 +59,7 @@ export default function LiveArchiveScreen({ navigation }) {
     <View style={s.screen}>
       <AppHeader navigation={navigation} showBack />
       <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 32 }} showsVerticalScrollIndicator={false}>
-        <PageTitle title="Live archive" style={{ paddingTop: 18, paddingBottom: 14, paddingHorizontal: 0 }} />
+        <PageTitle title="Live archive" />
 
         <View style={s.note}>
           <Lock size={17} color={colors.textSecondary} strokeWidth={1.8} style={{ marginTop: 1 }} />

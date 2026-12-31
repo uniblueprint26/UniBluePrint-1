@@ -456,7 +456,7 @@ function BoardDetailInner({ navigation, route }) {
 
   const posterLine = item => {
     const anon = item.anonymous
-    const who = anon ? 'Anonymous student' : (item.poster_name || 'A student')
+    const who = anon ? 'Anonymous' : (item.poster_name || 'A member')
     return `${who} · ${timeAgo(item.created_at)}`
   }
 

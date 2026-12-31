@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import KeyboardView from '../ui/KeyboardView'
 import { X } from 'lucide-react-native'
 import Image from '../ui/Img'
 import DragSheet from '../ui/DragSheet'
@@ -78,7 +79,7 @@ export default function CoachInlineEdit({ field, userId, slug, current, onClose,
   return (
     <Modal visible transparent animationType="fade" onRequestClose={onClose}>
       <Pressable style={s.backdrop} onPress={onClose} accessibilityRole="button" accessibilityLabel="Close">
-        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ justifyContent: 'flex-end' }}>
+        <KeyboardView style={{ justifyContent: 'flex-end' }}>
           <DragSheet onClose={onClose} style={[s.sheet, { backgroundColor: colors.surface }]}>
             <View style={[s.handle, { backgroundColor: colors.border }]} />
             <View style={s.head}>
@@ -140,7 +141,7 @@ export default function CoachInlineEdit({ field, userId, slug, current, onClose,
               </TouchableOpacity>
             )}
           </DragSheet>
-        </KeyboardAvoidingView>
+        </KeyboardView>
       </Pressable>
     </Modal>
   )

@@ -185,11 +185,15 @@ export function AuthProvider({ children }) {
     if (error) throw error
   }
 
+  // Where the link in the confirm email lands. Without it the link used the project's default
+  // address, which was a developer's own machine, so people reached a page that did not load.
+  const CONFIRMED_URL = `${SITE_URL}/app?confirmed=1`
+
   async function signUp(email, password, metadata) {
     const { data, error } = await supabase.auth.signUp({
       email,
       password,
-      options: { data: metadata },
+      options: { data: metadata, emailRedirectTo: CONFIRMED_URL },
     })
     if (error) throw error
     return data
@@ -218,7 +222,7 @@ export function AuthProvider({ children }) {
   }
 
   async function resendVerification(email) {
-    const { error } = await supabase.auth.resend({ type: 'signup', email })
+    const { error } = await supabase.auth.resend({ type: 'signup', email, options: { emailRedirectTo: CONFIRMED_URL } })
     if (error) throw error
   }
 

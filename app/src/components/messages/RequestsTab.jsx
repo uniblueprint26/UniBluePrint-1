@@ -19,7 +19,7 @@ import Loader from '../ui/Loader'
 // request itself rather than anything the sender wrote.
 function RequestCard({ request, person, busy, onAccept, onDecline, onOpenProfile }) {
   const { colors } = useTheme()
-  const name = person?.full_name || 'UniBlueprint student'
+  const name = person?.full_name || request.sender?.full_name || 'A UBP member'
   const sent = timeAgo(request.created_at)
   return (
     <Card style={s.card}>
@@ -31,7 +31,7 @@ function RequestCard({ request, person, busy, onAccept, onDecline, onOpenProfile
         accessibilityRole="button"
         accessibilityLabel={`Open ${name}'s profile`}
       >
-        <Avatar person={person || { id: request.requester_id, full_name: name }} size={52} />
+        <Avatar person={person || request.sender || { id: request.requester_id, full_name: name }} size={52} />
         <View style={s.headText}>
           <Text style={[s.name, { color: colors.textPrimary }]} numberOfLines={1}>{name}</Text>
           {!!courseLine(person) && <Text style={[s.sub, { color: colors.textSecondary }]} numberOfLines={1}>{courseLine(person)}</Text>}
@@ -95,7 +95,7 @@ export default function RequestsTab({
     if (busyId) return
     setBusyId(request.id)
     try {
-      const { roomId, blocked, error } = await startDirectChat(request.requester_id, person?.full_name)
+      const { roomId, blocked, error } = await startDirectChat(request.requester_id, person?.full_name || request.sender?.full_name)
       if (blocked) {
         Alert.alert("Can't start this conversation", "This conversation isn't available right now.")
         return
@@ -108,10 +108,10 @@ export default function RequestsTab({
       navigation.navigate('ChatRoom', {
         contextType: 'direct',
         contextId,
-        roomName:    person?.full_name || 'Chat',
+        roomName:    person?.full_name || request.sender?.full_name || 'Chat',
         subtitle:    null,
         posterId:    request.requester_id,
-        posterName:  person?.full_name || null,
+        posterName:  person?.full_name || request.sender?.full_name || null,
       })
     } catch {
       Alert.alert('Something went wrong', 'Could not accept the request. Please try again.')
@@ -164,7 +164,7 @@ export default function RequestsTab({
               <View key={p.id} style={[s.mini, { backgroundColor: colors.surface, borderColor: colors.border }, isDark ? null : s.miniShadow]}>
                 <TouchableOpacity activeOpacity={0.7} onPress={() => onOpenProfile(p)} style={s.miniId} accessibilityRole="button">
                   <Avatar person={p} size={44} />
-                  <Text style={[s.miniName, { color: colors.textPrimary }]} numberOfLines={1}>{p.full_name || 'Student'}</Text>
+                  <Text style={[s.miniName, { color: colors.textPrimary }]} numberOfLines={1}>{p.full_name || 'Member'}</Text>
                 </TouchableOpacity>
                 <FollowButton compact following={follows.isFollowing(p.id)} onPress={() => follows.toggleFollow(p.id)} name={p.full_name} />
               </View>

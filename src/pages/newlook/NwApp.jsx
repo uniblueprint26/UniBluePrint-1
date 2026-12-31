@@ -1,5 +1,5 @@
 import { Helmet } from 'react-helmet-async'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 import { ChevronRight } from 'lucide-react'
 import { useLaunch } from '../../config/useLaunch'
 import { ICONS } from './linksIcons'
@@ -25,6 +25,10 @@ const CSS = `
 .ap-bio{font-size:14px;line-height:1.4;margin:8px auto 0;letter-spacing:.03em;opacity:.92}
 .ap-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .ap-card{margin-top:26px;border-radius:18px;border:1px solid rgba(245,240,232,.34);background:linear-gradient(180deg,rgba(245,240,232,.11),rgba(245,240,232,.03));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 10px 30px rgba(0,0,0,.35);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);overflow:hidden}
+.ap-note{display:flex;flex-direction:column;gap:6px;padding:18px 16px;text-align:center}
+.ap-note b{font-size:18px}
+.ap-note span{font-size:14.5px;line-height:1.45;color:var(--mut)}
+.ap-note a{margin-top:4px;font-size:14px;color:var(--cream);text-decoration:underline}
 .ap-hd{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 14px 12px;text-align:center}
 .ap-hd b{font-size:16px}
 .ap-hd small{font-size:12.5px;color:var(--mut)}
@@ -38,8 +42,15 @@ const CSS = `
 .ap-more a{color:var(--mut);text-decoration:underline}
 `
 
+// Read once, before the sign in library tidies the address bar.
+const landedHash = typeof window === 'undefined' ? '' : window.location.hash
+
 export default function NwApp() {
   const { state } = useLaunch()
+  const [params] = useSearchParams()
+  // The confirm email lands here. An old or used link comes back with an error in the address.
+  const confirmed = params.get('confirmed') === '1'
+  const expired = confirmed && (params.has('error') || /[#&]error=/.test(landedHash))
   return (
     <>
       <Helmet>
@@ -55,8 +66,17 @@ export default function NwApp() {
             <img className="ap-mark" src="/images/ubp-mark.png" alt="UBP" width="120" height="60" />
             <p className="ap-bio">The structure behind your success.</p>
           </header>
+          {confirmed && (
+            <section className="ap-card ap-note" role="status">
+              <b>{expired ? 'This link has been used or is too old' : 'Your email is confirmed'}</b>
+              <span>{expired
+                ? 'You may already be confirmed. Open UBP and sign in. If that does not work, ask for a new link in the app.'
+                : 'Open UBP on your phone and sign in.'}</span>
+              <Link to="/sign-in">Sign in on the website</Link>
+            </section>
+          )}
           <nav className="ap-card" aria-label="Download UniBlueprint">
-            <div className="ap-hd"><b>Get UniBlueprint</b><small>Free on iPhone and Android</small></div>
+            <div className="ap-hd"><b>{confirmed ? 'Need the app?' : 'Get UniBlueprint'}</b><small>Free on iPhone and Android</small></div>
             <a className="ap-row" href={state.ios.href || APP_STORE} target="_blank" rel="noopener noreferrer" aria-label="Download UniBlueprint on the App Store">
               <span className="ap-ri"><Brand k="apple" size={19} /></span><span className="ap-rt">Download on the App Store</span><ChevronRight className="ap-rc" size={18} aria-hidden="true" />
             </a>

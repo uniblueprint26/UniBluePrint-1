@@ -2,7 +2,7 @@
 // The rules for what goes in a row live in rosterLib.js. Always list columns: created_by is hidden.
 import { supabase } from '../supabase'
 import { invokeFunction } from '../invokeFunction'
-import { readFileBody } from '../uploadBody'
+import { readPictureBody } from '../uploadBody'
 export const PARTNER_COLUMNS = 'id,brand,initials,init_bg,filter_key,county,category,tagline,deal,status,verified,credentials,description,pricelist,how_to_start,has_contact,logo_url,hero_url,gallery_urls,sort_order,updated_at'
 export const COACH_COLUMNS = 'id,slug,name,category,filter,availability,chips,hero_url,avatar_url,gallery_urls,tagline,location,from_price,services,bio,pricelist,verified,status,sort_order,updated_at'
 
@@ -111,8 +111,8 @@ export function createLoginsBulk(targets) {
 
 // Uploads one picked picture ({ uri, mimeType }) to roster-media/<folder>/<random>.<ext> and returns its public link.
 export async function uploadPicture(folder, asset) {
-  const body = await readFileBody(asset.uri)
-  const type = TYPES[asset.mimeType] ? asset.mimeType : TYPES[body.type] ? body.type : 'image/jpeg'
+  const body = await readPictureBody(asset)
+  const type = body.type
   const ext = TYPES[type]
   if (!ext) throw new Error('Use a JPG, PNG or WebP picture.')
   if (body.size > MAX_BYTES) throw new Error('That picture is over 6 MB. Make it smaller and try again.')

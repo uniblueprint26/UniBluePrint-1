@@ -1,5 +1,6 @@
 import DragSheet from '../ui/DragSheet'
-import { Modal, View, Text, TouchableOpacity, Pressable, ScrollView, StyleSheet, KeyboardAvoidingView, Platform } from 'react-native'
+import { Modal, View, Text, TouchableOpacity, Pressable, ScrollView, StyleSheet } from 'react-native'
+import KeyboardView from '../ui/KeyboardView'
 import { X } from 'lucide-react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { fonts } from '../../constants/theme'
@@ -11,7 +12,7 @@ export default function Sheet({ visible, onClose, title, subtitle, children }) {
   const insets = useSafeAreaInsets()
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardView style={{ flex: 1 }}>
         <Pressable accessibilityRole="button" style={[s.backdrop, { backgroundColor: colors.overlay }]} onPress={onClose} accessibilityLabel="Close" />
         <DragSheet onClose={onClose} style={[s.sheet, { backgroundColor: colors.background, paddingBottom: insets.bottom + 16 }]}>
           <View style={s.head}>
@@ -25,7 +26,7 @@ export default function Sheet({ visible, onClose, title, subtitle, children }) {
           </View>
           <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>{children}</ScrollView>
         </DragSheet>
-      </KeyboardAvoidingView>
+      </KeyboardView>
     </Modal>
   )
 }

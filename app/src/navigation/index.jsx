@@ -23,6 +23,7 @@ import { colors, fonts } from '../constants/theme'
 import BlueprintTourScreen, { TOUR_SEEN_KEY_PREFIX } from '../screens/BlueprintTourScreen'
 import OnboardingScreen from '../screens/OnboardingScreen'
 import TabCoachMark from '../components/onboarding/TabCoachMark'
+import { navigationRef } from './navigationRef'
 
 // Main screens
 import HomeScreen          from '../screens/HomeScreen'
@@ -671,6 +672,16 @@ function AppShell() {
     return () => { cancelled = true; clearTimeout(timer) }
   }, [user?.id])
 
+  // Only over Home. It used to sit on top of every screen until closed, and on a chat it
+  // covered the box you type in.
+  const [onHome, setOnHome] = useState(true)
+  useEffect(() => {
+    if (!showCoachMark) return undefined
+    const check = () => setOnHome(navigationRef.isReady() && navigationRef.getCurrentRoute()?.name === 'HomeMain')
+    check()
+    return navigationRef.addListener('state', check)
+  }, [showCoachMark])
+
   function dismissCoachMark() {
     setShowCoachMark(false)
     if (user?.id) {
@@ -693,7 +704,7 @@ function AppShell() {
         <Drawer.Screen name="MainTabs" component={MainTabs} />
       </Drawer.Navigator>
       {/* The callout is about Foundation and Elevation, so it waits until Foundation is open. */}
-      {showCoachMark && foundationOpen && <TabCoachMark onDismiss={dismissCoachMark} />}
+      {showCoachMark && onHome && foundationOpen && <TabCoachMark onDismiss={dismissCoachMark} />}
     </View>
   )
 }

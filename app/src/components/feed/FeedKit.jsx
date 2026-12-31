@@ -18,6 +18,7 @@ import { fonts, radius, spacing, shadows, sheen, smooth } from '../../constants/
 import { useTheme } from '../../context/ThemeContext'
 import { MOODS, moodDef } from '../../constants/moods'
 import UbpStamp from '../ui/UbpStamp'
+import PersonPhoto from '../ui/PersonPhoto'
 import { BUZZ_WINDOWS, CAMPUS_PULSE_MIN_THREADS, getPostImages } from '../../lib/feed'
 import PostGallery from './PostGallery'
 import { PILLARS, AUDIENCES } from '../../constants/pillars'
@@ -28,7 +29,6 @@ import { useReport } from '../safety/ReportProvider'
 import { press } from '../../lib/haptics'
 import { useAuth } from '../../context/AuthContext'
 import { useHasLive } from '../../lib/live'
-import { useProfileAvatar } from '../../lib/profileAvatar'
 import { collabPhotoFor, openCollabProfile } from '../../lib/collabPhotos'
 import { useNavigation } from '@react-navigation/native'
 
@@ -382,19 +382,15 @@ function UbpIcon({ size = 40, ring = false }) {
 }
 
 function CollabAvatars({ post, partner }) {
-  const own = useProfileAvatar(post.user_id)
   const bundled = collabPhotoFor(partner)
-  const source = own ? { uri: own } : bundled
   return (
     <View style={{ width: 62, height: 40, flexShrink: 0 }}>
       <View style={{ position: 'absolute', left: 0, top: 0 }}><UbpIcon size={40} ring /></View>
-      {source ? (
-        <Image source={source} accessibilityIgnoresInvertColors accessibilityLabel={`${partner}, profile photo`} style={{ position: 'absolute', left: 22, top: 0, width: 40, height: 40, borderRadius: 20, borderWidth: 2, borderColor: '#FFFFFF' }} />
-      ) : (
-        <View style={{ position: 'absolute', left: 22, top: 0, width: 40, height: 40, borderRadius: 20, backgroundColor: avatarColorFor(post.user_id), alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#FFFFFF' }}>
-          <Text style={{ fontFamily: fonts.sansBold, fontSize: 14, color: '#FBF6E8' }}>{initialsOf(partner)}</Text>
-        </View>
-      )}
+      <View style={{ position: 'absolute', left: 22, top: 0, width: 40, height: 40, borderRadius: 20, backgroundColor: avatarColorFor(post.user_id), alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: '#FFFFFF' }}>
+        <Text style={{ fontFamily: fonts.sansBold, fontSize: 14, color: '#FBF6E8' }}>{initialsOf(partner)}</Text>
+        {!!bundled && <Image source={bundled} accessibilityIgnoresInvertColors accessibilityLabel={`${partner}, profile photo`} style={[StyleSheet.absoluteFill, { borderRadius: 999 }]} />}
+        <PersonPhoto userId={post.user_id} name={partner} />
+      </View>
     </View>
   )
 }
@@ -461,6 +457,7 @@ function PostHeader({ post, k, onDelete }) {
         ) : (
           <View style={[k.avatar, { backgroundColor: ubp ? '#1E3A5F' : avatarColorFor(post.user_id || name) }]}>
             <Text style={k.avatarText}>{initialsOf(name)}</Text>
+            {!ubp && !!post.author_name && <PersonPhoto userId={post.user_id} name={name} />}
           </View>
         )}
       </LiveRing>
@@ -746,6 +743,7 @@ export function SuggestedProfilesCard({ profiles, connectingId, onConnect, onVie
               <AvatarRing size={44}>
                 <View style={[k.suggestedAvatar, { backgroundColor: avatarColorFor(p.id) }]}>
                   <Text style={k.suggestedAvatarText}>{initialsFor(p.full_name)}</Text>
+                  <PersonPhoto userId={p.id} url={p.avatar_url} name={p.full_name} />
                 </View>
               </AvatarRing>
               <Text style={k.suggestedName} numberOfLines={1}>{p.full_name || 'UniBlueprint member'}</Text>

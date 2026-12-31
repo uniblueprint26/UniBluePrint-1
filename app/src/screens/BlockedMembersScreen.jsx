@@ -32,7 +32,9 @@ export default function BlockedMembersScreen({ navigation }) {
       const ids = (data || []).map(r => r.blocked_id)
       let people = {}
       if (ids.length) {
-        const res = await supabase.from('profiles').select('id, full_name, avatar_url').in('id', ids)
+        // A member can only read their own profile row, so names come from a database
+        // function that answers for the people you blocked. Without it they show as Member.
+        const res = await supabase.rpc('get_my_blocked_members')
         for (const p of res.data || []) people[p.id] = p
       }
       setRows(ids.map(id => ({ id, ...(people[id] || {}) })))

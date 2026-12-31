@@ -19,8 +19,17 @@
  */
 
 import { useState, useEffect, useCallback, useRef } from 'react'
+import { AppState } from 'react-native'
 import { supabase, uniqueChannel } from '../lib/supabase'
 import { assertTextClean } from '../lib/moderation'
+
+// Adds messages we do not have yet, oldest first, and keeps the newest 300.
+function mergeMessages(prev, rows) {
+  const have = new Set(prev.map(m => m.id))
+  const fresh = rows.filter(m => !have.has(m.id))
+  if (!fresh.length) return prev
+  return [...prev, ...fresh].sort((a, b) => new Date(a.created_at) - new Date(b.created_at)).slice(-300)
+}
 
 export function useChat({
   contextType, contextId, roomName, userId, userDisplayName,
@@ -161,13 +170,7 @@ export function useChat({
           filter: `room_id=eq.${roomId}`,
         },
         (payload) => {
-          setMessages(prev => {
-            // Deduplicate — our own sent message may already be in state via optimistic update
-            if (prev.some(m => m.id === payload.new.id)) return prev
-            // Keep the newest 300 in memory. A busy room open for a long time would otherwise only ever grow.
-            const next = [...prev, payload.new]
-            return next.length > 300 ? next.slice(-300) : next
-          })
+          setMessages(prev => mergeMessages(prev, [payload.new]))
         }
       )
       .subscribe()
@@ -176,17 +179,40 @@ export function useChat({
     return () => { supabase.removeChannel(channel) }
   }, [roomId])
 
+  // ── Step 3: Catch up after the app was in the background ────────────────────
+  // The live connection drops while the phone is locked or on another app, and anything
+  // sent in that time is not replayed. So read the latest messages again on return.
+  useEffect(() => {
+    if (!roomId) return undefined
+    const sub = AppState.addEventListener('change', async (state) => {
+      if (state !== 'active') return
+      try {
+        const { data } = await supabase
+          .from('chat_messages')
+          .select('id, room_id, user_id, author_name, content, created_at')
+          .eq('room_id', roomId)
+          .order('created_at', { ascending: false })
+          .limit(100)
+        if (data?.length) setMessages(prev => mergeMessages(prev, data))
+      } catch { /* the next return tries again */ }
+    })
+    return () => sub.remove()
+  }, [roomId])
+
   // ── sendMessage ──────────────────────────────────────────────────────────────
   const sendMessage = useCallback(async (content) => {
     if (!roomId || !userId || !content?.trim()) return
     assertTextClean(content)
-    const { error: sendErr } = await supabase.from('chat_messages').insert({
+    const { data: row, error: sendErr } = await supabase.from('chat_messages').insert({
       room_id:     roomId,
       user_id:     userId,
       author_name: userDisplayName,
       content:     content.trim(),
-    })
+    }).select('id, room_id, user_id, author_name, content, created_at').single()
     if (sendErr) throw sendErr
+    // Show it straight away. It used to appear only once the live connection sent it back,
+    // so on a weak connection a sent message looked lost and people sent it twice.
+    if (row) setMessages(prev => mergeMessages(prev, [row]))
   }, [roomId, userId, userDisplayName])
 
   // ── markRead — call when the screen comes into focus ─────────────────────────

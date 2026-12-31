@@ -3,6 +3,7 @@ import { View, Text, TouchableOpacity, StyleSheet, ScrollView, ActivityIndicator
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { X, Clock, Trash2, Lock, Flag } from 'lucide-react-native'
 import LiveMoment from '../components/live/LiveMoment'
+import PersonPhoto from '../components/ui/PersonPhoto'
 import { useReport } from '../components/safety/ReportProvider'
 import { fonts, radius } from '../constants/theme'
 import { useAuth } from '../context/AuthContext'
@@ -130,7 +131,7 @@ export default function LiveViewerScreen({ navigation, route }) {
       ) : (
         <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: insets.bottom + 28 }} showsVerticalScrollIndicator={false}>
           <View style={s.who}>
-            <View style={s.avatar}><Text style={s.avatarText}>{initialsOf(name)}</Text></View>
+            <View style={s.avatar}><Text style={s.avatarText}>{initialsOf(name)}</Text>{!!post.author_name && <PersonPhoto userId={post.user_id} name={name} />}</View>
             <View style={{ flex: 1, minWidth: 0 }}>
               <Text style={s.name} numberOfLines={1}>{isMine ? 'You' : name}</Text>
               <Text style={s.meta} numberOfLines={1}>{audienceLabel}</Text>

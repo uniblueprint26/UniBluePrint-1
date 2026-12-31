@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import KeyboardView from '../components/ui/KeyboardView'
 import Image from '../components/ui/Img'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { CalendarDays, CheckCircle2, Clock, User, Wallet } from 'lucide-react-native'
@@ -303,9 +304,8 @@ export default function CoachBookingScreen({ route, navigation }) {
     <View style={styles.screen}>
       <AppHeader navigation={navigation} showBack />
 
-      <KeyboardAvoidingView
+      <KeyboardView
         style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
         <ScrollView
           style={styles.scrollView}
@@ -313,7 +313,7 @@ export default function CoachBookingScreen({ route, navigation }) {
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled"
         >
-          <PageTitle title="Book a session" style={{ paddingHorizontal: 0 }} />
+          <PageTitle title="Book a session" />
           <View style={styles.coachRow}>
             <View style={[styles.coachAvatar, { borderWidth: 3, borderColor: elevAccent, backgroundColor: colors.surface, overflow: 'hidden' }]}>
               {coach.heroImage ? (
@@ -491,7 +491,7 @@ export default function CoachBookingScreen({ route, navigation }) {
                 : `This sends a request, it isn't confirmed until ${coach.name} accepts.`}
             </Text>
         </View>
-      </KeyboardAvoidingView>
+      </KeyboardView>
       <CoachCheckoutModal ref={checkoutRef} />
     </View>
   )

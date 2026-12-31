@@ -1,5 +1,6 @@
 import DragSheet from '../ui/DragSheet'
-import { View, Text, TouchableOpacity, StyleSheet, Modal, Pressable, ScrollView, KeyboardAvoidingView, Platform } from 'react-native'
+import { View, Text, TouchableOpacity, StyleSheet, Modal, Pressable, ScrollView } from 'react-native'
+import KeyboardView from '../ui/KeyboardView'
 import { X, ChevronRight } from 'lucide-react-native'
 import { fonts } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
@@ -55,7 +56,7 @@ export function Sheet({ visible, onClose, title, children, footer, bodyRef }) {
   const { colors } = useTheme()
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
+      <KeyboardView style={{ flex: 1 }}>
         <Pressable accessibilityRole="button" accessibilityLabel="Close" style={[s.backdrop, { backgroundColor: colors.overlay }]} onPress={onClose}>
           <DragSheet onClose={onClose} style={[s.sheet, { backgroundColor: colors.surface }]}>
             <View style={[s.handle, { backgroundColor: colors.border }]} />
@@ -71,7 +72,7 @@ export function Sheet({ visible, onClose, title, children, footer, bodyRef }) {
             {!!footer && <View style={s.sheetFoot}>{footer}</View>}
           </DragSheet>
         </Pressable>
-      </KeyboardAvoidingView>
+      </KeyboardView>
     </Modal>
   )
 }

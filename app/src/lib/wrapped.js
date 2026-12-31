@@ -1,4 +1,5 @@
 import { linking } from '../navigation/linking'
+import { takeText } from './wrappedClean'
 
 // Everything pure (cleaning, colours, share text) is in wrappedClean.js and re-exported here,
 // so existing imports from './wrapped' keep working.

@@ -6,7 +6,8 @@
  */
 
 import { useState } from 'react'
-import { ScrollView, View, Text, TouchableOpacity, KeyboardAvoidingView, Platform } from 'react-native'
+import { ScrollView, View, Text, TouchableOpacity } from 'react-native'
+import KeyboardView from '../components/ui/KeyboardView'
 import AppHeader, { PageTitle } from '../components/ui/AppHeader'
 import { useTheme } from '../context/ThemeContext'
 import { budgetStyles } from '../components/budgeting/budgetStyles'
@@ -21,7 +22,7 @@ export default function BudgetingScreen({ navigation, route }) {
   const [tab, setTab] = useState(route?.params?.tab || 'budget')
 
   return (
-    <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardView style={styles.screen}>
       <AppHeader navigation={navigation} showBack />
       <ScrollView
         style={{ flex: 1 }}
@@ -52,7 +53,7 @@ export default function BudgetingScreen({ navigation, route }) {
           {tab === 'invest' && <InvestmentTab navigation={navigation} />}
         </View>
       </ScrollView>
-    </KeyboardAvoidingView>
+    </KeyboardView>
   )
 }
 

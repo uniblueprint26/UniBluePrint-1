@@ -8,7 +8,7 @@ import {
   Alert,
   Share,
 } from 'react-native'
-import Image from '../components/ui/Img'
+import PersonPhoto from '../components/ui/PersonPhoto'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import Svg, { Circle } from 'react-native-svg'
 import {
@@ -27,6 +27,7 @@ import { useDirectoryProfile } from '../hooks/useDirectoryProfile'
 import WalletStats from '../components/profile/WalletStats'
 import { useReferrals } from '../hooks/useReferrals'
 import { supabase } from '../lib/supabase'
+import { useProfileAvatar } from '../lib/profileAvatar'
 import { useProFree } from '../hooks/useAppFlags'
 import { NATIVE_NEUTRAL_BILLING } from '../constants/platformPolicy'
 import { openInHomeStack } from '../navigation/helpers'
@@ -43,7 +44,7 @@ export default function ProfileScreen({ navigation }) {
   const { discoverable } = useDirectoryProfile()
   const { shareLink, count: invited } = useReferrals()
   const [stats, setStats] = useState({ cvs: 0, sessions: 0, notes: 0 })
-  const [profileAvatar, setProfileAvatar] = useState(null)
+  const profileAvatar = useProfileAvatar(user?.id)
   const [editVisible, setEditVisible] = useState(false)
   const [directoryVisible, setDirectoryVisible] = useState(false)
   const [qrOpen, setQrOpen] = useState(false)
@@ -85,13 +86,6 @@ export default function ProfileScreen({ navigation }) {
       : NATIVE_NEUTRAL_BILLING
         ? 'You are on the Free plan.'
         : 'Try Pro free. Services are half price during the trial.'
-
-  useEffect(() => {
-    if (!user?.id) return
-    supabase.from('profiles').select('avatar_url').eq('id', user.id).single()
-      .then(({ data }) => { if (data?.avatar_url) setProfileAvatar(data.avatar_url) })
-      .catch(() => {})
-  }, [user?.id])
 
   useEffect(() => {
     if (!user?.id) return
@@ -151,11 +145,8 @@ export default function ProfileScreen({ navigation }) {
               )}
             </Svg>
             <View style={[styles.avatar, { backgroundColor: colors.accentBg }]}>
-              {profileAvatar ? (
-                <Image accessibilityLabel="Your profile photo" source={{ uri: profileAvatar }} style={styles.avatarImg} resizeMode="cover" />
-              ) : (
-                <Text style={[styles.initials, { color: colors.accentFg }]}>{initials}</Text>
-              )}
+              <Text style={[styles.initials, { color: colors.accentFg }]}>{initials}</Text>
+              <PersonPhoto userId={user?.id} url={profileAvatar} name="You" />
             </View>
           </View>
           <View style={{ flex: 1, minWidth: 0 }}>
@@ -229,10 +220,7 @@ export default function ProfileScreen({ navigation }) {
         userId={user?.id}
         currentName={displayName}
         currentAvatar={profileAvatar}
-        onClose={updates => {
-          setEditVisible(false)
-          if (updates?.avatarUrl) setProfileAvatar(updates.avatarUrl)
-        }}
+        onClose={() => setEditVisible(false)}
       />
       <DirectoryProfileModal visible={directoryVisible} onClose={() => setDirectoryVisible(false)} />
     </View>
@@ -247,7 +235,6 @@ const styles = StyleSheet.create({
   avatarRing: { width: 84, height: 84, alignItems: 'center', justifyContent: 'center' },
   nudge: { fontFamily: fonts.sansSemiBold, fontSize: 12.5, marginTop: 8 },
   avatar: { width: 72, height: 72, borderRadius: 36, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-  avatarImg: { width: 72, height: 72 },
   initials: { fontFamily: fonts.serif, fontSize: 28 },
   name: { fontFamily: fonts.serif, fontSize: 28, lineHeight: 32 },
   subLine: { fontFamily: fonts.sans, fontSize: 14, marginTop: 2 },

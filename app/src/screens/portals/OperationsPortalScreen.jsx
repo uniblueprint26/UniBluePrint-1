@@ -1,6 +1,7 @@
 import DragSheet from '../../components/ui/DragSheet'
 import { useEffect, useState } from 'react'
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert, Modal, TextInput, KeyboardAvoidingView, Platform, ActivityIndicator } from 'react-native'
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Alert, Modal, TextInput, ActivityIndicator } from 'react-native'
+import KeyboardView from '../../components/ui/KeyboardView'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Inbox, ShieldAlert, MessageSquare, Check, X, RotateCcw, Clock, CheckCircle2, Receipt, ArrowRight } from 'lucide-react-native'
 
@@ -333,7 +334,7 @@ export default function OperationsPortalScreen({ navigation }) {
       {/* Mark-done note — records what was actually done for the GDPR paper trail,
           instead of a bare confirm dialog with nothing kept for the record. */}
       <Modal visible={!!markingDone} transparent animationType="slide" onRequestClose={() => setMarkingDone(null)}>
-        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.modalBackdrop}>
+        <KeyboardView style={styles.modalBackdrop}>
           <DragSheet onClose={() => setMarkingDone(null)} style={styles.modalSheet}>
             <View style={styles.modalHeaderRow}>
               <Text style={styles.modalTitle}>Mark request completed</Text>
@@ -373,7 +374,7 @@ export default function OperationsPortalScreen({ navigation }) {
               <Text style={styles.modalSaveBtnText}>{savingDone ? 'Saving…' : 'Mark Done'}</Text>
             </TouchableOpacity>
           </DragSheet>
-        </KeyboardAvoidingView>
+        </KeyboardView>
       </Modal>
     </View>
   )

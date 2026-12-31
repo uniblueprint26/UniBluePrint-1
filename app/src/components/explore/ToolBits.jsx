@@ -1,5 +1,6 @@
 import DragSheet from '../ui/DragSheet'
-import { View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet, Modal, Pressable, KeyboardAvoidingView, Platform, Linking } from 'react-native'
+import { View, Text, TextInput, TouchableOpacity, ScrollView, StyleSheet, Modal, Pressable, Linking } from 'react-native'
+import KeyboardView from '../ui/KeyboardView'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { ExternalLink, X } from 'lucide-react-native'
 import AppHeader, { PageTitle } from '../ui/AppHeader'
@@ -27,7 +28,7 @@ export function ToolScreen({ navigation, title, subtitle, right, children, foote
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        {title ? <PageTitle title={title} subtitle={subtitle} right={right} style={s.title} /> : <View style={{ height: 14 }} />}
+        {title ? <PageTitle title={title} subtitle={subtitle} right={right} /> : <View style={{ height: 14 }} />}
         {children}
       </ScrollView>
       {footer || null}
@@ -164,7 +165,7 @@ export function FormSheet({ visible, onClose, title, children }) {
   const insets = useSafeAreaInsets()
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
+      <KeyboardView style={{ flex: 1 }}>
         <Pressable accessibilityRole="button" accessibilityLabel="Close" style={[s.backdrop, { backgroundColor: colors.overlay }]} onPress={onClose}>
           <Pressable accessible={false}
             style={[s.sheet, { backgroundColor: colors.surface, paddingBottom: insets.bottom + 20 }]}
@@ -182,7 +183,7 @@ export function FormSheet({ visible, onClose, title, children }) {
             </ScrollView>
           </Pressable>
         </Pressable>
-      </KeyboardAvoidingView>
+      </KeyboardView>
     </Modal>
   )
 }
@@ -197,7 +198,6 @@ export const bits = StyleSheet.create({
 const s = StyleSheet.create({
   screen: { flex: 1 },
   scroll: { paddingHorizontal: 16 },
-  title: { paddingHorizontal: 2, paddingTop: 18, paddingBottom: 14 },
   card: { borderRadius: 18, borderWidth: StyleSheet.hairlineWidth, padding: 18 },
   eyebrow: { fontFamily: fonts.sansSemiBold, fontSize: 11.5, letterSpacing: 1.1, textTransform: 'uppercase' },
   h2: { fontFamily: fonts.serif, fontSize: 22, lineHeight: 28 },

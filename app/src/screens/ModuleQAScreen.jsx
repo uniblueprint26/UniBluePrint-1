@@ -10,12 +10,13 @@
  */
 import { useState, useEffect, useCallback, useMemo } from 'react'
 import {
-  View, Text, TouchableOpacity, TextInput, ScrollView, StyleSheet,
-  ActivityIndicator, KeyboardAvoidingView, Platform,
+  View, Text, TouchableOpacity, TextInput, ScrollView, StyleSheet, ActivityIndicator,
 } from 'react-native'
+import KeyboardView from '../components/ui/KeyboardView'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Plus, Search, Send, Flag, UserX, ThumbsUp, SlidersHorizontal, LayoutList, Hash, HelpCircle } from 'lucide-react-native'
 import AppHeader, { PageTitle } from '../components/ui/AppHeader'
+import PersonPhoto from '../components/ui/PersonPhoto'
 import Sheet, { FieldLabel } from '../components/campusConnect/Sheet'
 import { Card, Chip, Pill, EmptyNote, PrimaryButton, useTone } from '../components/campusConnect/CampusKit'
 import { fonts } from '../constants/theme'
@@ -272,7 +273,7 @@ function Thread({ navigation, questionId }) {
   }
 
   return (
-    <KeyboardAvoidingView style={[s.screen, { backgroundColor: colors.background }]} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+    <KeyboardView style={[s.screen, { backgroundColor: colors.background }]}>
       <AppHeader navigation={navigation} showBack />
       {loading ? <ActivityIndicator style={{ marginTop: 60 }} color={colors.textPrimary} />
       : missing || !q ? (
@@ -289,7 +290,7 @@ function Thread({ navigation, questionId }) {
               </View>
               <Text style={[s.qBig, { color: colors.textPrimary }]}>{q.question_text}</Text>
               <View style={s.who}>
-                <View style={[s.avatar, { backgroundColor: avatarColor(q.user_id) }]}><Text style={s.avatarText}>{initialsOf(q.poster_name)}</Text></View>
+                <View style={[s.avatar, { backgroundColor: avatarColor(q.user_id) }]}><Text style={s.avatarText}>{initialsOf(q.poster_name)}</Text>{!!q.poster_name && <PersonPhoto userId={q.user_id} name={q.poster_name} />}</View>
                 <Text style={[s.small, { color: colors.textSecondary, flex: 1 }]}>{q.poster_name || 'A member'}, {timeAgo(q.created_at)}</Text>
                 {q.user_id !== user?.id && (
                   <>
@@ -316,7 +317,7 @@ function Thread({ navigation, questionId }) {
               return (
                 <Card key={a.id} style={{ marginBottom: 12 }}>
                   <View style={s.who}>
-                    <View style={[s.avatar, { backgroundColor: avatarColor(a.user_id) }]}><Text style={s.avatarText}>{initialsOf(a.poster_name)}</Text></View>
+                    <View style={[s.avatar, { backgroundColor: avatarColor(a.user_id) }]}><Text style={s.avatarText}>{initialsOf(a.poster_name)}</Text>{!!a.poster_name && <PersonPhoto userId={a.user_id} name={a.poster_name} />}</View>
                     <Text style={[s.name, { color: colors.textPrimary }]} numberOfLines={1}>{a.poster_name || 'A member'}</Text>
                     <Text style={[s.small, { color: colors.textSecondary, flex: 1 }]}>{timeAgo(a.created_at)}</Text>
                     {a.user_id !== user?.id && (
@@ -363,7 +364,7 @@ function Thread({ navigation, questionId }) {
           </View>
         </>
       )}
-    </KeyboardAvoidingView>
+    </KeyboardView>
   )
 }
 

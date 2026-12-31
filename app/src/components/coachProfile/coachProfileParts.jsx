@@ -1,6 +1,7 @@
 import DragSheet from '../ui/DragSheet'
 import { useState } from 'react'
-import { KeyboardAvoidingView, Modal, Platform, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { Modal, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import KeyboardView from '../ui/KeyboardView'
 import { Send, Star, X } from 'lucide-react-native'
 import { useTheme } from '../../context/ThemeContext'
 import { supabase } from '../../lib/supabase'
@@ -65,8 +66,7 @@ export function EnquiryModal({ visible, onClose, coach, userId, onSent, navigati
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={handleClose}>
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      <KeyboardView
         style={m.backdrop}
       >
         <DragSheet onClose={handleClose} style={m.sheet}>
@@ -130,7 +130,7 @@ export function EnquiryModal({ visible, onClose, coach, userId, onSent, navigati
             </>
           )}
         </DragSheet>
-      </KeyboardAvoidingView>
+      </KeyboardView>
     </Modal>
   )
 }
@@ -180,8 +180,7 @@ export function RateCoachModal({ visible, onClose, coach, userId, onRated }) {
 
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={handleClose}>
-      <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+      <KeyboardView
         style={m.backdrop}
       >
         <DragSheet onClose={handleClose} style={m.sheet}>
@@ -246,7 +245,7 @@ export function RateCoachModal({ visible, onClose, coach, userId, onRated }) {
             </>
           )}
         </DragSheet>
-      </KeyboardAvoidingView>
+      </KeyboardView>
     </Modal>
   )
 }

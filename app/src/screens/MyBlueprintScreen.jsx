@@ -45,7 +45,7 @@ export default function MyBlueprintScreen({ navigation }) {
         contentContainerStyle={[s.scroll, { paddingBottom: insets.bottom + 40 }]}
         showsVerticalScrollIndicator={false}
       >
-        <PageTitle title="My Blueprint" subtitle="Everything you need, in one place" style={s.title} />
+        <PageTitle title="My Blueprint" subtitle="Everything you need, in one place" />
 
         {/* Your day */}
         <View style={s.block}>
@@ -201,7 +201,6 @@ function ToolRow({ label, Icon, onPress, gold, soon }) {
 const s = StyleSheet.create({
   screen: { flex: 1 },
   scroll: { paddingHorizontal: 16 },
-  title: { paddingHorizontal: 2, paddingTop: 18 },
   block: { marginTop: 32 },
 
   dayCard: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16, borderRadius: 16 },

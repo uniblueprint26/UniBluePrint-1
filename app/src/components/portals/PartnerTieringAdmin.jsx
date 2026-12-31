@@ -1,9 +1,10 @@
 import DragSheet from '../ui/DragSheet'
 import { useEffect, useState } from 'react'
 import {
-  View, Text, StyleSheet, TouchableOpacity, Modal, TextInput, Alert,
-  ActivityIndicator, ScrollView, KeyboardAvoidingView, Platform,
+  View, Text, StyleSheet, TouchableOpacity, Modal, TextInput, Alert, ActivityIndicator,
+  ScrollView,
 } from 'react-native'
+import KeyboardView from '../ui/KeyboardView'
 import {
   Layers, Settings2, History, X, Lock, Search as SearchIcon, Percent,
 } from 'lucide-react-native'
@@ -302,7 +303,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
 
   return (
     <Modal visible={!!entity} transparent animationType="slide" onRequestClose={onClose}>
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.modalBackdrop}>
+      <KeyboardView style={styles.modalBackdrop}>
         <DragSheet onClose={onClose} style={styles.modalSheet}>
           <View style={styles.modalHeaderRow}>
             <View style={{ flex: 1, marginRight: 12 }}>
@@ -475,7 +476,7 @@ function ManageTierModal({ entity, onClose, onPatch, canSeeNegotiatedRate, onVie
             )}
           </ScrollView>
         </DragSheet>
-      </KeyboardAvoidingView>
+      </KeyboardView>
     </Modal>
   )
 }

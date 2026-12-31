@@ -106,8 +106,11 @@ function IconBtn({ children, onPress, label, btn = 40, back = false }) {
 export function PageTitle({ title, subtitle, right, style }) {
   const { colors, isDark } = useTheme()
   const bg = colors.chromeBg
+  // Always the full width of the screen, even inside a list with side padding. Without this
+  // the navy sat in from the edges as a loose box under the header.
+  const { width } = useWindowDimensions()
   return (
-    <View style={[s.hero, { backgroundColor: bg }, smooth, style]}>
+    <View style={[s.hero, { backgroundColor: bg, width, alignSelf: 'center' }, smooth, style]}>
       <HeroGrid bg={bg} id="titleGrid" />
       <View style={s.titleRow}>
         <View style={{ flex: 1, minWidth: 0 }}>

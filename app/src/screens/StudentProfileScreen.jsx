@@ -15,6 +15,7 @@ import { userTypeLabel } from '../constants/userTypes'
 import { STATUS_STYLES, STATUS_STYLES_DARK, avatarColorFor, initialsFor } from './DirectoryScreen'
 import Button from '../components/ui/Button'
 import AppHeader from '../components/ui/AppHeader'
+import PersonPhoto from '../components/ui/PersonPhoto'
 import ErrorState from '../components/ui/ErrorState'
 import ReportButton from '../components/safety/ReportButton'
 import { useReport } from '../components/safety/ReportProvider'
@@ -207,7 +208,12 @@ export default function StudentProfileScreen({ route, navigation }) {
       }
 
       if (row?.status === 'pending') {
-        setRequestSent(true)
+        if (row.requester_id === user.id) { setRequestSent(true); return }
+        Alert.alert('They asked first', `${student.full_name || 'This member'} already sent you a request. You can accept it in Messages, under Requests.`)
+        return
+      }
+      if (row?.status === 'declined') {
+        Alert.alert('Not available', `You cannot send ${student.full_name || 'this member'} a request right now.`)
         return
       }
 
@@ -249,6 +255,7 @@ export default function StudentProfileScreen({ route, navigation }) {
         <View style={styles.header}>
           <View style={[styles.avatar, { backgroundColor: avatarColorFor(student.id) }]}>
             <Text style={styles.avatarText}>{initialsFor(student.full_name)}</Text>
+            <PersonPhoto userId={student.id} url={student.avatar_url} name={student.full_name} />
           </View>
           <View style={styles.headText}>
             <Text style={styles.headerName} numberOfLines={2}>{student.full_name || 'UniBlueprint member'}</Text>

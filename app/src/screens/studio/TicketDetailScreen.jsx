@@ -1,6 +1,7 @@
 import DragSheet from '../../components/ui/DragSheet'
 import { useCallback, useState } from 'react'
-import { ActivityIndicator, Alert, KeyboardAvoidingView, Modal, Platform, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import { ActivityIndicator, Alert, Modal, ScrollView, Text, TextInput, TouchableOpacity, View } from 'react-native'
+import KeyboardView from '../../components/ui/KeyboardView'
 import { useFocusEffect } from '@react-navigation/native'
 import { AlertCircle, CheckCircle2, Clock, FileText, Flag, ShieldAlert, Sparkles, X } from 'lucide-react-native'
 import Card from '../../components/ui/Card'
@@ -567,7 +568,7 @@ export default function TicketDetailScreen({ navigation, route }) {
           explicit tap. Mirrors OperationsPortalScreen's own "Mark request
           completed" modal shape. */}
       <Modal visible={refundModalOpen} transparent animationType="slide" onRequestClose={() => setRefundModalOpen(false)}>
-        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.modalBackdrop}>
+        <KeyboardView style={styles.modalBackdrop}>
           <DragSheet onClose={() => setRefundModalOpen(false)} style={styles.modalSheet}>
             <View style={styles.modalHeaderRow}>
               <Text style={styles.modalTitle}>Issue refund</Text>
@@ -611,7 +612,7 @@ export default function TicketDetailScreen({ navigation, route }) {
               style={{ marginTop: 4 }}
             />
           </DragSheet>
-        </KeyboardAvoidingView>
+        </KeyboardView>
       </Modal>
     </View>
   )

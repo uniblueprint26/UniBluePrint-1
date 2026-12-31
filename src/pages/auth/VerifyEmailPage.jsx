@@ -17,7 +17,7 @@ export default function VerifyEmailPage() {
     setResendError('')
     setResending(true)
     try {
-      const { error } = await supabase.auth.resend({ type: 'signup', email })
+      const { error } = await supabase.auth.resend({ type: 'signup', email, options: { emailRedirectTo: `${window.location.origin}/app?confirmed=1` } })
       if (error) throw error
       setResent(true)
     } catch (err) {

@@ -4,6 +4,7 @@ import { fonts, smooth, shadows } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { AUDIENCES, AUDIENCE_ORDER } from '../../constants/pillars'
 import Press from '../ui/Press'
+import PersonPhoto from '../ui/PersonPhoto'
 import IrishFlag from '../ui/IrishFlag'
 import { tap } from '../../lib/haptics'
 
@@ -62,7 +63,7 @@ export function AudienceTabs({ value, onChange, onEdit }) {
   )
 }
 
-export function ComposerBar({ onPress, initial, label = 'Share something' }) {
+export function ComposerBar({ onPress, initial, userId, label = 'Share something' }) {
   const { colors, isDark } = useTheme()
   return (
     <Press
@@ -77,6 +78,7 @@ export function ComposerBar({ onPress, initial, label = 'Share something' }) {
     >
       <View style={[s.avatar, { backgroundColor: isDark ? '#24437A' : '#14284A' }]}>
         <Text style={s.avatarText}>{(initial || 'U').slice(0, 1).toUpperCase()}</Text>
+        <PersonPhoto userId={userId} />
       </View>
       <Text style={[s.compText, { color: colors.textSecondary }]} numberOfLines={1}>{label}</Text>
       <View style={s.icons}>

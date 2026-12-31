@@ -1,9 +1,10 @@
 import DragSheet from '../ui/DragSheet'
 import { useState, useEffect, useCallback, useRef } from 'react'
 import {
-  View, Text, TouchableOpacity, StyleSheet, Modal, TextInput, Pressable,
-  KeyboardAvoidingView, Platform, Alert, Switch, ScrollView,
+  View, Text, TouchableOpacity, StyleSheet, Modal, TextInput, Pressable, Platform, Alert,
+  Switch, ScrollView,
 } from 'react-native'
+import KeyboardView from '../ui/KeyboardView'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { FileText, Plus, Check, ChevronRight, Bell } from 'lucide-react-native'
 import { fonts } from '../../constants/theme'
@@ -267,7 +268,7 @@ function GoalSheet({ target, name, onClose, onSave, onOpenFoundation, onRemove, 
 
   return (
     <Modal visible transparent animationType="fade" onRequestClose={onClose}>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardView style={{ flex: 1 }}>
         <Pressable accessibilityRole="button" accessibilityLabel="Close" style={s.backdrop} onPress={onClose}>
           <DragSheet onClose={onClose} style={s.sheet}>
             <View style={s.grabber} />
@@ -366,7 +367,7 @@ function GoalSheet({ target, name, onClose, onSave, onOpenFoundation, onRemove, 
             </ScrollView>
           </DragSheet>
         </Pressable>
-      </KeyboardAvoidingView>
+      </KeyboardView>
     </Modal>
   )
 }

@@ -76,7 +76,8 @@ export function countLine(c, hasStarters) {
   return c.week ? `${base}, ${c.week} new this week` : base
 }
 
-// Members on the same campus, for the community line. Hidden when unknown.
+// Members in the same campus community, for the community line. Hidden when unknown or
+// under 5. A member can only read their own profile row, so the database counts.
 export function useCampusMemberCount(institution) {
   const [n, setN] = useState(null)
   useEffect(() => {
@@ -84,9 +85,8 @@ export function useCampusMemberCount(institution) {
     let cancelled = false
     ;(async () => {
       try {
-        const { count, error } = await supabase
-          .from('profiles').select('id', { count: 'exact', head: true }).eq('institution', institution)
-        if (!cancelled && !error && typeof count === 'number') setN(count)
+        const { data, error } = await supabase.rpc('campus_member_count')
+        if (!cancelled && !error && typeof data === 'number') setN(data)
       } catch { /* optional */ }
     })()
     return () => { cancelled = true }

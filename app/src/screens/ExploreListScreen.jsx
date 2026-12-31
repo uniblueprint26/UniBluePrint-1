@@ -3,9 +3,10 @@ import { useState, useEffect, useCallback, useMemo } from 'react'
 import StarterPosts from '../components/boards/StarterPosts'
 import { starterExploreFor } from '../constants/starterExplore'
 import {
-  ScrollView, View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator, Linking,
-  Modal, Pressable, KeyboardAvoidingView, Platform,
+  ScrollView, View, Text, TextInput, TouchableOpacity, StyleSheet, ActivityIndicator,
+  Linking, Modal, Pressable,
 } from 'react-native'
+import KeyboardView from '../components/ui/KeyboardView'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import AsyncStorage from '@react-native-async-storage/async-storage'
 import { ChevronDown, ChevronRight, ExternalLink, Check, Library, WifiOff, X } from 'lucide-react-native'
@@ -79,7 +80,7 @@ function GenericListScreen({ navigation, route }) {
         contentContainerStyle={[s.scroll, { paddingBottom: insets.bottom + 40 }]}
         showsVerticalScrollIndicator={false}
       >
-        <PageTitle title={meta.title} subtitle={meta.subtitle} style={s.title} />
+        <PageTitle title={meta.title} subtitle={meta.subtitle} />
 
         {status === 'loading' && (
           <View style={s.center}><Loader /></View>
@@ -154,7 +155,7 @@ function SocietiesListScreen({ navigation }) {
         contentContainerStyle={[s.scroll, { paddingBottom: insets.bottom + 40 }]}
         showsVerticalScrollIndicator={false}
       >
-        <PageTitle title={meta.title} subtitle={meta.subtitle} style={s.title} />
+        <PageTitle title={meta.title} subtitle={meta.subtitle} />
 
         {status === 'loading' && (
           <View style={s.center}><Loader /></View>
@@ -428,7 +429,7 @@ function SuggestSheet({ visible, kind, userId, onClose }) {
 
   return (
     <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose}>
-      <KeyboardAvoidingView style={{ flex: 1 }} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+      <KeyboardView style={{ flex: 1 }}>
         <Pressable accessibilityRole="button" accessibilityLabel="Close" style={[s.backdrop, { backgroundColor: colors.overlay }]} onPress={onClose}>
           <DragSheet onClose={onClose} style={[s.sheet, { backgroundColor: colors.surface }]}>
             <TouchableOpacity hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }} onPress={onClose} style={[s.close, { backgroundColor: colors.background }]} accessibilityRole="button" accessibilityLabel="Close">
@@ -463,7 +464,7 @@ function SuggestSheet({ visible, kind, userId, onClose }) {
             )}
           </DragSheet>
         </Pressable>
-      </KeyboardAvoidingView>
+      </KeyboardView>
     </Modal>
   )
 }
@@ -471,7 +472,6 @@ function SuggestSheet({ visible, kind, userId, onClose }) {
 const s = StyleSheet.create({
   screen: { flex: 1 },
   scroll: { paddingHorizontal: 16 },
-  title: { paddingHorizontal: 2, paddingTop: 18 },
   center: { paddingVertical: 56, alignItems: 'center' },
   listWrap: { marginTop: 18 },
   countLine: { fontFamily: fonts.sansMedium, fontSize: 13, paddingHorizontal: 2, marginBottom: 10 },

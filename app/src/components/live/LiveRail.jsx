@@ -5,6 +5,7 @@ import { Plus } from 'lucide-react-native'
 import { fonts } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { useAuth } from '../../context/AuthContext'
+import PersonPhoto from '../ui/PersonPhoto'
 import { PILLARS } from '../../constants/pillars'
 import { useBlockedIds } from '../../lib/reporting'
 import { useLiveRail, timeLeftLabel } from '../../lib/live'
@@ -67,7 +68,12 @@ export default function LiveRail({ audience = 'course', navigation, style }) {
         >
           <View style={[s.circle, { borderColor: mine ? ring : colors.textPrimary, backgroundColor: colors.surface }]}>
             {mine
-              ? <Text style={[s.initials, { color: colors.textPrimary }]}>{initialsOf(mine.author_name)}</Text>
+              ? (
+                <>
+                  <Text style={[s.initials, { color: colors.textPrimary }]}>{initialsOf(mine.author_name)}</Text>
+                  <PersonPhoto userId={mine.user_id} name={mine.author_name} style={s.photo} />
+                </>
+              )
               : <Plus size={24} color={colors.textPrimary} strokeWidth={1.8} />}
           </View>
           <Text style={s.label} numberOfLines={1}>Your Live</Text>
@@ -89,6 +95,7 @@ export default function LiveRail({ audience = 'course', navigation, style }) {
                 <Text style={[s.initials, { color: isSeen ? colors.textSecondary : colors.textPrimary }]}>
                   {initialsOf(p.author_name)}
                 </Text>
+                {!!p.author_name && <PersonPhoto userId={p.user_id} name={p.author_name} style={s.photo} />}
               </View>
               <Text style={s.label} numberOfLines={1}>{firstName(p.author_name)}</Text>
               <Text style={s.small} numberOfLines={1}>{timeLeftLabel(p)}</Text>
@@ -120,6 +127,7 @@ function styles(colors) {
       alignItems: 'center', justifyContent: 'center',
     },
     initials: { fontFamily: fonts.sansBold, fontSize: 17 },
+    photo: { top: 3, left: 3, right: 3, bottom: 3 },
     label: { fontFamily: fonts.sansMedium, fontSize: 11.5, color: colors.textPrimary, marginTop: 8, textAlign: 'center' },
     small: { fontFamily: fonts.sans, fontSize: 11, color: colors.textSecondary, marginTop: 2, textAlign: 'center' },
     empty: { fontFamily: fonts.sans, fontSize: 12.5, lineHeight: 18, color: colors.textSecondary, paddingHorizontal: 16, marginTop: 12 },

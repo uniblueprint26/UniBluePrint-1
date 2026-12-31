@@ -1,6 +1,6 @@
 // The Weekly Blueprint cover designer's database and storage calls (phone version of the website's weeklyApi).
 import { supabase } from '../supabase'
-import { readFileBody } from '../uploadBody'
+import { readPictureBody } from '../uploadBody'
 
 const BUCKET = 'weekly-media'
 const MAX_BYTES = 8 * 1024 * 1024
@@ -43,8 +43,8 @@ export async function listTemplates() {
 
 // Uploads one picked picture ({ uri, mimeType }) to weekly-media/issues/<issue id>/<random>.<ext> and returns its public link.
 export async function uploadPicture(issueId, asset) {
-  const body = await readFileBody(asset.uri)
-  const type = TYPES[asset.mimeType] ? asset.mimeType : TYPES[body.type] ? body.type : 'image/jpeg'
+  const body = await readPictureBody(asset)
+  const type = body.type
   if (body.size > MAX_BYTES) throw new Error('That picture is over 8 MB. Make it smaller and try again.')
   const rand = `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`
   const path = `issues/${issueId}/${rand}.${TYPES[type]}`

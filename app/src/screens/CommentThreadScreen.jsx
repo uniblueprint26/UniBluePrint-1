@@ -1,10 +1,12 @@
 import { moderationMessage } from '../lib/moderation'
 import { useCallback, useState } from 'react'
-import { View, Text, FlatList, TouchableOpacity, StyleSheet, TextInput, KeyboardAvoidingView, Platform } from 'react-native'
+import { View, Text, FlatList, TouchableOpacity, StyleSheet, TextInput } from 'react-native'
+import KeyboardView from '../components/ui/KeyboardView'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { useFocusEffect } from '@react-navigation/native'
 import { Send, Trash2 } from 'lucide-react-native'
 import ScreenHeader from '../components/ui/ScreenHeader'
+import PersonPhoto from '../components/ui/PersonPhoto'
 import { fonts, spacing, radius } from '../constants/theme'
 import { useTheme } from '../context/ThemeContext'
 import { useAuth } from '../context/AuthContext'
@@ -49,6 +51,7 @@ function PostPreview({ post, colors }) {
       <View style={styles.headerRow}>
         <View style={[styles.avatar, { backgroundColor: avatarBgFor(post.user_id, colors) }]}>
           <Text style={styles.avatarText}>{initialsOf(name)}</Text>
+          {!!post.author_name && <PersonPhoto userId={post.user_id} name={name} />}
         </View>
         <View style={{ flex: 1, minWidth: 0 }}>
           <View style={styles.nameMoodRow}>
@@ -108,6 +111,7 @@ function CommentRow({ comment, isOwn, onDelete, colors }) {
     <View style={styles.row}>
       <View style={[styles.avatar, { backgroundColor: avatarBgFor(comment.user_id, colors) }]}>
         <Text style={styles.avatarText}>{initialsOf(name)}</Text>
+        {!!comment.author_name && <PersonPhoto userId={comment.user_id} name={name} />}
       </View>
       <View style={{ flex: 1, minWidth: 0 }}>
         <View style={styles.bubble}>
@@ -223,9 +227,8 @@ export default function CommentThreadScreen({ navigation, route }) {
   }
 
   return (
-    <KeyboardAvoidingView
+    <KeyboardView
       style={[styles.screen, { backgroundColor: colors.background }]}
-      behavior={Platform.OS === 'ios' ? 'padding' : undefined}
     >
       <ScreenHeader
         compact
@@ -287,7 +290,7 @@ export default function CommentThreadScreen({ navigation, route }) {
           <Send size={16} color={draft.trim() ? colors.accentFg : colors.textTertiary} strokeWidth={2} />
         </TouchableOpacity>
       </View>
-    </KeyboardAvoidingView>
+    </KeyboardView>
   )
 }
 

@@ -23,7 +23,15 @@ export function useMessageRequests() {
         .eq('status', 'pending')
         .order('created_at', { ascending: false })
       if (error) throw error
-      setRequests(data || [])
+      // Who is asking. People who are not in the directory cannot be looked up there, so the
+      // database gives the name and photo of anyone who has sent you a request.
+      let people = []
+      if (data?.length) {
+        const res = await supabase.rpc('get_my_request_senders')
+        people = res.data || []
+      }
+      const byId = new Map(people.map(p => [p.id, p]))
+      setRequests((data || []).map(r => ({ ...r, sender: byId.get(r.requester_id) || null })))
     } catch {
       setRequests([])
     } finally {

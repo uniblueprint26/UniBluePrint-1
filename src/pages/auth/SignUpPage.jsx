@@ -81,7 +81,7 @@ export default function SignUpPage() {
       const { error: err } = await supabase.auth.signUp({
         email: form.email,
         password: form.password,
-        options: { data: {
+        options: { emailRedirectTo: `${window.location.origin}/app?confirmed=1`, data: {
           full_name: form.fullName,
           marketing_consent: marketingConsent,
           date_of_birth: form.dob,

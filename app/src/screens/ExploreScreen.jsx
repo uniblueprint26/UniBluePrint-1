@@ -66,7 +66,7 @@ export default function ExploreScreen({ navigation }) {
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
       >
-        <PageTitle title="Explore" style={s.title} />
+        <PageTitle title="Explore" />
 
         {counts.__failed && (
           <ErrorState title="Could not load Explore" body="Counts and offers may be missing. Check your connection and try again." onRetry={counts.__reload} style={{ paddingVertical: 8 }} />
@@ -203,7 +203,6 @@ function SearchRow({ row, count, onPress }) {
 const s = StyleSheet.create({
   screen: { flex: 1 },
   scroll: { paddingHorizontal: 16 },
-  title: { paddingHorizontal: 2, paddingTop: 18 },
   block: { marginTop: 32 },
 
   search: {

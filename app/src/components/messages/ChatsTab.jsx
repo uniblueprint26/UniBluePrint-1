@@ -5,6 +5,7 @@ import { tap } from '../../lib/haptics'
 import { MessageSquare, Pin } from 'lucide-react-native'
 import Card from '../ui/Card'
 import EmptyState from '../ui/EmptyState'
+import PersonPhoto from '../ui/PersonPhoto'
 import { fonts, spacing } from '../../constants/theme'
 import { useTheme } from '../../context/ThemeContext'
 import { PILLARS } from '../../constants/pillars'
@@ -43,6 +44,7 @@ function Row({ room, pin, isLast, onPress }) {
     >
       <View style={[s.avatar, { backgroundColor: avatarBg(room) }]}>
         <Text style={s.avatarText}>{roomInitials(room.name)}</Text>
+        {!pin && !!room.otherUserId && <PersonPhoto userId={room.otherUserId} name={room.name} />}
       </View>
       <View style={s.body}>
         <View style={s.line}>

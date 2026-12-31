@@ -345,7 +345,7 @@ export default function ApplicationTrackerScreen({ navigation }) {
       <AppHeader navigation={navigation} showBack />
 
       <ScrollView style={styles.scrollView} contentContainerStyle={[styles.scroll, { paddingBottom: 24 }]} showsVerticalScrollIndicator={false}>
-        <PageTitle title="Application Tracker" subtitle="Every application in one place, with a reminder before each deadline." style={{ paddingHorizontal: 0 }} />
+        <PageTitle title="Application Tracker" subtitle="Every application in one place, with a reminder before each deadline." />
 
         {!loading && applications.length > 0 && (
           <View style={[styles.counts, { backgroundColor: paper.body, borderColor: paper.edge }]}>
